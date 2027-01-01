@@ -33198,3 +33198,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:45 DESPACHO ENTRADA-LOTE48-0101: dezoito linhas do BACKLOG -> Codex
 - 16:45 colhido ENTRADA-LOTE48-0101 vazia/r.rc (16:45 rc=0): respondeu sem rodar nenhum comando; relançado
 - 16:47 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/rodada_k/akita/r.rc (16:46 rc=0): mensagem dos quatro elos verde na árvore certa; a primeira corrida tinha sido na árvore do c74
+- 16:52 colhido PILULA-UMA-MEDIDA construtor_chamado1/r.rc (16:52 rc=0): o chamado aberto está construído, 175 linhas de produto de 175 e 140 de teste de 140; vai à prova com doze defeitos
+- 16:53 PILULA-UMA-MEDIDA: o chamado aberto virou commit próprio, mão dupla; em prova com catorze defeitos plantados e os vizinhos
+- 16:54 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/rodada_k/suite/r.rc (16:52 rc=0): suíte inteira do c75 verde, 23.867 testes na árvore certa; a bateria de selos reservou a máquina e larga quando a última leitura do Codex sair
+- 16:54 PILULA-UMA-MEDIDA, só registrar: a tela antiga dos chamados do GLPI teve 0 aberturas de 25/12 a 01/01, nos registros de acesso das duas cascas; o chamado aberto teve 156 no mesmo período
+- 16:54 colhido ENTRADA-LOTE48-0101 r.rc (16:54 rc=0): dezoito linhas com destino no BACKLOG; uma só é construção, ferramenta da página de estado, segura pela moratória de 13/12
+- 16:54 DESPACHO ENTRADA-LOTE49-0101: dezoito linhas do BACKLOG -> Codex, entra quando a bateria de selos do c75 sair da máquina

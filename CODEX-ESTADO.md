@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:50** · publicado em **01/01/2027 16:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:54** · publicado em **01/01/2027 16:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:54 · sessao 80c702a7c84e · ENTRADA-LOTE48-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: R1-ESTADO-FONTE-UNICA, RED da data e do número publicados | onde: bin/gerar_estado.py:32
+O anexo não existe como arquivo separado na cópia. Conferi suas linhas em app/docs/BACKLOG.md. Os logs citados não estavam disponíveis. [nao verificado]
+Aplicação da entrada: somente dano estrutural abre obra, com teto, medida e análise de dependência. L-099, L-114 e CLAUDE.md:255-283. Nenhuma consulta em produção foi executada. [nao medido]
+
+**Leitura e sondas**
+
+Nas sondas abaixo, executar para `(m,a)=(12,2026),(1,2027)`, usando `J(c)=janela_fechamento(m,a,c.empresa)` e `N(S)=(quantidade de colaboradores distintos, quantidade de pares distintos colaborador/data)`. Janela da competência: app/folha/export.py:51-55. Resultados novos: [nao medido].
+
+- **2013.4:** primeira proposta permanece sequencial e protegida por assinatura. Sem dano demonstrado, fecha. Sonda: para cada `Colaborador`, obter `propostas(hoje=hoje,colaborador_id=c.pk)['propostas'][1:]` e contar com N os `chamados_que_morreriam`, pela chave `dia` dentro de J. app/chamados/services/proposta_no_fio.py:74-117, app/escala/services/propositor.py:617-635.
+- **2013.5–6:** `aplicavel` ainda envelhece até a lavra das 08:33. Exemplo sintético, empresa com mês civil, 01/01 07:00: dia 31/12 marcado True, piso corrente exige False. A ação C10 usa dono, data e vínculo, sem consumir essa marca. Sonda: N dos `(x['colab'],x['data'])` em `ultimo_lavrado(hoje)['itens']` cujo `aplicavel` difere de `data>=piso_de_aplicacao(c.empresa,hoje)`, dentro de J. Teste do rótulo continua por substring. Dano atual [nao verificado]. app/escala/services/cadastro_realidade.py:473-489,1176-1182, app/escala/services/propositor.py:597-615, app/escala/tests/test_o261_v_fase_na_lista.py:205-208, app/docs/CRONS.md:102.
+- **2013.7:** C9 continua lendo última lavra sem corte retrospectivo. Sonda: comparar conjuntos de itens por colaborador/data de `MetricaSnapshot.objects.filter(chave='par_separado_pelo_teto',escopo='frota')`, ordenados por `-data_ref,-calculado_em`, com e sem `data_ref__lte=hoje`, dentro de J. Pré-filtro de pautas corrigido: caso de teste 25/10, 09:00, uma entrada → BATIDA. Sonda `pautas_discordantes --mes m --ano a --hoje 2027-01-01`, sem `--apply`. O JUIZES.md continua sem nomear a lavra, sobra documental sem dano medido. app/ponto/services/teto_na_lista.py:120-129, app/inteligencia/models.py:81-96, app/ponto/management/commands/pautas_discordantes.py:48-54,86-118, app/escala/tests/test_o261_v_fase_na_lista.py:425-454, app/docs/JUIZES.md:131-145.
+- **2014:** fechado em 18/12. Teste sintético demonstra 11/10 com 0% de paridade, CADASTRO em 25/11 às 07:38. Inserção E07:00/S19:00 às 07:00 provoca relavra. Sonda: N de `dias_de_fase_as_of(c.pk,c.empresa_id,*J(c),ate=hoje)` em comparação com os dias do colaborador em `ultimo_lavrado(hoje)['itens']`. app/docs/BACKLOG.md:2014, app/escala/tests/test_vfase_dono_as_of.py:10-75, app/escala/services/fase_12x36.py:117-148, app/ponto/management/commands/e6_oraculo.py:187-193.
+- **2015:** falta medir custo, sem defeito provado. Sonda `censo_fase_12x36 --min-plantoes 6 --mes m --ano a`, sem lavrar, curar ou JSON. Cron já cobre anterior, atual e janelas reabertas. Custo de todas as competências [nao medido]. O aval de 30/10 condiciona a opção (c). **Autoriza substituir (a) por (c), caso a medida caiba no cron?** app/docs/BACKLOG.md:2015, app/ponto/management/commands/censo_fase_12x36.py:72-121. Literal do corte no CORTES [nao verificado].
+- **2017:** os dez itens estão arquivados. Em 03/11, 345 dias, 246 na comp10 e 99 na comp11. A tabela de tradução do item 7 e o último clique do 10 faltam. Consulta exata da auditoria original indisponível. app/docs/BACKLOG.md:2017, app/docs/RELATO-ARQUIVO.md:48014,59635-59641.
+- **2019 A:** medida entregue em 04/11 08:5x, sombra, 3.016 perguntas, 1.178 chamados, 1.285 dias, 255 pessoas, 373 reaberturas aceitas. Sonda: iterar `PerguntaDisputa` com `data_evento` dentro de J, `pergunta_viva(p,hoje=hoje,agora=agora)` e `ChamadoColaborador.objects.filter(pk=chamado_que_lista(p),status_local__in=TERMINAIS).exists()`. Contar N por `colaborador_id,data_evento`. A cutucada real escreve e pertence à sombra. app/docs/RELATO-ARQUIVO.md:48008-48015, app/docs/PROMPTS.md:1830, app/chamados/models.py:3030-3061, app/chamados/services/fio.py:100-120, app/chamados/juizes.py:963.
+- **2019 B:** `classificar_dia` retirado. D4 cobra somente irregular. Antes cobrava indevidamente 174 concordes, 24 furos e 14 parciais em curso. Catraca atual zero. Sonda por empresa: `cards=dataset_furos(emp,*janela_fechamento(m,a,emp),agora=agora)` → `len(cards),sum(x['nfuro'] for x in cards)`. Juiz em comum com PIRÂMIDE, app/core/juizes.py:504. app/relatorios/furos.py:61-67,122-171, app/core/medida_leitor_do_dia.py:325-340.
+- **2055:** recorte 07/12 10:59, 12 testes OK, pouso a0311aab1 às 11:55. Contrato verde, 19/20. Consulta estática `MATRIZ[('chamado','um juiz por pergunta')]['verde']`. Pessoas/dias não se aplicam ao certificado. Juiz relacionado à PIRÂMIDE em app/core/juizes.py:302. app/docs/RELATO.md:7821,7851, app/core/contratos_estruturais.py:265-275.
+- **2073:** desenho A registrado sem vez em 03/12 00:55. Razão da sobra principal pousou posteriormente, mas a cerca A permanece separada. Cruza PIRÂMIDE, app/core/juizes.py:1348. Medida e consulta da cerca [nao verificado]. **Libera a fatia própria A da cerca dos chamados?** app/docs/PROMPTS.md:3377, app/docs/RELATO-ARQUIVO.md:58869-58874, app/docs/CORTES.md:1016-1020. Corte específico do desenho A no CORTES [nao verificado].
+- **2107:** pousado 06/11, fechado 24/11. Às 07:40, zero sem evento. Save e evento juntos, reabertura acorda célula. `or hora` permanece após guardas de dispensa/isenção, sem escritor defeituoso demonstrado. Sonda N dos `(ch.colaborador_id,dia)` em `com_lastro_sem_evento(julgar())`, dentro de J. app/docs/BACKLOG.md:2107, app/chamados/signals.py:271-293, app/chamados/services/disputa_emissao.py:1900-1903, app/ponto/services/lastro.py:385-398,512-526.
+- **2113:** medida fechada. 06/11 13:4x, comp10 95,95%/303 divergências, comp11 94,82%/201. R1 atualizado em 24/11 05:38, respectivamente 318 e 391 divergências. Sonda `e6_oraculo --mes m --ano a --hoje 2027-01-01`, sem CSV, informa pessoas, dias, donos e minutos. app/docs/BACKLOG.md:2113,851, app/core/placar_estrutural.py:126-136, app/ponto/management/commands/e6_oraculo.py:447-475.
+- **2114–2115:** achado de instrumento ainda reproduzível. Em 06/11 17:1x, ESTADO mostrava 91,5% de 27/09 junto a 95,95%. Em 06/12, R1 com 12 dias aparecia EM DIA, correto AMARELO pela L-114. O glob ainda escolhe data máxima, o segundo número ainda pode ser publicado e o selo compara referências textuais. Item 3 corrigido. Item 6 depende da fonte ausente [nao verificado]. Item 7 precisa identificar a SOMBRA junto ao número. Sonda mínima: confrontar fonte citada, data, ambiente e valores renderizados. Pessoas/dias do defeito de publicação não se aplicam. app/docs/BACKLOG.md:2114-2115,2427, bin/gerar_estado.py:32-56,146-175, app/core/espelho_verdade.py:189, app/core/placar_estrutural.py:120-135,661-698, app/core/tests/test_r1_termometro_uma_medicao.py:49-72.
+- **2118:** PAR liberada em 17/12. Em 06/11, extras100 P5 71,75h contra 68,61h, P6 81,78h contra 78,35h. Autoridade2 atual [nao verificado]. Sonda mínima: `diff_calculador --mes m --ano a --pares-da-autoridade`, sem CSV nem `--periodos-do-fechamento`, conta colabs e dias comparados por rubrica. O rótulo antigo autoridade2 precisa ser recuperado para comparação exata. Cruza O280 em app/ponto/management/commands/diff_calculador.py:384-399,607-631. app/docs/BACKLOG.md:2118, app/docs/CORTES.md:1033.
+- **2119:** ainda pode devolver `{}` sem pares; dias bloqueados já entram no universo. Em 19/12, sombra, comp12 76 pessoas/1.844 dias. Dano monetário [nao verificado]. Consulta de ausência de lavra: `DiaPago.objects.filter(mes=m,ano=a,versao='motor',tipo='dia').exclude(Exists(DiaPago.objects.filter(mes=m,ano=a,versao='oraculo',colaborador_id=OuterRef('colaborador_id'),data=OuterRef('data'))))`, aplicar N. Para confirmar a causa vazia, chamar `autoridade_do_periodo` e `rubricas_por_dia` com os insumos reais e contar `dias_cobertos` de `apurar_por_fatia` quando retorno `{}`. A primeira consulta mede ausência de oráculo. Cruza O280 em app/ponto/calculador/alimentacao.py:445-588. app/docs/BACKLOG.md:2119, app/ponto/models.py:318-346, app/ponto/services/espelho.py:1250-1290, app/ponto/services/dia_pago.py:331-340.
+- **2121:** alcance medido 06/11 10:2x, EPERM e módulos ausentes. A saída existente atende leitura de sombra e produção pelo envelope único, credencial 600, raspagem testada e regra 7b. F3-DORMENTE absorvida pelo BACKFILL-UNICO. Pessoas/dias não se aplicam ao instrumento. Acesso direto novo sem necessidade demonstrada. app/docs/BACKLOG.md:1216,2121,2883, app/docs/RELATO-ARQUIVO.md:47677-47679, bin/sonda_leitura.sh:115-139, bin/codex_pergunta.sh:940-952, bin/tests/test_codex_sonda.sh:90-113, .claude/skills/codex-e-agentes/SKILL.md:17-20.
+- **2127:** corte de 26/11 00:5x registra até espúrias/E4d, libera a bateria das quatro famílias de dinheiro. Turno/marcos já tinha 16 cenários/64 testes. Cabe no dossiê da O280, cujo arquivo comum é app/ponto/tests/test_o280_bateria_da_lei.py:2021,2110. L-114 determina certificado sintético. Impacto novo [nao medido], consulta de pessoas/dias não se aplica à bateria. app/docs/CORTES.md:1014,3947, app/core/placar_estrutural.py:74-96.
+- **2131:** flag atual ainda usada retrospectivamente. Exemplo sintético: trabalho 20/12 08:00, isenção ligada 21/12 09:00. Hoje True, pela vigência False no dia 20. Peneira 19/12: comp11 1 pessoa/3 dias, comp12 1/10. Sonda por colaborador: `LogAuditoria.objects.filter(modelo='Colaborador',acao='editar',objeto_id=c.pk,descricao__startswith='Passe livre (isencao Art.62):').order_by('criado_em','pk')`. Comparar `valor_depois['isento_ponto']` da última mudança anterior ao dia com `isento_ponto(c)` nos `CelulaDia` de J com `trabalha=True`. Sem trilha ou mudança no próprio dia [nao verificado]. Lista DP pelo limiar. Cruza PIRÂMIDE e aparência se houver construção. app/docs/BACKLOG.md:2131, app/core/models.py:349-370, app/escala/models.py:1978-1986, app/core/constants.py:13-18, app/core/juizes.py:1183, app/colaboradores/views.py:196-225, app/docs/PROMPTS.md:1879.
+- **2016:** no ar 13/12 08:20. Em 04/11, 2.997/3.000 beacons incompatíveis, 379 usuários. Hoje existe aviso e abertura alternativa, clique real pendente. Sonda: mapear `Holerite.objects.filter(competencia_mes=m,competencia_ano=a).values_list('pk','colaborador_id')` e contar N pelas datas de `LogAuditoria` com `modelo='Holerite',acao='visualizador_falhou',descricao__contains='canShare(files)=false',objeto_id__in=ids`. Mede incompatibilidade; êxito do caminho alternativo [nao verificado]. app/docs/BACKLOG.md:2016, app/holerite/models.py:103-114, app/holerite/views.py:1337-1364,1412-1428, app/templates/holerite/ver.html:254-283.
+- **2018 A/B:** no ar. 04/11, 07:34–07:57, quatro POST 400 antes sem motivo visível. Hoje 400 com motivo, toast curto sem `<`. Nome único na origem. Sonda `FolgaCalendario.objects.values('nome').annotate(n=Count('pk')).filter(n__gt=1)`. Recusas HTTP não são persistidas nesse modelo, pessoas/dias [nao medido]. app/docs/BACKLOG.md:2018, app/docs/PROMPTS.md:1828, app/escala/models.py:1831-1846, app/escala/folgas.py:812-829, app/escala/views_wizard.py:204-208,225-227, app/templates/core/_dialogo.html:61-74.
+
+**Fecho**
+
+Teto proposto de uma volta para a única obra nova abaixo. Demais entradas, zero voltas independentes agora. Fatias O280 obedecem à vez e ao teto da dona, ainda sem teto próprio para estes saldos. Mudança de motor v2, dado de escala/vínculo, exportada ou migration exige a autorização aplicável. CLAUDE.md:192-199,275-281, app/docs/CORTES.md:3926-3945.
+
+| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| 2013 | 4 | JA FAZ | Sequência protegida pela porta | app/chamados/services/proposta_no_fio.py:74 |
+| 2013 | 5 | FECHAR | Marca envelhecida sem dano à ação | app/escala/services/cadastro_realidade.py:1176 |
+| 2013 | 6 | FECHAR | Substring sem caso de produto | app/escala/tests/test_o261_v_fase_na_lista.py:205 |
+| 2013 | 7a | FECHAR | C9 retrospectivo sem dano medido | app/ponto/services/teto_na_lista.py:120 |
+| 2013 | 7b | JA FAZ | Pré-filtro consulta fase | app/ponto/management/commands/pautas_discordantes.py:99 |
+| 2013 | 7c | FECHAR | Sobra documental | app/docs/JUIZES.md:131 |
+| 2014 | As-of | JA FAZ | Lavra cobridora e relavra | app/escala/services/fase_12x36.py:117 |
+| 2015 | Todas comps | ESPERA PALAVRA | Medir custo antes da opção c | app/docs/BACKLOG.md:2015 |
+| 2017 | 1 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 2 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 3 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 4 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 5 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 6 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 7 | FECHAR | Tradução ausente | app/docs/BACKLOG.md:2017 |
+| 2017 | 8 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 9 | FECHAR | Arquivado, detalhe indisponível | app/docs/BACKLOG.md:2017 |
+| 2017 | 10 | FECHAR | Clique ausente | app/docs/BACKLOG.md:2017 |
+| 2019 | A | FECHAR | Medida entregue e decisão tomada | app/docs/PROMPTS.md:1830 |
+| 2019 | B | JA FAZ | D4 é a fonte | app/relatorios/furos.py:122 |
+| 2055 | P4 | JA FAZ | Contrato certificado e pousado | app/docs/RELATO.md:7851 |
+| 2073 | A | ESPERA PALAVRA | Desenho separado sem vez | app/docs/PROMPTS.md:3377 |
+| 2107 | 1 | FECHAR | Nenhum dano demonstrado | app/docs/BACKLOG.md:2107 |
+| 2107 | 3 | JA FAZ | Evento síncrono na origem | app/chamados/signals.py:271 |
+| 2113 | Medida | FECHAR | Entregue e atualizada | app/core/placar_estrutural.py:126 |
+| 2114 | Número | OBRA | Segunda fonte na mesma página | bin/gerar_estado.py:168 |
+| 2115 | 3 | JA FAZ | Exclusões rotuladas | app/core/espelho_verdade.py:189 |
+| 2115 | 4 | OBRA | Data diverge da prova | bin/gerar_estado.py:32 |
+| 2115 | 5 | OBRA | Selo não confere valores | app/core/tests/test_r1_termometro_uma_medicao.py:49 |
+| 2115 | 6 | FECHAR | Fonte indisponível, dano não comprovado | app/docs/BACKLOG.md:2115 |
+| 2115 | 7 | OBRA | Ambiente ausente no número SOMA | app/core/placar_estrutural.py:120 |
+| 2118 | P5/P6 | FATIA DE O280 | Divergência de autoridade a medir | app/ponto/management/commands/diff_calculador.py:384 |
+| 2119 | Vazio | FATIA DE O280 | Autoridade deve declarar cobertura | app/ponto/calculador/alimentacao.py:566 |
+| 2121 | 1 | FECHAR | Alcance medido | app/docs/BACKLOG.md:2121 |
+| 2121 | 2 | JA FAZ | Envelope de sombra existente | bin/sonda_leitura.sh:5 |
+| 2121 | 3 | JA FAZ | Envelope restrito de produção | bin/sonda_leitura.sh:9 |
+| 2121 | 4 | JA FAZ | Modo 600 exigido | bin/sonda_leitura.sh:133 |
+| 2121 | 5 | JA FAZ | Selo de raspagem existente | bin/tests/test_codex_sonda.sh:90 |
+| 2121 | 6 | FECHAR | Absorvida pelo BACKFILL-UNICO | app/docs/BACKLOG.md:2883 |
+| 2121 | 7 | JA FAZ | Regra do papel existente | .claude/skills/codex-e-agentes/SKILL.md:17 |
+| 2127 | Bateria | FATIA DE O280 | Dossiê antes de casos novos | app/docs/CORTES.md:1014 |
+| 2131 | Vigência | LISTA AO DP | Uma pessoa na peneira de dezembro | app/docs/BACKLOG.md:2131 |
+| 2016 | Compartilhar | JA FAZ | Alternativa entregue, clique pendente | app/templates/holerite/ver.html:254 |
+| 2018 | A | JA FAZ | Veto centralizado | app/escala/folgas.py:812 |
+| 2018 | B | JA FAZ | Toast apresenta a recusa | app/templates/core/_dialogo.html:61 |
+
+**Pedido do construtor — R1-ESTADO-FONTE-UNICA**
+
+CASO-DE-ORIGEM — 06/11, 91,5% e 95,95% na mesma página. 06/12, termômetro de 12 dias marcado EM DIA em vez de AMARELO. app/docs/BACKLOG.md:2114,2427.
+ARQUIVOS — bin/gerar_estado.py, app/core/placar_estrutural.py, app/core/espelho_verdade.py, app/core/tests/test_r1_termometro_uma_medicao.py. Nenhum dos arquivos guardados enumerados no pedido.
+decisoes — Publicar o R1 pela fonte citada, com data e ambiente do próprio número. Retirar o número concorrente. Fazer o selo comparar valores.
+RED — Fonte citada de 24/11 e outra de 06/12 no glob. Hoje `_medido_em` escolhe 06/12. Deve escolher 24/11. Segundo caso injeta 91,5% antigo e exige somente o número da fonte vigente. bin/gerar_estado.py:32-56,168-175.
+leitores — `_placar_estrutural`, `_placar_espelho_verdade`. bin/gerar_estado.py:61,128.
+escritores — Publicador único do ESTADO. bin/gerar_estado.py:398.
+perguntas de lei (número) — Zero novas. L-114, L-099 e L-105 respondem. app/docs/LEIS.md:124,133,159.
+PROIBIDO — Fonte nova, número inventado, motor, escala, vínculo, exportada, migration. CLAUDE.md:195.
+TETO — Uma volta, RED antes, pouso próprio de instrumento. app/docs/LEIS.md:133, CLAUDE.md:275-281.
 
 ## 01/01 16:50 · sessao 2cccaeb30ad8 · - · - · origem=Ronald (tmux)
 
@@ -818,130 +913,4 @@ Todas usam a frase `Colaborador em disputa #<id>. Aguarde regularizacao da super
 
 As sondas detalhadas foram encaminhadas ao agente principal. Nenhuma obra independente abre entre estes oito itens.
 
-## 01/01 16:20 · sessao dec494a1371d · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: pronto | perguntas 0 | proximo: RED da peça 2 | onde: app/templates/core/config/hub.html:5
-
-O aval foi conferido pelo anexo fornecido. O arquivo `x_1_aval.txt` não está materializado na cópia. Testes executados e estado de produção [nao verificado]. [nao verificado]
-
-### a) O modelo da capa
-
-- Título: `<h1>Configurações</h1>`, sem estilo próprio. Letra 18px, peso 600, cor `--hp-text`. `app/static/css/hasner-ponto.css:298`.
-- Moldura: `.hx-card`. Título de quadro: `<h2 class="hx-card-title">`, seguindo a ficha do colaborador. `app/static/css/hasner-ponto.css:433-440`, `app/templates/colaboradores/detalhe.html:35-36`.
-- Ícones: `icon-building`, `icon-calendar`, `icon-clipboard`, `icon-settings`, respectivamente. SVG com `use`, `title` e `currentColor`. `app/templates/includes/icons.html:35,65,77,90`; `app/docs/LEIS-UI.md:121-135`.
-- Itens: manter `hx-btn justify-start`, letra 12,5px, peso 600, família herdada, padding 6px 14px. A altura resulta da mesma regra CSS. `app/static/css/hasner-ponto.css:352-369`.
-- Atenção: as duas cascas carregam `hasner-ponto.css`. O seletor `.hx-card-title` está em `hasner-ui.css:500`, enquanto o `h2` recebe a regra efetiva de 15px da casa. `app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/static/css/hasner-ponto.css:299`.
-- Saem os estilos manuais do título, padding dos quatro cartões, caixa alta, espaçamento de letras, cores e emojis. Preservar a grade responsiva e a disposição vertical dos itens com CSS restrito à capa. `app/templates/core/config/hub.html:5-12,24-26,32-34,64-66`.
-
-### b) Direitos e itens — inclui o inventário pedido em g)
-
-Entrada `/configuracoes/` exige autenticação e `ver_configuracoes`, equivalente a `rbac_gerir_usuarios`. `app/core/urls.py:51`, `app/core/views_config.py:32-38`, `app/colaboradores/mixins.py:333`.
-
-Os três controles da capa são:
-
-- **Contas e setores:** `tem_acao(user)` sem argumentos, verdadeiro para superusuário ativo. `app/core/views_config.py:37`, `app/colaboradores/mixins.py:348-367`.
-- **Auditoria:** `perfil == 'admin_ti' or request.user.is_superuser`. A view e os processadores de contexto não fornecem `perfil`. Na porta atual, somente o superusuário vê o item. `app/templates/core/config/hub.html:17-19`, `app/core/views_config.py:37-38`, `app/config/settings/base.py:78-86`, `app/templates/base.html:196-207`.
-- **Rubricas:** `tem_acao(user, 'editar_folha')`, direito nativo `rbac_editar_folha`. `app/core/views_config.py:38`, `app/colaboradores/mixins.py:348-367`.
-
-Colaborador, supervisor, DP/RH, gestor regional e TI sem superusuário seguem a mesma regra por permissão. Sem `gerir_usuarios`, voltam ao dashboard. Com ela, veem 18 itens, ou 19 com `editar_folha`. Superusuário ativo vê 21. A semeadura de DP e TI concede ambos os direitos, a de supervisão não. Permissões reais de produção [nao verificado]. `app/colaboradores/mixins.py:348-367,394-439`; `app/templates/core/config/hub.html:13-70`.
-
-**Inventário na ordem atual.** Nenhum destino consta na lista formal de telas aprovadas (`app/docs/LEIS-UI.md:216-222`). A situação visual abaixo é pela leitura do respectivo template.
-
-**Organização** (`app/templates/core/config/hub.html:13-19`)
-
-1. Usuários & Grupos — `/configuracoes/usuarios-ad/` — parcial, botões com letra manual. `app/core/urls.py:103`, `app/templates/core/config/usuarios_ad.html:7-8`.
-2. Contas e setores — `/configuracoes/contas-setores/` — condicional; parcial, título `hx-title`. Manter `?app=1` se recebido. `app/core/urls.py:52`, `app/templates/core/config/contas_setores.html:44`, `app/templates/core/config/hub.html:14`.
-3. Passe livre (isenção de jornada) — `/colaboradores/passe-livre/` — fora, título h4. `app/colaboradores/urls.py:20`, `app/templates/colaboradores/passe_livre.html:6,17-27`.
-4. Supervisão de campo — `/gestao-de-campo/?aba=supervisores` — parcial, título próprio. `app/core/urls.py:58`, `app/templates/core/painel_campo.html:9-11`.
-5. Auditoria do sistema — `/auditoria/` — condicional; título manual. `app/core/urls.py:43`, `app/templates/core/log_auditoria.html:9`.
-
-**Calendário** (`app/templates/core/config/hub.html:27`)
-
-6. Feriados — `/configuracoes/feriados/` — parcial, h1 e tabela da casa, medidas manuais. `app/core/urls.py:73`, `app/templates/core/config/feriados.html:7,27,32`.
-
-**Pessoal & Folha** (`app/templates/core/config/hub.html:35-59`)
-
-7. Sindicatos — `/configuracoes/sindicatos/` — parcial. `app/core/urls.py:78`, `app/templates/core/config/sindicatos.html:7-11`.
-8. Aplicação de convenção — `/configuracoes/aplicacoes-convencao/` — parcial. `app/core/urls.py:82`, `app/templates/core/config/aplicacoes.html:7-8,75`.
-9. Carga semanal — `/configuracoes/carga-semanal/` — somente se a rota resolver; parcial. `app/core/urls.py:85`, `app/templates/core/config/hub.html:47-50`, `app/templates/core/config/carga_semanal.html:7-12`.
-10. Tipos de Escala — `/escala/tipos/` — título próprio. `app/escala/urls.py:12`, `app/templates/escala/tipos_lista.html:10,15`.
-11. Tipos de Ausência — `/ponto/tipos-ausencia/` — título manual. `app/ponto/urls.py:87`, `app/templates/ponto/tipos_ausencia.html:23-29`.
-12. Motivos de Retratação — `/ponto/motivos-retratacao/` — título manual. `app/ponto/urls.py:93`, `app/templates/ponto/motivos_retratacao.html:11,17,32`.
-13. Plano de Folgas — `/escala/plano-folgas/` — título h4 manual. `app/escala/urls.py:8`, `app/templates/escala/plano_folgas.html:7,43,56`.
-14. Calendários de Folga — `/escala/folgas/` — título e botão manuais. `app/escala/urls.py:36`, `app/templates/escala/folga_calendarios_lista.html:7-9`.
-15. Benefícios — `/colaboradores/beneficios/` — título manual. `app/colaboradores/urls.py:78`, `app/templates/colaboradores/beneficios_lista.html:6-10`.
-16. Rubricas — `/folha/rubricas/` — condicional; quadro e botões próprios. `app/folha/urls.py:25`, `app/templates/folha/rubricas_quadro.html:8,31,35,64`.
-17. Configurar VA — `/colaboradores/configuracao-va/` — parcial, título manual. `app/colaboradores/urls.py:90`, `app/templates/colaboradores/configuracao_va.html:6,12`.
-
-**Sistema** (`app/templates/core/config/hub.html:67-70`)
-
-18. Parâmetros — `/configuracoes/parametros/` — parcial. `app/core/urls.py:91`, `app/templates/core/config/parametros.html:6,10,26`.
-19. Saúde do sistema — `/configuracoes/saude/` — cartões manuais. `app/core/urls.py:92`, `app/templates/core/config/saude.html:6,9-10,25`.
-20. QR Code App — `/qrcode-app/` — título com emoji. `app/core/urls.py:113`, `app/templates/core/qrcode_empresa.html:6`.
-21. Admin Django — `/admin/` — administração nativa. Modelo visual [nao verificado]. `app/config/urls.py:26`.
-
-### c) Manual
-
-- Apagar exclusivamente `app/templates/core/manual.html:57,306-310`. Preservar o `{% endwith %}` da linha 304.
-- Os capítulos 12, 13 e 14 conservam números e âncoras literais. `app/templates/core/manual.html:58-60,311,342,361`.
-- O script percorre os links existentes do índice e procura o ID correspondente. A retirada do par não exige mudar JavaScript. Não existe busca própria no Manual. `app/templates/core/manual.html:393-410`.
-- Nenhum link externo para `#s11` encontrado na cópia. O único consumidor adicional encontrado é o teste de rótulos. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`.
-- A rota antiga de importação ainda responde HTTP 410. Sua retirada pertence à outra obra. O glossário AEJ permanece. `app/ponto/urls.py:10`, `app/ponto/views.py:61-75`, `app/templates/core/manual.html:365`.
-
-### d) Provas existentes
-
-- `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:155-175` — trocar somente o delimitador final `s11` por `s12` na linha 160. Preservar estados, verbos e espera.
-- `app/core/tests/test_carga_semanal.py:354-371` — presença, endereço, classes do botão e ausência quando a rota não existe. Verde sem alteração se as classes forem mantidas.
-- `app/core/tests/test_supervisao_campo.py:406-426` — sequência dos links e destino da Supervisão; manter.
-- `app/core/tests/test_contas_setores_tela.py:127-151`, `app/core/tests/test_contas_setores_sombra.py:243-260` — direitos e localização da porta; manter.
-- Em **ponto**, `app/ponto/tests/test_perfil_apuracao_lapide.py:25-27` proíbe reintroduzir Perfis de Apuração. Em **folha**, `app/folha/tests/test_gestao_atalhos.py:60-70,125-166,192-227` confere Rubricas, menu e destinos de volta. Executar ambos sem editar.
-- Contratos globais: lápide multilinha (`app/holerite/tests/test_contract_lapide_nao_vaza.py:47-92`), palavras proibidas inclusive em comentários (`app/pautas/tests/test_contract_vocabulario.py:17-47`), compilação (`app/core/tests/test_todo_template_compila.py:34-60`).
-- A guarda de medida varre ambos os templates, mas cobre as classes de pílulas, não os botões destes itens. `app/core/tests/test_pilula_uma_medida.py:16-66`.
-
-### e) REDs para o construtor
-
-- Matriz real: anônimo, inativo, conta comum sem/com `gerir_usuarios`, sem/com `editar_folha`, staff, TI sem superusuário e superusuário. Cobrar a lista ordenada completa e os endereços, pelas regras de `app/core/views_config.py:32-38`.
-- Renderização isolada: combinar os três controles visuais, inclusive `perfil=admin_ti`, e conferir presença e ausência de cada item. Carga semanal com e sem resolução da rota. `app/templates/core/config/hub.html:14-19,47-50,58`.
-- Navegador: duas cascas × 1920×950, 1366×650 e 390px de largura × mouse/teclado. Conferir quatro quadros, h1, molduras, SVGs, igualdade de letra e altura dos itens, foco visível, ordem de Tab, destinos e rolagem até o último item.
-- Molde exato: classe `FichaNoModeloTest`, `app/colaboradores/tests/test_ficha_no_modelo.py:48-67`. A capa e o Manual têm pai literal `base.html`; usar a substituição de pai somente na prova, como faz a ficha na linha 56.
-- Para 390px, reutilizar a abordagem móvel de `ListaNoModeloTest`, `app/colaboradores/tests/test_lista_no_modelo.py:73-87`.
-- Manual: comprovar os pares índice/âncora 1–10 e 12–14, ausência do capítulo 11, destino dos cliques e marcação ativa do índice. `app/templates/core/manual.html:47-60,393-410`.
-
-### f) Teto e seis defeitos plantados
-
-Previsão de linhas novas ou substituídas, sujeita à conferência do diff [nao verificado].
-
-- `app/templates/core/config/hub.html`: 15; `app/static/css/hasner-ponto.css`: 4; `app/templates/core/manual.html`: 0, seis exclusões. **Produto: 19/40.**
-- Novo `app/core/tests/test_configuracoes_no_modelo.py`: 48, sendo 20 de direitos, 8 de Manual e 20 de navegador. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py`: 1. **Teste: 49/50.**
-
-Selos novos propostos e respectivos plantios [nao verificado].
-
-1. Restaurar h1 de 16px → `test_hub_modelo`.
-2. Restaurar emoji em um quadro → `test_hub_modelo`.
-3. Introduzir altura ou letra diferente em um item → `test_hub_modelo`.
-4. Exibir Contas e setores a uma conta comum → `test_hub_direitos`.
-5. Retirar `?app=1` do endereço → `test_hub_direitos`.
-6. Apagar somente o índice do capítulo 11, deixando seu corpo → `test_manual_sem_11`.
-
-### g) Frases do Manual para a fila
-
-- `manual.html:81` — Django 4.2. A dependência atual é 5.2.14. `app/requirements.txt:13`.
-- `manual.html:85-91` — RBAC de cinco níveis. Hoje competências acumulam-se por setor e permissões. `app/colaboradores/mixins.py:128-177,348-367`.
-- `manual.html:121,328` — posto sem GPS acusa todas as batidas e desabilitar geofence por posto móvel. O cálculo exige coordenadas e raio inválido recebe o padrão. `app/ponto/services/geofence.py:258-295`.
-- `manual.html:131-132` — Perfis de Apuração. As portas foram retiradas. `app/ponto/views.py:3176-3180`.
-- `manual.html:142` — selfie obrigatória. A batida PWA sem foto nasce e abre disputa. `app/api/tests/test_api_bater_pwa.py:64`, `app/api/views_core.py:805-815`.
-- `manual.html:152` — aba Espelho de Ponto na ficha. Hoje aparece Calendário de Ponto. `app/templates/colaboradores/detalhe.html:172-185`.
-- `manual.html:156-159` — aprovação sempre gera batida, tipos antigos e aprovação individual. Há aprovação sem gerar batida, outros tipos e ações em lote. `app/ponto/services/justificativa.py:423-450`, `app/templates/ponto/justificativa_form.html:41-56`, `app/ponto/urls.py:42-43`.
-- `manual.html:189-195` — códigos fixos das rubricas. O mapa admite configuração por empresa. `app/folha/export.py:1231-1238`.
-- `manual.html:202,268,279` — emergência sempre no topo. O resumo ordena por ação e antiguidade antes da urgência. `app/chamados/services/painel.py:515-518`.
-- `manual.html:210` — responder sempre retira da fila. É possível manter o status. `app/templates/chamados/detalhe_local.html:393-398`.
-- `manual.html:219,224` — batida retida por horário ou acesso bloqueado. Hoje nasce com sinalização para revisão. `app/ponto/services/triagem_batida.py:122-125,497-506`.
-- **Peça 1:** `manual.html:208,219,275-282` ensina emojis e promete marcas visualmente idênticas. O aval troca ícones e marcas do chamado. `app/templates/chamados/detalhe_local.html:47-66,225-248,378`.
-- **Peça 1:** `manual.html:220` ensina botão vermelho de regularização. Hoje o CSS resulta em azul; o aval muda o nome para Regularizar disputa. `app/templates/chamados/detalhe_local.html:306-307`, `app/static/css/hasner-ponto.css:379-394`.
-- **Peça 2:** `manual.html:57,306-309` ensina a importação descontinuada. `app/ponto/views.py:61-75`. A definição do glossário na linha 365 fica.
-
-### h) Perguntas de lei: 0
-
-A autorização de aparência satisfaz L13. O teto e o rito estão expressos no aval fornecido. `app/docs/LEIS-UI.md:216-227`, `CLAUDE.md:162-179,205-234,255-282`. Se o diff tocar pasta `ponto` ou `folha`, exige também leitura final Opus com APROVA-DIFF.
-
-_3053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3054 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
