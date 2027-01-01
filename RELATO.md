@@ -32578,3 +32578,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:45 RETOMA-VAGA e COLHE-AUTO recebidos: nada sem colher. As duas vagas de construtor ficam livres por falta de passo: a fatia 10 espera o laço, a fatia 9 espera a fatia 8 aprovada, e as outras três voltas já estão escritas e em prova
 - 02:46 DESPACHO O280: olhar do opus na fatia 8, por ter passado de três voltas -> opus verificador, em paralelo com o Codex
 - 02:46 bateria do c71: espera o ensaio da sombra, que acaba por volta das 03:13; a reserva da VM saiu às 02:46 para as leituras do Codex andarem e volta às 02:58
+- 02:49 superado PILULA-UMA-MEDIDA r_gaveta8/velha/r.rc (02:50 rc=9) -- parada por mim: um teste antigo roda a primeira parte do script da moldura fora do navegador e caiu; as sete linhas foram para o fim do mesmo script e a prova recomeçou
+- 02:49 colhido O280 laco_f10b/r.rc (02:48 rc=0): mesma classe sim; decide reduzir, na última volta, dentro de 200 e 189: S-1, S-6 e a folga com escala errada se acertam; S-5 é diferença já aprovada no dia da jornada e vai para a fatia 13
+- 02:50 DESPACHO O280: terceira e última volta da fatia 10, três acertos nas linhas do laço -> Codex construtor (construtor_f10d)
+- 02:50 colhido O280 r_f8h/r.rc (02:49 rc=0): quatro grupos do código certo verdes e os trinta e um defeitos pegos
