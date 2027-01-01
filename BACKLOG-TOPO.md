@@ -283,7 +283,7 @@ lista — ela e o que esta EM PE._
 | **O274** | BUG-FIO-SEM-ALVO-NO-DRAWER | espera corte |
 | **O275** | SDF-FERIADO-E-DIA | espera corte |
 | **O276** | BUG-PAR-ATRAVESSA-O-DIA | PAREI |
-| **O277** | SDF-FERIADO-SEM-DOBRA | espera corte |
+| **O277** | 01/01 08:58 | espera corte |
 | **O278** | HOOK-ESTADO-E-A-COLUNA | espera aval |
 | **O279** | VIGIA-CONEXAO | PAREI |
 | **O281** | CENSO-14-15/10 bloco A | espera corte |
