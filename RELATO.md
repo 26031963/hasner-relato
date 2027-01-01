@@ -32374,3 +32374,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:36 colhido CENTRAL-DE-ACAO-LISTA-F5 c70/elos_2/r.rc (21:32 rc=0): conferência de montagem do c70, 24 de 24
 - 21:36 superado CENTRAL-DE-ACAO-LISTA-F5 c70/elos_1/r.rc (21:33 rc=9): encerrado por mim depois do terceiro elo; os elos 4 e 5 eram da montagem com a gaveta
 - 21:36 c70 armado: bateria host1 (reserva a VM quando as leituras da fatia 8 e da gaveta começarem, ou às 21:55) e pouso1, atrás da suíte volta_seis; leitura verif_gaveta6 atrás da prova r_gaveta7
+- 21:42 colhido INTERVALO-PELO-ADMIN construtor_3/r.rc (21:38 rc=0): os quatro defeitos curados e a prova do mês fechado escrita, 390 de produto e 340 de teste, no teto; commit 6db697e6d3; prova r_3 na pista com 17 defeitos, leitura verif_2 atrás dela
+- 21:43 colhido PILULA-UMA-MEDIDA r_gaveta7/r.rc (21:42 rc=1): 7 grupos verdes e 19 de 19 defeitos pegos; caiu o grupo das provas sem banco, que eu montei sem nenhum teste que crie as tabelas
+- 21:43 colhido PILULA-UMA-MEDIDA verif_gaveta6/r.rc (21:42 rc=2): não abriu por causa disso; refeita em verif_gaveta7
+- 21:43 colhido PILULA-UMA-MEDIDA r_gaveta7b/r.rc (21:43 rc=1): o mesmo grupo na árvore de baixo, sem a gaveta, cai igual: o vermelho é do agrupamento; o grupo certo roda em r_gaveta7c
+- 21:43 colhido O280 r_f8d/r.rc (21:41 rc=0): o defeito n03, refeito nas duas chamadas da janela, foi pego; 17 de 17; leitura verif_f8d aberta
