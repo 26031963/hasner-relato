@@ -1,7 +1,335 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:22** · publicado em **01/01/2027 18:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:23** · publicado em **01/01/2027 18:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:23 · sessao a09cb3eedb73 · O280 · leitura · origem=Code
+
+RESUMO: script pronto | embrulha lavratura_dos_julgados e ajustes_semanais | onde: app/ponto/management/commands/diff_calculador.py:102,113
+
+```python
+import json
+import logging
+from collections import Counter
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from colaboradores.models import Colaborador
+from ponto.management.commands import diff_calculador as diff
+
+
+CAMPOS_DIA = (
+    "atraso", "antecipada", "abono", "extra",
+    "tolerado", "descoberto", "trabalho", "falta",
+)
+CAMPOS_SEMANA = (
+    "excedente", "ja_pago", "pendente", "autorizada",
+)
+
+
+class Silencio:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
+def medir(mes, ano, acumulado):
+    comp = f"{mes:02d}/{ano}"
+    totais = Counter(dict.fromkeys((
+        "pessoas_alvo", "pessoas", "pessoas_completas",
+        "dias", "semanas", "trechos", "trechos_suspeitos",
+        "trechos_duracao_zero", "trechos_duracao_subsegundo",
+        "dias_subsegundo", "semanas_subsegundo",
+        "erros", "erros_lote", "erros_ocorrencias",
+        "pessoas_retentadas",
+        "pessoas_dia_individual", "pessoas_semana_individual",
+    ), 0))
+
+    campos_dia = Counter(dict.fromkeys(CAMPOS_DIA, 0))
+    campos_semana = Counter(
+        dict.fromkeys((*CAMPOS_SEMANA, "ja_pago_conhecido"), 0)
+    )
+    erros_tipos = Counter()
+    erros_pessoas = set()
+    linhas = Counter()
+    omitidas = Counter()
+
+    diarios = {}
+    semanais = {}
+    atual = None
+    silencio = Silencio()
+
+    def emitir(tipo, cid, dia, campo, segundos):
+        if linhas[tipo] < 60:
+            print(
+                f"FAM1 {comp} {tipo} col{cid} "
+                f"{dia} {campo} {segundos:.9f}",
+                flush=True,
+            )
+            linhas[tipo] += 1
+        else:
+            omitidas[tipo] += 1
+
+    def registrar_erro(cid, nome):
+        erros_tipos[nome] += 1
+        totais["erros_ocorrencias"] += 1
+        if cid is None:
+            totais["erros_lote"] += 1
+            emitir("ERRO_LOTE", 0, "-", nome, 0)
+        else:
+            erros_pessoas.add(cid)
+            emitir("ERRO", cid, "-", nome, 0)
+
+    original_dia = diff.lavratura_dos_julgados
+    original_semana = diff.ajustes_semanais
+
+    # diff_calculador.py:102-104
+    def capturar_dia(colab, *args, **kwargs):
+        nonlocal atual
+        atual = colab.pk
+        resposta = original_dia(colab, *args, **kwargs)
+        diarios.setdefault(atual, resposta)
+        return resposta
+
+    # diff_calculador.py:105-115
+    def capturar_semana(*args, **kwargs):
+        resposta = original_semana(*args, **kwargs)
+        semanais.setdefault(atual, resposta)
+        return resposta
+
+    def executar(selecao=""):
+        nonlocal atual
+        atual = None
+        # Savepoint para permitir continuar após erro de consulta.
+        with transaction.atomic():
+            with redirect_stdout(silencio), redirect_stderr(silencio):
+                comando = diff.Command(
+                    stdout=silencio, stderr=silencio
+                )
+                # Porta real: diff_calculador.py:117-119.
+                comando.handle(
+                    dia_e_pares_v3=True,
+                    mes=mes,
+                    ano=ano,
+                    colab=selecao,
+                    limite_colabs=0,
+                )
+
+    def pessoa_do_erro(exc):
+        # Identifica o cid quando a exceção saiu do laço individual.
+        # diff_calculador.py:94-115.
+        tb = exc.__traceback__
+        while tb is not None:
+            if (
+                tb.tb_frame.f_code
+                is diff.Command._dia_e_pares_v3.__code__
+                and 94 <= tb.tb_lineno <= 115
+            ):
+                return tb.tb_frame.f_locals.get("cid")
+            tb = tb.tb_next
+        return None
+
+    # Mesmo universo de diff_calculador.py:78-83.
+    try:
+        with transaction.atomic():
+            ids = list(
+                Colaborador.objects.filter(empresa__ativa=True)
+                .order_by("empresa_id", "pk")
+                .values_list("pk", flat=True)
+            )
+        totais["pessoas_alvo"] = len(ids)
+    except Exception as exc:
+        ids = []
+        totais["pessoas_alvo"] = None
+        registrar_erro(None, type(exc).__name__)
+
+    if ids:
+        with patch.object(
+            diff, "lavratura_dos_julgados", capturar_dia
+        ), patch.object(
+            diff, "ajustes_semanais", capturar_semana
+        ):
+            # Primeira passagem: carga integral original por empresa.
+            # diff_calculador.py:78-115.
+            try:
+                executar()
+            except Exception as exc:
+                registrar_erro(
+                    pessoa_do_erro(exc), type(exc).__name__
+                )
+
+            # Retoma pessoas cuja resposta ficou incompleta.
+            # Usa a seleção individual do próprio comando (80-81).
+            for cid in ids:
+                faltou_dia = cid not in diarios
+                faltou_semana = cid not in semanais
+
+                if not faltou_dia and not faltou_semana:
+                    continue
+
+                totais["pessoas_retentadas"] += 1
+
+                try:
+                    executar(str(cid))
+                    if cid not in diarios or cid not in semanais:
+                        registrar_erro(cid, "RespostaAusente")
+                except Exception as exc:
+                    registrar_erro(cid, type(exc).__name__)
+
+                if faltou_dia and cid in diarios:
+                    totais["pessoas_dia_individual"] += 1
+                if faltou_semana and cid in semanais:
+                    totais["pessoas_semana_individual"] += 1
+
+    totais["pessoas"] = len(diarios.keys() | semanais.keys())
+    totais["pessoas_completas"] = len(
+        diarios.keys() & semanais.keys()
+    )
+
+    for cid in ids:
+        # Campos em minutos: lavratura_dia.py:106-113.
+        try:
+            for dia, linha in diarios.get(cid, {}).items():
+                totais["dias"] += 1
+                suspeito = False
+
+                for campo in CAMPOS_DIA:
+                    valor = linha[campo]
+                    if valor is None:
+                        continue
+
+                    segundos = valor * 60
+                    if 0 < abs(segundos) < 1:
+                        suspeito = True
+                        campos_dia[campo] += 1
+                        emitir("DIA", cid, dia, campo, segundos)
+
+                if suspeito:
+                    totais["dias_subsegundo"] += 1
+
+        except Exception as exc:
+            registrar_erro(cid, type(exc).__name__)
+
+        # Semana e Trecho: ajustes_semanais.py:12-14,95-106.
+        try:
+            for semana in semanais.get(cid, ()):
+                totais["semanas"] += 1
+                suspeita = False
+                campos = CAMPOS_SEMANA
+
+                if semana.ja_pago is None:
+                    campos += ("ja_pago_conhecido",)
+
+                for campo in campos:
+                    valor = getattr(semana, campo)
+                    if valor is None:
+                        continue
+
+                    segundos = valor * 60
+                    if 0 < segundos < 1:
+                        suspeita = True
+                        campos_semana[campo] += 1
+                        emitir(
+                            "SEMANA", cid, semana.domingo,
+                            campo, segundos,
+                        )
+
+                if suspeita:
+                    totais["semanas_subsegundo"] += 1
+
+                for trecho in semana.trechos:
+                    totais["trechos"] += 1
+                    duracao = (
+                        trecho.fim - trecho.inicio
+                    ).total_seconds()
+
+                    if trecho.minutos > 0 and 0 <= duracao < 1:
+                        totais["trechos_suspeitos"] += 1
+
+                        if duracao == 0:
+                            campo = "minutos_duracao_zero"
+                            totais["trechos_duracao_zero"] += 1
+                        else:
+                            campo = "minutos_duracao_subsegundo"
+                            totais["trechos_duracao_subsegundo"] += 1
+
+                        emitir(
+                            "TRECHO", cid, trecho.dia,
+                            campo, trecho.minutos * 60,
+                        )
+
+        except Exception as exc:
+            registrar_erro(cid, type(exc).__name__)
+
+    totais["erros"] = len(erros_pessoas)
+    acumulado += totais["trechos"]
+
+    resultado = dict(totais)
+    resultado["campos_dia"] = dict(campos_dia)
+    resultado["campos_semana"] = dict(campos_semana)
+    resultado["erros_tipos"] = dict(erros_tipos)
+    resultado["linhas_omitidas"] = dict(omitidas)
+    resultado["trechos_acumulados"] = acumulado
+
+    print(
+        f"FAM1 {comp} TOTAL "
+        f"{json.dumps(resultado, sort_keys=True)}",
+        flush=True,
+    )
+
+    return acumulado
+
+
+def sonda():
+    acumulado = 0
+    nivel_logging = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)
+
+    try:
+        with transaction.atomic():
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SET TRANSACTION READ ONLY")
+
+                for mes, ano in ((11, 2026), (12, 2026), (1, 2027)):
+                    acumulado = medir(mes, ano, acumulado)
+            finally:
+                transaction.set_rollback(True)
+    finally:
+        logging.disable(nivel_logging)
+
+    print("FAM1 FIM", flush=True)
+
+
+sonda()
+```
+
+- Os dois embrulhos devolvem o próprio objeto recebido do motor, conforme os pontos de chamada em `diff_calculador.py:102,113`.
+- `TRECHO` mostra os segundos creditados e distingue duração física zero de duração inferior a um segundo. `ajustes_semanais.py:95`.
+- `SEMANA` usa o domingo como data de referência. `ajustes_semanais.py:41-42`.
+- Valores indeterminados (`None`) e semanas sem trechos limitam a observação. `ajustes_semanais.py:84-86`.
+- A retentativa individual pode ter uma janela de carga diferente da integral. `dia_e_pares.py:83-90`.
+- `col0` identifica erro de lote sem pessoa identificada.
+- Ocorrências reais, cobertura efetiva e execução na sombra [nao verificado].
+
+## 01/01 18:23 · sessao 56090e534603 · - · - · origem=Ronald (tmux)
+
+- **2244/2** Parcial. Cobrança individual e massa já consultam K10, porém cron diário, cobrança por colaborador e recobrança não. A cobrança manual de dia permanece autorizada pelo corte. Pílula entra como fatia da Central, após medida. [app/chamados/services/cobranca_folha.py:39], [app/chamados/views_cobrar.py:84], [app/docs/CORTES.md:3069], [app/docs/CORTES.md:3582].
+- **2244/10** LISTA AO DP, sem escrita. O corte de 17/11 manda listar a ressuscitada de competência paga. O cadastro de pagamento externo não armazena valores pagos. [app/docs/CORTES.md:955], [app/folha/models.py:78].
+- **2245** LISTA AO DP. A exclusão da massa e permissão individual permanecem. Em 28/09 havia 113 chamados sem data, a maior parte de disputa; o corte anterior proibia alterar a cobrança individual. [app/docs/BACKLOG.md:1306], [app/chamados/views_cobrar.py:84].
+- **2261** FECHAR subitens A3/A4/A5/A6/A8/R3/R4/API pelo pouso registrado e código atual. Mutantes específicos [nao verificado]. [app/docs/BACKLOG.md:2261], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:146], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:361], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:529], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:661], [app/api/views.py:1029]. [nao verificado]
+- **2262** FECHAR. 117 cartões de 68 pessoas corrigidos em 23/12. [app/docs/BACKLOG.md:2262], [app/chamados/services/fio.py:688], [app/templates/chamados/partials/modal_fio.html:431].
+- **2263** JA FAZ. Carga inclui disputas externas, perguntas, decisões e batidas em lote. [app/chamados/services/fio.py:443], [app/chamados/services/explicador.py:160].
+- **2264** FATIA da obra dona da tarefa do dia. O corte de 17/11 libera construção na fatia leitora, com estoque publicado previamente. A carga atual ignora o ato compensador da ressuscitação e silêncio ainda dá zero ações. [app/docs/CORTES.md:955], [app/chamados/services/tarefa_do_dia.py:196], [app/chamados/services/tarefa_do_dia.py:416]. O corte literal 20/11 e as quatro perguntas [nao verificado]. [nao verificado]
+- **2265** FECHAR. HLC centralizado em `DecisaoPergunta.registrar`, com I23 preservado. [app/chamados/models.py:5272], [app/chamados/models.py:5368], [app/chamados/management/commands/auditar_invariantes_chamados.py:1125].
+
+As sondas somente leitura com campos, filtros, dimensões e funções reais foram encaminhadas ao agente principal. Nenhuma consulta de produção foi executada.
 
 ## 01/01 18:22 · sessao c573e1adfc58 · - · - · origem=Ronald (tmux)
 
@@ -550,26 +878,4 @@ Mutantes propostos para a certificação:
 
 Diff sem commit. Suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
 
-## 01/01 17:51 · sessao 2ecf6183ab42 · - · - · origem=Ronald (tmux)
-
-- **2170 — JA FAZ.** A janela consulta o dia do turno, e o fechamento e a exportação consomem o mapa publicado. Col113, 30/10, batidas 31/10 03:00–07:02, 242 minutos pela regra e pelo caso de teste. A antiga inversão dava zero. `app/ponto/motor_calculo_v2.py:1801`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:59`, `app/docs/BACKLOG.md:2170`.
-- **2172 — FATIA DE O280/2.** A véspera ainda usa guarda própria e o motor conserva herança de até seis horas; a lavra consome o mapa do motor. `app/ponto/turnos.py:1256`, `app/ponto/motor_calculo_v2.py:2835`, `app/ponto/services/dia_pago.py:113`. Alterar v2 exige nova palavra. `app/docs/CORTES.md:3746–3755`, `:3929–3943`.
-- **2177.** Riscado pela grade JA FAZ (`app/ponto/janela_he.py:203–310`); entrada assimétrica corrigida no 12x36 e comercial, saldo Partido FATIA O280/3 (`app/ponto/motor_calculo_v2.py:2039`, `:3376`); dobra pelo dia JA FAZ, saldo sem juiz FATIA O280/2 (`:2835`, `:3285`, `:3743`); declaração SEM_JUIZ FATIA PIRAMIDE (`app/core/juizes.py:373`); exceção do fechamento já registra e pode propagar (`app/ponto/services/fechamento.py:1587`); L-084 sem recorte em 46 dias de 12/2026 FECHAR (`app/docs/BACKLOG.md:2177`, `app/ponto/motor_calculo_v2.py:1824–1899`); descontinuidade sem prova atual FATIA O280/2; trilha REGEN guarda campo e hash dos dois lados, JA FAZ (`app/ponto/portas/regen_exportada.py:300–330`).
-- **2179 — FATIA DE O280/7**, três voltas. O Partido recorta o par e o split usa saída bruta. Caso matemático de 25,7 min de HE antes de 04:50 e saída bruta 05:30, sem prorrogação, dá 0 em vez de 25,7. Universo histórico ausente, dano atual [nao medido]. `app/ponto/motor_calculo_v2.py:1138`, `:3367`, `app/docs/BACKLOG.md:2179`, `app/docs/CORTES.md:4635–4650`.
-- **2181 — FATIA DE O280/6**, duas voltas; lista DP enquanto não houver medida superior ao limiar. F10h, 19:00–04:30 e 05:30–07:00, 660 min trabalhados, saída caracterizada 60 intra e 600 HE feriado, regra zero intra e 660 HE. `app/ponto/tests/test_o280_bateria_da_lei.py:1708–1760`. Medida sombra 19/12, 6 colabs/11 dias na comp12. `app/docs/BACKLOG.md:2181`. O corte de 29/12 autoriza medir e decide lista DP se abaixo de dez; aguarda Ronald se dez ou mais. `app/docs/CORTES.md:3746–3755`.
-
-Sondas específicas já entregues ao agente principal. Sem acesso a produção, resultados de 12/2026 e 01/2027 [nao verificado].
-
-## 01/01 17:51 · sessao 08a4a4517bdc · - · - · origem=Ronald (tmux)
-
-- **2133 — LISTA AO DP.** Divergência permanece em três leitores, enquanto a precedência eliminou o default de atestado. Seis registros, três aprovados, nenhum aberto. `app/ponto/services/fechamento.py:929–954`, `efeito_ausencia.py:52–63`, `dia_decidido.py:521–534`, `app/ponto/precedencia.py:104–109`.
-- **2142 — FECHAR.** Limiar duplicado, divergência zero em 72 pares comparáveis em 20/12. `app/escala/orfa_classe.py:16–24`, `app/ponto/services/cluster_espurio.py:16–38`, `app/docs/BACKLOG.md:2142`.
-- **2146 — JA FAZ.** Absorvida em 858b5d7a. Leitores seguem o juiz de ausência parcial. `app/ponto/turnos.py:2804–2824`, `app/docs/BACKLOG.md:2146–2148`.
-- **2151 — JA FAZ** nos itens 1, 2 e 4. Item 3 **FECHAR**, sem dano demonstrado, preserva papel e tipo real. `app/ponto/services/cartorio.py:818–839`, `app/templates/ponto/espelho.html:204–210`, `app/escala/utils.py:315–329`.
-- **2152 — FECHAR.** Rótulo ainda usa data de demissão, teste ainda compara a própria fonte. Sem dano medido. `app/folha/views.py:779`, `app/api/tests/test_falta_na_resposta.py:48–52`.
-- **2157 — JA FAZ** marca e herança de feriado. P4 **ESPERA PALAVRA**, mapa de travas e contrato primeiro. `app/colaboradores/services/feriado_do_posto.py:182–240`, `app/ponto/motor_calculo_v2.py:2833–2860`, `app/docs/CORTES.md:1015`, `app/docs/CORTES.md:1192`.
-- **2158 — FECHAR.** Arquivada sem prova; só retorna com caso real. `app/docs/BACKLOG.md:2158`, `app/docs/CORTES.md:1094`.
-
-Consultas propostas e referências dos modelos entregues ao agente principal. Resultados de dezembro e janeiro [nao verificado].
-
-_3078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

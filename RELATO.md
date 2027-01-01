@@ -33260,3 +33260,18 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:05 comboio: o livro sai da rodada a do c76 até o acerto passar; as outras oito peças seguem
 - 18:06 colhido O280 verif_j3/r.rc (18:01 rc=0): sete dos oito pontos fecharam; o do caso de origem deixa no descoberto um resto de computador, e cabe no acerto do aval; um caso novo da família, trecho de duração zero na semana, vai para a sonda
 - 18:06 colhido ENTRADA-LOTE50-0101 r.rc (18:03 rc=0): dezoito linhas julgadas, nenhuma vira obra
+- 18:19 RECEBIDO do Ronald: RETOMA-VAGA e COLHE-AUTO (os de sempre). Três vagas do Codex cheias: lotes 51 e 52 da fila e a sonda do motor.
+- 18:19 colhido CENTRAL-DE-ACAO-LISTA-F5 c76/ensaio_a/suite/r.rc (18:08 rc=1): a suíte do ensaio do c76, 23.911 testes, seis vermelhos em cinco testes, nenhum de conta nem de dado gravado. Motor: um teste meu esperava atraso de 0,6 s num dia em que a pessoa trabalhou o previsto inteiro; o motor estava certo e o teste não. Livro: o teste antigo da saída não conhecia o campo novo. Gaveta: o teste punha foco numa linha que na tela não recebe foco, e um teste antigo usava um quadro incompleto. Chamado: um import no alto do arquivo que a regra da casa manda ficar dentro da função. Os quatro acertos já estão em ensaio, e as provas correm.
+- 18:19 superado AEJ-GERADOR r_livro10/r.rc: parada pela sessão, a árvore ganhou o acerto do teste antigo; segue em r_livro12.
+- 18:19 superado O280 r_j4/r.rc: parada pela sessão às 18:10, a lista não rodava o código certo nos dois módulos novos do motor; segue em r_j5, com os dois.
+- 18:19 superado PILULA-UMA-MEDIDA r_postos_real/r.rc: parada pela sessão, a pista 2 caiu no meio; segue em r_colabg11, com a peça montada em cima de Postos.
+- 18:19 A PISTA 2 NÃO RESPONDE desde 18:13: o túnel aceita a conexão e a máquina do outro lado não fala. Quem reabre é ela; não mexi lá. As provas passaram todas para a pista3.
+- 18:19 DESPACHO O280: sonda da família do um segundo nas batidas gravadas de 11/2026, 12/2026 e 01/2027 -> Codex
+- 18:19 DESPACHO ENTRADA-LOTE51-0101: dezoito linhas da fila -> Codex
+- 18:19 DESPACHO ENTRADA-LOTE52-0101: dezoito linhas da fila -> Codex
+- 18:19 PROXIMO ENTRADA-LOTE49-0101: nada a fazer, as 11 fecharam e a linha de cada uma está no BACKLOG desde 17:55.
+- 18:23 superado O280 r_j5/r.rc: o código certo caiu em três casos quando os dois módulos novos rodaram: dois porque o acerto arredondava o número mostrado, o que o aval proíbe, e um de grade com fração de segundo, que o cadastro não aceita. Os dois consertados, segue em r_j8.
+- 18:23 superado O280 r_j6/r.rc: a cena da declaração de um minuto entrava como dia inteiro; segue em r_j8.
+- 18:23 superado O280 r_j7/r.rc: 18 testes verdes; saiu uma limpeza repetida e entrou um caso; segue em r_j8.
+- 18:23 O280: a leitura das 18:01 foi feita sobre uma prova que NÃO rodava o teste novo com o código certo. Os 22 defeitos do r_j3 contavam como pegos com o teste já vermelho, e por isso não valem. O r_j8 roda primeiro o código certo nos dois módulos e depois os 25 defeitos. Acerto: 16 linhas de produto e 38 de teste, de 20 e 45.
+- 18:23 O280 dinheiro_sombra/j3: parada pela sessão 18:23, a árvore mudou. O motor novo sai do c76 e vai no seguinte; a prova do dinheiro igual se refaz uma vez, na árvore final, como manda o aval.
