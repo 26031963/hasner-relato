@@ -32582,3 +32582,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:49 colhido O280 laco_f10b/r.rc (02:48 rc=0): mesma classe sim; decide reduzir, na última volta, dentro de 200 e 189: S-1, S-6 e a folga com escala errada se acertam; S-5 é diferença já aprovada no dia da jornada e vai para a fatia 13
 - 02:50 DESPACHO O280: terceira e última volta da fatia 10, três acertos nas linhas do laço -> Codex construtor (construtor_f10d)
 - 02:50 colhido O280 r_f8h/r.rc (02:49 rc=0): quatro grupos do código certo verdes e os trinta e um defeitos pegos
+- 02:55 colhido HAIKU-OPERADOR-FAZ r_r1/r.rc (02:54 rc=1): os cinco grupos do código certo verdes e quinze de dezesseis defeitos pegos; o que escapou foi plantado em uma de três conferências da ordem do horário
+- 02:55 superado HAIKU-OPERADOR-FAZ verif_r1/velha/r.rc (02:54 rc=2) -- a leitura espera a prova curta r_r1b, com uma conferência a mais e a ordem quebrada por inteiro
+- 02:56 colhido O280 construtor_f10d/r.rc (02:55 rc=0): os três acertos da última volta em 200 e 189; commit 52b034c18b, prova r_f10d com vinte e cinco defeitos e leitura verif_f10d armada
