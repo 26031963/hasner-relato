@@ -20303,6 +20303,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 20:56:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:247416e1f5 (606 car., na trilha privada)
+
 **01/01 20:41:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1a71f2041d (589 car., na trilha privada)
 
 **01/01 20:25:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d63ef2ca9f (425 car., na trilha privada)
@@ -33450,3 +33452,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:51 DESPACHO AEJ-GERADOR: triagem do ponto da virada do dia contra o texto do aval -> Codex
 - 20:51 colhido AEJ-GERADOR final/laudo_livro.md: APROVADO, zero bloqueio, seis pontos na fila; a mensagem do commit ganhou a palavra certa, mesma árvore (refs/rescaldo/livro17)
 - 20:51 colhido O280 construtor_f9g/r.rc (20:51 rc=0): a 9b corrigida entregue; commit e leitura pela corrente
+- 20:54 colhido AEJ-GERADOR triagem_livro2/r.md: segue, o aval responde a virada do dia
+- 20:54 colhido QUARENTENA-VENCIDA final/laudo_q2.md: APROVADO, zero bloqueio, sete pontos na fila
+- 20:54 comboio c77 montado com três elos (ciência de HE, pautas na ficha, livro dos toques), topo 8fd3e249c0; suíte, conferência dos elos, bateria e pouso largados em logs/CENTRAL-DE-ACAO-LISTA-F5/c77/rodada_a2
+- 20:56 comboio c77 remontado, rodada b3: pautas, ciência de HE e livro dos toques, topo 051b61cafb; as rodadas a, a2, b e b2 não correram e ficam de lado
+- 20:56 DESPACHO AEJ-GERADOR: leitura final da junção do livro, porque a tabela nova pede o recibo da árvore do comboio -> opus
+- 20:58 colhido ENTRADA-LOTE64-0101 r.rc (20:52 rc=0): 12 linhas, nenhuma obra abre; destinos no BACKLOG
+- 20:58 colhido O280 verif_f9g/r.rc (20:55 rc=0): segura um ponto, o feriado editado à mão como folga; medido em produção: zero caso em toda a base
+- 20:58 DESPACHO O280: LACO da 9b, mesma classe e decisão pela lei -> Codex
+- 20:58 DESPACHO ENTRADA-LOTE65-0101: 12 linhas do BACKLOG -> Codex
