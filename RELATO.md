@@ -33028,3 +33028,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:07 DESPACHO DESCARTADAS-SEM-LEITOR: a) a contagem das batidas de mais de 48 horas no vigia da manhã, 15 linhas de produto e 25 de teste, uma volta -> Codex
 - 14:07 PUXADA DESCARTADAS-SEM-LEITOR -> vaga 1
 - 14:07 superado DESCARTADAS-SEM-LEITOR construtor/r.rc (14:07 rc=8): o pedido saiu sem a linha dos leitores, o Codex não foi chamado; vale o construtor2
+- 14:10 colhido ENTRADA-LOTE29-0101 r.rc (14:09 rc=0): 14 linhas de competência entregue, desligamento e plantio, nenhuma abre obra; nove fecham, duas seguem registradas por ordem do Ronald
+- 14:10 DESPACHO ENTRADA-LOTE31-0101: a) 14 linhas do que a lâmpada e a pergunta checam -> Codex
+- 14:11 colhido ENTRADA-LOTE30-0101 r.rc (14:11 rc=0): 15 linhas do que a tela e o relatório dizem, nenhuma abre obra; dez já fazem, dois acertos pequenos de tela na fila

@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:11** · publicado em **01/01/2027 14:11** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:14** · publicado em **01/01/2027 14:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:14 · sessao c4be7bfd12fc · DESCARTADAS-SEM-LEITOR · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED-CERTO e tratar a catraca de dia | onde: app/core/tests/test_medida_turno_do_par.py:140
+
+**Diff entregue na cópia, sem commit.** O censo estático revelou uma incompatibilidade. A chamada exigida em D-2 elevou as ocorrências de derivação de dia de 45 para 46. A catraca cobra 45 e permanece intacta. (`app/chamados/services/vigia_fio.py:871`, `app/core/tests/test_medida_turno_do_par.py:510`)
+
+### Decisões
+
+- **D-1:** função composta pelas autoridades existentes, com memo único e contagem por `descartadas`. `app/chamados/services/vigia_fio.py:867`
+- **D-2:** atraso estritamente superior a 48 horas, competência pelo dia local gravado e recorte por empresa. `app/chamados/services/vigia_fio.py:868`
+- **D-3:** imports no topo, sem ciclo identificado. `app/chamados/services/vigia_fio.py:136`, `app/ponto/turnos.py:36`, `app/api/hora_do_aparelho.py:56`
+- **D-4:** contagem na saída e no carimbo, esperado zero, fora das listas de alarme. `app/chamados/management/commands/vigiar_fio_morto.py:88`, `:112`, `:256`, `:304`
+- **D-5:** alterações junto de `cadastro_sem_turno` no comando e nos testes. `app/chamados/tests/test_o261_vigia_fio.py:971`, `app/chamados/tests/test_e4a2_c5_memoria.py:132`, `app/core/tests/test_fio_mudo_placar.py:132`
+
+### Teto
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `vigia_fio.py:867` | 10 |
+| `vigiar_fio_morto.py:208` | 5 |
+| `test_o261_vigia_fio.py:971` | 2 |
+| `test_e4a2_c5_memoria.py:132` | 1 |
+| `test_fio_mudo_placar.py:132` | 1 |
+| `test_batida_atrasada_no_vigia.py:1` | 21 |
+| **Produto** | **15/15** |
+| **Testes** | **25/25** | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, acrescida das 21 linhas do arquivo novo ainda não rastreado. Maior linha adicionada com 193 colunas.
+
+### Cinco defeitos para plantar
+
+Todos em `app/chamados/services/vigia_fio.py`. Teste que deve cair em cada mutante: `test_RED_batidas_atrasadas_abertas`, em `app/chamados/tests/test_batida_atrasada_no_vigia.py:12`.
+
+| Defeito | Trecho literal único → troca | Caso que deve cair |
+|---|---|---|
+| Aceitar relógio adiantado | `timestamp_dispositivo__lt=F('timestamp') - datetime.timedelta(hours=JANELA_ATRASO_H)` → `timestamp_dispositivo__isnull=False` | −72 h |
+| Abaixar janela | `hours=JANELA_ATRASO_H` → `hours=46` | 47 h |
+| Contar retratada | `batidas_apuraveis(None)` → `batidas_apuraveis(None).model.objects.all()` | Retratada |
+| Contar competência entregue | Remover `if not competencia_do_dia_entregue(timezone.localdate(b.timestamp), b.colaborador.empresa, memo)` | Entregue |
+| Ignorar empresa | `q = q.filter(colaborador__empresa__in=list(empresas)) if empresas is not None else q` → `q = q` | Outra empresa |
+
+O RED inclui também o limite exato de 48 horas. Na base, a função importada pelo teste ainda inexiste. (`app/chamados/tests/test_batida_atrasada_no_vigia.py:13`, `:18`)
+
+Sintaxe conferida estaticamente. RED executado, mutantes, suíte e publicação no ESTADO: **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/vigia_fio.py:867, testemunha=app/api/hora_do_aparelho.py:156, RED=app/chamados/tests/test_batida_atrasada_no_vigia.py:12, quem-mais-le=bin/fio_estado.py:125, juizes novos=0, padrao=n/a (medida).
 
 ## 01/01 14:11 · sessao 14a458d9618c · ENTRADA-LOTE30-0101 · leitura · origem=Code
 
@@ -690,61 +737,4 @@ RESUMO: achado | proximo: nenhuma obra independente abre | onde: app/docs/BACKLO
 
 **Nenhum pedido de construtor independente abre.** Há cura de dinheiro esperando `!`, resíduos com donas existentes e registros sem impacto comprovado ou teto concedido. `CLAUDE.md:263-283`.
 
-## 01/01 13:40 · sessao 696c15ca4707 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executa RED-CERTO, mutantes e suíte, seguido do opus verificador | onde: app/ponto/views.py:274
-
-Diff entregue na cópia, sem commit. Sintaxe dos cinco arquivos conferida. Suíte, RED executado e captura dos mutantes [nao verificado]. [nao verificado]
-
-## V-1 a V-4
-
-- **V-1:** `confirmacao_contada` permanece na sessão depois do consumo da pendência. A segunda confirmação não abre outro toque. `app/ponto/views.py:274`, `app/ponto/views.py:350`.
-- **V-2:** gatilho `BEFORE TRUNCATE` criado pelo RunPython, condicionado a `BANCO_DE_ENSAIO`. Na reversão, o RunSQL remove ambos os gatilhos antes da função. `app/ponto/migrations/0084_livro_da_marcacao.py:5`, `:49`, `:54`.
-- **V-3:** `agora` antecipado nas duas APIs. Conferência estática confirmou uma única atribuição por função. `app/api/views_core.py:399`, `app/api/views.py:421`.
-- **V-4:** escritor, contagens e recuperação da pendência preservados. O portão de plataforma e o CSRF ficam para a próxima volta. `app/ponto/livro_marcacao.py:25`, `:53`, `app/ponto/services/triagem_batida.py:509`.
-
-## Teto
-
-Contagem de entradas pelo `git diff --numstat HEAD~1`.
-
-| Categoria | Resultado | Teto |
-|---|---:|---:|
-| Produto | 199 | 200 |
-| Testes | 320 | 320 | [nao verificado]
-
-Maior linha acrescentada com 190 colunas, em `app/ponto/tests/test_livro_da_marcacao.py:109`.
-
-Reuni as seguintes linhas do teste, preservando os valores e predicados conferidos. [nao verificado]
-
-| Conferências reunidas | Linhas atuais |
-|---|---|
-| Fixtures e auxiliares | `test_livro_da_marcacao.py:31`, `:36`, `:54`, `:69` |
-| Recusas, repetição, reenvio e duas chegadas | `test_livro_da_marcacao.py:85`, `:97`, `:109`, `:123`, `:129` |
-| Tipo inválido e corpo malfeito | `test_livro_da_marcacao.py:151`, `:160` |
-| Navegador, confirmação e saída | `test_livro_da_marcacao.py:168`, `:180` |
-| INSERT quebrado e UPDATE/DELETE | `test_livro_da_marcacao.py:205`, `:220` |
-| Consultas e contagens | `test_livro_da_marcacao.py:247`, `:255`, `:266`, `:296`, `:303` |
-
-## RED e cinco defeitos para plantar
-
-Os cinco trechos foram conferidos como únicos nos respectivos arquivos.
-
-| Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `app/ponto/views.py:274` — `and 'confirmacao_contada' in request.session)` | `and 'confirmacao_pendente' in request.session)` | `test_RED_navegador_confirmacao_e_saida_com_pendencia` |
-| `app/ponto/views.py:274` — `and 'confirmacao_contada' in request.session)` | `and True)` | `test_RED_navegador_simples_e_confirmacao_solta` |
-| `app/ponto/migrations/0084_livro_da_marcacao.py:7` — `if not getattr(settings, 'BANCO_DE_ENSAIO', False):` | `if getattr(settings, 'BANCO_DE_ENSAIO', False):` | `test_RED_truncate_so_no_banco_de_ensaio` |
-| `app/api/views_core.py:399` — `agora = timezone.now()` seguido de `erro_toque = toque_da_api(request, colab, 'api_core')` | Inverter as duas linhas | `test_RED_hora_antes_do_livro_nas_duas_apis` |
-| `app/api/views.py:421` — `agora = timezone.now()` seguido de `erro_toque = toque_da_api(request, colab, 'api_ui')` | Inverter as duas linhas | `test_RED_hora_antes_do_livro_nas_duas_apis` |
-
-Motivos esperados para os vermelhos na BASE:
-
-- Segunda confirmação produz dois toques. A confirmação solta deve continuar contando. `app/ponto/tests/test_livro_da_marcacao.py:165`, `:173`.
-- TRUNCATE é aceito indevidamente com `BANCO_DE_ENSAIO=False`. Com verdadeiro, a limpeza deve funcionar e a transação deve restaurar o toque. `app/ponto/tests/test_livro_da_marcacao.py:225`.
-- Cada API grava a hora dez minutos depois da esperada. `app/ponto/tests/test_livro_da_marcacao.py:131`.
-
-LEI-AKITA: origem=app/ponto/livro_marcacao.py:25, testemunha=pedido como chegou, RED=app/ponto/tests/test_livro_da_marcacao.py:131, quem-mais-le=app/chamados/management/commands/vigiar_fio_morto.py:216, juizes novos=0, padrao=Immutable event log + compensating event.
-
-**PERGUNTAS DE LEI: 0.**
-
-_2954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2955 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

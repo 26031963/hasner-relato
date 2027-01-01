@@ -21,7 +21,7 @@ lista — ela e o que esta EM PE._
 | **O10** | TROCA-DE-PLANTAO | **CENSO REFEITO em 01/10 12:1x, antes de |
 | **O11** | BAIXA-DIFERIDA-TODA-FAMILIA | espera corte |
 | **O12** | CHAVE-MORTA-TRAB-FERIADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O13** | ESPELHO-TELA-TAMBEM-DERIVA-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O13** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O14** | ESPELHO-APP-DERIVA-DIA | espera aval |
 | **O15** | PAUTA-DP-DIAS-EM-ABERTO | **FECHADA: esta VIVA em prod, confirmado |
 | **O16** | PORTAS-SEM-CAUSA-CONHECIDA | **FECHADA: conferido hoje, a classe DESA |
@@ -29,15 +29,15 @@ lista — ela e o que esta EM PE._
 | **O18** | PARADAS-NAO-SAO-PARADAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O19** | BO-APP-ANDROID-ATESTADO | espera `!` |
 | **O20** | CONTRATO-VARRE-COMENTARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O21** | ROTULO-DO-DIA-DECIDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O21** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O22** | AUSENCIA-REVERTER-REJEICAO | **FECHADA, e estava CONSTRUIDA: conferi  |
 | **O23** | HAIKU-CONTADOR-UNIVERSO | espera `!` |
 | **O24** | 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O25** | PISO-NAO-SOBE-POR-BATIDA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O26** | W12X36-HPD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O25** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O26** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O27** | JANELA-EXATA | espera `!` |
 | **O28** | CATALOGO-SAIDA-ANTECIPADA-DESCONTA | espera `!` |
-| **O29** | RELATORIO-ATESTADOS-FOTOS | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O29** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O30** | AUSENCIAS-DRAWER-E-LOTE | espera aval |
 | **O31** | ESTEIRA-RETA-FINAL | **recebido -- obra de ESTEIRA/FABRICANTE |
 | **O32** | ZUMBIDO | espera corte |
@@ -59,8 +59,8 @@ lista — ela e o que esta EM PE._
 | **O48** | FECHAMENTO-ONLINE | espera aval |
 | **O49** | INTERVALO-CADASTRADO-NAO-VIRA-HE | espera `!` |
 | **O50** | VINCULO-FIM-ANTES-DO-INICIO | espera `!` |
-| **O51** | CARTAO-COLUNA-SAIDA-ANT | nao comecado |
-| **O52** | ROTULO-TREINO-NAS-FOLGAS | nao comecado |
+| **O51** | 14:11 01/01 lote 30 | nao comecado |
+| **O52** | 14:11 01/01 lote 30 | espera aval |
 | **O53** | JUIZ-UNICO-DA-BATIDA | espera aval |
 | **O54** | ESPELHO-VERDADE | espera `!` |
 | **O55** | PLACAR-COM-IDADE-RELATIVA | nao comecado |
@@ -117,9 +117,9 @@ lista — ela e o que esta EM PE._
 | **O106** | 252 CELULAS FORAM JULGADAS ANTES DE SEREM REESCRITAS | **FECHADA 01/10 00:2x -- e o numero pela |
 | **O107** | O HORARIO DA SOMBRA E LITERAL E A SOMBRA CRESCE: a MESMA colisao pela TERCEIRA vez | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O108** | FECHADA 01/01 08:43 | espera `!` |
-| **O109** | O CHAMADOR DO CALCULADOR NAO ALINHA O PERIODO AO SEU MARCO | espera `!` |
-| **O110** | A DISTANCIA CIRCULAR TEM SEIS COPIAS A MAO, nao quatro | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O111** | A ANTECIPADA QUE SOBRA NO DIFF E PAREAMENTO, NAO REGRA -- tres causas MEDIDAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O109** | 14:11 01/01 lote 30 | espera `!` |
+| **O110** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O111** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O112** | O TOPO DO TICKETS BLOQUEIA O PUSH SEGUINTE, e isso aconteceu QUATRO vezes numa noite | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O113** | PAINEL-SITUACIONAL-N+1 + PLACAR-EM-TURNO-DOIS-NUMEROS | espera `!` |
 | **O114** | CELULA-SEGUNDO-INTERVALO: a celula nao carrega o segundo intervalo, e motor e pareamento a | espera `!` |
@@ -127,7 +127,7 @@ lista — ela e o que esta EM PE._
 | **O116** | A LAVRATURA DO `DiaPago` TEM UM SEGUNDO JUIZ DE DIA, e o O111 nunca a alcancou | **NO AR** desde o deploy de 18:27:52 (`a |
 | **O117** | DOIS CORTES DELE COLIDEM sobre celula que EXISTE com `dna.marcos` NULO | espera `!` |
 | **O118** | A GRADE CASAVA A PRIMEIRA PAUSA, NAO TODAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O119** | O `intra_descontada` do motor oscila no MESMO cadastro e no MESMO padrao de batidas | espera `!` |
+| **O119** | 14:11 01/01 lote 30 | espera `!` |
 | **O120** | COL221-VINCULO-DESDE-2107 | espera `!` |
 | **O121** | VINCULO-CORRIGE-O-PASSADO | **ATRAS da remedicao e do O65** (ordem d |
 | **O122** | UI PLANO DE ESCALAS, ETAPA 1 | espera corte |
