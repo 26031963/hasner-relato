@@ -33181,3 +33181,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:23 colhido PILULA-UMA-MEDIDA dossie_config/r.rc (16:20 rc=0): mapa da capa de Configurações pronto, zero perguntas, 19 linhas de produto previstas de 40
 - 16:23 DESPACHO PILULA-UMA-MEDIDA: construtor da capa de Configurações e do Manual, construtor_config1 -> Codex
 - 16:23 PUXADA PILULA-UMA-MEDIDA (fatia 6, Configurações) -> vaga que não é do motor; a do chamado aberto entra com o dossiê dela
+- 16:26 colhido ENTRADA-LOTE45-0101 r.rc (16:24 rc=0): dezesseis linhas com destino no BACKLOG, nenhuma obra nova; três esperam a palavra do Ronald, congeladas em 29/12
+- 16:26 colhido PILULA-UMA-MEDIDA dossie_chamado/r.rc (16:24 rc=0): mapa do chamado aberto pronto, zero perguntas, 172 linhas de produto previstas de 175
+- 16:26 DESPACHO PILULA-UMA-MEDIDA: construtor do chamado aberto, construtor_chamado1 -> Codex
