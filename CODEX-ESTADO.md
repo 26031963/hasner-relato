@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:55** · publicado em **01/01/2027 02:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:59** · publicado em **01/01/2027 02:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:59 · sessao 33931881f368 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: guardar com AVISO | onde: app/core/management/commands/gerar_diagrama.py:1062
+
+**1. A linha.** Idêntica, letra por letra, à saída B do laudo. `gerar_diagrama.py:1062`, `x_4_laudo_do_laco.md:35` (anexo).
+
+**2. Bloqueio — chamada intermediária nova fica calada.** Refiz a comparação sobre três limites reais do registro:
+
+- `pode_executar_csf → dia_da_pergunta_trancado`: segunda chamada a `sem_veredito_entre`, inclusive sem `ignorar_tranca=True`. `app/core/juizes.py:2285`, `app/ponto/supra_juiz.py:759`.
+- `ChamadoColaborador.abrir → pode_agir_chamado`: segunda chamada intermediária a `reabrir`. `app/core/juizes.py:2297`, `app/chamados/models.py:1122`.
+- `turno_aberto_de → vao_da_jornada`: segunda chamada intermediária a `_turno_aberto_puro`. `app/core/juizes.py:2889`, `app/ponto/turnos.py:2389`.
+
+Nos três casos, a contagem intermediária passa de 1 para 2. A comparação antiga acusa. A nova conserva as mesmas pontas. Nenhum outro par acusa, pois ambas as funções da chamada são auxiliares. Era exatamente a perda prevista pelo laudo. `gerar_diagrama.py:945-983,1062`, `x_4_laudo_do_laco.md:40`.
+
+**3. Listas vazias.** Zero dos 32 limites. Todos conservam entrada e saída. Vazio contra vazio passaria na comparação de sítios, caso existisse. `app/core/juizes.py:2144-2917`, `gerar_diagrama.py:1062`.
+
+**4. Nomes.** Sem casamento parcial entre nomes válidos. Os separadores completos delimitam origem e destino. `gerar_diagrama.py:1062`.
+
+**5. Teste novo.** RED pelo motivo certo. A divisão altera os sítios intermediários que a comparação antiga exigia iguais. Nenhum dos três casos passa necessariamente. `test_piramide_dos_juizes.py:65-78`, `x_6_placar.txt:22` (anexo). [nao verificado]
+
+**Placar.** Os 17 defeitos anteriores e os dois adicionais têm testes que os pegam. `x_6_placar.txt:3-23` (anexo). [nao verificado]
+
+**Teto.** Uma linha substituída e 15 linhas de teste acrescentadas, conforme autorizado. `x_1_volta.patch:5-18` (anexo). [nao verificado]
+
+**6. Mensagem — fila 1.** Continua correta quanto ao par alterado. Mostra os sítios atuais, sem identificar qual ponta mudou. `gerar_diagrama.py:1072-1076`.
+
+**7. Proibidos.**
+
+- Nenhum lugar consertado no patch. `x_1_volta.patch:1-14`.
+- Nenhuma linha do registro alterada no patch. `x_1_volta.patch:1-14`.
+- P4 fechada pelo aval, sem abertura no patch. `app/docs/CORTES.md:4712`.
+- Conferência independente do diff completo contra a base [nao verificado].
+
+**Demais itens da fila.**
+
+- Fila 2. Teste aceita qualquer alarme nos dois casos positivos, sem exigir o par esperado. `test_piramide_dos_juizes.py:78`. [nao verificado]
+- Fila 3. Ordem interna de chamadas continua invisível. ESMERIL-V2. `test_piramide_dos_juizes.py:66`.
+- Fila 4. Dividir a última função e deslocar a chamada ao juiz ainda acusa nos 32/32 limites. `app/core/juizes.py:2144-2917`.
+- Fila 5. Dividir a origem e deslocar sua chamada também acusa nos 32/32. `gerar_diagrama.py:1062`.
+- Fila 6. Linha literal tem 217 colunas. Regra de 200 citada pelo construtor [nao verificado]. `x_3_construtor.md:7`.
 
 ## 01/01 02:55 · sessao 1498f2fbc977 · O280 · construtor · origem=Code
 
@@ -1419,119 +1460,4 @@ LEI-AKITA: origem=app/ponto/calculador/lavratura_dia.py:30, testemunha=causas do
 
 **PERGUNTAS DE LEI: 0**
 
-## 01/01 01:21 · sessao 378e8cb7145b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, suíte e tempos na pista e VM | onde: app/core/tests/test_piramide_dos_juizes.py:52
-
-Diff entregue na cópia, sem commit. O medidor acusou **zero ligações novas, zero erros, 32 limites e zero dívidas** (`app/core/management/commands/gerar_diagrama.py:1048`).
-
-## G-1 a G-7
-
-| Item | Entrega | Evidência |
-|---|---|---|
-| G-1 | Abrir e Reconciliar passaram a declarar `_match_marcos`, com o caminho pelo sinal, cartório e grade. | `app/core/juizes.py:2083` |
-| G-2 | Conferidos os caminhos pela grade. Oito limites permanecem explicitamente `a conferir`, destinados ao ESMERIL-V2. | `app/core/juizes.py:2145` |
-| G-3 | Cada limite guarda os sítios de chamada e suas multiplicidades, inclusive pelos auxiliares. A catraca compara as ocorrências. | `app/core/management/commands/gerar_diagrama.py:952`, `:1062` |
-| G-4 | Qualquer inscrição na lista de dívidas causa vermelho. | `app/core/management/commands/gerar_diagrama.py:1050` |
-| G-5 | A mensagem identifica a composição efetivamente inscrita e as entradas de limites mortos ou duplos. | `app/core/management/commands/gerar_diagrama.py:1067` |
-| G-6 | Os cinco casos apresentaram RED por comportamento na base, em ensaios pontuais. | `app/core/tests/test_piramide_dos_juizes.py:65`, `:282`, `:302`, `:321`, `:330` |
-| G-7 | Retiradas as economias de compartilhamento das fontes e AST. Preservada a poda de ciclos. | `app/core/tests/test_piramide_dos_juizes.py:342`, `app/core/management/commands/gerar_diagrama.py:1089` |
-
-As duas expectativas reclassificadas nesta volta foram `ChamadoColaborador.abrir → _match_marcos` e `reconciliar_por_ausencia → _match_marcos` (`app/core/tests/test_piramide_dos_juizes.py:98`).
-
-## Os 32 limites restantes
-
-O corte comum do vão está nos dois ramos condicionados por `jornada_v3`, enquanto os dois builders da grade consultam o pareador legado (`app/ponto/turnos.py:1321`, `:1568`, `app/escala/utils.py:1141`, `:1609`).
-
-| Origem | Destino | Corte ou situação | Registro |
-|---|---|---|---|
-| `cobranca_orfa` | `periodos_do_dia` | `fortes=True` | `app/core/juizes.py:2145` |
-| `cobranca_orfa` | `vinculo_do_dia` | `fortes=True` | `app/core/juizes.py:2163` |
-| `cobranca_orfa` | `turno_cruza_meia_noite` | `fortes=True` | `app/core/juizes.py:2180` |
-| `tarefa_do_dia` | `decidir_tipo_estrito` | Simulação desabilitada | `app/core/juizes.py:2200` |
-| `tarefa_do_dia` | `competencia_fechada` | `conferir_f6=False` | `app/core/juizes.py:2214` |
-| `tarefa_do_dia` | `eventos_do_fechamento` | `somente_abertos=True` | `app/core/juizes.py:2242` |
-| `tarefa_do_dia` | `dia_encerrado` | `somente_abertos=True` | `app/core/juizes.py:2260` |
-| `pode_executar_csf` | `dia_da_pergunta_trancado` | `ignorar_tranca=True` | `app/core/juizes.py:2279` |
-| `ChamadoColaborador.abrir` | `pode_agir_chamado` | A conferir, autorização na reabertura | `app/core/juizes.py:2292` |
-| `reconciliar_por_ausencia` | `pode_agir_chamado` | A conferir, callback da transição | `app/core/juizes.py:2302` |
-| `cobranca_orfa` | `_match_marcos` | `fortes=True`, consulta dos carimbos | `app/core/juizes.py:2312` |
-| `competencia_do_chamado` | `_match_marcos` | A conferir, alcance da grade | `app/core/juizes.py:2332` |
-| `competencia_do_chamado` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2351` |
-| `pergunta_viva` | `_match_marcos` | A conferir, materialização e grade | `app/core/juizes.py:2369` |
-| `pergunta_viva` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2397` |
-| `porta_alcancavel_do_dia` | `_match_marcos` | A conferir, alcance da grade pela fila | `app/core/juizes.py:2424` |
-| `porta_alcancavel_do_dia` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2445` |
-| `ChamadoColaborador.abrir` | `vao_da_jornada` | Grade pelo sinal, pareador sem V3 | `app/core/juizes.py:2465` |
-| `motivo_fora_da_fabrica` | `_match_marcos` | A conferir, alcance da grade | `app/core/juizes.py:2555` |
-| `motivo_fora_da_fabrica` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2574` |
-| `reconciliar_por_ausencia` | `vao_da_jornada` | Grade pelo sinal, pareador sem V3 | `app/core/juizes.py:2592` |
-| `tarefa_do_dia` | `abono_oferecido_no_dia` | Oferta desabilitada pelos parâmetros | `app/core/juizes.py:2680` |
-| `tarefa_do_dia` | `vao_da_jornada` | Simulação desabilitada, grade sem V3 | `app/core/juizes.py:2693` |
-| `cobranca_orfa` | `vao_da_jornada` | `fortes=True`, consulta dos carimbos | `app/core/juizes.py:2794` |
-| `classificar_export` | `_match_marcos` | A conferir, alcance da grade | `app/core/juizes.py:2813` |
-| `classificar_export` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2827` |
-| `status_do_dia_lavrado` | `_match_marcos` | A conferir, alcance da grade | `app/core/juizes.py:2840` |
-| `status_do_dia_lavrado` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2856` |
-| `turno_aberto_de` | `_match_marcos` | Carregamento e pareamento legado | `app/core/juizes.py:2871` |
-| `turno_aberto_de` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2883` |
-| `turnos_do_colab` | `_match_marcos` | Consulta do histórico e DNA | `app/core/juizes.py:2894` |
-| `turnos_do_colab` | `vao_da_jornada` | Pareador e grade sem V3 | `app/core/juizes.py:2906` |
-
-## Teto
-
-Conferido pelo comando solicitado, `git diff --numstat b441257e86de20e424f0622c62d79768d80796df`.
-
-| Arquivo | Entradas | Saídas | Teto |
-|---|---:|---:|---:|
-| `app/core/juizes.py` — declarações | 823 | 56 | Isento |
-| `app/core/management/commands/gerar_diagrama.py` | 60 | 6 | **60/60** |
-| `app/core/tests/test_piramide_dos_juizes.py` | 120 | 13 | **120/120** |
-
-Nenhuma linha adicionada supera 160 colunas. `git diff --check` sem apontamentos nos três arquivos.
-
-## Saldo do medidor
-
-| Medida | Base | Final |
-|---|---:|---:|
-| Ligações sem inscrição | 0 | 0 |
-| Erros de classificação | 0 | 0 |
-| Limites | 34 | 32 |
-| Dívidas | 0 | 0 |
-
-Fonte da medição em memória: `app/core/management/commands/gerar_diagrama.py:836`, `:1048`. O medidor fornecido recebeu a adaptação de leitura do quinto campo.
-
-- Ciclos, recálculo, incertezas e respondedores sem chamador com diferenças vazias (`gerar_diagrama.py:1089`, `:1150`, `:1176`, `:1200`).
-- Mapa com 96 arquivos no universo e diferença de passivo vazia (`app/core/mapa/contrato.py:182`, `:201`).
-- Medidor ampliado final em **18,47 segundos**. Tempo dos testes isolados na pista e VM [nao verificado]. [nao verificado]
-
-A chamada direta acrescentada ao fonte real da órfã, exclusivamente em memória, produziu `limite mudou de sitios` e apontou o novo sítio em `app/escala/services/regeneracao.py:149` do fonte mutado.
-
-## Oito defeitos para plantar
-
-Os oito produziram RED em ensaios pontuais, com os mutantes aplicados em memória. A certificação cabe ao Code. [nao verificado]
-
-| Nº | Trecho literal e localização | Troca | Teste que cai | [nao verificado]
-|---:|---|---|---|
-| 1 | `(('chamado', 'o chamado e duplicado (mesmo fato)?'), ('turno/marcos', 'que marco previsto a batida ocupa?'))` — `juizes.py:2085` | Apagar a composição | `test_p3_limites_do_laudo_ficam_no_passivo:65` |
-| 2 | `(('chamado', 'a ausencia do dia suspende, fecha ou levanta a cobranca viva?'), ('turno/marcos', 'que marco previsto a batida ocupa?'))` — `juizes.py:2089` | Apagar a composição | `test_p3_limites_do_laudo_ficam_no_passivo:65` |
-| 3 | `diretas.setdefault(dono, []).append((alvo, linha))` — `gerar_diagrama.py:952` | Acrescentar somente se `(alvo, linha)` ainda não estiver na lista | `test_limite_nao_cobre_segunda_chamada_da_orfa:302` |
-| 4 | `novas.append(('limite mudou de sitios', o, d))` — `gerar_diagrama.py:1063` | `pass` | `test_limite_nao_cobre_segunda_chamada_da_orfa:302` |
-| 5 | `if dividas:` — `gerar_diagrama.py:1050` | `if False:` | `test_catraca_divida_nova_e_morta:282` |
-| 6 | `entrada = declaradas[o, d] if erro == 'declaracao sem aresta' else (chaves[o], chaves[d])` — `gerar_diagrama.py:1077` | `entrada = (chaves[o], chaves[d])` | `test_mensagem_declaracao_morta_usa_pergunta_inscrita:321` |
-| 7 | `if (erro, *par) in mortas or par in duplas:` — `gerar_diagrama.py:1084` | `if par in duplas:` | `test_mensagem_limite_morto_e_duplo:330` |
-| 8 | `if (erro, *par) in mortas or par in duplas:` — `gerar_diagrama.py:1084` | `if (erro, *par) in mortas:` | `test_mensagem_limite_morto_e_duplo:330` |
-
-Os nove defeitos restantes da volta 1 também foram exercitados pontualmente. Oito produziram falha de asserção e a retirada da camada do vão produziu `KeyError` pela camada ausente. Saiu o teste específico de leitura repetida, conforme G-7 (`app/core/tests/test_piramide_dos_juizes.py:106`, `:272`, `:330`, `:342`, `:355`, `:372`, `:387`, `:483`).
-
-## O que ficou sem prova
-
-- Alcance da grade nos seis pares `_match_marcos` marcados `a conferir` e os dois limites de autorização. Destino ESMERIL-V2 registrado individualmente na tabela.
-- Ocorrências efetivas em produção [nao verificado].
-- Suíte, bateria, tempos na pista e VM, certificação RED-CERTO e aprovação do opus [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=app/core/juizes.py:2083, testemunha=JUIZES e ADR 0004, RED=app/core/tests/test_piramide_dos_juizes.py:302, quem-mais-le=diagrama e mapa, juizes novos=0, padrao=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0.**
-
-_2756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2757 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
