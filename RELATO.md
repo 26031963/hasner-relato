@@ -20300,6 +20300,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 20:41:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1a71f2041d (589 car., na trilha privada)
+
 **01/01 20:25:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d63ef2ca9f (425 car., na trilha privada)
 
 **01/01 20:01:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3c18d1415 (335 car., na trilha privada)
@@ -33414,3 +33416,21 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:34 DESPACHO ENTRADA-LOTE62-0101: 13 linhas do BACKLOG -> Codex
 - 20:34 DESPACHO ENTRADA-LOTE63-0101: 12 linhas do BACKLOG -> Codex
 - 20:34 colhido GESTAO-HE-FORMA final/laudo_c.md: APROVADO, fila 3; entra no c77
+- 20:39 colhido ENTRADA-LOTE63-0101 r.rc (20:34 rc=0): respondeu sem abrir o código; refeito
+- 20:39 superado ENTRADA-LOTE63B-0101 r.rc (20:36 rc=0): idem; refeito em ENTRADA-LOTE63C-0101
+- 20:39 colhido QUARENTENA-VENCIDA final/laudo_q.md: REPROVADO por uma linha; o teste do esmeril continuou na lista dos testes sem relógio; volta única largada
+- 20:39 colhido O280 final/laudo_j10.md: APROVADO, fila 11; dois achados entram na 11a, folga trabalhada com frase falsa e dia sem batida nem decisão
+- 20:39 colhido O280 r_m2/r.rc (20:34 rc=0): 30 defeitos pegos; refeita em r_m3, com 33, sobre o conteúdo com os dois achados
+- 20:39 DESPACHO QUARENTENA-VENCIDA: construtor q2 e leitura q2 -> Codex
+- 20:39 DESPACHO ENTRADA-LOTE63C-0101: o lote 63 refeito -> Codex
+- 20:40 colhido AEJ-GERADOR tempo5/r.rc (20:39 rc=0): a primeira confirmação gasta até 1,42 ms em 95 de cada 100, limite 20; nenhuma passou de 5 ms; a tabela desce sem deixar resto
+- 20:40 colhido O280 verif_f9b/r.rc (20:39 rc=0): segurou 5; três são a extra à espera contada no dia e na semana, curada no ensaio da 11a; dois são a contagem de descansos da conta antiga, volta 1 de 3
+- 20:40 DESPACHO PILULA-UMA-MEDIDA: construtor tela6 e leitura da volta -> Codex
+- 20:45 colhido QUARENTENA-VENCIDA construtor_q2/r.rc (20:40 rc=0): cópia entregue; espera a prova r_q2 e a leitura
+- 20:45 colhido ENTRADA-LOTE61C-0101 r.rc (20:40 rc=0): 22 linhas, nenhuma obra abre; destinos no BACKLOG
+- 20:45 colhido ENTRADA-LOTE62-0101 r.rc (20:40 rc=0): 13 linhas, nenhuma obra abre; destinos no BACKLOG
+- 20:45 DECIDIDO PELA LEI LEI-AKITA 9 e 6, O280: dos 5 pontos da 9b, os 2 da contagem de descansos se curam nela (74 de 75, 66 de 66); os 3 da extra à espera têm a mesma raiz já curada na 11a, que sobe junto | contestavel
+- 20:45 DESPACHO O280: construtor f9g e leitura da volta 1 da 9b -> Codex
+- 20:46 colhido ENTRADA-LOTE63C-0101 r.rc (20:45 rc=0): 12 linhas, nenhuma obra abre; destinos no BACKLOG
+- 20:46 colhido QUARENTENA-VENCIDA r_q2/r.rc (20:45 rc=0): código certo verde e três defeitos pegos; commit 32aa4cc42f, leitura da volta no Codex
+- 20:46 colhido PILULA-UMA-MEDIDA construtor_tela6/r.rc (20:44 rc=0): cópia entregue, mas a prova achou que o foco da gaveta atrapalha a Folha; o foco volta a ser da tela de Postos, e o construtor se refaz
