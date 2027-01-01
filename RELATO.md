@@ -32553,3 +32553,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:05 DESPACHO O280: fatia 8, os dois acertos -> Codex construtor (construtor_f8h), armado atrás da fatia 10
 - 02:06 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq4/r.rc (02:03 rc=0): 23 vizinhos verdes e os quinze defeitos pegos
 - 02:06 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_eq2/r.rc (02:05 rc=0): segura um, sem ter reproduzido: digitar o dia e clicar direto no PDF; pelo item (2) do TELA-SO-DEFEITO-SEGURA a sessão mede no navegador, em r_eq5
+- 02:06 colhido PIRAMIDE-DOS-JUIZES logs/avais/QUATRO-RESPOSTAS-0101-0205/r.rc (02:06 rc=0): conferência verde dos quatro itens
+- 02:07 DESPACHO PIRAMIDE-DOS-JUIZES: a linha trocada e o teste da função dividida -> Codex construtor (construtor_p22c), armado atrás da gaveta
