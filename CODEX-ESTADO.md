@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:59** · publicado em **01/01/2027 15:59** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:01** · publicado em **01/01/2027 16:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:01 · sessao 3ee647ba6df1 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir P2A com o livro no ar | onde: CLAUDE.md:175 [nao verificado]
+
+## A. Conferência dos oito itens
+
+1. **Verde.** As seis escolhas cabem no corte de Ronald. As escolhas 3, 5 e 6 ficam em papel até a parte 3. CLAUDE.md:28-29. [nao verificado]
+2. **Verde.** P2A autorizada, com escritor único, tabela fiscal imutável e numeração por CNPJ. CLAUDE.md:23-25. [nao verificado]
+3. **Verde.** P2B autorizada após P2A. Responsável sem CPF recebe indicação de ausência, conforme determinação expressa do aval. [nao verificado] [nao verificado]
+4. **Verde.** Marco desligado, sem interface de ativação, por determinação expressa que excepciona a regra geral de cadastro. CLAUDE.md:36-37. [nao verificado]
+5. **Verde.** Preservar a batida mesmo com falha fiscal respeita a zona inviolável. CLAUDE.md:125-126. [nao verificado]
+6. **Verde.** CPF na tabela fiscal autorizado expressamente, com obrigação de mascaramento na sombra. bin/sombra_regras_pessoais.py:1-8.
+7. **Verde.** Código centralizado, com representação provisória expressamente autorizada. CLAUDE.md:34-35. [nao verificado]
+8. **Verde.** A perda da correção do relógio no envio offline está confirmada. app/static/pwa.js:107-119,160-169.
+
+**O1.** O dossiê anterior consta da cópia. Os avais de 01/01 e os cinco anexos foram conferidos pelo texto fornecido. Seu registro no repositório e o pouso do livro estão [nao verificado]. app/docs/CORTES.md:4950.
+
+## B. Rito
+
+Correto quanto aos tetos, duas voltas, sequência das fatias e construção pelo Codex. `models.py` comum é permitido. CLAUDE.md:329-333.
+
+**O2.** Completar o rito com:
+
+- Volta intermediária antes do verificador. CLAUDE.md:151-154.
+- Mutantes na cadeia que abre o opus final. app/docs/CORTES.md:1041.
+- Suite inteira verde, opus final, APROVA-DIFF do diff efetivo e deploy pela porta existente. .claude/skills/cura-e-selos/SKILL.md:50-57, .claude/skills/codex-e-agentes/SKILL.md:28-32.
+- Linha LEI-AKITA no commit, com padrão existente. CLAUDE.md:62-69. [nao verificado]
+- Preservar as precedências de telas novas e dos construtores já abertos, conforme VEZ do aval fornecido. Estado atual da fila [nao verificado].
+
+**O3.** Campo do marco com valor nulo e `editable=False`. O admin de Empresa permite editar campos comuns. Provar o limite de uma consulta adicional com o marco desligado. app/colaboradores/admin.py:20-36.
+
+## C. Tabela fiscal e máscara
+
+**O4.** O menor desenho é manter o gatilho fiscal fechado em produção e prever a exceção exclusiva da máscara no banco de ensaio. A flag Python `BANCO_DE_ENSAIO`, sozinha, é insuficiente para uma guarda SQL. app/ponto/registro_batida.py:480-493.
+
+- Conferir a flag, o banco efetivamente conectado (`current_database() = 'sombra'`) e o destino de ensaio. Já existe precedente da dupla conferência. bin/sombra_mascara.py:32-39.
+- Restringir a exceção SQL aos campos pessoais, durante a transação da máscara, com marcador local específico. Preservar a recusa de UPDATE em produção mesmo com marcador presente. Proposta técnica [nao verificado].
+- Inventariar CPF e nome, aplicar máscara determinística e conferir valores mascarados no selo. bin/sombra_regras_pessoais.py:190-194, bin/sombra_selo_pessoal.py:23-34.
+- Para testar a cadeia, gerar registros sintéticos depois da máscara, pois a troca do CPF altera os bytes do SHA. Anexo x_2, P2-7 [nao verificado].
+- O gatilho de TRUNCATE do livro não está na cópia. Sua implementação está [nao verificado].
+
+**O5.** Cuidado com o erro engolido. O registrador atual imprime a exceção e o traceback, que podem trazer CPF em detalhes de erro do banco. Registrar código de falha sanitizado e testar o sigilo. app/core/observ.py:73-92.
+
+## D. Trava por CNPJ e transações
+
+**O6.** Proposta de encaixe, a provar na P2A [nao verificado].
+
+- Primeiro preservar a linha do livro. Depois, em transação fiscal própria e curta, obter a trava por schema e CNPJ normalizado, conferir reenvio, ler último NSR, calcular SHA e inserir. Precedente de trava em app/core/services/carga_semanal.py:35-40.
+- Usar tentativa de aquisição sem bloqueio, com prazo total curto para eventuais novas tentativas e comandos SQL. Esgotado o prazo, registrar a falha e deixar a batida seguir.
+- Capturar a exceção fora do `atomic()` fiscal, para que o rollback não contamine a transação seguinte.
+- O NSR deve estar confirmado antes do julgamento da batida. Se a transação posterior da batida desfizer sua escrita, o registro fiscal permanece.
+- Se houver uma transação externa envolvendo ambos, sair do savepoint não confirma nada. Seu rollback desfaz também o NSR, sem consumir número. Provar essa fronteira nas três portas. app/api/views_core.py:392, app/api/views.py:414, app/ponto/views.py:264.
+- Medir a concorrência real, inclusive dois sucessos simultâneos e falha sob contenção. Resultado de latência [nao verificado].
+
+## E. Casos corrigidos da P2A
+
+Anexo x_2, seção 3, ajustado à ausência dos registros cadastrais da P2B [nao verificado].
+
+| Caso | Resposta esperada |
+|---|---|
+| 4 | Dois postos do mesmo CNPJ batem simultaneamente → NSR 1 e 2. |
+| 5 | Outro CNPJ faz o primeiro toque → NSR 1 próprio. |
+| 6 | Reenvio do NSR 2 → conserva NSR 2. |
+| 7 | Novo toque do mesmo tipo → NSR 3. |
+| 8 | Toque oposto colado, recusado → NSR 4. |
+| 9 | Trabalhador em férias → NSR 5, mantendo a recusa. |
+| 10 | Falha antes da confirmação → nenhum número consumido; próximo NSR 6. |
+| 15 | Toque anterior ao marco → livro, sem NSR. |
+
+**O7.** O escritor anexado usa `bulk_create(ignore_conflicts=True)` e devolve duração. A P2A precisa recuperar a identidade da linha realmente gravada, inclusive no reenvio, preservando a regra de cada chegada sem hora. O número recuperado fica interno, mantendo a resposta da batida. Anexo x_5 [nao verificado].
+
+## F. Censo para o construtor
+
+- Livro: escritor único `registra_toque`, chamado pelas duas APIs e pelo navegador, conforme anexo x_5. Implementação integrada [nao verificado]. Portas na cópia: app/api/views_core.py:392, app/api/views.py:414, app/ponto/views.py:264.
+- Empresa: criação, alteração e normalização. app/colaboradores/services/estrutura.py:81-111. Admin de Empresa admite exclusão sujeita às proteções dos relacionamentos. app/colaboradores/admin.py:21-44, app/colaboradores/models.py:222,323.
+- Colaborador: admin somente leitura, inclusive exclusão. app/colaboradores/admin.py:73, app/core/admin.py:66-79. Desligamento e transferência em app/colaboradores/services/desligamento.py:229, app/colaboradores/views.py:1587,1679.
+- Fusão ou exclusão física por instrumentos externos [nao verificado]. Preservar identificadores históricos e impedir cascata sobre o livro fiscal.
+- Cópia de ensaio: `bin/sombra.sh` restaura os dumps e chama máscara e selo. bin/sombra.sh:329-350,391-401. O incremental também chama ambos, mas usa relação própria de tabelas. bin/sombra.sh:202-207, bin/sombra_incremental.sh:34-37.
+- Declarar entidades e respectivos escritores em `FAMILIA_DE` e `PORTAS`, com contrato que morde. app/core/portas.py:13-16,40-44,108-115.
+- Inscrever módulos novos com `@bolha`, `@entra`, `@sai`, `@invariante`. app/core/tests/test_selo_mapa_contrato.py:44-52.
+- Livro e escritor fiscal são portas de gravação. Juiz novo exige corte literal. CLAUDE.md:73-76.
+- Contratos que varrem fonte devem usar o leitor canônico. app/core/tests/test_o20_contrato_julga_codigo.py:204-208.
+
+**O8.** A PWA guarda o horário corrigido e a diferença, mas transmite apenas a hora crua. app/static/pwa.js:109-119,163-169. Pessoas afetadas desde 27/10/2026 e comportamento do Android **não medidos** [nao verificado]. A pergunta ao Ministério deve fechar a codificação, caixa hexadecimal, registro antecessor e precisão dos segundos, conforme P2-7 a P2-9 do anexo [nao verificado].
+
+## 01/01 16:01 · sessao c8823006495e · ENTRADA-LOTE44-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada [nao verificado] | onde: BACKLOG.md:1902-1927
+
+A leitura do código e da lei viva permanece pendente. Não há base verificada para emitir o julgamento dos 20 itens, formular consultas de produção ou autorizar uma obra construtora. [nao verificado]
 
 ## 01/01 15:59 · sessao b5e3727a6023 · SMOKE-CONTAS-SETORES-INTERMITENTE · construtor · origem=Code
 
@@ -572,77 +663,4 @@ Sondas exatas e exemplos históricos encaminhados ao agente principal. Nenhuma e
 
 Todas as consultas e as limitações dos dados de dezembro e janeiro foram encaminhadas ao agente principal. Nenhuma consulta executada em produção.
 
-## 01/01 15:43 · sessao 1a63bc2e024d · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: mesma classe sim | seguram B1a,B2,B3 | fila B1b | continuar | produto 195 de 200 | teste 306 de 320 | proximo: última volta com vermelhos discriminantes | onde: app/ponto/views.py:275
-
-### 1. Mesma classe dos bloqueios anteriores?
-
-- **B1a — Sim.** Antes: “Confirmar o mesmo pedido em duas abas, sucessivamente”. Agora: “o mesmo pedido abre outra linha”. A diferença está no vencimento da proteção. x_2_leitura_anterior.md:7, x_1_leitura_agora.md:5.
-- **B1b — Sim, quanto à classe alegada.** Confirmação duplicada depois de perder a sessão. A possibilidade de chegar à função ainda precisa ser demonstrada. x_1_leitura_agora.md:7.
-- **B2 — Sim.** Antes: “Batida que pode mudar”. Agora: “A hora da batida mudou”. A primeira cura deslocou o instante da captura. x_2_leitura_anterior.md:11, x_1_leitura_agora.md:9.
-- **B3 — Sim.** Mesma classe de duplicidade do livro, por outra causa. x_2_leitura_anterior.md:7, x_1_leitura_agora.md:12.
-
-### 2. Impacto e classificação
-
-**B1a — SEGURA pela dúvida.** Um colaborador pode reenviar a confirmação da mesma pergunta, mantendo a sessão. O formulário contém `confirmar=sim`, sem identificador próprio do pedido. app/templates/ponto/triagem/turno_confirmar.html:8-17.
-
-Um segundo gesto independente merece outra linha, inclusive quando recebe `ja_registrada`. Isso já está provado nas APIs. O reenvio da confirmação original está sujeito à exceção expressa do aval. O relógio sozinho não distingue os dois casos. x_3_aval.txt:6, app/ponto/tests/test_livro_da_marcacao.py:101-111.
-
-Na fresta apontada, nenhuma chegada desaparece. A dúvida é se a segunda linha corresponde ao pedido original. Pessoas afetadas e frequência em produção [nao verificado].
-
-**B1b — FILA, parte 3.** O formulário antigo conserva seu CSRF. Login e logout passam pelas funções do Django, e o middleware CSRF precede a visão. app/core/views.py:63,90, app/config/settings/base.py:59, app/templates/ponto/triagem/turno_confirmar.html:9.
-
-Aceita a rotação de CSRF informada na pergunta, o formulário antigo será recusado. Produtor normal de uma confirmação antiga com token novo [nao verificado].
-
-**B2 — SEGURA.** Qualquer colaborador que bata pelo navegador com selfie ou sincronize uma fila pelo celular atravessa os pontos cuja ordem temporal mudou. app/templates/ponto/bater_ponto_v2.html:386-399, app/static/pwa.js:153-175. Quantos tiveram efetivamente a hora alterada [nao verificado].
-
-**B3 — SEGURA pela dúvida.** O PWA offline produz ISO e envia multipart. O formulário online não contém esse campo. Logo, esses produtores conhecidos não geram o zero numérico. app/static/pwa.js:115,163, app/templates/ponto/bater_ponto_v2.html:104-109.
-
-O código do APK está ausente desta cópia, conforme registrado em app/api/hora_do_aparelho.py:3-4. A ausência de produtor nas três portas, portanto, permanece [nao verificado].
-
-A trilha também não resolve a dúvida. `0` numérico é tratado como ausência, sem aviso. `"0"` é interpretado como epoch e descartado por antiguidade. app/api/hora_do_aparelho.py:107-113,135-153,211-220.
-
-**Medida geral.** Os anexos trazem resultados de ensaio, sem censo real dos quatro casos. Colaboradores, dias e minutos por competência [nao verificado]. A regra dos dez colaboradores respeita os bloqueios vigentes e a dúvida bloqueia. CLAUDE.md:169-172,250-270.
-
-### 3. Trocas mínimas e vermelhos
-
-- **B1a.** Simplificar a condição de entrada em `views.py:274-277` e estabelecer `confirmacao_ate = agora.timestamp() + 300` em `triagem_batida.py:645`, quando existir confirmação pendente. Fecha especificamente a fresta relatada. RED pelo navegador com relógio avançando durante a primeira confirmação e reenvio imediatamente antes de completar cinco minutos da batida.
-- **B3.** Em `livro_marcacao.py:33`, substituir `hora_lida(cru)` por `hora_lida(str(cru if cru is not None else ''))`. RED nas APIs enviando `0` e `"0"` para a mesma pessoa e tipo, exigindo uma linha. A leitura usada pela batida permanece no ponto original. app/api/views_core.py:518-520.
-- **B2.** A troca ensaiada pode ser enxugada. No auxiliar, retornar `(exc, None)` na falha de leitura e `(None, agora)` após registrar o toque, capturando `agora` imediatamente antes do registro. app/ponto/livro_marcacao.py:40-46. Essa troca fecha a antecipação provocada pela leitura do corpo.
-
-Conta manual projetada para essas trocas, incluindo os vermelhos de B1a e B3, com a simplificação de B2: **196/200 de produto e 317/320 de teste**. Aplicação e execução [nao verificado]. A cura integral de B2 permanece pendente. [nao verificado]
-
-### 4. Conferência de x_5
-
-| Caso | Resultado pela leitura |
-|---|---|
-| Corpo lento | Corrige a antecipação da captura durante a leitura. app/ponto/livro_marcacao.py:40-46 |
-| Corpo ilegível | Preserva a relançada posterior e a recusa de cadastro. app/api/views_core.py:414-431 |
-| Foto grande | A captura passa a ocorrer depois da leitura dos dados. Igualdade integral do tratamento da foto [nao verificado]. |
-| Cadastro recusado | Mantém a prioridade das três recusas sobre o erro de leitura. app/api/views_core.py:414-431 |
-| Fila do celular | Conserva a hora original enviada. Continua sensível às bordas de futuro e 48 horas. app/static/pwa.js:163, app/api/hora_do_aparelho.py:141-153 |
-| Paridade | As duas alterações nas cascas são estruturalmente iguais. app/api/tests/test_contract_paridade_kernels.py:25-37 |
-| Relógio simulado | O teste ensaiado cobre a demora do corpo e do livro. As verificações intermediárias continuam descobertas. x_5_troca_ensaiada.patch (anexo). | [nao verificado]
-
-**Há um restante de B2.** A BASE capturava a hora depois das verificações de cadastro, afastamento, assinatura e liveness. X_5 ainda a captura antes delas. RED adicional: atrasar a verificação de assinatura e exigir a hora que a BASE produziria. app/api/views_core.py:423-509.
-
-**No navegador, existe risco real de deslocamento.** O INSERT precede tanto o relógio da triagem quanto o relógio que determina a hora e a janela de repetição da batida. A duração efetiva e o custo de 20 ms estão [nao verificado]. app/ponto/views.py:277-289, app/ponto/services/triagem_batida.py:128,645,686,721.
-
-Uma troca literal que feche integralmente esse restante de B2 dentro do teto [nao verificado]. A igualdade em todas as portas ainda carece de prova.
-
-### 5. Decisão
-
-**DECIDIDO PELA LEI CLAUDE.md:167-172,279-281 — continuar | contestável.**
-
-Usar a última volta para as correções pequenas e os vermelhos que exercitem as portas reais. Com x_5 sozinho, a próxima leitura teria fundamento para segurar novamente B2. Se a última volta não fechar os bloqueios dentro do teto, guardar com AVISO, conforme x_3_aval.txt:15.
-
-Perguntas de lei: **zero**. CLAUDE.md:234-240.
-
-## 01/01 15:41 · sessao eb788a6bf5a3 · ENTRADA-LOTE39-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
-
-A classificação precisa de conferência na cópia do código. O anexo contém registros históricos, mas a execução atual e os modelos necessários às sondas de dezembro e janeiro permanecem [nao verificado].
-
-_3009 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3011 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
