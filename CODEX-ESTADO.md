@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:34** · publicado em **01/01/2027 07:34** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:35** · publicado em **01/01/2027 07:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:35 · sessao e14f9d52d7ca · - · - · origem=Ronald (tmux)
+
+- **REG-EXTERNA-FATO-DE-CHAO — LISTA AO DP.** A chamada permanece sem `fato_de_chao`, assumindo `True` e passando pela guarda F6. A resposta é compatível com a autorização vigente, que permite materializar a correção. A comp. 09 tem guarda, a 08 pode recalcular e já possui emissão de pauta quando o gravado muda. `app/chamados/services/regularizacao_ext.py:67`, `app/ponto/registro_batida.py:204`, `app/docs/LEIS.md:161`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:1573`. A peneira de 19/12 registrou 2 colaboradores/2 dias na 08 e zero nas demais. O número de batidas efetivamente criadas e os minutos afetados estão [nao verificado]. `app/docs/BACKLOG.md:2173`. Teto zero, estoque pela lista e painel existente em `app/chamados/views_regularizacao.py:26`. A lateral dos 27 itens sem batida já fechou sem obra em 13/12. `app/docs/BACKLOG.md:2174`. Mexer no recálculo cruzaria O280. `app/docs/CORTES.md:3747`.
+
+- **SITUACAO-E-LAMPADA — JA FAZ.** Fechada no contrato S4 em 03/10, commit `c1a1f7b6`, 49 pendentes para zero. A lei posterior conservou as duas escritas de afastamento pela porta, com vigia nos dois sentidos. `app/core/contratos_estruturais.py:250`, `app/core/juizes.py:477`, `app/core/placar_estrutural.py:492`. Permanecem dois atos de afastamento (`app/ponto/views.py:2624`, `app/ponto/management/commands/reverter_situacao_afastado.py:73`) e dois atos de desligamento/readmissão (`app/colaboradores/services/desligamento.py:250`, `:348`). Três operações regravam o campo pelo salvamento integral (`app/colaboradores/views.py:445`, `:1622`, `:1681`), além da criação ativa (`:1461`). Admin somente leitura e quatro badges pelo juiz. `app/colaboradores/admin.py:73`, `app/colaboradores/services/situacao_exibida.py:13`. Migração específica dos leitores de desligado pousou em 03/12, `app/docs/BACKLOG.md:756`, relacionada à O50, enquanto o S4 já estava fechado. Teto zero. A vigência atual e divergência em produção estão [nao verificado].
+
+## 01/01 07:35 · sessao 59f66370c9f7 · - · - · origem=Ronald (tmux)
+
+**ABONO-SALDO-DE-TELA-E-CACHE** — mãe pousada em 20/12, 72b4c4691, saldo ainda na fila. `app/docs/BACKLOG.md:2358,3589`
+
+| Item | Saída | Prova e sonda mínima |
+|---|---|---|
+| `rows` sem leitor | FECHAR | Parâmetro ignorado e carga inútil persistem. Medir consultas e tempo por empresa. `app/folha/export.py:1278`, `app/ponto/services/fechamento_lista.py:72,100` |
+| Cache no lançamento | FECHAR | Admissão lê cadastro travado, demais perguntas usam cache. Comparar respostas após alteração em outro processo. `app/ponto/services/ausencia.py:93,452`, `app/ponto/catalogo/ausencias.py:268` |
+| `TIPOS_EM_ABERTO` | FECHAR | Conjunto vivo apoiado em cache de 60 segundos. Medir diferenças na data final após mudança cadastral. `app/ponto/catalogo/ausencias.py:260,435,469`, `app/ponto/services/ausencia.py:279` |
+| Cancelamento de férias | JA FAZ | Três portas de ausência ordenam as travas dos donos. Medir deadlocks residuais de cancelamento/cartório. `app/ponto/services/ausencia.py:1650,1746,1775` |
+| Regularização × aprovação | FECHAR | Ordem distinta ainda existe, atomicidade protege contra gravação parcial. Medir deadlocks de ambos os caminhos. `app/ponto/services/regularizacao.py:83`, `app/ponto/services/justificativa.py:281,365` |
+| Dica de afastados | FECHAR | Filtro lê juiz. Uma dica cabe na lista existente, compartilhada com PILULA. `app/colaboradores/views.py:1279`, `app/templates/colaboradores/lista.html:53`, `app/docs/CORTES.md:5020` |
+| Recusas pouco claras | FECHAR | Já há mensagem por campo e motivos específicos. Medir repetição por código de recusa. `app/ponto/views.py:3023,3081`, `app/ponto/services/ausencia.py:77,817` |
+
+**PAUTA-08-FILA-OPUS** — obra mãe arquivada como feita, saldo permanece. `app/docs/BACKLOG.md:2147–2148`
+
+| Item original | Saída | Prova e sonda mínima |
+|---|---|---|
+| 2. Filhas de cabeça feita | FECHAR | Reversor pula somente cada pauta feita. Teste confirma comportamento. Medir cabeças feitas com filhas canceladas. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:283`, `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:561` |
+| 3. Autor fora do atomic | FECHAR | `autor_sistema` pode criar usuário antes do atomic. Medir criações isoladas após falha. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:197`, `app/core/utils.py:7` |
+| 4. Docstring REGEN | JA FAZ | REGEN já publica movimento automaticamente pelo fechamento. `app/ponto/portas/regen_exportada.py:288`, `app/ponto/services/fechamento.py:619,1571` |
+| 5. PK morto | FECHAR | Arquivo pode preceder commit. Reversor pula PK ausente e alheio. Medir arquivos de reversão contra pautas existentes. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:223,283` |
+| 6. LEIS contraditórias | JA FAZ | L-113 vence fora da guarda. Aviso automático existe. Atualização do índice acompanha futuro marco. `app/docs/LEIS.md:127,134,160–161,188`, `app/ponto/services/fechamento.py:619,1571` |
+
+Impacto específico de todos os saldos [nao medido]. Teto zero voltas como obra independente. Intervenções em competência entregue exigem `!`. `CLAUDE.md:260–282`, `app/docs/CORTES.md:1205`
+
+Nenhum corte de espera específico destas duas filas localizado [nao verificado]. Cortes explicitamente lidos de separação da ABONO e aparência das gavetas/lista não condicionam a abertura desses saldos à palavra de Ronald. `app/docs/CORTES.md:1182–1184,4845–4865,5015–5042`
 
 ## 01/01 07:34 · sessao 8c7101e2eeb4 · - · - · origem=Ronald (tmux)
 
@@ -490,50 +524,4 @@ A busca não encontrou outro leitor desse texto no formato antigo nos testes exa
 
 Diff entregue na cópia. Produto intacto. Certificação da suíte pendente [nao verificado]. [nao verificado]
 
-## 01/01 06:43 · sessao 0b4f9023f2aa · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutante e suíte | onde: app/core/atos_de_gestao.py:374
-
-- **T-1:** aplicada a regra `pergunta_encerrada_pelo_admin` com `_sobre_dia`. O fechamento da disputa volta a ser efeito. `app/core/atos_de_gestao.py:374–375`
-- **T-2:** a tabela exige “Encerrou a pergunta de Caio Turno do dia 22/12/2026” e ausência de frase para `disputa_fechada`. `app/core/tests/test_painel_campo.py:892–894`
-
-**Teto contra `HEAD~1`**
-
-| Arquivo | Linhas acrescentadas | Teto |
-|---|---:|---:|
-| `app/core/atos_de_gestao.py` | 16 | 30 |
-| `app/core/tests/test_painel_campo.py` | 60 | 60 |
-
-Maior linha acrescentada com 120 colunas, conferida no diff.
-
-**Mutante a plantar** (`app/core/atos_de_gestao.py:374`)
-
-```python
-Regra(_t('PerguntaDisputa', 'pergunta_encerrada_pelo_admin'), 'ponto',
-      _sobre_dia('encerrou a pergunta de')),
-```
-
-Troca proposta: apagar essas duas linhas. `FrasesTest.test_uma_frase_por_ato` deverá falhar ao receber `[]` em vez da frase esperada (`app/core/tests/test_painel_campo.py:959`).
-
-RED, mutante e suíte aguardam execução pelo Code [nao verificado]. [nao verificado]
-
-## 01/01 06:43 · sessao abb602f8055b · TROCA-POSTO-FILA-2 · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: conferir histórico e trilha antiga | onde: app/colaboradores/services/vinculo.py:1276
-
-1. **Escritor:** o único escritor de produto encontrado grava `EscalaColaborador`, preservado por `evento`. `app/colaboradores/services/vinculo.py:1282`, `app/core/observ.py:139`.
-2. **Índice:** igualdade por modelo, objeto, ação e início no JSON, com `ORDER BY pk LIMIT 1`. A consulta permite usar o índice composto. `app/colaboradores/services/vinculo.py:1276`, `app/core/models.py:378`.
-3. **RED correto:** sem a cura, a trilha alheia vence pelo menor PK e a segunda troca herda `True` indevidamente. Cai na linha 225. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:215`.
-4. **Trecho que sobrevive aos dois defeitos:** a primeira troca para C força `True` pela marca declarada do posto. As asserções 221 e 222 passam também nos mutantes. `app/colaboradores/services/feriado_do_posto.py:203`.
-5. **Placar:** cura verde, 11 testes. Ambos os defeitos foram pegos. `x_2_placar.txt:1-3`. [nao verificado]
-6. **Teto:** 1 linha de produto e 19 de teste, dentro de 3 e 20. `x_1_entrega.patch:1-39`. [nao verificado]
-7. **LEI-AKITA:** origem, testemunha, RED, zero juízes novos e padrão coerentes com a entrega. `x_3_pedido.md`, `app/docs/GLOSSARIO.md:11`.
-
-**Fila**
-
-- Histórico indisponível na cópia sem `.git`. Escritores antigos e existência de trilha com modelo diferente ou vazio em produção [nao verificado].
-- Plano efetivamente escolhido pelo banco e impacto em vínculos reais [nao verificado].
-- Mensagem do commit indisponível [nao verificado]. [nao verificado]
-- O censo `quem-mais-le=ninguém` vale para produto. Há outro leitor de teste sem filtro de modelo. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:259`.
-
-_2812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
