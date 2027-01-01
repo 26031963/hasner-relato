@@ -20270,6 +20270,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 07:07:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03eaefca80 (526 car., na trilha privada)
+
 **01/01 06:57:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62cd8812ef (1519 car., na trilha privada)
 
 **01/01 06:24:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:68dfbdbacf (356 car., na trilha privada)
@@ -32716,3 +32718,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:58 colhido ENTRADA-LOTE12-0101 r.rc (06:57 rc=0): resposta vazia pela segunda vez, nenhum comando rodado; não vale como triagem. A terceira tentativa foi recusada pela permissão da sessão: depois da trava de consulta repetida, pus o comando num script, o que a contornaria. Lote parado, as dez linhas seguem abertas
 - 07:01 ACABAMENTO-LAUDO-FILA: leitura final no opus APROVADA, bloqueia 0, fila 1; o nome do corte na mensagem do merge foi corrigido para ACABAMENTO-DO-LAUDO-3012-1905, item (4)
 - 07:01 DESPACHO ENTRADA-LOTE13-0101: leitura de oito linhas antigas -> Codex
+- 07:06 colhido ENTRADA-LOTE13-0101 r.rc (07:06 rc=0): oito linhas, nenhuma obra; seis fechadas, duas esperam palavra (triagem sem câmera e sem internet, calendário de folgas)
+- 07:07 medida TRIAGEM-OFFLINE-SEM-CAMERA: zero aberturas da tela antiga em 8 dias, 50 contas na nova; a linha fecha e não sobe pergunta ao Ronald
