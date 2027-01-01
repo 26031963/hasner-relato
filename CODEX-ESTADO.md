@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:36** · publicado em **01/01/2027 13:36** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:37** · publicado em **01/01/2027 13:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:37 · sessao e57dd4ff2d88 · - · - · origem=Ronald (tmux)
+
+- **962 — JA FAZ.** Fechado em 17/12 às 11:45. A retratação toma a ordem global antes do ato, e o repasse trava Colaborador → Disputa → Chamado → Pergunta. Sem reprodução ou medida de deadlocks em produção. `app/docs/BACKLOG.md:962`, `app/chamados/reconciliador.py:557-580`, `app/chamados/models.py:3264-3365`, `app/chamados/services/disputa_emissao.py:1107-1135`.
+
+- **947 — JA FAZ.** C8 preserva o chamado mais novo, o próprio sobrevivente fica protegido do dedup e a trilha está no mesmo atomic do fechamento. O teste cobre as duas ordens e a trilha. Teste negativo específico de fechamento por premissa com zero dedup [nao verificado]. `app/docs/CORTES.md:848`, `app/chamados/models.py:706-710,736-751,836-864`, `app/chamados/juizes.py:2494-2511`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:96-142`.
+
+- **914 — FECHAR.** A rota dos dois testes Z1 continua morta. A porta real filtra o titular e a vitalidade, e a remoção U9b tem selo próprio. Sem caso de produção medido; trocar a URL cegamente manteria o problema do teste sem lastro. `app/chamados/tests/test_chamados_views_s109.py:74-109`, `app/chamados/urls.py:20`, `app/chamados/views.py:1450-1491`, `app/chamados/tests/test_f6_u9b_ramo_inalcancavel.py:79-104`, `app/docs/CORTES.md:933`, `app/docs/LEIS.md:139`.
+
+- **795 — FECHAR.** Continua a diferença no comando manual e a inclusão de recusas no plano de reabrir. Medida de 17/12: 2 pessoas, 2 dias em 164, sem dinheiro. Conferência da lista DRY é a saída existente. A opção real de escrita é `--aplicar`. `app/docs/BACKLOG.md:795`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:85-117,214-229,355-379`, `app/chamados/services/disputa_emissao.py:2113-2171`, `app/chamados/services/tarefa_do_dia.py:695-714,848-877`, `app/docs/LEIS.md:151`, `app/docs/CORTES.md:898`.
+
+As consultas e demais detalhes foram encaminhados ao agente principal. Nenhuma dessas quatro linhas justifica obra independente.
+
+## 01/01 13:37 · sessao d4e6b653910e · - · - · origem=Ronald (tmux)
+
+- **818 API-RETIDOS-ROTULO — JA FAZ.** Em teste de 19/10/2026 às 12h, três pessoas: uma no TXT, uma retida e uma ressalva de rescisão. Antes seriam duas retidas. Os três retornos acertam a separação. `app/api/tests/test_prontidao_folha_rotulos.py:46-76,108-117`; `app/api/views_mensageria.py:229,280,313`. Medida anterior, 140/704 em 13/12. `app/docs/BACKLOG.md:818`.
+- **818 backfill — FECHAR.** Continua manual, parte 2 sem pouso, impacto [nao medido]. O plano pode indicar reabertura sem conferir especificamente a oferta da pergunta no app. `app/chamados/management/commands/backfill_fio_morto_e4b.py:85-121`; `app/chamados/services/pergunta_no_app.py:83-126`. Sonda enviada ao coordenador.
+- **880 VINCULO-DE-UM-DIA — LISTA AO DP.** Início igual ao fim é permitido. `app/colaboradores/services/vinculo.py:656-685`; L-021 `app/docs/LEIS.md:72`. Em 13/12, 30 vínculos, 26 pessoas, 15 com lacuna ou sobreposição. Origem col824, EC1663 em 21/10, horário [nao verificado]. `app/docs/BACKLOG.md:880`. A nota somente registro consta em `app/docs/PROMPTS.md:3165`; corte específico em CORTES.md [nao verificado].
+- **978 GRADE-FOLGA-DO-VINCULO — JA FAZ.** GRADE e precedência consultam a mesma regra. Em teste, 15/10/2026, escala 07h–17h, calendário do vínculo encerrado, ambas respondem trabalho, como devido. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:35-94`; `app/escala/utils.py:1229-1254`; `app/ponto/precedencia.py:226-273`. Corte vigente desde 31/10, `app/docs/CORTES.md:868`. Onze chamados vivos na sombra de 31/10. `app/docs/BACKLOG.md:978`. Saldo do gerador referente à folga manual é outro item e exige `!`, `app/docs/BACKLOG.md:1139`.
+
+Nenhuma obra independente abre nesses quatro itens. Sondas com modelos e funções conferidos foram enviadas ao coordenador. Nenhuma execução em produção.
 
 ## 01/01 13:36 · sessao 6f00e8608c5e · - · - · origem=Ronald (tmux)
 
@@ -703,148 +724,4 @@ Suíte, banco, medição de desempenho, REDs executados e certificação pelo op
 
 PERGUNTAS DE LEI: 0
 
-## 01/01 12:48 · sessao f8d3b821d160 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 8 | proximo: guardar com AVISO | onde: app/core/intake_operador.py:153
-
-### 1. As cinco proteções
-
-- **B1 — Parcial. “Nome só parecido pergunta.”** Uma palavra cortada de duas letras pode ser descartada. Uma palavra comum próxima ao nome pode provocar pergunta indevida. `app/core/intake_operador.py:128-166`
-- **B2 — Parcial. “Outro nome do cadastro na frase pergunta quem é.”** A retirada indiscriminada dos nomes de meses permite manter a pessoa errada. `app/core/intake_operador.py:273-277`
-- **B3 — Parcial. “A prévia abre com Continuando com NOME.”** Pode aparecer mesmo quando a frase escreve expressamente o nome. `app/core/intake_operador.py:247-255,309`
-- **B4 — Parcial. “A prévia da troca mostra a entrada e a saída.”** O horário fixo de um turno de 24 horas pode desaparecer. `app/escala/models.py:485-490,699`
-- **B5 — Parcial. “Dia N do mês que vem passa a ser lido.”** A interpretação correta pode ser perdida no turno seguinte. `app/core/intake_operador.py:244,289-303`
-
-### 2. Nome parecido
-
-- `joao silv`, `joa silva`: perguntam, inclusive quando o modelo copia somente a palavra inteira. `app/core/tests/test_ia_operador.py:282-283,326-332`
-- `neide orn`: pergunta se o sobrenome começa por `orn`. O cadastro correspondente está [nao verificado]. `app/core/intake_operador.py:134,262`
-- `jose do sao jose`: aceita o nome com o posto, como demonstra o teste. `app/core/tests/test_ia_operador.py:315-324`
-- `maria silva do forum`: aceita se o nome bate e o complemento reconhecido pertence ao posto. `app/core/intake_operador.py:161-166`
-- `ana 07h`: aceita a única ativa ou desempata pelo horário presente no trecho copiado. `app/core/intake_operador.py:119-120,260`
-- Dois homônimos, um desligado: aceita o ativo e informa o outro visível. `app/core/tests/test_ia_operador.py:278-300`
-- Nome de uma palavra inteira: aceita se único e ativo. Acentos são normalizados. `app/core/busca.py:59-65`, `app/core/intake_operador.py:262`
-- Sobrenome de outra pessoa: pergunta, salvo se o interpretar como palavra do posto. `app/core/tests/test_ia_operador.py:287`, `app/core/intake_operador.py:161`
-- **Contraexemplo B1:** `jo silva`, com o elenco do teste dos homônimos. `jo` desaparece por ter duas letras. `silva` basta para escolher a pessoa ativa. `app/core/intake_operador.py:131,158-166,262`
-- **Regressão B1:** cadastro fictício com primeiro nome Ana e sobrenome Roca. Em `troca ana roca para 5x2 hoje`, a palavra `troca` tem semelhança de 8/9 com `roca`. Entra no nome e provoca pergunta que a BASE dispensava. `x_1_volta.patch` (anexo), `app/core/intake_operador.py:134,155-166`
-
-### 3. Outro nome e as condições retiradas
-
-- O primeiro nome de outra pessoa dispara pergunta genérica mesmo quando invisível, salvo as exceções de nome resolvido, data, posto, escala e palavras do nome anterior. `app/core/intake_operador.py:264-276`
-- **Contraexemplo B2:** outra pessoa cadastrada com primeiro nome fictício Abril. Com ação em curso, `da abril amanha`, sem o modelo apontar pessoa, mantém a anterior. Abril é removido como mês independentemente do sentido. `app/core/intake_operador.py:273-277`, `app/core/intake.py:273-277`
-- Posto e escala são retirados por correspondência textual. Horário por extenso depende dos números e trechos reconhecidos. Palavras comuns podem permanecer. `app/core/intake_operador.py:268-275`
-- A pergunta genérica omite o nome encontrado, mas a mudança de comportamento permite inferir sua existência. `app/core/intake_operador.py:275-286`, `app/core/intake_conversa.py:37-44`
-- **CPF:** a alegação de condição morta é falsa. CPF válido e visível, com `colaborador` incorreto devolvido pelo modelo, produz `certa=None`. Havendo outro primeiro nome na frase, a guarda agora apaga inclusive o candidato identificado pelo CPF. `app/core/intake_operador.py:135-140,262-276`
-- **Pessoa em `faltas`:** condição redundante no fluxo normal. Se houver pessoa guardada e indisponível, há recusa. A falta `pessoa` só é acrescentada quando inexiste pessoa resolvida. `app/core/views_ia.py:505-525`
-- **B6 — Visibilidade:** após pergunta com dois homônimos visíveis, retire a visibilidade de um. Se o operador falhar no turno seguinte, restaura a lista antiga de nomes, que pode reaparecer no lembrete da conversa. `app/core/intake_operador.py:357-360,405-410`, `app/core/views_ia.py:1004-1010,1029`, `app/core/intake_conversa.py:38-40,70-76`
-
-### 4. Continuando com nome
-
-- O prefixo é comum às prévias de férias, folga, falta, ausência e troca. `app/core/views_ia.py:527-542`
-- **Contraexemplo B3:** repetir expressamente o nome da pessoa em curso, com o modelo devolvendo somente a data. `certa` fica vazia e o prefixo aparece. `app/core/intake_operador.py:247-255,273,309`
-
-### 5. Entrada e saída
-
-- Vêm do template relido pelo juiz. Horários variáveis por dia e intermitentes dispensam o acréscimo. `app/colaboradores/services/troca_pelo_chat.py:60-67`
-- **Contraexemplo B4:** entrada e saída iguais representam também um turno fixo de 24 horas. O formatador devolve vazio nesse caso. `app/escala/models.py:485-490,699-700`
-- Os consumidores encontrados de `para` usam o valor como texto. `às` cabe na resposta. `app/core/views_ia.py:1077,1085`
-
-### 6. Mês relativo
-
-- Dezembro para janeiro funciona. Dia 31 em novembro ou fevereiro gera falta de data. Em janeiro, dia 31 do mês passado resulta em 31/12. `app/core/tests/test_ia_operador.py:393-407,618-627`
-- **Contraexemplo B5:** em 29/12, pedir troca no dia 30 do mês que vem, deixando a escala em aberto. Ao responder `5x2`, se o modelo repetir o trecho `dia 30`, perde-se o complemento do turno anterior e a data pode mudar de 30/01 para 30/12. `app/core/intake_operador.py:61-70,107-110,244,289-303`
-- Uma correção antes da prévia pode substituir a data inválida. Depois da prévia, outra pergunta invalida a proposta anterior. `app/core/intake_operador.py:301-303`, `app/core/views_ia.py:986-989`
-
-### 7. O sim
-
-- Confirmação vinculada à proposta da sessão, com validade, consumo único e trava. `app/core/views_ia.py:112-130,248-270,963-989`
-- Visibilidade, direito e cadastro são relidos. Período aquisitivo de outra pessoa é recusado. `app/core/views_ia.py:167-184,748-755,1129-1136`, `app/core/tests/test_ia_operador.py:529-558`
-- A troca reexecuta o juiz sobre o cadastro atual, sem comparar os horários com os apresentados anteriormente. `app/colaboradores/services/troca_pelo_chat.py:78-81`
-
-### 8. Custo e dado pessoal
-
-- Até uma leitura integral dos nomes visíveis e uma do cadastro inteiro por preparação. A segunda chamada de `_quem` só ocorre quando a primeira retorna antes da leitura integral. `app/core/intake_operador.py:143-148,250-252,275`
-- A comparação cresce com o número de pessoas e palavras dos nomes. Tempo isolado para 2.000 pessoas [nao verificado].
-- A lista integral fica no core. Os nomes visíveis seguem nas buscas destinadas ao modelo. CPF é mascarado antes do envio e permanece na sessão. `app/core/intake_operador.py:180-191,204-207,275,352-370`
-- A trilha registra referência numérica, ação e fase. Os logs reais estão [nao verificado]. `app/core/intake_conversa.py:79-87`
-
-### 9. Prova, teto e Proibido
-
-- Notas fornecidas de 97 e 98. Os pedidos 53 e 87 perguntaram mostrando a pessoa certa. `x_7_os_100_pedidos.txt:1-11` (anexo).
-- Os 12 defeitos plantados do placar foram pegos. Nova execução após a retirada das duas condições [nao verificado]. `x_5_placar.txt:6-17` (anexo).
-- Contagem do patch fornecido: **59/60 de produto e 78/80 de teste**, incluindo uma linha do smoke. O pai Git está [nao verificado]. `x_1_volta.patch` (anexo), `app/core/tests/test_smoke_operador_botoes.py:141`
-- O patch preserva escritores, direitos e modelo. A exceção `pra|pro` reutiliza palavras presentes no código removido, agora no filtro de similaridade. `x_1_volta.patch` (anexo), `app/core/intake_operador.py:131-132`
-
-### 10. Fila
-
-- Dois dias quando o modelo lê somente um. `app/core/intake_operador.py:97-98`
-- Horários escritos em ordem invertida. `app/core/intake_operador.py:177-178`
-- Pedido 22, pessoa afastada. `x_7_os_100_pedidos.txt:4,9` (anexo).
-- Pedido 17, ontem contado como um dia. `x_7_os_100_pedidos.txt:3,8` (anexo).
-- Pedido 24, recuo sem prévia na primeira rodada. `x_7_os_100_pedidos.txt:5` (anexo).
-- Desempate de `ana 07h` quando o modelo copia somente Ana numa troca. `app/core/intake_operador.py:260`
-- Alteração do horário cadastrado entre prévia e confirmação. `app/colaboradores/services/troca_pelo_chat.py:78-81`
-- Tempo isolado da comparação com 2.000 pessoas [nao verificado].
-
-## 01/01 12:46 · sessao 0ee2feadd60f · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: guardar a fatia 10 com AVISO | onde: app/ponto/calculador/pontualidade.py:166
-
-**1. Os dois casos do aval conferem.**
-
-- Poeira a — 43min25s + 98min52s + 337min43s = 480 min. O computador soma 479,99999999999994. Saldo limpo, pontas zero, resto zero, furo falso. `app/ponto/calculador/lavratura_dia.py:60-106`
-- Poeira b — 49 + 99 + 331min59s = 479min59s. Variação de 12min1s, fora da tolerância. Pontas indeterminadas pela justificativa pendente, descoberto de 1s, furo verdadeiro. `app/ponto/tests/test_v3_lavratura_dia.py:84-86`
-
-**2. Lista dos lugares com poeira.**
-
-- Saldo e suas duas comparações recebem zero limpo. `app/ponto/calculador/lavratura_dia.py:61,84,103`
-- Disponível recebe limpeza condicional. A outra situação ainda admite poeira. `app/ponto/calculador/lavratura_dia.py:87-89`
-- Os quatro usos de atraso e antecipada ainda recebem poeira. O resto está protegido pelo corte de um segundo. `app/ponto/calculador/lavratura_dia.py:87,92,101`
-- Extra recebe limpeza na origem. `app/ponto/calculador/lavratura_dia.py:91`
-- As duas comparações do resíduo e os dois limites do tolerado recebem poeira. O tolerado publicado e sua causa estão protegidos pela limpeza. `app/ponto/calculador/lavratura_dia.py:94-107`
-- Os dois tetos da pontualidade continuam sujeitos a poeira. `app/ponto/calculador/pontualidade.py:146,179`
-
-**BLOQUEIO — outra comparação ainda acende furo falso.**
-
-- Mesmo horário e duas pausas, sem justificativa pendente, HE recusada. Batidas `08:00 08:42:48 09:14:02 10:47:52 11:56:38 17:30`. `app/ponto/tests/test_v3_lavratura_dia.py:82-103`
-- Variações absolutas de 12, 62, 248 e 278 segundos. Total verdadeiro de 600s, nenhuma marca acima de cinco minutos. A soma em Python dá **10,000000000000002 min**. A comparação recusa a tolerância. `app/ponto/calculador/pontualidade.py:71,166`
-- Trabalho 470, pontas zero, descoberto 10, furo verdadeiro. Com a tolerância aplicada, trabalho 475,66666666666663, tolerado 4,333333333333371, descoberto zero e furo falso. Conferência aritmética feita. Execução integral [nao verificado]. `app/ponto/calculador/noturno.py:142; app/ponto/calculador/lavratura_dia.py:92-106`
-
-**3. Linha tirada.**
-
-- Correta a retirada. O módulo do tolerado nunca supera o módulo do resíduo. Resíduo que arredondaria a zero produz tolerado limpo e resto eliminado pelo corte de um segundo. Nenhuma diferença final nesses campos ou causas. `app/ponto/calculador/lavratura_dia.py:94-107`
-
-**4. Disponível com crédito.**
-
-- A guarda preserva frações legítimas do rateio. `p.credito` representa o crédito solto efetivamente usado contra o atraso. `app/ponto/calculador/pontualidade.py:179-185`
-- Ainda sobra poeira. Escala 08–17, duração cadastrada de 60min, sem célula, crédito 30min. Batidas `08:30:01 12:00 12:30 16:00:49`. `app/ponto/calculador/cadastro.py:86-91`
-- Previsto 480, trabalho 420,79999999999995, atraso líquido 0,01666666666666572, antecipada 59,18333333333333. O disponível e o abono saem **4,973799150320701e-14**, quando deveriam ser zero. Fila, pois esse número já saía na versão guardada e o furo permanece falso. `app/ponto/calculador/lavratura_dia.py:87-106`
-
-**5. Nove casas.**
-
-- A limpeza elimina valores inferiores a aproximadamente 30 nanossegundos. Um microssegundo vale 0,[cpf] min. As diferenças diretas entre batidas ficam preservadas. O rateio exige a guarda examinada acima. `app/ponto/models.py:28; app/ponto/calculador/pontualidade.py:71,179-185`
-
-**6. Defeitos plantados.**
-
-- Cinco curas verdes e 36 mutantes marcados `certo=sim`, conforme `x_5_placar.txt:1-41` fornecido.
-- Os grupos de falhas correspondem aos testes de dias vazios, complementos, créditos, semana, causas, carga e porta exclusiva. `app/ponto/tests/test_v3_lavratura_dia.py:43-187; app/ponto/tests/test_o280_bateria_da_lei.py:6615; app/ponto/tests/test_s5b_porta_unica.py:49`
-- w1–w4, w6 e w7 caíram no método esperado. Os subcasos exatos e as alterações dos mutantes estão [nao verificado].
-
-**7. Teto e Proibido.**
-
-- Contagem do patch fornecido, **4/5 linhas de produto e 12/12 de teste**. `x_1_volta.patch:1-51` [nao verificado]
-- Chamada da lavratura exclusiva do comando de comparação. Nenhum proibido identificado no patch fornecido. Histórico Git e produção [nao verificado]. `app/ponto/management/commands/diff_calculador.py:93-101`
-
-**Fila (9)**
-
-- Poeira no abono com crédito usado, demonstrada acima. `app/ponto/calculador/lavratura_dia.py:88-89`
-- Poeira remanescente nos tetos e pontas publicados. `app/ponto/calculador/pontualidade.py:146,179-185`
-- Convergência dos leitores na fatia 13. `app/docs/CORTES.md:3928`
-- Retratação retroativa. `app/ponto/turnos.py:3149-3151`
-- Multiplicidade das causas perdida na consolidação. `app/ponto/calculador/lavratura_dia.py:31-35`
-- Teste da publicação e dos argumentos posicionais do comando. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`
-- RED independente, lint e suíte integral [nao verificado]. [nao verificado]
-- Hash e contagem independente da fatia inteira [nao verificado].
-- Igualdade financeira e desempenho [nao verificado].
-
-_2928 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2930 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
