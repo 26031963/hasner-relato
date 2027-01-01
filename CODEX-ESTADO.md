@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 01:40** · publicado em **01/01/2027 01:40** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:41** · publicado em **01/01/2027 01:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:41 · sessao ebcf387d04a2 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes, suíte e opus final | onde: app/core/views_ia.py:999
+
+Junção entregue na cópia, sem commit. [nao verificado]
+
+## Decisões
+
+| Decisão | Entrega |
+|---|---|
+| J-1 | Operador ligado à porta do chat, com recuo para o caminho anterior. `app/core/views_ia.py:999` |
+| J-2 | Prévia e lote usam `_armar_proposta` do ar. `app/core/views_ia.py:164`, `:543` |
+| J-3 | Cancelamento limpa a memória. Sim sem proposta recebe recusa local. `app/core/views_ia.py:993`, `app/core/intake_operador.py:314` |
+| J-4 | Buscas aparecem acima da resposta, usando `textContent`, inclusive no recuo. `app/templates/core/_copiloto.html:159`, `app/core/views_ia.py:1001` |
+| J-5 | Ausência consulta a elegibilidade existente e passa pelo juiz do ar. `app/core/intake_operador.py:239`, `app/core/views_ia.py:1045`, `app/ponto/services/checar_ausencia.py:24` |
+| J-6 | Smoke anterior preservado, acrescentados o caso dos dois homônimos ativos e a busca como texto. `app/core/tests/test_smoke_operador_botoes.py:43`, `:120`, `:152` |
+
+Os selos do caminho anterior usam o dublê `sem_operador`, preservando suas respostas esperadas. Isso exigiu alcançar também `app/core/tests/test_ia_botoes_da_proposta.py:45`, além de `app/core/tests/test_ia_escreve_com_sim.py:51`.
+
+A geração dos botões, a identidade da proposta, a trava e o gasto permanecem centralizados nas funções do ar. `app/core/views_ia.py:248`, `:254`, `:970`.
+
+## Tamanho da junção
+
+Resultado de `git diff --numstat HEAD`:
+
+```text
+16   6   app/core/intake_operador.py
+3    1   app/core/tests/test_ia_botoes_da_proposta.py
+3    1   app/core/tests/test_ia_escreve_com_sim.py
+73   9   app/core/tests/test_ia_operador.py
+99   0   app/core/tests/test_smoke_operador_botoes.py
+26  16   app/core/views_ia.py
+8    1   app/templates/core/_copiloto.html
+```
+
+**Total de 228 adições e 34 remoções.** Maior linha nova medida em 135 colunas.
+
+## Seis defeitos para plantar
+
+| Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `if not cancelar and (resposta_operador := intake_operador.atender(request, pergunta)) is not None:` | `if False:` | `test_origem_no_chromium` |
+| `request.session.pop(intake_operador.MEMORIA, None)` | `pass` | `test_memoria_expira_ou_cancela` |
+| `if via._e_um_sim(pergunta):` | `if False:` | `test_sim_sem_proposta_nao_vai_ao_modelo` |
+| `buscas = getattr(request, '_buscas_ao_conversar', None) or getattr(request, '_buscas_ao_recuar', None)` | `buscas = None` | `test_busca_continua_visivel_no_recuo` e `test_busca_ao_conversar_nao_arma_proposta` |
+| `linha.textContent=busca;` | `linha.innerHTML=busca;` | `test_linha_de_busca_e_texto` |
+| `ativos = [p for p in candidatos if p['ref'] in elegiveis]` | `pass` | `test_ausencia_respeita_a_situacao_da_pessoa_na_previa` |
+
+Testemunhas em `app/core/tests/test_ia_operador.py:136`, `:164`, `:214`, `:219`, `:392` e `app/core/tests/test_smoke_operador_botoes.py:120`, `:152`. Morte dos mutantes **[nao verificado]**.
+
+## Prova pendente
+
+A análise sintática dos seis arquivos Python modificados e `git diff --check` passaram. RED efetivo, suíte, Chromium, mutantes e comportamento em execução **[nao verificado]**, conforme o rito reservado à sessão. [nao verificado]
+
+Os itens (2), (3) e (4) do aval ficam para a próxima etapa (`app/docs/CORTES.md:4726`).
 
 ## 01/01 01:40 · sessao 5a6fcbb619e0 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1399,34 +1455,4 @@ A vez obedece às esperas registradas, incluindo as posteriores da gaveta e dos 
 
 PERGUNTAS DE LEI: 0
 
-## 01/01 00:10 · sessao 1012fc37a629 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 6 | proximo: suite do comboio | onde: app/templates/colaboradores/lista.html:18
-
-**1. Bloqueio anterior curado a 480, 600 e 768px.** A mesma regra atende às três larguras. `app/templates/colaboradores/lista.html:18-23`.
-
-Sejam Tₙ a largura do texto normal de n pixels e Eₙ o espaço em branco entre texto e marca.
-
-| Marca | Antes da peça | Agora |
-|---|---|---|
-| senha | T₉ + 8 + 4 + E₁₁ | T₉ + 8 + 4 + E₁₁ |
-| rev | T₉ + 8 + 2 + E₁₂ | T₉ + 8 + 2 + E₁₁ |
-| A definir | T₁₁ + 12 | T₁₁ + 12 |
-
-Fonte da conta: anexo x_2, `app/templates/colaboradores/partials/_lista_tabela.html:19-34`, `app/templates/colaboradores/lista.html:19-22`, `app/static/css/hasner-ponto.css:434-456`.
-A borda soma zero, o nome começa a 6px e o espaço entre nome e marca não cresce. As larguras absolutas e a visibilidade integral de todas as marcas [nao verificado]. `app/colaboradores/tests/test_lista_no_modelo.py:33-35`.
-
-**2. Escopo.** Somente nome e posto dentro de `#col-tabela`. Situação, Férias, gaveta e outras telas ficam fora dos seletores. `app/templates/colaboradores/lista.html:18-23,70`, `app/templates/colaboradores/partials/_lista_tabela.html:37-44`, `app/templates/core/_drawer_generico.html:4`.
-Chrome desde 104 e Safari desde 16.4 aceitam essa sintaxe [nao verificado]. Navegador antigo sem esse suporte ignora o bloco estreito e volta às marcas maiores da volta 1. `app/static/css/hasner-ponto.css:498-506`.
-
-**3. A partir de 769px, igual à volta 1.** Flex, intervalo de 4px e proteção das marcas preservados. `app/templates/colaboradores/lista.html:24-28`.
-
-**4. Nenhuma regressão nova identificada.** O anexo x_5 registra cinco execuções verdes e onze mutantes derrubados. A nova prova cobre as três larguras nas duas cascas. `app/colaboradores/tests/test_lista_no_modelo.py:31-35,76-83`.
-Consultas antes/depois iguais: 14/14 na lista e página 2, 13/13 em Postos. Fotos conferidas pela sessão. `x_8_medidas.txt:1-2` (anexo fornecido).
-
-**5. Teto respeitado.** Produto 42/50. Teste 90/90 (87 + 2 + 1), contando as adições do x_2. `app/templates/colaboradores/lista.html:18`, `app/colaboradores/tests/test_lista_no_modelo.py:87`, `app/core/tests/test_modelo_da_casa.py:22,37`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`.
-
-**Fila de teste:** permanecem os seis pontos anteriores, inclusive a cobrança automatizada da igualdade de consultas, agora medida pela sessão. `x_3_leitura_anterior.md` (anexo), `app/core/tests/test_selo_performance.py:157`.
-RED cronologicamente anterior à cura [nao verificado].
-
-_2743 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
