@@ -32915,3 +32915,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:07 O280: contrato da segunda parte da fatia 9 (descanso e reflexo, 75 e 66) escrito em construtor_f9b; espera a 9a e a 10 lidas
 - 12:10 colhido O280 r_f10j/r.rc (12:10 rc=0): fatia 10 com o código certo verde e todos os defeitos pegos, inclusive os das três linhas de arredondamento; leitura verif_f10j armada atrás da bateria
 - 12:15 colhido PILULA-UMA-MEDIDA r_postos4/r.rc (12:14 rc=0): tela de Postos verde nas três repetições e catorze defeitos pegos; leitura armada atrás da bateria
+- 12:19 colhido PILULA-UMA-MEDIDA bloco2/r.rc (12:19 rc=0): fotos de Postos e da ficha refeitas nos commits finais, em bloco2/depois
