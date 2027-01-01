@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:07** · publicado em **01/01/2027 19:07** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:09** · publicado em **01/01/2027 19:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:09 · sessao cad6aef3f372 · - · - · origem=Ronald (tmux)
+
+- **2470 DST-L2-JZ1** — JA FAZ: C6 e C7 pousadas em 19/11, matriz 3/12→0/12 (BACKLOG.md:2531-2532). A rejeição dos fechos passa pelo escritor único, com vínculo relido e retenção sob trava (app/ponto/services/justificativa.py:501-637; app/chamados/reconciliador.py:562-665). Materialização retroativa também respeita a retenção (justificativa.py:736-804). Dois escritores externos persistem, mas a entrada de 20/12 mediu zero casos afetados entre 78 divergentes (BACKLOG.md:2542).
+- **2471 E4C-F5-CONSTROI** — JA FAZ: 1.1 elimina resposta residual como autoridade do slot (chamados/juizes.py:394-460), 1.2 relê irmã e elegibilidade sob trava (chamados/services/materializacao.py:154-175,2400-2441), 3.3 relê universo de absolvição sob trava (chamados/reconciliador.py:716-760), 4c.1 usa instante coerente para ressuscitar (chamados/models.py:1588-1798). Medidas históricas de testes, nenhuma de frota Dez/Jan.
+- **2474 E4C-F5-INSTANTE** — JA FAZ: pouso de 28/11 17:55 (RELATO-ARQUIVO.md:57516), comparador temporal e contador NOVO/INDETERMINADO (chamados/models.py:5123-5155; chamados/services/vigia_ato_x_coluna.py:13-35). Projeção salva no atomic (models.py:5321-5368), estoque tem saída DRY com lista entregue sujeita a `!` (chamados/management/commands/estoque_ato_x_coluna.py:18-82). Cruza vigiar_fio_morto.py:198-248.
+- **2475 E4C-RAJADA-DA-REGENERACAO** — FECHAR, absorvida. Em 27/11, 19 chamados de uma pessoa entre 16:59 e 17:01 (RELATO-ARQUIVO.md:56771,60472). Dano atual [nao verificado]. Código tem juiz e fila de órfãs da regeneração (escala/services/regeneracao.py:108-185) e porta única de ressuscitar (ponto/services/cartorio.py:1922-2037).
+- **2506 E4C-F5-DUBLE** — JA FAZ: helper presente (chamados/tests/duble_pergunta.py:17-51), importado por test_pergunta_viva.py:5-12 e selado por test_e4c_f5_duble_conforme.py:51-95. Os 114 vermelhos eram testes, sem unidade de produção (BACKLOG.md:2505).
+
+Consultas e exemplos específicos foram encaminhados ao agente principal. Nenhum arquivo foi gravado ou teste executado. [nao verificado]
+
+## 01/01 19:09 · sessao a91c008c9166 · - · - · origem=Ronald (tmux)
+
+- **2463 — FECHAR, absorvida** em E4D-PROJECAO-UM-ESCRITOR/E4D-CONTRATO-ROTA-B (app/docs/BACKLOG.md:2462,850). O código ainda não possui ato de conclusão (app/chamados/models.py:4867-4879); o carimbo do materializador pode ficar sem ato (app/chamados/services/materializacao.py:2310-2322; app/chamados/models.py:5330-5346). A incidência de dano é [nao medido]. Sonda de exposição, não de erro: perguntas materializadas sem ato de conclusão, cujo tipo nem existe hoje. Migration e exportada exigem `!`.
+
+- **2464 — FATIA E4D / ESPERA PALAVRA para RAIZ F1.** `resposta_display` já usa ato; texto da composta permanece da coluna; raio-X usa projeção (app/chamados/models.py:4511-4516,5184-5197; app/chamados/services/raiox.py:162-176). Sintético 12/12 09:00, ato texto 08:30, coluna 09:00: display 08:30, composta 09:00; a fonte deve ser única. Medida 20/11, 16 literais, 0 comparáveis; 2 elegíveis e 109 entregues (app/docs/BACKLOG.md:2463). L-130, L-007 (app/docs/LEIS.md:153,65). RAIZ F1 depende de aval próprio e censo após F5/CADEIA/FERIADO (app/docs/CORTES.md:978-979,983). Autoriza retomar a F1 com censo fechado?
+
+- **2465 — FECHAR, absorvida** (app/docs/BACKLOG.md:2464). Ensaio 22/11, 52.881 perguntas com digest igual, 31.948→0, 47 absorvidas puladas, 6.393 eventos moveram 2 perguntas e reversão não desfez consumidor (app/docs/RELATO.md:18629). `_resolver` chama carimbo que já grava validação quando cria o instante (app/chamados/services/disputa_emissao.py:2369, app/chamados/models.py:3900-3926); mesma porta para absorção, com ABSORCAO adicional (materializacao.py:1240-1268). L130 devolve por REABERTURA, não SANEAMENTO (validacao.py:476-499). Reaberturas admin/colab ainda têm contador e teto 2 (models.py:2661-2698,2756-2810). FK autor SET_NULL permanece (models.py:4889,4894). Dano atual e decisão final desses subcasos [nao verificado]. Corte do ensaio só sombra, sem abrir E4D (app/docs/PROMPTS.md:2805-2806); registro encerrado pelo corte geral CORTES.md:1094.
+
+- **2466 — FECHAR por zero.** Peneira 19/12, out–dez zero; sombra 22/11 zero (app/docs/BACKLOG.md:2465). Exemplo sintético 12/12 10:00, resposta com ato 10:10, compensação toma 10:10; leitura da tarefa às 10:00 não vê o futuro, modal integral vê. O max é deliberado; lei de ato de fato futuro [nao verificado]. (models.py:5264-5296,4989-4992,4513; tarefa_do_dia.py:419-422; teste test_e4c_f5_4c1_instante_unico.py:327-338). Sonda `n(P.filter(decisoes__ato_em__gt=timezone.now()))`. I23 específico de compensações/SILENCIO > agora+1min em `auditar_invariantes_chamados.py:1125-1139`.
+
+- **2467 — FECHAR como independente, registro técnico E4D.** Módulo já declara constante (models.py:3017), classe reexporta (3148), juiz permanece lendo classe (juizes.py:1617), isenção test_e4c_f5_selo_chamada.py:16,298-300. Zero query; 9 harnesses; dano [nao medido]. Aval registrado opção A na F5 e B na fila E4D (app/docs/RELATO.md:19700); literal específico em CORTES [nao verificado]. Sem consulta de dano a pessoas para refatoração de constante.
+
+- **2507 — FECHAR absorvida; corrida já guardada, grupo segue na dona.** Absorção relê irmãs e escape sob trava (materializacao.py:1210-1268); automático relê texto e disputa sob trava (disputa_emissao.py:1908-1953); validar (validacao.py:769-792), recusar (1062-1085), corrigir (acoes_disputa.py:473-504). Exemplo sintético 12/12 09:00, colaborador gravou texto antes do automático no mesmo instante: automático devolve False e conserva a resposta. Grupo ainda pela coluna (materializacao.py:1337-1347). Dano [nao medido]. Sonda `n([p for p in ps if D.divergencia_ato_x_coluna(p,D.marco_do_estoque())])` com classe A/B e `novo is True` separados. Vigia lê essa função (vigia_ato_x_coluna.py:19-34), arquivo em comum com livro, `vigiar_fio_morto.py:202-216`.
+
+- **2508 — FECHAR absorvida.** Controle de âncora fora: FALTA_DIA às 09:00 de 12/12, âncora responde 19:02 às 09:00:01, duas recusadas da passagem, dependente pendente, zero cobranças, uma trilha `sem_grupo_recuperavel`. Esse é o resultado esperado do controle (test_e4c_f5_a1c_passagem_da_ausencia.py:241-273). Caminho real materializacao.py:1255-1285,1297, chamador descarta lista disputa_emissao.py:1782. Sonda `n([p for p in ps if LogAuditoria.objects.filter(modelo='PerguntaDisputa',objeto_id=p.pk,acao='irma_viva_na_ausencia',valor_depois__motivo='sem_grupo_recuperavel').exists()])`; mede tentativas, não danos (app/core/models.py:359-371). Medida [nao medido].
+
+- **2509 — FECHAR absorvida com fechamento recente confirmado.** Fantasma atualmente sob trava e relido (reconciliador.py:1454-1480); carimbo por espelho ainda fora da trava (models.py:4143-4153; comando manual encerrar_perguntas_com_fato.py:67-70). Dívida exatamente desse comando fechada 01/01 às 08:27 por falta de dano (app/docs/BACKLOG.md:3466). Descarimbo ainda sem ato (models.py:4021-4031), H4 coteja carimbo e último ato por inserção, API veta sob trava (models.py:5227-5250; disputa_emissao.py:1691-1694). Exemplo sintético absorção 12/12 09:00, novo carimbo 09:01, resposta 09:02 aceita pelo H4, conforme teste test_e4c_f5_h4_resposta_apos_absorcao.py:425-440. Estado-alvo zero, registro de 20/11 (BACKLOG:2508). Sonda `n([p for p in ps if (ds:=[d for d in p.decisoes.all() if d.ato in (D.ABSORCAO,D.REABERTURA,D.RECUSA)]) and max(ds,key=lambda d:d.pk).ato==D.ABSORCAO and not D.absorcao_vigente(p)])`; estado de exposição, corrida [nao verificado].
+
+Consultas usam `D=DecisaoPergunta`, `P=PerguntaDisputa.objects...`, `ps` da competência real por `janela_competencia(p.colaborador.empresa,mes,ano)`, incluindo a data do evento entre os limites. `n(ps)=(len({p.colaborador_id for p in ps}),len({(p.colaborador_id,p.data_evento) for p in ps}))`. Campos confirmados em models.py:3048-3060, colaboradores/models.py:323, folha/export.py:51-55. Para 2464, `n([p for p in ps if D.leitura(p).resposta_colab != p.resposta_colab])`, vigia real em vigia_texto_resposta.py:18-24. Executar para `(12,2026)` e `(1,2027)` somente em ambiente autorizado. Valores atuais [nao verificado].
+
+Nenhum destes itens abre obra independente. Corte geral app/docs/CORTES.md:1094 e CLAUDE.md:255-283.
 
 ## 01/01 19:07 · sessao 2520cc3f4576 · - · - · origem=Ronald (tmux)
 
@@ -757,37 +789,4 @@ Consultas, referências dos modelos e distinção entre correção externa e ori
 
 Consultas propostas, referências dos modelos e exemplos históricos enviados ao agente principal. Nenhuma consulta de produção executada.
 
-## 01/01 18:36 · sessao e81f8e1b70b6 · - · - · origem=Ronald (tmux)
-
-- **2292 CASO-LITERAL-14 — FECHAR.** Arquivada e homologada 28/11 às 13:55. Em 27/11 foram 14 pessoas, 43 dias, 99 batidas. Col1036, 19/11, E #159843 às 18:04:21 e S #159844 às 18:04:22. Retratada a S, ficaram quatro marcações, 440 minutos, TXT idêntico. Porta humana exige motivo e grava retratação pela autoridade; toca `ponto/views.py`, arquivo guardado, e competência exportada exigiria !. `app/docs/BACKLOG.md:2292`, `app/docs/RELATO-ARQUIVO.md:56518`, `:56521`, `:57347`, `app/ponto/views.py:3545`, `app/ponto/services/retratar_humano.py:159`, `app/docs/LEIS.md:188`.
-- **2295 TIPO-ITEM1-DIMENSAO — FECHAR.** Arquivada 18/12. Dimensão é cota inferior, laço limitado ao corpo, reatribuição vira lacuna, RETURNS inválido deixa de semear; mutantes existem. Instrumento de código sem universo pessoa/dia. `app/docs/BACKLOG.md:2295`, `bin/leitores_de_chave.py:24`, `bin/tests/test_leitores_de_chave.sh:150`, `:303`, `:346`.
-- **2296 FIO-DUP — FECHAR.** C14 no ar 03/12 23:57, be537f593. Gate do pai limitado a disputa_supervisao, recusa originária com trilha; cartório lê o juiz antes do fecho. `app/docs/RELATO.md:14159`, `app/chamados/models.py:754`, `:765`, `:775`, `app/ponto/services/cartorio.py:1876`, `:1905`, `app/docs/CORTES.md:880`. Medida histórica 17/11 de 15 chamados e 113 perguntas a menos em sombra, não confirma impacto atual (`app/chamados/juizes.py:2342`).
-- **2297 BUG31-PAI — JA FAZ.** Pousou 04/12 04:34. Reconciliador delega o pai ao O168, demais casos consultam BUG31. Caso histórico col331 #16262, três respostas perdidas em 30/08 19:06–19:07. 23 casos históricos, 93 voltas em 37 pais em 30 dias conforme 23/10. `app/docs/BACKLOG.md:2297`, `app/chamados/reconciliador.py:442`, `:455`, `app/chamados/juizes.py:2326`, `:2339`.
-- **2301 LASTRO-FAIXA-SEM-DEFAULT — JA FAZ.** No ar 19/12, 69f261a02. Faixa desconhecida levanta recusa nomeada. Vigia conta tipos ativos sem faixa. Cadastro corrigível pelo admin. `app/docs/BACKLOG.md:2301`, `app/ponto/precedencia.py:50`, `:96`, `:104`, `:304`, `app/ponto/services/vigia_ausencia.py:135`, `:217`.
-- **2303 TRIAGEM:** RED v6 e pendências v5 [nao verificado], FECHAR por ausência de prova. Juiz selfie ausente já registrado, `app/core/juizes.py:1234`, `app/ponto/registro_batida.py:103` (PWA 0 min/APK 90 min); em comum com PIRAMIDE. Stream tardio corrigido em `app/templates/ponto/bater_ponto_v2.html:268`, `:336`. Teto 1500ms sem medida em `:319`, `:339`; abrirDB rejeita onerror, mutante específico não confirmado, `app/static/pwa.js:48`; instrumentos FECHAR sem dano provado. Regex estreita continua `app/scripts/check_a_lei_batida.py:14`, `:25`; há selo de forma `app/ponto/tests/test_l030_forma_js.py:138`, `:150`. Apto continua escondendo botão sem câmera offline (`app/templates/ponto/triagem/apto.html:244`, `:255`), violação L-030 (`app/docs/LEIS.md:173`), mas FECHAR pela medida de 01/01: zero abertura da tela antiga em oito dias, 50 contas na nova (`app/docs/BACKLOG.md:2743`). Instante local v2 usa `new Date` depois do await, fila usa relógio corrigido (`app/templates/ponto/bater_ponto_v2.html:404`, `:418`, `app/static/pwa.js:107`); ESPERA PALAVRA dos saldos PWA, sem construir, pergunta: Autoriza corrigir o rótulo para mostrar a hora do registro guardado? `app/docs/BACKLOG.md:2838`, `:2839`, `app/docs/CORTES.md:3796`. A autorização original de 29/12 era somente medir e contratar, retornando a Ronald com teto, e 30/12 soltou contrato reduzido.
-
-Consultas B enviadas ao coordenador, com os campos conferidos nos modelos. Contagem exata de toques jamais recebidos, duração da câmera e rótulos do aparelho não é recuperável pelo banco [nao verificado]. Nenhuma abertura independente indicada nas seis linhas.
-
-## 01/01 18:36 · sessao 195ab4ca52fd · - · - · origem=Ronald (tmux)
-
-Nenhuma obra independente abre nas linhas 2345–2359. Os casos sem prova ficam fechados pelo corte REGISTRO-LIMPO (app/docs/CORTES.md:1094).
-
-| Linha | Item | Saída | Motivo e prova |
-|---|---|---|---|
-| 2345 | BO original | FECHAR | Absorvida em 18/12 pela V2. BACKLOG:2345 |
-| 2346 | 02 | FECHAR | Queixa sem identificação suficiente. RELATO-ARQUIVO:47532 |
-| 2346 | 03 | FECHAR | Obra morta em 11/12. BACKLOG:2343. POST permanece síncrono, views_cobrar.py:372 |
-| 2346 | 05 | JA FAZ | GPS ausente grava; permanecem recusas legais. views_core.py:406–426,662–669; LEIS:78 |
-| 2346 | 07 | FATIA DE O261 | Conferência E4B, passivo exportado exige !. BACKLOG:2645,2784 |
-| 2346 | 08 | FECHAR | Atestado aprovado, divergência atual sem prova. RELATO-ARQUIVO:47532 |
-| 2346 | 09 | FATIA DE O261 | Mesma régua de alcance. BACKLOG:2346 |
-| 2346 | 10 | JA FAZ | Permuta recíproca tem porta na tela desde 24/12. CORTES:1920–1933; caso antigo [nao verificado] |
-| 2346 | 11/12 | LISTA AO DP | Cadastro tem destino existente. cadastro_realidade.py:1417–1440 |
-| 2348 | Censo | FECHAR | 44 grupos, duas obras resultantes. BACKLOG:2348,2349,2602 |
-| 2349 | Cancelamento 2x | JA FAZ | Segunda chamada recusada sob trava. ferias/services.py:636–675 |
-| 2357 | Vigia x ato | FECHAR | Caso arquivado sem prova nova. BACKLOG:2357; censo e ato compartilham juiz, backfill_fio_morto_e4b.py:80–119 |
-| 2359 | Furo com abono | FECHAR | Geometria e abono podem coexistir; dano não provado. ponto/models.py:363–376; LEIS:89 |
-
-Sondas e referências complementares foram encaminhadas ao agente principal. Nenhuma foi executada. Impacto dezembro/janeiro [nao medido].
-
-_3109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
