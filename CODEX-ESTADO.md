@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:16** · publicado em **01/01/2027 14:16** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:24** · publicado em **01/01/2027 14:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:24 · sessao 4ca3f7c675c0 · - · - · origem=Ronald (tmux)
+
+1158–1161 continuam registradas em `app/docs/BACKLOG.md:1158-1161`, com RED declarado em `app/ponto/tests/test_d3_impressao_cobre_insumos.py:172-228`. A dona comum é 1158, pela impressão incompleta. O programa original encerrou em 11/12, mas os quatro RED permanecem (`app/docs/BACKLOG.md:972`).
+
+- **1158:** corrigidos os caminhos de regeneração ordinária e reversão. `recalculo=False` continua sem julgamento imediato genérico, com exceção de folga cobrada. Medida histórica de 23/10: 235 dias, 77 pessoas, 147 lavras anteriores ao julgamento. `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:4-24,90-116`; `app/ponto/portas/celula.py:402-407,560-580,1590-1621`.
+- **1159:** troca de escala ainda não integra diretamente o hash. As portas já regeneram futuras. O caso de restauração sem geradora tem dona O280 (`app/colaboradores/services/vinculo.py:1147-1160`; `app/docs/BACKLOG.md:3597`). Passado congelado segue L-020.
+- **1160:** `post_save` e `post_delete` já existem, trabalhando nas futuras. Passado permanece com a lacuna (`app/core/signals.py:19-48`; `app/ponto/services/cadastro_futuro.py:70-91`).
+- **1161:** CCT segue fora do hash do cartório. O dinheiro tem carimbo separado, limitado a quatro atributos, e a tolerância é matéria da O280 (`app/core/regua_cct.py:463-485`; `app/ponto/calculador/pontualidade.py:148`; `app/docs/CORTES.md:4640`).
+
+Sondas exatas, referências e limites foram enviados ao agente principal. Impacto em 12/2026 e 01/2027 [nao medido]. Sem caso produtivo fornecido, nenhuma construção independente demonstrou satisfazer `CLAUDE.md:255-283`.
+
+## 01/01 14:23 · sessao 3fdc3987315e · - · - · origem=Ronald (tmux)
+
+- **1162 — Impressão já faz, evento continua vivo.** ISENTO-H10 pousou em 02/11 (`app/docs/BACKLOG.md:1112`). A impressão inclui a flag desde a competência 10 (`app/ponto/services/cartorio.py:581-582`). O salvamento somente silencia chamados (`app/chamados/signals.py:305-316`). O dia espera nova visita do cartório, conforme `app/docs/ADR/0002-celula-e-o-dia.md:60-64`. FATIA DA E2 para o evento.
+- **1163 — FATIA DA E2.** Justificativa aprovada dispensa marcos (`app/escala/utils.py:1387-1392`), porém a impressão não lê esse insumo e pode pular a célula (`app/ponto/services/cartorio.py:504-596,1668-1689`). RED declarado em `app/ponto/tests/test_d3_impressao_cobre_insumos.py:248-256`. Na fixture de 20/10, 13h, espera-se dispensar um marco faltante. A aprovação avulsa em competência entregue já força a lavra (`app/ponto/services/justificativa.py:344-355`).
+- **1164 — FATIA DA E2.** A impressão lê D±1 (`app/ponto/services/cartorio.py:1613-1614`), enquanto o evento acrescenta somente a véspera dos dias devolvidos pelo juiz (`app/ponto/signals.py:129-139`). O juiz atual pode incluir outros dias por mudanças de pareamento (`app/ponto/turnos.py:3389-3421`). RED declarado com batida em 19/10 às 23h, esperada uma chamada para 20/10 (`app/ponto/tests/test_d3_impressao_cobre_insumos.py:309-316`).
+- **1165 — JA FAZ.** O10-B pousou em 06/11 às 13h20 (`app/docs/RELATO-ARQUIVO.md:47646`). Porta única registra edição, motivo e trilha, rejulga e recalcula (`app/ponto/portas/celula.py:695-726,799-835,576`). Catraca de campos sem escritor esvaziada (`app/escala/tests/test_d3_guarda_da_linha_celula.py:72-78`). Teste de 03/11, 19h até 04/11, 07h, espera HE100=0 e 360/52,5 horas noturnas após a troca (`app/ponto/tests/test_o10b_editar_dia_troca.py:173-207`).
+
+Alcance de dezembro/janeiro [nao medido]. Sondas ORM verificadas nos modelos e encaminhadas ao agente principal. A lei L-124 mantém horizonte para frente e L-113 exige DIFF antes de ato de frota (`app/docs/LEIS.md:147,160-161`, `app/docs/CORTES.md:869`). Teto proposto de duas voltas, condicionado à medida pela entrada de obra (`CLAUDE.md:264-283`). Nenhum teste executado.
+
+## 01/01 14:23 · sessao 20d71c7084c8 · - · - · origem=Ronald (tmux)
+
+**1384 — O261-E-F2-FILA:** pouso 05/11, `31681388` (RELATO-ARQUIVO.md:47875,47888).
+
+- (2) **JA FAZ**. Recusa contabilizada e registrada em `irma_viva_na_ausencia` (materializacao.py:1240,1277,1300).
+- (3) **JA FAZ/FECHAR**. Memória restaurada integralmente (models.py:3958-3973, veredito_lavrado.py:297). PEP-REENTRADA pousou 06/11 (BACKLOG.md:2108), guarda global existente (models.py:3264,5356). Caminho órfão ainda sem trava explícita (reconciliador.py:1979,2089,410), dano [nao medido]. MAPA-TRAVAS encerrou entrada 20/12 (BACKLOG.md:2242). [nao verificado]
+- (4) **FATIA DE RELOGIO-INJETADO**. Fantasma julgado com `agora`, mas carimbado com relógio posterior (reconciliador.py:1470,1480, models.py:4162,3879). Exemplo sintético, corte 31/12 23:59, execução 01/01 00:01, grava 00:01. Corte citado está deslocado, CORTES.md:369 contém outra obra. Registro literal em BACKLOG.md:1229, PROMPTS.md:1624.
+- (5) **JA FAZ**, lista única (models.py:3144,3809; juizes.py:807; relavra_via.py:167).
+- (8) **FECHAR**, C6 julga antes e com o carimbo aplicado, consultas distintas (reconciliador.py:403-410, models.py:3927). Custo [nao medido]. [nao verificado]
+- (9) **FECHAR**, cura registrada (RELATO-ARQUIVO.md:47888).
+- Itens 1, 6 DOSSIES, 7 cumpridos na volta 4 (RELATO-ARQUIVO.md:55052-55054, DOSSIES.md:46, test_o261e_f2_porta_carimbo.py:535). Instrumento 6 bin/ [nao verificado].
+
+**1385 — O261-E-F2-FILA-V2**
+
+- (1) **FECHAR**. Prosa do teste diz resposta por validar, porém fixture é meio-estado (test_o261e_f2_ramo_e_i20.py:12,143-157). Sem erro produtivo demonstrado. [nao verificado]
+- (2) **JA FAZ**, assert PK fora da cicatriz e mutante que o injeta (mesmo teste:266,275-293). [nao verificado]
+- (b) **JA FAZ**, selo soma causas e detalhe (mesmo teste:196-198). [nao verificado]
+- (c) **JA FAZ**, selo dos chamadores de `_desfazer_em_memoria` (test_o261e_f2_porta_carimbo.py:545-556,658,763).
+- (d) **JA FAZ**, selo AST também cobre autor e `_id` (mesmo teste:35,347-354,377-389; core/tests/test_contract_escritores_estado.py:121).
+
+Consulta comum por competência e empresa, `ini,fim=janela_fechamento(m,a,e)`, `q=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(ini,fim))`; contagem de pares distintos `colaborador_id,data_evento`, pessoas por primeiro componente (ponto/janelas.py:66; chamados/models.py:3038-3079). I20 `q.filter(respondida_em__isnull=True).exclude(resposta_colab='').exclude(pk__in=_I20_CICATRIZ)` (auditar_invariantes_chamados.py:1114-1120). Trilhas e demais sondas comunicadas ao agente principal. Nenhuma medição atual de produção disponível.
 
 ## 01/01 14:16 · sessao 72b469a6b0c2 · ENTRADA-LOTE31-0101 · leitura · origem=Code
 
@@ -642,104 +684,4 @@ Medidas da família: em 18/12 às 08:39, volta consumiu 2684 segundos e deu rc1 
 
 O runner reabriu apenas para receita de prova r_, com proibição de modificar `bin/suite.sh` ou `bin/codex_pergunta.sh`. Nenhuma dessas filas é fatia dessa autorização. `app/docs/CORTES.md:5147–5163`, `app/docs/LEIS.md:918`. Teto proposto zero. Incidência de cada defeito em 12/2026 e 01/2027 [nao medido]. Sonda pertinente conta recusas e minutos por causa nos recibos da ferramenta, cujos dados não foram fornecidos.
 
-## 01/01 13:54 · sessao daaf5b96e85f · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Item | Saída | Fundamento |
-|---|---|---|---|
-| 773 | TRAVA-PELA-MORDIDA | FATIA DE AUDITORIA-DE-TRAVAS | Auditoria mediu 172 travas em 21/11, nenhuma saiu. `app/docs/BACKLOG.md:2099`, `app/docs/RELATO.md:18858` |
-| 774 | JANELA-NO-PRE-VOO | FECHAR | Guarda abolida em 06/12. `bin/deploy.sh:127-131` |
-| 775 | JANELA-NAO-SEGURA-POUSO | FECHAR | Pousada 14/11 12:4x, absorvida pela retirada. `app/docs/CORTES.md:888-889` |
-| 776 | JANELA-VIRA-SMOKE, fatia 1 | JA FAZ | Pouso fca200932, 06/12 03:54 rc0. `app/docs/RELATO.md:9928`, `bin/deploy.sh:127-131` |
-| 776 | Smoke automático, fatia 2 | ESPERA PALAVRA | Login e batida POST continuam registrados para a vez. `app/docs/PROMPTS.md:3564`, `bin/deploy.sh:130` |
-| 803 | Todos os cinco achados | FECHAR | Nenhuma chamada à guarda antiga. `bin/tests/test_deploy_portoes_antes_do_migrate.sh:137-139` |
-
-773: auditoria de 21/11 às 13:42 registrou 169 FICA, 3 MUDA, 0 SAI; três mudanças autorizadas às 14:45. Plantadas por trava [nao verificado]. `app/docs/RELATO.md:18858`. A receita de provas autorizada em 01/01 tem escopo distinto e teto de uma volta. `app/docs/CORTES.md:5146-5163`.
-
-774–775 e 803: HJ-091 teve reversão em 14/11 às 10:35, `a1fddccfa` (`app/docs/BACKLOG.md:774`). Em 06/12 às 00:15 houve rc1 após merge, revert `4acf26490` (`app/docs/RELATO.md:7279`). Hoje o contrato exige, inclusive com a guarda antiga simulando recusa, rc0, um migrate, um HUP e zero chamadas à janela (`bin/tests/test_deploy_portoes_antes_do_migrate.sh:138`). Arquivos `bin/janela_auth.sh` e `bin/tests/test_janela_auth.sh` apagados (`app/docs/RELATO.md:9989`).
-
-776: hoje prova três GET, casca, reciclagem e contador ImportError (`bin/deploy.sh:271-285,371-415`). O corte antigo esperava E3 (`app/docs/CORTES.md:888`), emendado pelo aval de 06/12 01:40 para retirar horário imediatamente e fazer smoke login/batida na vez (`app/docs/PROMPTS.md:3564`). **Ronald, libera agora a fatia 2 do smoke automático de login e batida?** Impacto e teto dessa fatia [nao verificado]. Consumir API existente sem alterar arquivos guardados (`app/api/views.py:221,677-680`, `app/api/views_core.py:199,660-665`).
-
-Todos são instrumentos. Atribuição causal de pessoas/dias a falha de deploy ou trava [nao verificado]. Batidas registram colaborador e timestamp (`app/ponto/models.py:27-29`), auditoria registra ações e horários (`app/core/models.py:349-369`), nenhum desses campos representa tentativa frustrada por instrumento. Sonda mínima de instrumento seria contagem mensal de tentativas, recusas, reversões, tempo e voltas por causa nas trilhas existentes. Sem teto, nenhuma obra independente abre (`CLAUDE.md:274-280`).
-
-## 01/01 13:48 · sessao b1976baf4d64 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | fila 1 | proximo: leitura final | onde: app/core/tests/test_piramide_dos_juizes.py:424
-
-**1. Chamadas sobrando**
-- Nenhuma chamada residual encontrada na cópia. A agenda perdeu a entrada, e a listagem de comandos é dinâmica. `app/config/crons.py:1483`, `app/core/management/commands/describe.py:76`.
-- O homônimo do copiloto continua chamando o serviço correto. `app/core/views_ia.py:140-200`, `mensageria/nucleo/views.py:156`, `bin/gerar_haiku_dentes.py:203`.
-- Chamadores externos, agenda instalada e acessos em produção [nao verificado].
-
-**2. Testes retirados, um por um** [nao verificado]
-- Confirmação explícita classe A. O juiz geral segue testado. `app/chamados/tests/test_a27_recusa_com_dono.py:141`.
-- Conversa fora do lote. Cobertura preservada. `app/chamados/tests/test_validar_lote.py:108`.
-- Dry-run sem escrita. A prévia web conserva essa propriedade. `app/chamados/views_cobrar.py:456`.
-- Apply sem autor. A porta web exige permissão e POST. `app/chamados/views_cobrar.py:360-365`.
-- Apply assinado. Cobertura preservada. `app/chamados/tests/test_validar_lote.py:100-106`.
-- M7 texto divergente excluído da listagem. Prova retirada. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:179` (base).
-- M7 escolha divergente recusada. Prova retirada. Mesmo arquivo:195 (base).
-- Divergência entre ato e projeção sob trava. Prova retirada. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385` (base).
-- Resposta sai da classe A sob trava. Reclassificação continua testada, com classificador simulado. `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752`.
-- Validação sem troca. Cobertura preservada. `app/chamados/tests/test_fila_validar_lote.py:407`.
-- Dia trancado fora do lote. A fila exige pergunta viva, e a recusa está testada. `app/chamados/juizes.py:1998-2003`, `app/chamados/tests/test_viva_delega_ao_juiz.py:152`.
-- CSV com cabeçalho, nome e IP. Prova exclusiva da saída retirada. `app/holerite/tests/test_selo_barra_drawer.py:254` (base).
-- Os três testes mistos conservam as demais conferências pelo diff fornecido. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:230`, `test_f5_v7_guarda_sob_trava.py:347`, `test_validacao_respeita_tranca.py:53-106`.
-
-**3–6. Restante**
-- Nenhum auxiliar órfão identificado. `_interposto`, `particionar` e `_disputa_do_chamado` seguem usados. `app/chamados/tests/test_f5_v6_guarda_sob_trava.py:177`, `app/chamados/services/fila_por_causa.py:281`, `app/chamados/services/fio.py:1107`.
-- Guarda equivalente. O exemplo preserva o predicado e o contraexemplo `sem_ciencia/lido`. HL31 sai do passivo e permanece detectável. `app/core/tests/test_piramide_dos_juizes.py:424-466`, `app/core/juizes.py:2127`, `app/core/management/commands/gerar_diagrama.py:1143-1172`.
-- Quatro curas verdes e cinco mutantes derrubados, inclusive M3 e entrada órfã do cron. `x_5_placar.txt:1-9` (anexo).
-- PDF e lista de entrega conservam seleção, colunas, assinatura e QR. `app/holerite/views.py:952-1053`.
-- Teto cumprido pelo patch fornecido, 2 linhas de produto e 14 de teste. Proibido respeitado. Conferência independente do diff completo e da suíte inteira [nao verificado]. [nao verificado]
-
-**Fila 1.** Repor a prova da recusa de dois textos divergentes entre ato e projeção, inclusive sob trava. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385` (base).
-
-## 01/01 13:46 · sessao 9e0eeadb7c71 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, suíte e mutantes | onde: app/ponto/views.py:274
-
-Correção entregue na cópia, sem commit. [nao verificado]
-
-## Decisões
-
-- **D-1.** Confirmação com pendência ou validade inferior a cinco minutos conserva o toque original. `app/ponto/views.py:273`
-- **D-2.** `confirmacao_ate` nasce na confirmação, com validade de 300 segundos, aproveitando a gravação da sessão existente. `app/ponto/views.py:275`
-- **D-3.** Docstring inclui `TRUNCATE`. `app/ponto/livro_marcacao.py:7`
-- **D-4.** Fluxo de registro e resposta preservado no diff. `app/ponto/services/triagem_batida.py:684`
-
-## Teto
-
-Medido pelo `git diff --numstat HEAD~1`.
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 199 | 200 |
-| Testes | 320 | 320 | [nao verificado]
-
-Maior linha acrescentada na peça medida em 190 colunas. Sintaxe dos três arquivos alterados conferida.
-
-## Linhas de teste reunidas [nao verificado]
-
-Em `app/ponto/tests/test_livro_da_marcacao.py`:
-
-- Linha 113 — atribuições de `colab` e `iso`.
-- Linha 182 — valor esperado incorporado à conferência.
-- Linha 185 — atribuições de `batida` e `r`, mantendo a ordem de avaliação.
-
-**RED esperado.** Na BASE, depois de dez minutos, existem três batidas e apenas um toque. O teste exige dois toques com suas respectivas horas de chegada. `app/ponto/tests/test_livro_da_marcacao.py:188`
-
-## Três defeitos para plantar
-
-Todos em `app/ponto/views.py`, com o teste `test_RED_navegador_confirmacao_e_saida_com_pendencia`.
-
-| Linha | Trecho literal | Troca | Conferência que cai |
-|---|---|---|---|
-| 274 | `if confirmou and 'confirmacao_pendente' in request.session:` | `if confirmou and 'confirmacao_ate' in request.session:` | Linha 182, confirmação conta duas vezes. |
-| 275 | `timezone.now().timestamp() + 300` | `timezone.now().timestamp()` | Linha 187, reenvio imediato abre outro toque. |
-| 276 | `request.session.get('confirmacao_ate', 0) <= timezone.now().timestamp()` | `'confirmacao_ate' not in request.session` | Linha 190, confirmação tardia perde o toque. |
-
-RED executado, suíte, resultados dos mutantes e comportamento em produção: [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/views.py:274, testemunha=o pedido como chegou, RED=app/ponto/tests/test_livro_da_marcacao.py:188, quem-mais-le=o vigia da manhã (app/chamados/management/commands/vigiar_fio_morto.py:216), juizes novos=0, padrao=Immutable event log + compensating event
-
-_2956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
