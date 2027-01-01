@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:06** · publicado em **01/01/2027 13:06** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:08** · publicado em **01/01/2027 13:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:08 · sessao 4e9522043b5c · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code plantar os mutantes e opus verificar | onde: bin/prova.sh:9
+
+**Entrega:** diff na cópia, sem commit. [nao verificado]
+
+- N-1 cumprida em `bin/prova.sh:10`. Trava exclusiva da pasta pelo descritor 9, antes do recibo e dos traps.
+- N-2 cumprida em `bin/prova.sh:7-9`. Validação do caminho recebido e do caminho físico.
+
+**REDs na BASE**
+
+- Concorrência: a segunda chamada saiu com rc 0 e fez cinco chamadas à pista. `bin/tests/test_prova.sh:85-88`.
+- Pasta com espaço: falhou com `pasta com espaco ou sinal no nome aceitou`. `bin/tests/test_prova.sh:89`.
+
+**Teste após a cura:** 18/18 casos passaram, incluindo TERM, em **1,38 s**, rc 0. `bin/tests/test_prova.sh:90`.
+
+**Teto**, medido por `git diff --numstat HEAD`:
+
+| Arquivo | Entraram | Teto |
+|---|---:|---:|
+| `bin/prova.sh` | 4 | 4 |
+| `bin/tests/test_prova.sh` | 6 | 6 |
+
+**Três defeitos para plantar** (execução [nao verificado])
+
+| Local | Trecho literal | Troca | Caso que cai |
+|---|---|---|---|
+| `bin/prova.sh:10` | `&& flock -n 9` | remover | concorrente |
+| `bin/prova.sh:10` | `flock -n 9` | `flock 9` | concorrente |
+| `bin/prova.sh:9` | linha inteira da validação | `:` | caminho |
+
+LEI-AKITA: origem=bin/prova.sh:9, testemunha=a pasta da prova, RED=bin/tests/test_prova.sh:85, quem-mais-le=bin/rc_sem_colher.py:383 e bin/acorda.py:99, juizes novos=0, padrao=n/a (instrumento).
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 13:06 · sessao a64bb27eabce · O280 · leitura · origem=Code
 
@@ -997,54 +1032,4 @@ LEI-AKITA: origem=app/ponto/calculador/ajustes_semanais.py:87, testemunha=cotas 
 
 PERGUNTAS DE LEI: 0
 
-## 01/01 11:39 · sessao f1efa0ab15ad · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 10 | proximo: aplicar o limite do aval e guardar com AVISO | onde: bin/prova_pistas.sh:8
-
-**Bloqueios**
-
-1. Pasta com espaço: `2>$log.pede` gera redirecionamento ambíguo e impede o pedido. Há outros caminhos sem aspas, inclusive na coleta. Uma cura válida pode sair vermelha. `bin/prova_pistas.sh:8-11`, `bin/prova_p2.sh:1-2`.
-2. Duas chamadas simultâneas passam pela recusa de `r.rc` ausente. Disputam os mesmos `.v`, logs e recibos, podendo misturar vereditos ou sobrescrever um `rc=9`. `bin/prova.sh:14-17,25-34`.
-
-**Pronto e proibido**
-
-- Histórico: o anexo informa 21 pastas equivalentes e três recusadas corretamente. `x_8_pastas_antigas.txt:1-4`.
-- Recusas de pasta, título, arquivos ausentes, lista vazia, sem cura e recibo existente estão implementadas antes dos traps. `bin/prova.sh:3-18`.
-- Em pasta comum, nenhuma pista aceitando produz `p2rc=71` e recibo vermelho. `bin/prova.sh:27-34`, `bin/prova_pistas.sh:10`.
-- Os formatos servem aos leitores existentes. `bin/rc_sem_colher.py:219-221`, `bin/acorda.py:82`.
-- A peça apresentada não altera os arquivos proibidos, `app/` ou bibliotecas antigas de logs. `x_1_peca.patch:1`.
-- Sem orquestrador, cron, unidade, hook, banco, opção nova ou `eval` no código entregue. `bin/prova.sh:3-34`.
-- Teto: 53/60 linhas brutas de ferramenta, mesmo sem descontar reaproveitamento, e 84/90 de teste. `x_2_construtor.md:22`, `bin/tests/test_prova.sh:84`.
-- Tempo informado de 5,672 segundos, com SSH falso e Git temporário. `x_2_construtor.md:19`, `bin/tests/test_prova.sh:11-48`.
-
-**Bibliotecas, nomes e caminhos**
-
-- Casa pelo Git: correto para worktree convencional. A trava aponta para o repositório principal. `bin/prova.sh:19-21`, `bin/prova_pistas.sh:6`.
-- `>>` conserva conteúdo e usa o mesmo arquivo de trava. `bin/prova_pistas.sh:6`, `bin/tests/test_prova.sh:58-59`.
-- `sleep` pelo PATH é a adaptação autorizada. `bin/prova_pistas.sh:8-9`.
-- `cabe` conserva exatamente o teto do lançador r_f8k, oito pedidos e folga de três núcleos. `x_6_lancador_antigo.sh:5`, `bin/prova_pistas.sh:3`.
-- Sem colisão encontrada entre variáveis da receita e de recursos. `bin/prova.sh:15-24`, `bin/recursos.sh:39-99,229-236`.
-- Pasta relativa comum e título contendo aspas ou cifrão literal são preservados pelas aspas. `bin/prova.sh:7-8,26`, `bin/prova_pistas.sh:15`.
-
-**Teste e skill** [nao verificado]
-
-- Verde cobra árvores, rótulos, paralelo, fotos e placar. Segunda pista cobra ordem, coleta e trava. `bin/tests/test_prova.sh:50-59`.
-- Passa, errado, recusa, cheia e peso cobram os respectivos vereditos. `bin/tests/test_prova.sh:60-69`.
-- TERM cobra saída 9 e recibo. As recusas cobram ausência de chamadas e preservação do recibo existente. `bin/tests/test_prova.sh:70-83`.
-- Todos os 16 casos chamam a receita. Os 12 defeitos plantados ficaram vermelhos no dado fornecido. `bin/tests/test_prova.sh:50-84`, `x_5_placar.txt:1-13`.
-- Skill no lugar correto, fora do comando canônico. SHA256 da linha conferido e igual à referência ordenada. `.claude/skills/suite-e-pistas/SKILL.md:29`, `bin/tests/claude_md_linhas.ref:221`.
-
-**Fila**
-
-1. Histórico não explicita comparação do paralelo nem comprova seleção das pastas mais novas. `x_8_pastas_antigas.txt:1-4`.
-2. Três primeiras provas reais após o pouso. [nao verificado] [nao verificado]
-3. Cópia sem metadados Git para conferir independentemente todo o diff contra a base. [nao verificado]
-4. Igualdade literal de `p2espera` com a biblioteca histórica não fornecida. [nao verificado]
-5. TERM deixa filhos vivos, inclusive aguardando pista ou mantendo a vez durante o pedido. Comportamento herdado. `bin/prova.sh:18,30`, `bin/prova_pistas.sh:6-9`.
-6. INT e HUP não são exercitados pelo teste. `bin/prova.sh:18`, `bin/tests/test_prova.sh:70-73`.
-7. Cheia e peso podem passar sem demonstrar que houve consulta de estado ou ping. `bin/tests/test_prova.sh:65-69`.
-8. Lista sem quebra final perde a última linha, defeito herdado. `bin/prova.sh:30-33`.
-9. Nome com ponto permanece usado como expressão regular. `bin/prova.sh:32`.
-10. Literal original do item 9 do dossiê não fornecido para comparação. [nao verificado]
-
-_2916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
