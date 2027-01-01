@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:12** · publicado em **01/01/2027 11:12** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:21** · publicado em **01/01/2027 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:21 · sessao cea7467a470a · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação do Code e opus final com APROVA-DIFF | onde: bin/tests/test_prova.sh:84
+
+Construção entregue na cópia, sem commit. [nao verificado]
+
+**R-1 a R-8**
+
+- **R-1:** execução em segundo plano, fotos descartáveis, paralelismo 3/1 e formatos de veredito preservados. `bin/prova.sh:25-34`
+- **R-2:** recusas anteriores aos traps, incluindo `r.rc` vazio. `bin/prova.sh:3-14`
+- **R-3:** TERM, INT e HUP saem por 9. EXIT grava o recibo de morte quando necessário. `bin/prova.sh:17-18`
+- **R-4:** bibliotecas recortadas com `cabe` de r_f8k e somente `p2espera` de x_6. As três adaptações são caminho da casa dinâmico, abertura da vez com `>>` e `sleep` pelo PATH. `bin/prova_pistas.sh:3-15`, `bin/prova_p2.sh:1-2`
+- **R-5:** casa resolvida pelo Git common dir, ordem `pista pista3` e trava compartilhada. `bin/prova.sh:16-24`, `bin/prova_pistas.sh:6`
+- **R-6:** receita limitada à execução e ao veredito. Permanecem os defeitos herdados da lista sem quebra final e do ponto no nome usado como regex. `bin/prova.sh:30-34`
+- **R-7:** linha literal do dossiê incorporada à skill e hash acrescentado à referência. `.claude/skills/suite-e-pistas/SKILL.md:29`, `bin/tests/claude_md_linhas.ref:221`
+- **R-8:** selo com repositório próprio, worktree, pista falsa, árvores esperadas independentes e 16 casos. `bin/tests/test_prova.sh:6-84`
+
+**RED e medições locais**
+
+- RED anterior à construção observado — `FALHA -- receita ausente`. `bin/tests/test_prova.sh:16`
+- Versão final — **16 casos passaram em 5,672 s**. `bin/tests/test_prova.sh:84`
+- Selo das regras preservadas passou, com 945 linhas congeladas. `bin/tests/test_claude_md_regras_preservadas.sh:225`
+
+**Teto**
+
+| Arquivo | Linhas novas | Isentas |
+|---|---:|---:|
+| `bin/prova.sh` | 34 | 0 |
+| `bin/prova_pistas.sh` | 15 | 9 |
+| `bin/prova_p2.sh` | 2 | 2 |
+| Skill e referência | 2 | 0 |
+| **Ferramenta** | **53** | **11** |
+| `bin/tests/test_prova.sh` | **84** | 0 |
+
+Ferramenta **42/60**. Teste **84/90**. [nao verificado]
+
+Linhas idênticas trazidas de x_5 — 7, 8, 10 e 13–18, correspondentes a `bin/prova_pistas.sh:4-15`. De x_6 — 3–4, correspondentes a `bin/prova_p2.sh:1-2`. Arquivos novos contados com `git diff --no-index`, pois continuam sem staging.
+
+**Oito defeitos para plantar**
+
+Nas cópias temporárias, os oito produziram saída 1 pelo caso indicado. A certificação cabe ao verificador.
+
+1. **Omitir patch** — trocar `[ "$3" = - ] || GIT_INDEX_FILE=$I git apply --cached "$3" || { rm -f $I; return 1; }` por `:`. `bin/prova_pistas.sh:14`. Cai a comparação de árvores. `bin/tests/test_prova.sh:51`
+2. **Paralelo errado** — trocar `&& echo 3 || echo 1` por `&& echo 1 || echo 1`. `bin/prova.sh:27`. Cai a comparação de pedidos. `bin/tests/test_prova.sh:51`
+3. **Perder label** — trocar `--only "$@"` por `--only "$1"`. `bin/prova_pistas.sh:8`. Cai o pedido de d1. `bin/tests/test_prova.sh:51`
+4. **Retirar folga de três núcleos** — trocar `-le $((n - 3))` por `-le "$n"`. `bin/prova_pistas.sh:3`. Cai o caso peso. `bin/tests/test_prova.sh:66`
+5. **Aceitar falha de teste errado** — apagar `&& ! grep -q 'certo=NAO' "$PROVA_PASTA/$n.v"`. `bin/prova.sh:32`. Cai o caso errado. `bin/tests/test_prova.sh:62`
+6. **Perder 71** — trocar `P2RC=71;` por `P2RC=0;`. `bin/prova.sh:27`. Cai a recusa das pistas. `bin/tests/test_prova.sh:66`
+7. **Reabrir prova concluída** — trocar `[ ! -e "$PROVA_PASTA/r.rc" ] && [ ! -L "$PROVA_PASTA/r.rc" ] || recusa 'r.rc ja existe'` por `:`. `bin/prova.sh:14`. Cai a recusa do recibo existente. `bin/tests/test_prova.sh:74-79`
+8. **Retirar recibo de morte** — trocar `trap '[ -s "$PROVA_PASTA/r.rc" ] || echo "rc=9 lancador saiu sem veredito $(date +%H:%M:%S)" > "$PROVA_PASTA/r.rc"' EXIT` por `:`. `bin/prova.sh:17`. Cai o caso TERM. `bin/tests/test_prova.sh:73`
+
+**Ficou sem prova**
+
+- Equivalência histórica das 20 pastas e primeiras três provas reais. Os respectivos recibos históricos não foram fornecidos. [nao verificado]
+- INT e HUP em execução, suite integral do comboio e certificação independente. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=bin/prova.sh, testemunha=r.rc e placar.txt, RED=bin/tests/test_prova.sh, quem-mais-le=bin/rc_sem_colher.py:219 e bin/acorda.py:81 e lançadores dos verificadores, juizes novos=0, padrao=n/a (instrumento).
+
+**Perguntas de lei: 0.**
 
 ## 01/01 11:12 · sessao b99e6cacfea9 · O280 · construtor · origem=Code
 
@@ -945,12 +1005,4 @@ Fila 13: os dez itens anteriores, mais DOIS, TRÊS e brutos do dia misto abonado
 
 Hash conferido por Git, RED independente, suíte e ocorrência em produção [nao verificado]. [nao verificado]
 
-## 01/01 10:27 · sessao 77fcd5375a3b · - · - · origem=Ronald (tmux)
-
-Não encontrei HE monetária errada pela condição da volta nos vizinhos examinados. Folga e feriado têm ramo próprio, a declaração permanece válida quando a decisão geral é negada e as dúvidas de pausa, turno aberto e dia misto sem classificação continuam protegidas. `he_diaria.py:79-120`, `noturno.py:46-99`.
-
-O caso 06:40–12:00, com 60 declarados, deixa 20 minutos de ponta e zero HE adicional pendente. A ponta continua registrada e `pendente_min` representa o excedente hipotético se autorizado. `pausa_janela.py:112-130`, `test_v3_he_diaria_dos_julgados.py:54-62`.
-
-O caso 07:57–12:00 com três minutos declarados responde três minutos. Seria zero numa jornada completa tolerada, mas isso exigiria outras batidas. O juiz já encerrou o par registrado, e F5-S especifica a dúvida para desconto. Não considero isso prova de regressão. `turnos.py:1126-1128,1168-1187`, `CORTES.md:4990`, `test_v3_noturno_dos_julgados.py:102,120`.
-
-_2894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
