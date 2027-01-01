@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 22:28:14.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.2 MB). Acoes na janela: **366**.
+**Medido em 31/12/2026 22:33:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.3 MB). Acoes na janela: **368**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:32:32 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c70/volta_sete/r.rc; git rev-parse -q --verify MERGE_HEAD \|\| printf 'colhido CENTRAL-DE-ACAO-LISTA-F5 c70/volta_sete/r.rc (%s rc=0): suíte inteira verde na árvore de cima do comboio c70 (8019f04925), %s; falta a bateria dos 149 selos, na VM desde 22:18, e ele pousa sozinho\n' "$(date -r logs/CENTRAL-DE-ACAO-LISTA-F5/c70/volta_sete/r. ...` |
+| 22:29:05 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 22:23:55 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 22:23:48 | Bash |  | `cd /home/ronald/saas-hasner; C=logs/CENTRAL-DE-ACAO-LISTA-F5/c70; cat > $C/marco_rascunho.md <<'E' # rascunho dos registros do c70 (nada aqui é fato até pouso2/r.rc responder rc=0) AVISO A: AVISO AO RONALD (@H@ 31/12): CENTRAL, O FILTRO NUMA LINHA SÓ. Busca, Empresa, Praça e Urgência ficam num quadro só, com os botões à direita, e a lista e as cinco pílulas dão os mesmos números de antes para o me ...` |
 | 22:23:39 | Bash |  | `cd /home/ronald/saas-hasner; git log -1 --format=%B 8019f04925 \| head -30 \| cut -c1-500; git diff --stat dc97503e5d 8019f04925 \| tail -6; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c70/elos.txt logs/CENTRAL-DE-ACAO-LISTA-F5/c70/pouso2/elos_base.txt \| cut -c1-240; sed -n '/ORDEM-VIVA-TOPO/,+3p' app/docs/BACKLOG.md \| cut -c1-900 \| head; grep -n "^\| CENTRAL-DE-ACAO-LISTA-F5\\|^\| VINCULAR-UI\\|^\| AEJ- ...` |
