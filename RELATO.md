@@ -33441,3 +33441,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:47 DESPACHO ENTRADA-LOTE64-0101: 12 linhas do BACKLOG -> Codex
 - 20:47 colhido O280 r_k3/r.rc (20:47 rc=0): código certo verde e 24 defeitos pegos na 9b corrigida
 - 20:47 avisos do c76c no topo: quatro telas para aprovar ou voltar, a lista do só registrar, e três coisas no ar sem pergunta
+- 20:50 colhido QUARENTENA-VENCIDA verif_q2/r.rc (20:48 rc=0): verde, quatro pontos na fila; segue a leitura final
+- 20:50 DESPACHO O280: construtor da 11a, armado para abrir com a leitura da 9b verde -> Codex
+- 20:50 DESPACHO QUARENTENA-VENCIDA: leitura final da volta das pautas -> opus
+- 20:50 colhido PILULA-UMA-MEDIDA construtor_tela7/r.rc (20:50 rc=0): cópia entregue, igual ao ensaio se a corrente gravar o commit; a prova r_tela3 segue
+- 20:51 superado PILULA-UMA-MEDIDA r_tela2/r.rc (20:50 rc=1): o foco devolvido pela gaveta comum atrapalhava a Folha; refeito em r_tela3, com a cura na tela de Postos
+- 20:51 colhido O280 r_m4/r.rc (20:50 rc=0): o mês fechado, código certo verde e 33 defeitos pegos
+- 20:51 DESPACHO AEJ-GERADOR: triagem do ponto da virada do dia contra o texto do aval -> Codex
+- 20:51 colhido AEJ-GERADOR final/laudo_livro.md: APROVADO, zero bloqueio, seis pontos na fila; a mensagem do commit ganhou a palavra certa, mesma árvore (refs/rescaldo/livro17)
+- 20:51 colhido O280 construtor_f9g/r.rc (20:51 rc=0): a 9b corrigida entregue; commit e leitura pela corrente

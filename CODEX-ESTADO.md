@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:51** · publicado em **01/01/2027 20:51** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:53** · publicado em **01/01/2027 20:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:53 · sessao 7efda8845397 · AEJ-GERADOR · verificador · origem=Code
+
+TRIAGEM: segue | onde: app/ponto/services/aviso_da_batida.py:68
+
+**1. O fato existe.** As duas APIs chamam `aviso_do_dia` sem passar a data compensada. A função consulta `timezone.localdate()` e pode encontrar a licença do dia seguinte. Muda o campo `aviso` da resposta, preservando o horário da marcação. `app/ponto/services/aviso_da_batida.py:68-89`, `app/api/views_core.py:811-822`, `app/api/views.py:828-839`.
+
+A reprodução específica da virada permanece [nao verificado].
+
+**2. O aval autoriza exatamente esse caso.** O item (2) diz: “As outras leituras do relogio no mesmo pedido podem ver os milesimos que o livro gastou, ate na virada do dia” e “Nao se muda codigo por causa delas.” `x_3_aval_ultima_volta.txt:6`.
+
+O aval posterior mantém essa autorização. Seu item (5) exige compensar a hora da batida. A EMENDA preserva a prova anterior e termina com “O resto vale.” O TETO restringe o bloqueio a “batida ou resposta diferente na prova do item (3)”. `x_4_aval_toda_confirmacao.txt:9,12,16`.
+
+Revogação do item (2) [nao verificado]. O texto dos dois avais sustenta sua manutenção.
+
+**3. O tamanho.** Os onze minutos são artificiais. A medição fornecida registra:
+
+- Geral: p95 de 2,89 ms.
+- Linhas do livro: p95 de 3,87 ms.
+- Primeira confirmação: p95 de 1,42 ms.
+- Pior tempo observado: 15,63 ms, correspondente aos últimos 0,01563 segundo antes da meia-noite. `x_5_tempo_medido.txt:8-11`.
+
+A rede já introduz espera no `fetch`. A configuração do servidor registra inclusive um incidente histórico com fila de 30 segundos. `app/templates/ponto/bater_ponto_v2.html:393-396`, `app/gunicorn.conf.py:6-21`. Latência atual da rede, fila atual e limite máximo real do livro [nao verificado].
+
+**4. A hora gravada fica compensada, inclusive na virada**, pela subtração da duração medida após o `atomic`. `app/ponto/livro_marcacao.py:25-40`, `app/api/views.py:530`, `app/api/views_core.py:508`, `app/ponto/services/triagem_batida.py:645`.
+
+`test_RED_hora_da_batida_sem_o_tempo_do_livro` prova 660 segundos de demora nas três portas. `test_RED_com_e_sem_o_livro` compara respostas completas com relógio parado e tipo e horário com demora. `app/ponto/tests/test_livro_da_marcacao.py:152-165,242-250`. Teste específico atravessando meia-noite [nao verificado].
+
+**5. As nove linhas da fila:**
+
+- **1, 2 e 9:** contagens informativas e subida do vigia. O aval declara que “numero informativo do vigia nao seguram”. `x_4_aval_toda_confirmacao.txt:7,16`.
+- **3:** conflito possível de unicidade, mas o formulário examinado não envia hora do aparelho. Produtor real que perca toque assim [nao verificado]. `app/templates/ponto/triagem/apto.html:86-103`, `app/ponto/models.py:132-136`.
+- **4 e 5:** primeiro acesso destinado à parte 3. Problema efetivo com sessões antigas [nao verificado]. `x_4_aval_toda_confirmacao.txt:10`.
+- **6:** transação externa pode desfazer a inserção. Produtor normal nessa condição [nao verificado]. `app/ponto/livro_marcacao.py:38-39`.
+- **7:** presença efetiva de dado pessoal [nao verificado]. `app/ponto/livro_marcacao.py:29-35`.
+- **8:** a medição fornecida atende ao limite de 20 ms. `x_5_tempo_medido.txt:8-11`.
+
+Nenhum bloqueio da fila ficou demonstrado pelos critérios dos dois avais. `x_3_aval_ultima_volta.txt:14`, `x_4_aval_toda_confirmacao.txt:16`.
+
+## 01/01 20:52 · sessao 1a2ded30cadd · ENTRADA-LOTE64-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: CLAUDE.md:255-283
+
+**Regra de entrada**
+
+- A numeração da cópia mudou uma linha em relação ao anexo. Uso os números do anexo na tabela e os endereços atuais nas referências. `app/docs/BACKLOG.md:2762-2777`
+- Hash sem confirmação independente, anexo utilizado conforme o texto recebido. Produção e logs [nao verificado].
+- Teto proposto de zero voltas para fechamentos e saídas simples, uma volta para eventual cura localizada autorizada. Motor v2, exportada, dados de escala, vínculo e migration exigem `!`. `CLAUDE.md:192-196,255-283`
+
+**Leitura dos 12 registros**
+
+- **2763 — ID do clique.** Ainda falta. Exemplo hipotético em 12/12, E às 08:00 e outro toque às 08:03: dois cliques distintos podem devolver um único registro. A identidade do clique não existe no modelo. [nao medido]. Cruzamento com AEJ, livro dos toques e ESMERIL-V2 em `app/api/views.py:555-570`, `app/ponto/models.py:27-111`. Corte de 11/11 manda registrar. Seu literal no CORTES [nao verificado]. Autoriza medir e construir o ID opcional com migration? `app/docs/PROMPTS.md:2118`, `app/docs/CORTES.md:4961-4970`.
+- **2765.1 — Ramo órfão.** Permanece, protegido pelo retorno antecipado. Alcançabilidade concorrente [nao verificado]. Medida inexistente. Cabe no esmeril da L-111, com `app/api/views.py:708-765`, `app/ponto/services/triagem_batida.py:742-750`.
+- **2765.2–3 — Payload e oposta.** Repetição hipotética às 08:03 de 12/12 recebe status/ID na triagem, enquanto a API também informa hora e sequência. Dano [nao medido]. A oposta já consulta a porta única. `app/ponto/services/resposta_batida.py:7-25`, `app/ponto/services/triagem_batida.py:689,735`, `app/ponto/registro_batida.py:125-165`.
+- **2765.4–5 — Allowlist e corrida.** Permissão continua por arquivo. Dois pedidos concorrentes às 08:00:00 podem passar a consulta e disputar uma única inserção; a segunda deveria reutilizar a primeira. Ocorrência real [nao medido]. Cruzamento com livro e ESMERIL pela API. `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:59-80`, `app/ponto/registro_batida.py:186-232`, `app/ponto/models.py:111`.
+- **2767 — GLPI.** Vivo. Hipótese 16/12 08:00: escolher Encerrar e comentar gera um comentário, zero transições. A tela deve oferecer somente ações efetivas. [nao medido]. `app/templates/chamados/detalhe.html:126-145`, `app/chamados/views.py:329-361`, `app/docs/LEIS-UI.md:39-49`.
+- **2768 — Reabrir.** Vivo. Hipótese 16/12 08:00, chamado resolvido, gestor comum: uma nota gravada, transição recusada. A opção deveria estar ausente. Em 17/12, 29.292/31.177 chamados, 977 colaboradores, 26 gestores; cliques [nao medido]. `app/chamados/catalogo/motor.py:139-156`, `app/chamados/services/acoes_chamado.py:431-477`, `app/docs/BACKLOG.md:2767`.
+- **2767–2768 — Corte comum.** SMOKES-1211, registrado em 12/11, aguarda aval próprio de construção; CONGELA-O-20 vigente desde 11/11. Teto proposto uma volta na tela, sem zonas proibidas. Autoriza retirar o seletor GLPI e filtrar as ações do detalhe local por estado e perfil? `app/docs/BACKLOG.md:2890`, `app/docs/CORTES.md:877`, `app/docs/RELATO.md:19554-19560`.
+- **2769 — Vocabulário.** Pousou em 19/12 às 09:35. Os quatro estados terminais recebem Encerrado pelos leitores comuns. Conferência produtiva de 13/12 (admin) e 16/12 (colaborador), horários [nao verificado]. Medida anterior: 689 pessoas; em 18/12, 290 dias/78 pessoas na comp. 12 com aviso. O duplo sentido de arquivar permanece, dano [nao medido]. `app/docs/RELATO.md:6621,17516`, `app/chamados/services/verbos.py:115-178`, `app/templates/relatorios/historico_chamados.html:122-124`. TRES-PARADAS de 19/12 liberou o B3; eventual alteração do C19 cruza PIRAMIDE em `app/core/juizes.py:315`, `app/docs/CORTES.md:1103`.
+- **2773 — Forma.** GLPI e Reabrir são duplicatas acima. Controles fora do seletor, choices e script externo: dano [nao verificado]. GET ainda lê dois relógios. Hipótese na virada 20/12 23:59:59 → 21/12 00:00:00, duas janelas possíveis; divergência efetiva [nao verificado]. PROPORCAO-FECHA-NA-V10 de 11/11 encerrou a construção do selo, remetendo achados posteriores à auditoria POS-20. `app/chamados/views.py:1072,1090`, `app/docs/CORTES.md:874-878`.
+- **2774.1 — Foto online.** Já enviada pelo formulário independentemente da fila PWA. Hipótese 12/12 08:00, uma foto capturada acompanha uma batida. `app/templates/ponto/bater_ponto_v2.html:388-395`.
+- **2774.2 — Sincronização.** Ainda perde precisão e compensação. Hipótese 12/12 08:00, relógio bruto 08:05, precisão 12 m: fila guarda os dados, POST envia hora bruta sem precisão. [nao medido]. Cruza aparência em `app/static/pwa.js:107-168` e livro/ESMERIL em `app/api/views.py:449,687`. Corte ESMERIL-NA-RUA de 29/12, itens 5–6, permite medida e contrato, depois AVISO. Autoriza transportar os dados já guardados pela fila? `app/docs/CORTES.md:3796`, `app/docs/BACKLOG.md:2839`.
+- **2774.3–4 — Selfie e onboarding.** Tela antiga ainda pode gerar zero batidas quando a câmera falha. Fechada em 01/01 às 07:07: zero aberturas em oito dias; 50 contas usam a nova. Onboarding já oferece câmera alternativa. `app/templates/ponto/triagem/apto.html:243-255`, `app/templates/core/onboarding.html:158-185`, `app/docs/BACKLOG.md:2743`.
+- **2775 — Rascunho.** Fechado em 18/12. Entrega de 11/11 às 12:4x, 14 obras e 134 itens. Registro documental, sem contagem de pessoas ou dias aplicável. `app/docs/BACKLOG.md:2774`, `app/docs/RELATO-ARQUIVO.md:46780,61091`, `app/docs/CORTES.md:1094`.
+- **2776 — Leitores GPS.** Modal, relatório e feeds já consultam o juiz. Ainda existem leitores por nulidade: hipótese 15/12 08:00, coordenadas (0,-51,3), leitor diz GPS presente e juiz diz ausente. O teste de vínculo exige zero como evidência. Os 41 leitores/35 divergentes de 10/11 são sítios de código; pessoas/dias [nao medido]. `app/ponto/services/geofence.py:126-145,436`, `app/ponto/tests/test_bo0611_05_vinculo_geo_parcial.py:135`, `app/docs/BACKLOG.md:2775`.
+- **2776 — Donas e corte.** JUIZ-TEM-GPS-NASCE de 10/11, vigente, limitou a volta 7 aos feeds. A reavaliação de GPS espera palavra desde 30/12. Cruza GPS-REVE em `app/ponto/services/geofence.py:433-451`, aparência em `app/colaboradores/views.py:458-505` e PIRAMIDE em `app/core/juizes.py:1240`. Autoriza incluir os leitores divergentes no dossiê GPS-REVE, com uma volta? Dado de vínculo exige `!`. `app/docs/CORTES.md:873,4156-4163`, `app/docs/BACKLOG.md:3038`.
+- **2777 — Estado GPS.** Ainda erra na origem: precisão 250 m pode receber indicação verde; captura às 08:00 mostrada às 08:00:30 parece ter zero segundos; precisão 30 m pode chegar nula na sincronização. Exemplos hipotéticos. Medida 19/12: 57 pessoas web, oito sem GPS, cinco sem precisão; dias [nao medido]. Saída simples, explicitamente sem obra. `app/templates/ponto/bater_ponto_v2.html:202-258`, `app/static/pwa.js:116-167`, `app/docs/BACKLOG.md:2776`, `app/docs/CORTES.md:2079`.
+- **2778 — Admin.** Porta comum ainda grava estado e ator sem motivo próprio do ato. A porta da disputa exige motivo. Registrados 18 dias sem motivo em 11/11; em 19/12, 11 fechos pelo detalhe, zero sem texto. Cabe lista ao DP se reincidir. Corte E4B-CLASSE-E-ALCANCE de 11/11 manda registrar; literal no CORTES [nao verificado]. `app/chamados/models.py:328-334,2427-2437`, `app/docs/PROMPTS.md:2075`, `app/docs/RELATO.md:6999`, `app/docs/LEIS.md:65`.
+- **2330 — Plantio.** Absorvido pela E1, emissão fechada em 17/12 às 03:51. Hipótese: turno 12/12 19:00–13/12 07:00, uma saída declarada às 07:00 planta em 13/12, corretamente. Passivo [nao medido]. Reversão exige prova da ida, trava, dia intacto, veto de competência e trilha antes/depois. `app/docs/BACKLOG.md:2329,2607`, `app/chamados/juizes.py:335-371`, `app/chamados/services/fio.py:1663-1733`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:503-576`.
+
+**Sondas exatas de leitura**
+
+- Base Django: `B=Batida.objects`, `Ch=ChamadoColaborador.objects`, `P=PerguntaDisputa.objects`, `L=LogAuditoria.objects`. Campos conferidos em `app/ponto/models.py:27-84`, `app/chamados/models.py:52-83,3030-3075`, `app/core/models.py:349-371`.
+- Agregação por competência: para cada `(m,a)` em `[(12,2026),(1,2027)]`, formar `S={(i,d) for i,d in pares if d and competencia_do_fato(Colaborador.objects.get(pk=i),d)==(m,a)}`. Resultado `(len({i for i,d in S}),len(S))`, pessoas e pessoas-dia. Chamo isso de `C(pares)`. `app/ponto/services/fechamento.py:2015`.
+- Para batidas, `CB(q)` usa `bs=list(q); ds=dias_das_batidas_identificadas(bs); C([(b.colaborador_id,ds.get(b.pk)) for b in bs])`. `app/ponto/turnos.py:3201`. Para chamados, `CJ(q)=C([(c.colaborador_id,dia_do_fato(c,fortes=True)) for c in q])`; dia ausente fica separado. `app/chamados/juizes.py:92-139`.
+- **2763/2765:** `CB(B.filter(origem='app'))` mede exposição. Cliques perdidos, respostas divergentes e corridas recusadas não são recuperáveis do modelo; sonda mínima dos pedidos e respostas [nao verificado]. `app/ponto/models.py:27-111`.
+- **2767/2768/2773:** `CJ(Ch.filter(ticket_id_glpi__isnull=False).exclude(status_local='fechado'))`; local: `CJ([c for c in Ch.filter(ticket_id_glpi__isnull=True) if any(_is_gestor(u) and pode_agir_chamado(u,c) and not decidir(c.status_local,'TRANSICAO_HUMANA',destino='aberto',perfil=get_perfil(u)).permitido for u in User.objects.filter(is_active=True))])`. Mede alcance atual, cliques [nao medido]. `app/chamados/views.py:55`, `app/chamados/utils.py:76`, `app/chamados/catalogo/motor.py:126`.
+- **2769:** por competência, `S={(l['colab'],d) for f in RetratoFolha.objects.filter(mes=m,ano=a) for l in f.linhas for d in avisos_cadastrais_da_linha(l)}`; contar pessoas e pares. Conferir pelo C19 `tarefa_do_dia`. Visualizações históricas [nao verificado]. `app/folha/models.py:449-461`, `app/folha/portas_retencao.py:420`, `app/chamados/services/tarefa_do_dia.py:1317`.
+- **2774:** `CB(B.filter(canal='pwa',timestamp_dispositivo__isnull=False).filter(Q(gps_accuracy__isnull=True)|Q(timestamp_gap_ms__isnull=True)))`; exposição, sem identificar a causa. Câmera negada/toque perdido [nao verificado]. `app/ponto/models.py:61-84`.
+- **2776/2777:** `CB([b for b in B.filter(latitude__isnull=False,longitude__isnull=False) if not tem_gps(b.latitude,b.longitude)])`; separadamente `CB([b for b in B.filter(canal='pwa') if not tem_gps(b.latitude,b.longitude)])` e `CB([b for b in B.filter(canal='pwa',gps_accuracy__isnull=True) if tem_gps(b.latitude,b.longitude)])`. Idade da captura e estado visual [nao verificado]. `app/ponto/services/geofence.py:126`, `app/ponto/models.py:61-84`.
+- **2778:** `q=L.filter(acao='estado_chamado',modelo='ChamadoColaborador',valor_depois__via='admin',valor_depois__status_local__in=['resolvido','fechado']).exclude(valor_depois__has_key='motivo'); CJ(Ch.filter(pk__in=q.values('objeto_id')))` conta dias com motivo ausente na trilha, não ausência de comentário. `app/chamados/models.py:328-334`.
+- **2330:** `bs=list(B.filter(origem='disputa_s84_retro',aprovada=True,retratada_em__isnull=True,pergunta_origem__tipo_resposta='hora',pergunta_origem__data_evento__isnull=False).select_related('pergunta_origem')); ds=dias_das_batidas_identificadas(bs); C([(b.colaborador_id,b.pergunta_origem.data_evento) for b in bs if ds.get(b.pk) and ds[b.pk]!=b.pergunta_origem.data_evento])`. `app/ponto/management/commands/vigia_plantio_overnight.py:60-101`.
+- **2775 e achados puramente documentais/de instrumento:** contagem produtiva inaplicável. Nenhuma sonda executada. [nao verificado].
+
+**Fecho**
+
+| BACKLOG | Item | Saída | Motivo | Prova |
+|---|---|---|---|---|
+| 2763 | ID do clique | ESPERA PALAVRA | Corte vigente, migration exige aval | `app/docs/PROMPTS.md:2118` |
+| 2765 | Ramo órfão | FATIA DE ESMERIL-V2 | Confirmar alcance antes da retirada | `app/api/views.py:759` |
+| 2765 | Payload | FECHAR | Divergência sem dano provado | `app/ponto/services/triagem_batida.py:689` |
+| 2765 | Oposta | JA FAZ | Escritor centralizado | `app/ponto/registro_batida.py:125` |
+| 2765 | Allowlist | FECHAR | Instrumento sem dano produtivo | `app/ponto/tests/test_contract_no_raw_tipo_judgment.py:59` |
+| 2765 | Corrida | FECHAR | Reabre com ocorrência medida | `app/ponto/registro_batida.py:230` |
+| 2767 | Seletor GLPI | ESPERA PALAVRA | Aval próprio pendente | `app/docs/RELATO.md:19554-19560` |
+| 2768 | Reabrir | ESPERA PALAVRA | Ação oferecida e recusada | `app/docs/BACKLOG.md:2890` |
+| 2769 | Dono e vocabulário | JA FAZ | Pousado, conferência produtiva pendente | `app/docs/RELATO.md:6621` |
+| 2769 | Arquivar | FECHAR | Confusão produtiva sem prova | `app/chamados/services/verbos.py:135` |
+| 2773 | Forma do selo | FECHAR | Corte encerrou construção | `app/docs/CORTES.md:878` |
+| 2773 | GLPI | ESPERA PALAVRA | Duplicata 2767 | `app/docs/BACKLOG.md:2890` |
+| 2773 | Reabrir | ESPERA PALAVRA | Duplicata 2768 | `app/docs/BACKLOG.md:2890` |
+| 2773 | Controles | FECHAR | Dano não demonstrado | [nao verificado] |
+| 2773 | GET e relógio | FECHAR | Divergência sem ocorrência provada | `app/chamados/views.py:1072,1090` |
+| 2773 | Choices/script | FECHAR | Achado de forma | `app/docs/CORTES.md:874-878` |
+| 2774 | Foto online | JA FAZ | Formulário envia foto | `app/templates/ponto/bater_ponto_v2.html:388` |
+| 2774 | Gap/precisão | ESPERA PALAVRA | Saldo da PWA aguarda autorização | `app/docs/BACKLOG.md:2839` |
+| 2774 | Selfie offline | FECHAR | Zero uso da tela antiga | `app/docs/BACKLOG.md:2743` |
+| 2774 | Onboarding | JA FAZ | Câmera alternativa disponível | `app/templates/core/onboarding.html:158` |
+| 2775 | Rascunho | FECHAR | Arquivado como feito | `app/docs/BACKLOG.md:2774` |
+| 2776 | Modal/relatório/feeds | JA FAZ | Leem juiz comum | `app/core/templatetags/hasner_filters.py:47` |
+| 2776 | Nulidade e vínculo | ESPERA PALAVRA | Cruza GPS guardado | `app/docs/CORTES.md:4156` |
+| 2776 | Drawer/dashboard | FECHAR | Semântica equivalente, dano não provado | `app/colaboradores/services/drawer.py:95` |
+| 2776 | N1/exclude/T1 | FECHAR | Alcance atual não comprovado | [nao verificado] |
+| 2777 | Selo verde | LISTA AO DP | Saída simples já determinada | `app/docs/BACKLOG.md:2776` |
+| 2777 | Instante GPS | LISTA AO DP | Sem dano medido | `app/templates/ponto/bater_ponto_v2.html:206` |
+| 2777 | Sincronização | LISTA AO DP | Medida abaixo do limite | `app/docs/BACKLOG.md:2776` |
+| 2778 | Motivo do fecho | LISTA AO DP | Medida posterior sem reincidência | `app/docs/RELATO.md:6999` |
+| 2330 | Plantio e reversão | JA FAZ | Emissão absorvida, trilha existente | `app/docs/BACKLOG.md:2329` |
+
+**Nenhuma obra independente abre.** Os dois seletores devem integrar um único pedido após a palavra do Ronald. `app/docs/BACKLOG.md:2890`, `CLAUDE.md:255-283`.
 
 ## 01/01 20:51 · sessao ecf5a0996fd0 · O280 · construtor · origem=Code
 
@@ -680,50 +800,4 @@ Sondas exatas e campos conferidos foram encaminhados ao agente principal. Nenhum
 - **Alcance — FATIA DE ESCOPO-POR-BASE.** Cruzamento de `app/ponto/views.py`, direito e alcance, já contemplado em corte de ESMERIL. app/docs/CORTES.md:3796,3799,3982.
 - **2725 LOST-UPDATE — JA FAZ.** Pousou 14/12 23:17. Releitura sob trava, campos explícitos e rejeição prevalecente. Descrição de cancelamento/rejeição composta depois da trava. app/docs/BACKLOG.md:2724, app/ponto/services/ausencia.py:131,796,1159,1263,2033. Testes com dois retratos, 120/960 minutos e preservação de anexo em app/ponto/tests/test_lost_update_ausencia.py:140–211.
 
-## 01/01 20:37 · sessao 3cef769b035b · - · - · origem=Ronald (tmux)
-
-### Folha e telas
-
-As referências do anexo estão deslocadas em uma linha frente ao BACKLOG desta cópia.
-
-| Anexo | Saída | Motivo | Referência atual |
-|---|---|---|---|
-| 2671 | FECHAR | Encerrada pelas donas, resíduos encaminhados ao DP | BACKLOG.md:2670 |
-| 2684 | FECHAR | Texto técnico persiste, zero recortes afetados | BACKLOG.md:2683 |
-| 2685 | FECHAR | Omissão no instrumento, sem dano de produto provado | BACKLOG.md:2684 |
-| 2686 | FATIA DE ESMERIL-7-ACHADOS | Órfão confirmado, limpeza obrigatória pela L-111 | BACKLOG.md:1943 |
-| 2689 | FECHAR | Erro latente, zero divergência de janela medida | BACKLOG.md:2688 |
-| 2690 | FECHAR | Erro latente, zero empresa sem foto medida | BACKLOG.md:2689 |
-| 2691 | FECHAR | Erro latente, zero pessoas e preferências afetadas | BACKLOG.md:3595 |
-
-**2671.** Encerrada em 18/12, 17 resíduos enviados ao DP (13 da 10 e 4 da 12), causas anteriores cauda 133, feriado 8 e L-097 11. Corte CORTES.md:1045 veda reabrir FOLHA-ONLINE ou tocar gravado exportado. RELATO.md:16676-16679 fecha pelos anexos, sem instrumento histórico novo. Sonda atual compara `FechamentoMensal.objects.filter(mes=m,ano=a)` com `recalcular_fechamento_mes(m,a,somente_leitura=True,calcular_devido=True,retornar_objeto=True,agora=agora)` por `colaborador_id` e `CAMPOS` em ponto/management/commands/aplicar_09_corte_b.py:71-78. Dias financeiros exatos da diferença mensal [nao verificado]. A porta de leitura está em ponto/services/fechamento.py:654-704 e 1390-1396. Os modelos estão em ponto/models.py:286-493. Teto zero. Toque futuro em exportada exige `!`.
-
-**2684.** Texto ainda em templates/folha/_retrato_lista.html:17-20. Exemplo hipotético, 01/01 às 08h, um recorte sem retrato exibe comando de terminal quando deveria orientar o admin [nao verificado]. Nova Folha mostra “Sem retrato” (templates/folha/_gestao_colunas.html:19). Em 17/12, 0/8 recortes. CORTES.md:4329 exclui esta tela antiga da RETRATO-POR-EVENTO. Teto zero.
-
-**2685.** `projecoes()` omite `acao` (chamados/management/commands/diff_e3_sombra.py:46-68). C17 sequer possui essa chave (chamados/juizes.py:1983-1986), C19 a publica (chamados/services/tarefa_do_dia.py:1238-1259). Sonda sob o `somente_leitura` e `tranca_em_lote` do próprio comando, linhas 101-123, conta pares `(c.pk,d)` para os quais `porta_da_tarefa(tarefa_do_dia(c,d,agora))` possui `acao`; a omissão no instrumento não comprova erro no produto. [nao medido]. Teto zero.
-
-**2686.** Ainda existe em folha/retrato_folha.py:1747-1755. Chamadores somente em folha/tests/test_frescor_do_retrato.py:124-156 e referências de selo em chamados/tests/test_e3_r3_c15_sem_banco.py:112,205. Zero chamador de produção, nenhum dia/pessoa atingido pelo código. L-111 (LEIS.md:139) determina remoção da função e dos testes pertinentes, no marco da família, que já tem dona (BACKLOG.md:1943). Teto sugerido uma volta, sem `!`, sem sobreposição comprovada com os arquivos guardados indicados.
-
-**2689–2691.** Mesmo recorte usado pelo Fechamento antigo e pela nova Folha (folha/views_gestao.py:259-264,323-342). Os exemplos são hipotéticos [nao verificado]:
-
-- 21/12/2026 08h, corte 21 e corte 25: primeira empresa está em 01/2027, segunda em 12/2026. Tela escolhe 01/2027 para ambas (folha/views_retrato.py:189-192, ponto/janelas.py:22-76, LEIS.md:125). 4 empresas, zero diferença em 365 dias em 17/12.
-- 01/01/2027 08h, uma entre duas empresas sem foto: aviso zero quando deveria avisar uma falta. A autoridade fornece `nunca lavrado`, mas o recorte filtra somente retratos existentes (folha/retrato_folha.py:1688-1727, folha/views_retrato.py:225-228). Zero empresa sem foto em 17/12.
-- 01/01/2027 08h, uma empresa fora do seletor acessada pela PK: aceita uma empresa e grava preferência, quando o seletor permitiria zero (folha/views_retrato.py:162-177, colaboradores/queries.py:83-92). Em 17/12 foram três empresas ocultas, zero preferências e retratos. BACKLOG.md:3595 registra 31/12 12:43 zero pessoas e preferências, sem obra.
-
-Sondas das quatro telas, por `(m,a)` em `((12,2026),(1,2027))`, usam `V=list(empresas_visiveis())`, `J=janela_fechamento(m,a,e)` e `U=universo_da_competencia(m,a,e.pk)`. Contagem de pessoas/pares pelos campos reais:
-
-- `CelulaDia.objects.filter(colaborador__in=U,data__in=ds).values_list('colaborador_id','data').distinct()`, sendo `ds` a janela inteira para empresa sem `RetratoFolha.objects.filter(empresa=e,mes=m,ano=a).exists()` ou apenas `d` onde `janela_atual(d,e)!=janela_atual(d,V[0])`.
-- Empresa oculta: `E=Empresa.objects.exclude(pk__in=empresas_visiveis().values('pk'))`, `PreferenciaUI.objects.filter(dados__retrato_folha_empresa__in=[str(e.pk) for e in E])`, `RetratoFolha.objects.filter(empresa__in=E,mes=m,ano=a)`. Contar pessoas e pares pelas chaves `colab` e `datas` de `linhas_do_retrato(r)`; datas ausentes ficam desconhecidas.
-
-Modelos verificados: colaboradores/models.py:40-47,198-216, escala/models.py:1978-1982, folha/models.py:389-474. As sondas medem universo potencial afetado, cliques históricos [nao verificado]. Nenhuma construção proposta para as telas, teto zero. Corte POS-REDEFINICAO registrado em RELATO-ARQUIVO.md:45654, texto nominal em CORTES.md [nao verificado].
-
-## 01/01 20:37 · sessao a3ccd3f63ac9 · - · - · origem=Ronald (tmux)
-
-- **2708 — JA FAZ.** Guarda somente pai de disputa persistido, pela origem e destino, quando existe resposta sem veredito. A regularização depende da disputa aberta, não do pai. `app/chamados/models.py:696-773`, `app/ponto/supra_juiz.py:754-789`, `app/chamados/services/regularizacao_ext.py:118-125`, `app/docs/CORTES.md:879-880`.
-- **2709 — FECHAR.** Face SQL reproduz o trim do juiz, inclusive brancos Unicode. `app/chamados/juizes.py:1754-1826`, `app/chamados/models.py:4289-4296`, `app/chamados/tests/test_e3_forma_sql_do_juiz.py:89-148`.
-- **2710 — FECHAR.** L-129 prevalece. O fio publicado pela tarefa prioriza resposta devida pelo colaborador. R2 registrada fechada em 24/12. `app/docs/LEIS.md:151`, `app/chamados/services/tarefa_do_dia.py:848-872`, `app/folha/fora_da_folha.py:75-95`, `app/docs/BACKLOG.md:780`.
-- **2711 — FECHAR.** A1–A3 absorvidos e medidos historicamente, R3 pousada em 16/11. B corrigido, C concluído como censo, novas obras dependem de corte. `app/docs/RELATO-ARQUIVO.md:46338`, `app/docs/BACKLOG.md:789`, `app/docs/BACKLOG.md:2912-2913`.
-
-Sondas exatas e medidas históricas já encaminhadas ao agente principal. Quantidades de dezembro e janeiro [nao medido]. Teto zero voltas para os quatro registros.
-
-_3161 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
