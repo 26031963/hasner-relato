@@ -33112,3 +33112,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:41 DESPACHO ENTRADA-LOTE40-0101: 23 linhas do BACKLOG sobre bugs provados de outubro -> Codex
 - 15:42 superado ENTRADA-LOTE39-0101 r.rc (15:41 rc=0): o Codex respondeu vazio em 7 segundos, sem ler nada; relançado.
 - 15:42 colhido O280 r_jb/r.rc (15:42 rc=0): 3 de 3 defeitos da conta de um segundo pegos; o resto da prova corre em r_ja.
+- 15:43 colhido ESMERIL-DA-FABRICA leitura final da receita (15:43): APROVADA, bloqueia 0, fila 4; entra no próximo comboio como primeiro elo.
+- 15:46 superado CENTRAL-DE-ACAO-LISTA-F5 c74/rodada_a/pouso/r.rc (15:44 rc=3): o Ronald soltou o B3 às 15:41, o elo 1 entrou no ar às 15:44 e o elo 2 parou porque apaga dois arquivos e a retirada precisa ser declarada; declarada pela lista exata do aval, relançado.
+- 15:46 colhido O280 r_jd/r.rc (15:45 rc=0): 3 de 3 pegos na versão final do conserto.
+- 15:46 superado AEJ-GERADOR r_livro5/r.rc (15:45 rc=1): um defeito escapou (hora colhida antes do corpo); o conserto muda de forma pelo laço e a prova se refaz.
+- 15:46 colhido AEJ-GERADOR laco_livro/r.rc (15:43 rc=0): mesma classe; continuar na última volta com três trocas pequenas: marca pela hora da batida, hora da batida sem o tempo do livro, e zero escrito de dois jeitos.
