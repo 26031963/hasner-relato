@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:25** · publicado em **02/01/2027 00:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:27** · publicado em **02/01/2027 00:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:27 · sessao b0e2e575e611 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: conferir texto literal na prova | onde: app/core/tests/test_smoke_texto_cru.py:21
+
+**Bloqueio**
+
+- A sonda conta ocorrências de `data-cru`. Um texto escapado duas vezes também satisfaz essa contagem. É preciso conferir o texto literal completo. app/core/tests/test_smoke_texto_cru.py:16-37.
+
+**1. Conferência das onze telas**
+
+- Cobrança, hora protegida. app/templates/chamados/partials/_js_cobranca.html:55.
+- Gaveta genérica, mensagem de erro protegida. app/templates/core/_drawer_generico.html:62.
+- Usuários AD, senha, codename e atributos protegidos. app/templates/core/config/usuarios_ad.html:319,368,371.
+- Dashboard, foto, coordenadas, justificativas, distância, histórico, cadastro, origem, terminal, escala, posto e erro protegidos. app/templates/core/dashboard2.html:249-317.
+- Painel operacional, quatro campos protegidos. app/templates/core/painel_operacional.html:369-371.
+- TV, nome, inicial, tempo, empresa e contagens protegidos. app/templates/core/painel_tv.html:216-237.
+- Calendário, tamanho convertido em número. app/templates/escala/folga_calendario_editar.html:114.
+- Justificativas e Turnos abertos, filtro e nome protegidos. app/templates/ponto/fila_justificativas.html:68, app/templates/ponto/turnos_abertos.html:130.
+- Espelho e Histórico, nomes, empresas e matrícula protegidos. app/templates/relatorios/espelho_lote.html:101-102, app/templates/relatorios/historico_chamados.html:170-173.
+- A correspondência individual dos 42 lugares [nao verificado]. O dossiê fornecido não os enumera.
+- Foto usa `this.src`, com armazenamento de arquivos, e mapa usa coordenadas numéricas. app/templates/core/dashboard2.html:249,254,328, app/core/views.py:1023,1042-1043, app/config/settings/saas.py:109.
+- Os atributos `data-*` continuam disponíveis pelo `dataset`. app/templates/core/painel_operacional.html:376, app/templates/core/config/usuarios_ad.html:391, app/templates/relatorios/historico_chamados.html:179-180.
+
+**2–4. Escape, carregamento e valores**
+
+- Nenhum escape duplo encontrado nos caminhos JSON conferidos. app/core/views.py:1025-1056, app/relatorios/views.py:853-863, app/ponto/views.py:3358-3368.
+- O `escapejs` da TV e dos Turnos protege a passagem inicial para JavaScript. app/templates/core/painel_tv.html:146-159, app/templates/ponto/turnos_abertos.html:78.
+- As duas bases carregam `hxEsc` com `defer`. Seus consumidores examinados chamam a função em eventos ou respostas assíncronas. app/templates/base.html:83, app/templates/base_app.html:77, app/templates/core/dashboard2.html:229-244, app/templates/core/config/usuarios_ad.html:300-319, app/templates/relatorios/historico_chamados.html:161.
+- A TV independente carrega a peça antes da montagem inicial. app/templates/core/painel_tv.html:7,339.
+- O calendário monta durante a carga e dispensa `hxEsc`. app/templates/escala/folga_calendario_editar.html:114,140.
+- `hxEsc(null)` retorna `''`; `hxEsc(0)` retorna `'0'`. app/static/js/hasner-ui.js:81-87. Datas e coordenadas continuam formatadas como antes. app/templates/core/dashboard2.html:217-226,253.
+
+**5. Guarda e fila**
+
+- Fila 1 — a guarda ainda perde variáveis locais, campos indiretos, ternários e expressões repartidas entre linhas. Exemplos atuais de valores controlados aparecem em app/templates/core/dashboard2.html:226, app/templates/core/painel_tv.html:194-197, app/templates/core/painel_operacional.html:369. Falso positivo atual [nao verificado]. A guarda pode acusar expressões seguras por desconhecer o destino do valor. app/core/tests/test_contract_template_bem_formado.py:124-142.
+- Fila 2 — Inteligência, fora das onze telas, ainda precisa proteger valores textuais da tabela. app/templates/inteligencia/index.html:313-320, app/inteligencia/views.py:240.
+- Fila 3 — matrícula nula no Histórico passa de `null` visível para vazio. O modelo admite nulo, embora a gravação normal atribua matrícula. app/templates/relatorios/historico_chamados.html:170-173, app/colaboradores/models.py:304,430-440. Ocorrência em produção [nao verificado].
+
+**6–8. Filtro, provas e teto**
+
+- `urlencode` preserva acentos e espaços na troca de empresa. O servidor recupera o parâmetro por `GET` e aplica os mesmos filtros reconhecidos. app/templates/ponto/fila_justificativas.html:68-72, app/ponto/views.py:1723-1737. Clique efetivo [nao verificado].
+- Por leitura, os vermelhos detectam a ausência da cura pelos motivos esperados. As conferências antigas continuam presentes. app/core/tests/test_smoke_texto_cru.py:39-53, app/core/tests/test_contract_template_bem_formado.py:181-211.
+- O teste antigo do calendário confere a edição e a gravação dos dias. app/escala/tests/test_smoke_clique_folga_calendario.py:423-430.
+- Resultado dos nove defeitos plantados [nao verificado].
+- Contagem manual do patch fornecido, 36/45 linhas de produto e 80/90 de teste. `git diff --numstat HEAD` [nao verificado], pois a cópia não contém metadados Git. [nao verificado]
 
 ## 02/01 00:25 · sessao fe4ce69737c7 · O280 · leitura · origem=Code
 
@@ -1460,17 +1506,4 @@ Nenhum arquivo foi alterado. Testes e aparência no navegador [nao verificado]. 
 
 Dossiê de testes enviado ao agente principal, incluindo os contratos de navegação, as provas das duas cascas, o censo dos testes relacionados, dez mutantes propostos e o caso RED da barra de lote sem alvos. Nenhum arquivo alterado. Execução da suíte e comportamento visual [nao verificado]. [nao verificado]
 
-## 01/01 23:59 · sessao a97f2a6afc12 · - · - · origem=Ronald (tmux)
-
-- Edição grava pela porta `salvar_inteiro`, com transação, proteção de CPF/conta e preservação dos valores definidos pelo sistema. `app/colaboradores/views.py:1590-1657`, `app/colaboradores/services/colaborador.py:156-180`.
-- T — `data_admissao` e `data_nascimento` chegam como texto à reexibição, mas passam pelo filtro `date`. Usar o POST diretamente no render de recusa e ampliar o teste existente. `app/core/reexibir.py:21-46`, `app/templates/colaboradores/editar.html:78,95`, `app/colaboradores/tests/test_bug109_form_nao_descarta.py:45-82`.
-- T — Salvar perde a origem, inclusive quando a recusa devolve HTML. Inserir envelope oculto e conservar sua query no redirect para a própria edição, seis linhas estimadas. `app/templates/colaboradores/editar.html:25-26`, `app/core/templatetags/nav_extras.py:49-75`, `app/colaboradores/views.py:1648-1650`, `app/core/respostas.py:38-49,185-193`.
-- B — DP padrão vê Transferir, mas não possui `editar_postos`. `app/colaboradores/mixins.py:401-410`, `app/colaboradores/views.py:1666`, `app/templates/colaboradores/editar.html:214-225`.
-- B — Editor sem `gerir_credenciais_app` vê ações de senha/onboarding para alvo comum e recebe recusa. `app/colaboradores/views.py:1655,1788,1811,1831,1889`.
-- B — Empresa atualmente invisível não aparece na seleção, permitindo troca inadvertida da empresa ao salvar outro campo. `app/colaboradores/queries.py:83-92`, `app/templates/colaboradores/editar.html:82-84`, `app/colaboradores/views.py:1592`.
-- B — JavaScript exige cadastro completo, embora o juiz só exija nome na edição. `app/templates/colaboradores/editar.html:299`, `app/colaboradores/services/cadastro.py:63-75`.
-- B — Reset onboarding sem limpar as datas de câmera/GPS pode manter `onboarding_completo=True`. Disparar em pessoa sem etapas pendentes também não abre modal. `app/core/credenciais.py:253-259`, `app/colaboradores/models.py:408-427`, `app/core/views.py:180-184`.
-
-Casos propostos por leitura. Execução e ocorrência em produção [nao verificado].
-
-_3284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
