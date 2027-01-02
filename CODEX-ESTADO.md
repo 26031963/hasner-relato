@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:52** · publicado em **02/01/2027 05:52** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:53** · publicado em **02/01/2027 05:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:53 · sessao db94fb582861 · - · - · origem=Ronald (tmux)
+
+- **931 — JA FAZ.** O instrumento semântico existe em `app/core/tests/test_tripwire_contagem_de_pendencia.py:7-34,132-142,358-381`. O teto caiu de 3 para 1. O badge usa mensagem humana não lida em `app/chamados/services/pergunta_no_app.py:134-165`. Corte `app/docs/CORTES.md:836`.
+- **932 (2) e (3) — JA FAZ.** O fio e o ranking consultam `qs_na_fila` em `app/chamados/views.py:1092-1096` e `app/escala/services/furos_diarios.py:192-215`. Medidas de outubro: 604→442 colaboradores no fio, 43 chamados silenciados em 26 linhas do ranking.
+- **932 (1) e 933 — FECHAR como obra independente, saldo ao admin.** O defeito persiste na cópia: `app/chamados/services/painel.py:193-194,346-360` e `app/chamados/services/verbos.py:48-51`. Exemplo sintético, em 02/01 às 10h, cobrança aberta com silêncio vencido às 09h conta 1 no placar e 0 na lista. A regra exige 1 nos dois. `app/docs/CORTES.md:842`, `app/docs/LEIS.md:98`. A medida de 24/12 encerrou a obra com um caso de novembro, sem saldo nas duas competências então medidas (`app/docs/BACKLOG.md:933`). Janeiro atual [nao medido].
+- Cruzamentos da eventual cura: Central/Resolver em `app/chamados/services/resolver.py:41-55`, Pirâmide em `app/chamados/juizes.py:1837-1869`. A consulta de produção para medir os conjuntos divergentes por competência, pessoas e pessoa-dia foi enviada ao agente principal. Nenhuma consulta foi executada.
+
+## 02/01 05:53 · sessao 5142c3c1962d · - · - · origem=Ronald (tmux)
+
+- **889:** FECHAR colisão antiga. Corte de encerramento `app/docs/CORTES.md:2564`. Hoje agenda 00:13–04:25, medida versionada 11.986 s em 12/12, cabe em 250 min (`app/config/crons.py:248-249,291-311`, `app/config/crons_duracao.json:91,127`). Instrumento de duração pousado (`bin/sombra.sh:521-524`). Produção atual [nao verificado].
+- **925:** JA FAZ incremental e cobertura (`bin/sombra.sh:195-231`, `app/core/sombra_cobertura.py:32-49`). Portão ainda exige bloco inteiro (`bin/deploy.sh:144-145`, `bin/sombra.sh:545-568`). FATIA DE CRON-NAO-CABE-SOMBRA-155-MIN, autorizada em 30/12, duas voltas, 180 linhas de instrumento, 120 teste, zero produto (`app/docs/CORTES.md:4069-4070`).
+- **945:** JA FAZ (`app/docs/MAPA.md:85-105`, `app/core/management/commands/gerar_diagrama.py:1340-1413`). Cruza PIRAMIDE-DOS-JUIZES (`app/core/juizes.py:1519`), teto 0. Sonda local somente leitura: `manage.py gerar_diagrama --check` (`gerar_diagrama.py:1539-1559`).
+- **913:** JA FAZ. Inventário estático obtido com `rg`: 730 IDs de CORTES.json, nenhum ausente nos dois blocos em LEIS.md:212–962. Regex atual aceita espaços e parênteses (`bin/tests/test_leis_indice.sh:37-53`), exemplo `app/docs/CORTES.json:1725` declarado em `app/docs/LEIS.md:446`. Os 72 anteriores eram de 16/11 (`app/docs/BACKLOG.md:913`). Nenhuma suíte executada.
+
+Itens de instrumento/documentação não têm entidade pessoa/dia correspondente. Impacto humano em dezembro e janeiro [nao medido]. Nenhuma obra independente abre.
+
+## 02/01 05:53 · sessao 2041600713d0 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar o RED | onde: app/chamados/tests/test_e3_r3_c5_sem_banco.py:54
+
+- **V-1.** O teste usa `fio='sistema'` na porta real e exige `nao_sei`. A nova linha 61 exige `nada` quando `nao_sei=False`. (`app/chamados/tests/test_e3_r3_c5_sem_banco.py:54–62`).
+- **V-2.** Unificadas as antigas linhas 129–130 de `app/chamados/tests/test_e3_pendentes_app.py:129` (143 colunas) e 180–181 de `app/chamados/tests/test_o261e_f5b_juiz_porta.py:180` (160 colunas). Todos os asserts preservados.
+- **V-3.** Diff desta volta restrito aos três arquivos de teste acima. [nao verificado]
+
+**RED previsto:** em `app/folha/fora_da_folha.py:96`, substituir o retorno por `return porta['fio'] if porta.get('nao_sei') else FIO_SEM_PORTA`. O assert da linha 62 deverá receber `sistema` onde exige `nao_sei`. Execução pendente [nao verificado].
+
+**Teto**, medido por `git diff HEAD^ --numstat`:
+
+- Produto: **9/10**.
+- Testes: **60/60** (60 + 2 − 1 − 1). [nao verificado]
+
+`git diff --check` passou. Diff entregue sem commit. Nenhuma suíte executada, conforme solicitado. [nao verificado]
 
 ## 02/01 05:52 · sessao 2f59db1abf8f · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
 
@@ -706,166 +739,4 @@ A cura envolve alimentar o mesmo predicado de feriado em lote, aproveitar `vincu
 
 O RED deve distinguir plantão previsto no feriado de feriado que suprime trabalho, usando a lei já selada em `app/ponto/tests/test_a2_precedencia.py:278-330`, e impedir consultas por chamado na partição (`app/chamados/services/fila_por_causa.py:207-229`). A troca exige baixar o leitor pendente pelo contrato em `app/ponto/tests/test_contract_juiz_feriado.py:38-53`.
 
-## 02/01 05:13 · sessao 7a647b7e6106 · - · - · origem=Ronald (tmux)
-
-**B — saída proposta OBRA**, instrumento com pouso próprio (app/docs/LEIS.md:133).
-
-- Origem: `bin/sombra_db.sh:86-95` cria o contêiner sem `--shm-size`. O teto de RAM de 3 GiB já mora em `bin/recursos.sh:71-79`.
-- Proposta: 256 MiB de memória compartilhada, definidos em bytes ao lado de `SOMBRA_DB_MEM`. É cerca de cinco vezes o pico fornecido em x_2, com margem para a alocação adicional de 32 MiB que falhou. Suficiência após a cura [nao verificado].
-- Cobrar `HostConfig.ShmSize` em `bin/sombra_db.sh:57-66`, com igualdade ao valor esperado, saída 1 e instrução de recriação manual.
-- Após obter a trava existente (`bin/sombra_trava.sh:21-39`), o operador para e remove apenas `sombra_db`, preserva `sombra_db_data`, executa `bin/sombra_db.sh` e `--conferir`. O nascimento já monta esse volume em `bin/sombra_db.sh:88-94`.
-- RED: acrescentar ao bloco 5 de `bin/tests/test_recursos_sourced.sh:92-101` a cobrança de `--shm-size "$SOMBRA_DB_SHM_BYTES"` na linha de `docker run`. Cai hoje pela ausência da flag. Testar também divergência no `--conferir`.
-- Leitores: `bin/sombra.sh:108-118`, `bin/sonda_leitura.sh:98-105`. Escritor do nascimento: `bin/sombra_db.sh:86-95`.
-- Moratória vigente, com exceção literal para “bug provado que trave pouso de produto” (app/docs/BACKLOG.md:3445). O deploy exige ensaio verde de hoje (`bin/deploy.sh:144-148`, `bin/sombra.sh:545-568`). A exceção cabe neste caso.
-- Teto proposto: 25 linhas de produto, 15 de teste, uma volta. Perguntas de lei: 0 (`CLAUDE.md:197-207`). A entrada (6) trata de reexaminar obras de produto vivas, portanto não se aplica ao instrumento (`CLAUDE.md:284-289`). [nao verificado]
-
-## 02/01 05:11 · sessao b2f4e38d9844 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar selo, suíte e quatro mutantes | onde: app/ponto/tests/test_reconciliar_geofence.py:14
-
-Diff entregue na cópia, sem commit. Sintaxe, largura das linhas e tetos conferidos. Execução da suíte e dos mutantes [nao verificado]. [nao verificado]
-
-### Decisões
-
-- **V-1** — Sonda transferida para a cerca, com import no sentido correto. `app/ponto/tests/test_reconciliar_geofence.py:14`, `app/core/tests/test_gestao_campo.py:5`.
-- **V-2** — Reaproveitamento de `_em_conexao`, montagem compartilhada dos dois casos da cerca e retirada da sonda duplicada. `app/ponto/tests/test_reconciliar_geofence.py:9`, `:122`.
-- **V-3** — Imports internos conferidos com `git show 3ba7f482f8`, inclusive `_em_conexao`, presente em `app/chamados/tests/test_resolver_lavrado.py:119`.
-- **V-4** — Preservadas a entrada sem transação, a recusa `55P03` e a conferência dos seis chamados abertos antes do commit. `app/ponto/tests/test_reconciliar_geofence.py:142`, `:153`, `:154`, `app/core/tests/test_gestao_campo.py:771`, `:776`.
-- **V-5** — Uso de ponto e vírgula reduzido. O maior teste alterado tem 18 linhas. As linhas acrescentadas têm até 140 colunas. `app/ponto/tests/test_reconciliar_geofence.py:141`, `app/core/tests/test_gestao_campo.py:770`.
-
-### Teto conferido por `git diff --numstat`
-
-| Comboio | Arquivo | Linhas novas |
-|---|---|---:|
-| Cerca | `app/ponto/tests/test_reconciliar_geofence.py:14` | 50 |
-| Cerca | `app/chamados/tests/test_resolver_atos.py:256` | 40 |
-| | **Total cerca** | **90/90** |
-| Validar | `app/core/tests/test_gestao_campo.py:51` | 63 |
-| Validar | `app/core/tests/test_smoke_validar_posto.py:25` | 53 |
-| Validar | `app/ponto/tests/test_lugar_da_equipe.py:34` | 85 |
-| Validar | `app/core/tests/test_medida_turno_do_par.py:389` | 1 |
-| | **Total Validar** | **202/210** |
-
-### Conferências preservadas
-
-- Cerca: retiradas, posto efetivo sem pino, substituições, seis estados finais e trilha de encerramento. `app/ponto/tests/test_reconciliar_geofence.py:133`, `:141`, `:155`.
-- Validar: portas, comprovante falso, mudança de dono, correção pela central e limites de distância. `app/core/tests/test_gestao_campo.py:304`, `:311`, `:316`, `:323`, `:329`.
-- Dois toques, alteração exclusiva das coordenadas, auditoria e desaparecimento do botão. `app/core/tests/test_gestao_campo.py:770`.
-
-### RED e mutantes para o Code
-
-Os dois módulos são nomeados nos respectivos arquivos com `TransactionTestCase`, satisfazendo estaticamente o critério de `bin/tests/test_atomicidade_da_porta.sh:116`.
-
-| Defeito | Trecho literal → troca | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| Cerca sem transação | `with transaction.atomic():` → `if True:` — `app/ponto/services/geofence.py:501` | `test_origem_edicao_do_posto_e_substituicoes`, `app/ponto/tests/test_reconciliar_geofence.py:141` |
-| Cerca sem trava | `travados = set(Posto.objects.select_for_update(no_key=True).filter(` → `travados = set(Posto.objects.filter(` — `app/ponto/services/geofence.py:503` | Mesmo teste, conferência `55P03` na linha 154 |
-| Validar sem transação | `with transaction.atomic():` → `if True:` — `app/core/views_gestao_campo.py:178` | `test_validar_dois_toques_so_gravam_coordenadas`, `app/core/tests/test_gestao_campo.py:770` |
-| Validar sem trava | `get_object_or_404(Posto.objects.select_for_update(no_key=True), pk=pk, ativo=True)` → `get_object_or_404(Posto.objects, pk=pk, ativo=True)` — `app/core/views_gestao_campo.py:179` | Mesmo teste, conferência `55P03` na linha 776 |
-
-Resultado efetivo do RED e morte dos quatro mutantes [nao verificado].
-
-## 02/01 05:01 · sessao 1dcc81124072 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes, suíte e opus final | onde: app/chamados/juizes.py:1753
-
-Lote 4 construído na cópia, sem commit. A porta antiga e o comparador foram aposentados. A tarefa do dia permanece como autoridade vigente (`app/core/juizes.py:295`).
-
-## Teto
-
-Contagem pelo `git diff --numstat HEAD`:
-
-| Categoria | Entraram | Saíram | Teto |
-|---|---:|---:|---:|
-| Produto | 9 | 310 | 10 |
-| Testes | 60 | 535 | 60 | [nao verificado]
-
-Todo o escopo do construtor coube na primeira volta.
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| A-1 | Função antiga e comparador apagados. `alimentar_fila`, `alimentar_portas` e `fio_pelos_verbos` preservados. `app/chamados/juizes.py:1830,1863,1927`. |
-| A-2 | Retirados um registro, uma camada, nove composições e três limites. `app/core/juizes.py:295,1506,1630,2078`. |
-| A-3 | Defeito transferido para `tarefa_do_dia` → `decidir_tipo_estrito`, pois a BASE já planta outro defeito em `cobranca_orfa`. `app/core/tests/test_piramide_dos_juizes.py:97,146`. |
-| A-4 | Catraca nominal exige zero chamadores. Selos de ausência da função e do comparador acrescentados. Proibição da Folha preservada. `app/chamados/tests/test_e3_pendentes_app.py:124,127,132`, `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:21`. |
-| A-5 | Inventário de testes e mutantes aplicado. Caso A/B passa a exigir `porta_app`, fila vazia, ambos os verbos e fio colab. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:152`. |
-| A-6 | Entrada do cron reservada à sessão, `app/config/crons.py:917–921`. |
-| A-7 | Documentos e mapas reservados à sessão, conforme relação abaixo. |
-
-### Medida estática da pirâmide
-
-A BASE já incorpora os lotes anteriores, portanto os totais diferem dos previstos no dossiê.
-
-| Medida | BASE | Cópia |
-|---|---:|---:|
-| Perguntas registradas | 104 | 103 |
-| Autoridades distintas | 91 | 90 |
-| Composições | 216 | 207 |
-| Limites | 32 | 29 |
-| Camadas classificadas | 102 | 101 |
-
-Fonte: `app/core/juizes.py:181,1506,1630,2078`.
-
-O censo estático por AST retornou zero autoridades ausentes, zero erros de classificação, saldo de arestas `([], [], set())` e zero ciclos. `app/core/management/commands/gerar_diagrama.py:836,1048`.
-
-## Testes retirados e testemunhas vigentes [nao verificado]
-
-As linhas dos testes apagados referem-se à BASE. As testemunhas referem-se à cópia. [nao verificado]
-
-| Teste retirado | Testemunha que fica | [nao verificado]
-|---|---|
-| `test_o261e_f5b_juiz_porta.py:133` — terminal sem porta | Mesmo arquivo, `:133,139`, Folha e vigia. |
-| Mesmo arquivo, `:183` — silêncio e histórico | `test_e3_portas_tarefa.py:486,493`. |
-| Mesmo arquivo, `:221` — alimentação do C17 | `test_e3_portas_tarefa.py:135` e `test_n1_alimentacao_unica.py:98,104`. |
-| Mesmo arquivo, `:354` — registro antigo | `test_e3_pendentes_app.py:127` e `test_piramide_dos_juizes.py:77`. |
-| `test_e3_pendentes_app.py:171` — contrato exclusivo C17 | `test_o261e_f5b_juiz_porta.py:133,152,165,176,186,245`. |
-| `test_e3_diff_sombra.py:26,41,53,71,89,99,103` — sete testes próprios do instrumento | Contratos aposentados com o instrumento. Selo de sua ausência em `test_e3_pendentes_app.py:132`. | [nao verificado]
-| Mesmo arquivo, `:131` — fachada | `test_e3_volta7_sem_banco.py:80`. |
-| Mesmo arquivo, `:148` — projeções por consumidor | `test_e3_leitores_c17_chamadores.py:124,137,156,172` e `app/folha/tests/test_os6_fio_unico_sem_banco.py:212–255`. |
-| Mesmo arquivo, `:160` — papel do vigia | `test_e3_portas_v6_sem_banco.py:16` e `test_e3_leitores_c17_chamadores.py:179`. |
-| Mesmo arquivo, `:173` — A/B | `test_o261e_f5b_juiz_porta.py:152` e `test_e3_portas_tarefa.py:56`. |
-| Mesmo arquivo, `:192` — fila e isento | `test_e3_portas_tarefa.py:47,73`. |
-| `test_e3_r3_c6_sem_banco.py:204,224` — K4 | `test_e3_volta7_sem_banco.py:80`, `test_e3_portas_v6_sem_banco.py:108` e `test_e3_r3_c6_sem_banco.py:161`. |
-| `test_e3_r3_c14_sem_banco.py:167` — D2 | Mesmo arquivo, `:142`, e `test_o261e_f5b_juiz_porta.py:165`. |
-| `test_e3_volta7_sem_banco.py:24` — `test_diff_AB` | `test_e3_portas_tarefa.py:56,428`. |
-| `app/folha/tests/test_os6_fio_unico_sem_banco.py:261` — `test_diff` | Matriz dos leitores preservada no mesmo arquivo, `:212–255`. |
-
-Os demais casos do teste F5B mantêm as conferências previstas no inventário. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:176,186,219,223,227,245,264,284,294`.
-
-Os nove mutantes exclusivos do comparador e os três de K4 saíram. Os cinco defeitos sintéticos de retorno ao C17 permanecem. Também corrigi o alvo literal de `fio_v6`, que já estava desatualizado na BASE. `app/chamados/tests/e3_mutantes.py:75,119`, `app/chamados/tests/e3_volta7_mutantes.py:23,34`.
-
-## RED preparados para a sessão
-
-| Caso | Motivo esperado do vermelho na BASE |
-|---|---|
-| `test_e3_pendentes_app.py:124` | O comparador é um chamador indevido. |
-| `test_e3_pendentes_app.py:127` | A definição antiga existe. |
-| `test_e3_pendentes_app.py:132` | O arquivo do comparador existe. |
-| `test_piramide_dos_juizes.py:77` | Ao apagar somente a função, sua autoridade fica órfã no registro. |
-
-Execução dos RED, suíte e morte dos mutantes **[nao verificado]**. [nao verificado]
-
-## Seis defeitos a plantar
-
-| Defeito | Trecho literal e troca | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| 1. Retorno do C17 | Acrescentar `from chamados.juizes import porta_alcancavel_do_dia as porta` e `porta(1)`. Variantes de atribuição e `getattr` estão em `app/chamados/tests/e3_mutantes.py:119–131`. Para os selos de existência, repor isoladamente `def porta_alcancavel_do_dia(celula_id, *, alimentacao=None):` com corpo `return None`, ou restaurar o arquivo do comparador da BASE. | `app/chamados/tests/test_e3_pendentes_app.py:124,127,132,145`. |
-| 2. Folha relê a porta antiga | Em `app/folha/fora_da_folha.py:79`, substituir `return porta_da_tarefa(tarefa)` pela importação antiga e `return porta_alcancavel_do_dia(tarefa['celula_id'])`. | `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:79,90`. |
-| 3. Limite aumentado | Inserir `from ponto.turnos import decidir_tipo_estrito` seguido de `decidir_tipo_estrito()` no corpo de `tarefa_do_dia`. Limite inscrito em `app/core/juizes.py:2134`. | `app/core/tests/test_piramide_dos_juizes.py:77,146`, mensagem esperada `limite mudou de sitios`. |
-| 4. Composição órfã | Repor `(('chamado', 'por onde alguem chega a este dia (porta alcancavel, com o verbo do painel)?'), ('chamado', 'que data foi declarada no chamado?'))` da BASE, `app/core/juizes.py:1738`. | `app/core/tests/test_piramide_dos_juizes.py:77`. |
-| 5. Membro sem verbo descartado | Em `app/chamados/juizes.py:1846`, trocar `verbo.setdefault(pk, None)` por `if pk not in verbo:` seguido de `continue`. | `app/chamados/tests/test_o261e_f5b_juiz_porta.py:245` e `test_e3_portas_tarefa.py:588`. |
-| 6. Desconhecimento suprimido | Em `app/chamados/services/tarefa_do_dia.py:1249`, retirar `'nao_sei'` da tupla projetada. Alternativamente, retirar `or tarefa.get('nao_sei')` da condição em `:1247`. | `app/chamados/tests/test_e3_volta7_sem_banco.py:80`, nos subcasos com desconhecimento. |
-
-## Entrega à sessão
-
-- Retirar a entrada completa de `diff_e3_sombra` em `app/config/crons.py:917–921`.
-- Atualizar a descrição vigente em `app/docs/JUIZES.md:95`.
-- Regenerar `app/docs/MAPA-JUIZES.md:114` e `app/docs/MAPA.md:188`.
-- Dar baixa em `R3-DIFF-SOMBRA-SEM-ACAO`, `app/docs/BACKLOG.md:2684`.
-- Certificar os RED e mutantes e obter `APROVA-DIFF` do opus final.
-
-**AVISO AO RONALD:** aposentados um juiz e um instrumento de medição. A resposta esperada para quem usa o sistema permanece a da tarefa do dia (`app/chamados/services/tarefa_do_dia.py:1236`). Impacto efetivo em produção **[nao verificado]**.
-
-_3430 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
