@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:57** · publicado em **02/01/2027 00:57** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:58** · publicado em **02/01/2027 00:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:58 · sessao 53a0c79bdb84 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: reforçar os testes | onde: app/inteligencia/tests/test_piramide_lote1.py:50
+
+**Decisões do aval**
+
+- L-1 — Cumprida. A data escolhida chega ao campo, texto, painel, detalhe e PDF. app/templates/inteligencia/index.html:33,37,255; app/inteligencia/views.py:116,261,514,577.
+- L-2 — Cumprida. Fora do personalizado, a data final recebida é ignorada. app/inteligencia/views.py:65.
+- L-3 — Cumprida. Final vazio ou inválido vale hoje, futuro é limitado e intervalo invertido produz ausência de resultados nas consultas do período. app/inteligencia/views.py:64-75,116.
+- L-4 — Cumprida. Cartão e detalhe consultam `_sem_ausencia`. app/inteligencia/views.py:129,254.
+- L-5 — Cumprida. Os três leitores usam `custo_mensal`, com dias úteis calculados previamente. Zero funciona. app/colaboradores/models.py:979-985; app/colaboradores/views.py:2492-2495; app/inteligencia/views.py:180,464.
+- L-6 — Cumprida. VA tem função comum e ambas as parcelas são somadas em Decimal. app/inteligencia/views.py:83-88,180-182,478.
+- L-7 — Cumprida. Totais e consulta de extras são compartilhados. O limite continua estritamente acima de 10h. app/inteligencia/views.py:90-97,151,156,397,533.
+- L-8 — Cumprida. Conta agendamentos, inclui ambas as pontas e exclui cancelados. Caso de origem dá **1 e a pessoa na lista**, pela leitura estática. app/inteligencia/views.py:77-81,136,297-300.
+- L-9 — Cumprida. Pendência retirada e lista efetivamente reduzida de 105 para 104, contadas por AST. app/core/juizes.py:778; app/core/tests/test_contract_juiz_tela.py:90.
+- L-10 — Cumprida. Nenhum juiz novo no diff do registro. app/core/juizes.py:990-994.
+
+**Números antes e depois**
+
+| Número | Antes → depois | Aval |
+|---|---|---|
+| Férias em 30 dias | 0 → 1 no caso de origem. Duas frações → 2. | Sim. app/inteligencia/views.py:77-81 |
+| Ausências, mês atual com final antigo no endereço | Janela truncada → até hoje | Sim. app/inteligencia/views.py:65,116 |
+| Ausências, personalizado | Detalhe recebia hoje → recebe final escolhido | Sim. app/templates/inteligencia/index.html:255 |
+| Sem ausência, pessoa com falta somente amanhã | Excluída → incluída | Sim. app/inteligencia/views.py:73-75 |
+| VT | Mesma fórmula, agora Decimal | Sim. app/inteligencia/views.py:180 |
+| VA | Mesmos ativos por empresa, agora Decimal | Sim. app/inteligencia/views.py:83-88 |
+| Benefícios | 206,60 em float → 206,60 em Decimal no exemplo | Sim. app/inteligencia/views.py:180-182 |
+| Jornada, inconsistências, abertos, extras e DSR | Mesmos totais | Sim. app/inteligencia/views.py:90-97 |
+
+- VA com várias configurações. A unicidade de empresa/mês/ano impede duplicatas nessa competência. A agregação também opera por configuração. Não identifiquei multiplicação indevida. app/colaboradores/models.py:1007; app/inteligencia/views.py:84-88.
+- Formato monetário preservado. Cartões arredondam para reais inteiros, detalhes retornam strings com duas casas e o gráfico não recebe valores financeiros. A correção Decimal pode alterar arredondamentos limítrofes. app/templates/inteligencia/index.html:207,211,215,380-400; app/inteligencia/views.py:470,482-483.
+- Quantidades efetivas de pessoas e valores em produção [nao verificado].
+
+**Demais leitores e direitos**
+
+- Nenhum consumidor executável encontrado lendo `custo_mensal` sem parênteses. A referência textual restante no teste identifica o método pelo nome. app/core/tests/test_medida_turno_do_par.py:365.
+- Em 05/01, corte 21 dá 21/12–20/01 e corte 2 dá 02/01–01/02, antes e depois. Corte vazio ou ausente usa 21. O campo cadastrado é obrigatório e tem default 21. app/ponto/janelas.py:22-75,130-132; app/colaboradores/models.py:46.
+- Dashboard do supervisor e contador de projeções vencidas preservam a janela. app/core/views.py:440-442; app/ponto/services/fechamento.py:2223-2229.
+- O filtro repetido de empresa era redundante. ID inexistente produz conjunto vazio, ID malformado continua sujeito ao erro de conversão anterior. app/ponto/janelas.py:128-133.
+- Permissões preservadas. As novas pessoas nas listas de férias e sem ausência decorrem das regras autorizadas. app/inteligencia/views.py:44-48,73-81; app/colaboradores/views.py:2471-2473.
+
+**Fila — cinco achados**
+
+1. `test_MORDE_periodo` aceita uma implementação que sempre retorna todos os ativos. Falta ausência dentro do intervalo. O teste de final também não verifica Sem ausência com falta futura. app/inteligencia/tests/test_piramide_lote1.py:50-68.
+2. `test_MORDE_beneficios` verifica valores do painel e detalhe VT, mas não verifica valor do detalhe VA nem custo exibido na tela de transporte. app/inteligencia/tests/test_piramide_lote1.py:70-78.
+3. `getsource` encontra até chamadas em comentários ou código morto. O teste de leitores comuns também não compara os totais efetivos do painel e PDF. app/inteligencia/tests/test_piramide_lote1.py:80-87.
+4. O teste de consultas soma quatro requisições e aumenta três dimensões simultaneamente. Falta verificar isoladamente cada leitor e cada crescimento. app/inteligencia/tests/test_piramide_lote1.py:89-99.
+5. A ordenação do detalhe de férias passa de colaborador/período para data do agendamento. app/ferias/models.py:138,461; app/inteligencia/views.py:297.
+
+Os testes de origem e limites de férias, período e final fora do personalizado têm casos que distinguem a BASE da cura. A execução dos vermelhos permanece [nao verificado]. [nao verificado]
+
+**Mensagem do commit e tetos** [nao verificado]
+
+- As frases sobre férias, datas, ausência e contas compartilhadas conferem com L-1 a L-8. O PDF compartilha os totais de jornada e o período. app/inteligencia/views.py:508-585.
+- Nenhum escritor de folha alterado no diff. Igualdade dos valores pagos em produção [nao verificado].
+- HEAD `b45e6bffbc2356f62777e6bf04620861b40cd9da`. Numstat confirmado: **produto 65/65, testes 100/100**. Sem suíte executada e sem alterações de arquivos.
 
 ## 02/01 00:57 · sessao 90f99788b6d3 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -725,66 +783,4 @@ Sintaxe Python e `git diff --check` conferidos. RED, mutantes e suíte aguardam 
 
 LEI-AKITA: origem=app/colaboradores/views_uniformes.py:117, testemunha=estrutura.donos_dos_postos:242, RED=app/colaboradores/tests/test_uniformes.py:56, quem-mais-le=volta dos atos e endereço do aviso, juizes novos=0, padrao=Single Source of Truth.
 
-## 02/01 00:32 · sessao 4dd318f98f86 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/tests/test_gestao_campo_uniformes.py:65
-
-Construção entregue na cópia, sem commit. Conferência estática de sintaxe e `git diff --check` concluída. Certificação dos testes, navegador e desempenho [nao verificado]. [nao verificado]
-
-## Decisões implementadas
-
-| Decisão | Implementação |
-|---|---|
-| S-1 | Modo `campo=True` nas portas de Uniformes. Direitos da central preservados. `app/colaboradores/services/uniformes.py:39,91,178,283` |
-| S-2 | Recorte pelo posto do pedido, inclusive na foto e nos endereços diretos. `app/colaboradores/services/uniformes.py:76,186` |
-| S-3 | Separados primeiro, depois por antiguidade, com leitura em lote. `app/colaboradores/services/uniformes.py:283,307` |
-| S-4 | Contador de separados no Meu dia. `app/core/views_gestao_campo.py:77` |
-| S-5 | Entreguei pela porta existente, com autoria e aviso após commit. `app/colaboradores/services/uniformes.py:178,212,218` |
-| S-6 | Elegibilidade pela ficha e pelo vínculo do dia, conferida novamente na gravação. `app/colaboradores/services/uniformes.py:80,116,125` |
-| S-7 | Travas na ordem posto, pessoa e pedido, com releitura do dono. `app/colaboradores/services/uniformes.py:102,187` |
-| S-8 | Separar, Recusar e cadastro sujeitos aos direitos da central. `app/colaboradores/services/uniformes.py:227,240,246` |
-| S-9 | Nome cadastrado do autor, carregado em lote. `app/colaboradores/services/uniformes.py:274,286` |
-| S-10 | Endereços novos, gravações somente por POST, direito e carimbo conferidos. `app/core/urls.py:34`, `app/core/views_campo_uniformes.py:12,34,47` |
-| S-11 | Três botões iguais, controles de 44 px e prova de navegador nas duas cascas. `app/templates/core/gestao_campo.html:6`, `app/core/tests/test_gestao_campo_uniformes.py:191` |
-| S-12 | Entradas do celular concentradas no arquivo novo. `app/core/views_campo_uniformes.py:18` |
-
-## Teto
-
-| Linhas acrescentadas | Entregue | Limite |
-|---|---:|---:|
-| Produto | 200 | 200 |
-| Testes | 220 | 220 | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, acrescida integralmente dos arquivos novos.
-
-## Dez pontos para plantar defeitos
-
-Mutantes propostos para execução individual pelo Code.
-
-| # | Defeito | RED correspondente |
-|---|---|---|
-| 1 | Recortar pela ficha atual | `test_gestao_campo_uniformes.py:89` |
-| 2 | Liberar foto alheia ou retirar a conferência do carimbo | `test_gestao_campo_uniformes.py:101` |
-| 3 | Retirar a releitura do dono sob a trava | `test_gestao_campo_uniformes.py:117` |
-| 4 | Ignorar o vínculo do dia | `test_gestao_campo_uniformes.py:133` |
-| 5 | Aceitar Entreguei antes de Separado | `test_gestao_campo_uniformes.py:140` |
-| 6 | Suprimir a idempotência ou inverter a ordem das travas | `test_gestao_campo_uniformes.py:148` |
-| 7 | Devolver o pedido existente de outro posto | `test_gestao_campo_uniformes.py:161` |
-| 8 | Exibir CPF como autor ou retirar o carregamento em lote dos autores | `test_uniformes_pessoa.py:74`, `test_gestao_campo_uniformes.py:180` |
-| 9 | Autorizar os supervisores nas portas da central | `test_gestao_campo_uniformes.py:171` |
-| 10 | Retirar a igualdade dos três botões ou reduzir seus controles abaixo de 44 px | `test_gestao_campo_uniformes.py:191` |
-
-O caso de origem também verifica a prioridade dos Separados (`test_gestao_campo_uniformes.py:65`). A retirada do contador tem RED próprio em `app/core/tests/test_gestao_campo.py:191`.
-
-Execução na BASE e morte dos mutantes [nao verificado].
-
-## Saldos registrados
-
-- Histórico da Gestão de campo precisa reconhecer os passos de Uniformes. `app/core/atos_de_gestao.py:577`, `app/colaboradores/services/uniformes.py:214`.
-- A leitura viva do Meu dia com aviso pendente continua sendo um saldo. `app/chamados/services/resolver_lavrado.py:137`. Tempo efetivo [nao verificado].
-
-**AVISO AO RONALD:** após certificação, abrir Gestão de campo → Uniformes, escolher a peça, pedir para alguém da equipe, separar pela central e tocar em **Entreguei** no celular. Conferir o aviso e o nome do supervisor na gaveta central. `app/templates/core/_gestao_campo_uniformes.html:13,20`, `app/colaboradores/services/uniformes.py:218,274`.
-
-**LEI-AKITA:** origem=`app/colaboradores/services/uniformes.py:91,178` | testemunha=`app/colaboradores/services/estrutura.py:454` | RED=`app/core/tests/test_gestao_campo_uniformes.py:65` | juízes novos=0 | padrão=Single Writer Principle.
-
-_3307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
