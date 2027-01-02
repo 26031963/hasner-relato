@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:32** · publicado em **02/01/2027 10:32** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:33** · publicado em **02/01/2027 10:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:33 · sessao ceb9ae8ddd04 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: fechar a espera do banco e liberar o robô | onde: x_3_troca.txt:234-265
+
+**a) Regras vivas**
+
+- Banco expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2: registro do public coerente com o dado fornecido. `scripts/backup_all.sh:7,22`.
+- Pirâmide: a emenda autoriza o conserto específico. `x_1_aval.txt:10`, `app/docs/CORTES.md:4702,4715`.
+
+**b) Banco**
+
+- Os três pontos da sexta conferência foram corrigidos.
+- A espera interna termina com a janela. `x_3_troca.txt:234-245`.
+- Troca e volta percorrem a mesma conferência posterior. `x_3_troca.txt:266-323`.
+- `foto()` faz uma leitura e registra contêiner ausente. O terceiro ensaio confirma o tratamento. `x_3_troca.txt:59-69`, `x_5_ensaio.txt:21-31`.
+- **Divergência:** entre o fim da espera e o ato ainda há conferência de configuração e checkpoint com teto de 60 segundos. Outra `lavrar_badge_navbar` pode começar nesse intervalo, pois roda a cada cinco minutos. Falta conferir sua ausência imediatamente antes do ato, conforme o item (a). `x_3_troca.txt:234-265`, `app/config/crons.py:436`, `x_1_aval.txt:3`.
+- (b) As duas cópias são integrais e conferidas. `x_3_troca.txt:109-124`.
+- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:138-141,187-209,255-256`.
+- (d)-(e) Reversão, serviços, batida, vigia e rotinas caídas contemplados. `x_3_troca.txt:266-323`.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou autoriza segunda troca. O início tem guarda de horário. `x_3_troca.txt:138-141,260-265`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, vínculo do dia em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-45`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito e contagem pela função real compatíveis. `CLAUDE.md:29,150-177`.
+- A linha do passivo está em `app/core/juizes.py:501` nesta cópia.
+
+Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:32 · sessao 238f3bf8783f · O280 · leitura · origem=Code
 
@@ -704,28 +737,4 @@ RESUMO: vermelho | divergencias 2 | proximo: acertar x_4; demais itens seguem pe
 
 Os anexos foram conferidos pelo dado fornecido. Hash da cópia, árvores posteriores, execução dos testes e registros ausentes de 31/12 a 02/01 [nao verificado]. [nao verificado]
 
-## 02/01 09:41 · sessao 877bd1fc0500 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: corrigir roteiro e reconferir | onde: x_3_o_que_vai_rodar.txt:17
-
-**a) Regra viva**
-- A espera usa `pgrep`, contrariando a exclusão por arquivo determinada em `bin/sombra_trava.sh:2-12`.
-
-**b) Cumprimento do aval**
-- D1. A sonda de leitura não adquire a trava. Pode entrar entre a segunda contagem zero e o `docker stop`. O item (2) exige ausência de usuários. `bin/sonda_leitura.sh:94-108`, `x_3_o_que_vai_rodar.txt:17-25`.
-- D2. `--rodar` pode prosseguir após falha na lavra e mascarar o retorno do contêiner. O roteiro aceita o marcador mesmo assim, contrariando a condição de parada. `bin/sombra.sh:624-628`, `x_3_o_que_vai_rodar.txt:44-46`, `app/docs/LEIS.md:62`.
-- O rc 2 do vigia é corretamente aceito como alarme de negócio. `vigiar_fio_morto.py:326`, `app/config/crons.py:1883`.
-
-**c) Proteção dos dados**
-- Nenhum comando executado pelo roteiro apaga o volume. `x_3_o_que_vai_rodar.txt:21-27`.
-- O acesso ao `saas_db` é a leitura prevista pelo comando obrigatório de ensaio. `bin/sombra.sh:329-336`.
-- O ensaio inteiro depende do marcador verde do vigia, ressalvada D2. `x_3_o_que_vai_rodar.txt:46-50`. [nao verificado]
-
-**d) Recriação antes do merge**
-- Compatível com o código da cópia. O ajuste existente preserva o ShmSize. `bin/sombra_db.sh:98-99`, `bin/recursos.sh:181-183`.
-
-**Pendências de confirmação**
-- Comboio c78, publicação do AVISO em caso de queda, estado real do banco e identidade dos arquivos aprovados [nao verificado].
-- Anexos conferidos pelo texto fornecido. Arquivos físicos e registro do novo aval na cópia [nao verificado].
-
-_3560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
