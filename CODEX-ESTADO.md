@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:13** · publicado em **02/01/2027 00:13** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:14** · publicado em **02/01/2027 00:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:14 · sessao 375d606c0c9f · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 4 | proximo: corrigir as contraprovas e plantar os REDs | onde: app/ponto/calculador/he_diaria.py:165
+
+C = `app/ponto/calculador/`; T = `app/ponto/tests/`; M = `T/test_o280_fechamento.py`.
+
+**BLOQUEIOS — contas pela regra, respostas deduzidas do código**
+
+1. **Retém minutos normais.** CLT, cinco dias de 528 min, carga 2.520. Segunda com entrada às 07h, marco 08h, saída 17h48, pausa 12–13h e HE recusada. A entrada antecipada já saiu do trabalho. Semana deve 5×528−2.520=120. `_retidos` retira mais 60 do trabalho normal. A semana responde 60. `app/docs/LEIS.md:117`, C/pausa_janela.py:122–126, C/he_diaria.py:146–165, C/ajustes_semanais.py:95.
+   - **Noite:** cinco jornadas 22–07, pausa 02–03, segunda entra às 21h, HE recusada. Excedente legal=5×480×8/7+60−2.520=282,857. Retirar 60 diurnos deixa 222,857. O código retém 60 noturnos legais de 68,571 e oferece 214,286. C/he_diaria.py:44–50,67; C/ajustes_semanais.py:27–40.
+   - **Partido:** segunda 07–12/16–20, grade 08–12/16–20, recusa; quatro dias de 528. Excedente=480+2.112−2.520=72. Retém 60 já excluídos da entrada e oferece 12. C/he_diaria.py:129–165.
+   - **Efeito novo no horista:** cinco dias de 480, segunda antecipa 60 sem decisão, janela exclui a entrada. Normais=2.400/6=400. A volta incorpora os retidos indevidos em `legais` e responde 390. C/ajustes_semanais.py:121,159.
+
+2. **Feriado com pausa suprimida.** Grade 08–17, previsto 480, feriado em dobra, intervalo de 60 indenizável, batidas 08–17, consulta falhou. Espera correta da dobra=540−60=480. Código publica 540 em HE100 e seu subconjunto feriado, incluindo os 60 já indenizados. C/he_diaria.py:102–111, C/fechamento.py:63–67; controle autorizado T/test_v3_he_diaria_dos_julgados.py:78–83.
+
+3. **Espera noturna perdida.** CLT, grade 22–06, pausa 02–03, saída 07h sem decisão, prorrogação vigente. Esperam 60 de HE50, todos noturnos. HE50 recebe espera 60; HE50 noturna recebe espera zero. A subdivisão é conhecida. C/noturno.py:117–118, C/fechamento.py:59–67.
+
+4. **Consulta vira dúvida.** Grade CLT 08–14, intervalo indenizável, saída 14h30, consulta indisponível. Autorização muda o piso de intervalo de 15 para 60. A intrajornada devolve causa de consulta; semana incorpora a causa numa representação textual com data. O reflexo sai `duvida`, pois `_rubrica` procura a causa literal. `app/escala/models.py:10–24`, C/intrajornada.py:30–47, C/ajustes_semanais.py:82–92,141–149, C/fechamento.py:39,93.
+
+**D-1 A D-11 — casos do brief**
+
+- D-1. Cumpre. Fevereiro de 2027, 20×504+3×120=10.440, 120 pagos, 120 pendentes, reflexo conhecido 20. C/fechamento.py:123, M:71–79.
+- D-2. Cumpre. 480+4×528−2.520=72; retenção negativa vazia. C/he_diaria.py:64, T/test_v3_ajustes_semanais.py:118–120.
+- D-3. Cumpre o caso original. 420×8/7+60+4×525−2.520=120. Pausa e espera distintas; extra semanal zero. C/he_diaria.py:162–165, T/test_v3_ajustes_semanais.py:121–126. Ressalva do bloqueio 1.
+- D-4. Cumpre o caso original. 180−120=60 à espera em HE100. C/he_diaria.py:150–165, M:175–177. Bloqueios 2–3.
+- D-5. Cumpre. 5×528−2.520=120 por semana, sem atribuição a nenhuma das quatro classes. C/fechamento.py:94–95, M:178–184.
+- D-6. Cumpre o caso original: 120 pendentes semanais e reflexo 120/6=20, ambos `consulta`. C/noturno.py:116, C/ajustes_semanais.py:107,141–142. Bloqueio 4.
+- D-7. Cumpre. Saída órfã, zero conhecido, trabalho indeterminado. C/fechamento.py:54–57, M:128–130.
+- D-8. Cumpre. 10.080+240=10.320 trabalhados pelo isento. C/fechamento.py:68–75, M:155–156.
+- D-9. Cumpre. Três semanas conhecidas, 3×2.520/6=1.260, quarta em dúvida. C/ajustes_semanais.py:149, C/fechamento.py:96–97, M:188–192.
+- D-10. Cumpre. Plantão aberto, HE indeterminada, reflexo não respondido. C/fechamento.py:84–85, M:161–162.
+- D-11. Cumpre. `AnnAssign` recolhe `a` e identifica `a()`. Os ramos autorizados são verificados e retirados da busca externa. T/test_s5b_porta_unica.py:72–94,104–105,708–711.
+
+As contas acima derivam dos casos do brief. Execução independente [nao verificado].
+
+**PONTOS DA LEITURA ANTERIOR**
+
+- Fechados: 1, 3, 9, 10, 11, 12 e 13, conforme D-1, D-2 e D-7 a D-11 acima.
+- Reservados: 2, 8 e 14, conforme triagem fornecida. C/dia_e_pares.py:112, C/fechamento.py:104,31.
+- Ainda abertos: 4, 5 e 7, pelas contraprovas 1–4. C/he_diaria.py:102,165, C/fechamento.py:63–67,93.
+- Ponto 6 fechado. C/fechamento.py:94–95.
+
+**CONTROLES ADICIONAIS**
+
+- Pausa no meio: jornada 22–08 sem pausa, sem prorrogação, previsto 360. Indeniza 05–06 e retém 04–05 mais 06–08: 60+180 relógio, distintos. C/he_diaria.py:26–34,162–165.
+- Degrau parcialmente consumido: 60 declarados e 90 pendentes resultam em espera 60 a 50% e 30 a 100%. Folga pendente de 240 fica na rubrica própria. C/he_diaria.py:150–165, C/fechamento.py:63–67.
+- Janela corte 1: fevereiro 01–28, abril 01–30, março 01–31. Cortes 2 a 28 conservam a fórmula anterior. Padrão continua 2 para os leitores existentes, inclusive `app/folha/export.py:55` e `app/ponto/views.py:1024`. `app/ponto/janelas.py:23–79`.
+- Partes somam conhecido e espera por construção. Repetição com ordem invertida coberta pelo teste mensal. C/fechamento.py:43–46,114, M:193–197.
+- Teto pelo anexo x_1: produto 16+1+150+21+3+9+15+5=**220**; testes 197+19+2+10=**228**, selo excluído. Numstat independente e hash [nao verificado]. [nao verificado]
+- Placar fornecido: 2.572 testes, 12 defeitos plantados pegos. Anexo x_8:1–15. [nao verificado]
+
+**FAMILIA / FILA**
+
+1. Comparação direta de dobra com zero. C/lavratura_dia.py:90.
+2. Espera HE100 inferior a um segundo pode ser subtraída de HE50 sem chegar à HE100. C/fechamento.py:65–67.
+3. Ordem e isolamento entre várias pessoas ainda sem prova mensal. M:193–197.
+4. RED mensal específico de SDF e órfão exatamente na virada ainda [nao verificado]. M:123–130,157–162.
+
+Ocorrência das contraprovas em produção [nao verificado]. Leitura somente.
 
 ## 02/01 00:13 · sessao a32f5a7c691b · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -964,8 +1024,4 @@ Férias permanece LISTA AO DP pelos 33 registros informados. A remarcação aind
 
 Não identifiquei obra independente que satisfaça a entrada neste bloco. [CLAUDE.md:255-283]
 
-## 01/01 23:51 · sessao 7d420db9a90f · - · - · origem=Ronald (tmux)
-
-Leitura concluída das três linhas da Central, com decisões, referências e sondas encaminhadas ao agente principal. Nenhuma obra independente abre. Os saldos sem dano medido fecham pela ENTRADA-DE-OBRA (CLAUDE.md:255-283). Os cinco campos futuros aguardam palavra do Ronald (app/docs/CORTES.md:2310-2319). O resultado em produção após os pousos permanece [nao verificado].
-
-_3277 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
