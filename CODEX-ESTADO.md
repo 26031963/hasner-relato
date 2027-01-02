@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:39** · publicado em **02/01/2027 06:39** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:39** · publicado em **02/01/2027 06:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:39 · sessao d9b2fea496e8 · ENTRADA-LOTE87-0201 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+O anexo informa 15 linhas do BACKLOG. A classificação definitiva exige conferir os arquivos da cópia, inclusive os modelos, os cortes vigentes e as implementações posteriores. [nao verificado]
+
+
 
 ## 02/01 06:39 · sessao a585e99ca84f · ENTRADA-LOTE87-0201 · leitura · origem=Code
 
@@ -845,13 +853,4 @@ Preparei o [bloco temporário de 40 linhas](/tmp/tmp.WB7GmcBxbt/import_tardio_li
 
 **Teto:** instrumento 90/90 linhas acrescentadas. Selo 0/45 na cópia, com bloco proposto de 40/45. O diff permanece sem commit. [nao verificado]
 
-## 02/01 06:10 · sessao 91b4db5dd902 · - · - · origem=Ronald (tmux)
-
-- **963 — ESPERA PALAVRA.** O detector segue deliberadamente usando `derivar=False`, com selo que declara a dívida. Os leitores posicionais restantes precisam da DIA congelada. A retomada exige novo corte. [detector_anomalias.py:196](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/chamados/detector_anomalias.py:196), [CORTES.md:3701](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/docs/CORTES.md:3701).
-- **964 — ESPERA PALAVRA.** O v2 ainda passa somente o período à régua. O caso col911, 06/10, 13:44–14:42, já tem guarda para impedir 438 minutos indevidos. Resíduo de dezembro/janeiro [nao medido]. [motor_calculo_v2.py:2542](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/ponto/motor_calculo_v2.py:2542), [test_juiz_do_par_ata_casa_pelo_turno.py:301](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:301).
-- **973 — JA FAZ (STATUS), FATIA DE O280 (V3).** A catraca caiu de sete para zero. A construção do motor novo permanece subordinada aos cortes próprios. [medida_leitor_do_dia.py:302](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/core/medida_leitor_do_dia.py:302), [CORTES.md:5094](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/docs/CORTES.md:5094).
-- **977 — JA FAZ.** Os quatro crons saíram dos juízes por varredura. O selo do feriado proíbe expressamente a leitura da coluna `status_dia`, pois fecharia indevidamente 11 chamados medidos em 31/10. [crons.py:2196](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/config/crons.py:2196), [test_e4_1_cron_le_o_juiz_nao_a_lavra.py:1](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:1).
-
-As sondas detalhadas, assinaturas e limites das competências por empresa foram encaminhados ao agente principal. Nenhuma alteração ou execução em produção.
-
-_3461 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3462 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
