@@ -1,3 +1,8 @@
+AVISO AO RONALD (10:36 02/01): O MÊS FECHADO DO MOTOR NOVO, O280, FICA GUARDADO, como o seu aval das 09:39 manda quando sobra defeito. O que você pediu fechou: a saída tardia recusada não volta mais pela semana, e os três casos dão 32, 62 e 32 minutos, no dia comum e no feriado. A entrada antecipada recusada em dia com atraso também está provada.
+O QUE SOBROU, um defeito pequeno: turno da noite, a pessoa volta 40 minutos atrasada da pausa e sai 60 minutos mais tarde, sem ninguém ter decidido. O motor deixa 20 minutos à espera, o que está certo, mas responde "não sei" para quantos deles são noturnos. São os 20. Nenhum minuto sai errado; sai uma dúvida onde havia resposta. Ninguém é pago por este motor: 0 colabs, 0 min, comp nenhuma.
+O CONSERTO já foi ensaiado numa cópia: 2 linhas trocadas, e os 358 testes do motor ficaram verdes. A leitura acusou um segundo caso, de pausa indenizada com saída tardia. Nesse eu não mexi: a conta do motor é a mesma de um teste que já estava aprovado. Ele vai escrito para a lista que se fecha antes da troca do motor.
+RESPOSTA, uma letra: (a) MAIS UMA VOLTA, só para este ponto, até 2 linhas de programa e 4 de teste; é o que eu recomendo, porque as duas partes seguintes do motor esperam por esta. (b) FICA GUARDADO, e o ponto entra na lista que se fecha antes da troca do motor.
+
 RESPONDIDA por ENSAIO-COM-MEMORIA-0201-0940 (09:38 02/01, opção (a), recriar já só o banco de ensaio, guardando os dados; o de produção fica para outra resposta): antes: AVISO AO RONALD (06:52 02/01, no lugar do das 05:56): O ENSAIO CAIU DE NOVO, E OS TRÊS COMBOIOS PRONTOS ESPERAM O SEU SIM PARA RECRIAR O BANCO DE ENSAIO. Foi a mesma falta de memória da madrugada, no mesmo vigia das pautas, às 06:48. Repetir não resolve. Sem ensaio verde nada sobe, nem o c78 nem os que vêm atrás dele.
 POR QUE PERGUNTO: a memória para consultas em partes, hoje 64 MB, só muda recriando o contêiner `sombra_db`, que não fui eu que criei. Passa a 256 MB. Os dados ficam num disco à parte, que não é tocado, e a produção não para. Leva cerca de dois minutos, com o script que já passou na leitura final; o código dele entra depois, no próximo pouso de ferramentas. Em seguida o ensaio corre de novo, perto de 2h50, e o c78 sobe assim que ele ficar verde.
 RESPOSTA, uma letra: (a) PODE RECRIAR JÁ, guardando os dados: é o que eu recomendo; (b) NÃO AGORA: fica como está, e as subidas esperam uma noite em que o ensaio passe.
@@ -20342,6 +20347,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 10:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4b940865c4 (922 car., na trilha privada)
+
 **02/01 10:26:12 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:50c830c9e9 (5949 car., na trilha privada)
 
 **02/01 10:08:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:826d7a4bdd (432 car., na trilha privada)
@@ -34329,3 +34336,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:32 colhido O280 laco_f11d/r.rc (10:32 rc=0): decisão B: a peça fica guardada com AVISO e os dois casos vão escritos para a lista que se fecha antes da troca do motor; a cura candidata não serve, quebra um caso certo
 - 10:33 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_previa/r.rc (10:32 rc=0): o gesto é real e igual hoje e na peça: escolhido A, lista com 1 linha, a caixa diz Cobrar 3 e envia com o recorte de Todos; a sonda só caiu por esperar erros de console que não houve
 - 10:35 colhido BANCO-E-ROBO-0201-1000 volta7/r.rc (10:33 rc=1): robô verde, um ponto no banco: o preparo de até 60 s ficava entre a rotina do contador e a troca; passou para dentro dela, seis casos da espera e três ensaios às 10:35; 8ª conferência largada
+- 10:36 colhido O280 ensaio_f11f/r.rc (10:35 rc=0): com 2 linhas trocadas a parte noturna da espera sai 20 de 20 e 40 de 40, 358 testes verdes; peça guardada em refs/rescaldo/f11d, AVISO no topo com uma letra, dois casos escritos para antes da fatia 13
+- 10:36 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:35 rc=1): vermelho esperado, é o ensaio em que o banco de mentira some depois do ato
+- 10:40 colhido BANCO-E-ROBO-0201-1000 r.rc (10:39 rc=1): robô verde, um ponto novo no banco: a conta dos segundos parados podia incluir falha de antes da troca; acerto e releitura do roteiro inteiro antes da 9ª
