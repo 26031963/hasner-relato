@@ -20384,6 +20384,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 14:08:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2e0a97daf8 (941 car., na trilha privada)
+
+**02/01 14:05:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5e22c7bac (436 car., na trilha privada)
+
 **02/01 13:54:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b22ae8c2f0 (228 car., na trilha privada)
 
 **02/01 12:52:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81ef32d57d (3273 car., na trilha privada)
@@ -34529,3 +34533,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:03 DECIDIDO PELA LEI V3-MENOS-DE-UM-SEGUNDO-0101-1710 item (2): caso novo dessa família só segura a 11 se aparecer em batida gravada de 11/2026, 12/2026 ou 01/2027; quem procura é a sonda do Codex; não volta ao Ronald antes dela | contestável
 - 14:03 DESPACHO O280: laço da 11a (mesma classe? sim ou não) e o texto da sonda -> Codex leitura (logs/O280/laco_f11j); a sonda roda depois do c80, porque manage.py vivo prende o pouso
 - 14:03 CRON-NAO-CABE-SOMBRA-155-MIN: a leitura final de 30/12 vale para o commit que sobe (bbd1715e78), mesmo conteúdo e mesmo digest 86059e76aca4; só a linha do elo no c82 citava a árvore errada, acertada no montador
+- 14:08 colhido AEJ-GERADOR construtor_p2a/r.rc (14:05 rc=0): parte 2A entregue, 297 de 350 linhas de programa e 458 de 460 de teste; dois commits, fundação e1ff0cde3c e encaixe c11904897d (refs/rescaldo/fiscal1)
+- 14:08 DESPACHO AEJ-GERADOR: sete checagens na cópia, depois prova com defeitos plantados nas pistas -> pista; leitura -> Codex verificador atrás da prova
