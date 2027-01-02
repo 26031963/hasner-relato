@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:37** · publicado em **02/01/2027 01:38** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:43** · publicado em **02/01/2027 01:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:43 · sessao 721a03ff3a10 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: APROVA-DIFF do lote 7 | onde: app/config/crons.py:2099
+
+**1. Bloqueio anterior fechado.**
+
+Casos executados em memória.
+
+- Duas raízes: `x@388, y@389`, uma vez cada. A segunda volta resolveu a duplicação. `app/config/crons.py:2102-2110`
+- Dois `x` na mesma corrente: sai um só. `app/config/crons.py:2106-2108`
+- Ciclo alcançável `r → x → y → x`: termina com `x,y`, sem repetição. `app/config/crons.py:2106-2108`
+- A produção pula o comando cujo carimbo diário existe. `bin/encadeado.sh:83-86`
+
+**2. Nenhum passo perdido na grade de hoje.**
+
+- 16 encadeados, 16 nomes distintos, zero nomes também declarados em `CRONS`. Uma única raiz, `processar_cartorio`. `app/config/crons.py:697,1669-1957`
+
+**3. Bloco conservado.**
+
+- Comparei em memória as declarações do x_5 com a cópia atual. **82/82 linhas idênticas**, incluindo minuto, comando, argumentos e estágio. `app/config/crons.py:2071-2112`
+
+**4. Testes conferidos isoladamente.** [nao verificado]
+
+- Ordem da corrente: vermelho antes por inversão de `b` e `a1`, verde agora. `app/chamados/tests/test_contract_crons.py:604-613`
+- Duas raízes: vermelho na primeira volta por duplicação, verde agora. `app/chamados/tests/test_contract_crons.py:615-619`
+- Conservação da corrente atual: verde antes e depois. `app/chamados/tests/test_contract_crons.py:621-627`
+
+**5. Mensagem e aval.**
+
+- Conta própria anterior, função compartilhada agora, caso de origem e conservação das 82 linhas confirmados. CF02 cumprido, nenhum juiz novo. `app/config/crons.py:2099-2112`
+- A equivalência da deduplicação pressupõe carimbo de conclusão. `bin/cron_run.sh:22-26`
+- Tetos do x_2 cumpridos: produto **12/15**, teste **25/25**. `app/config/crons.py:2099-2110`, `app/chamados/tests/test_contract_crons.py:11,604-627`
+
+**Fila — cinco casos fora da grade atual.**
+
+1. Ciclo que volta à própria raiz ainda a duplica, defeito anterior à peça. `app/config/crons.py:2102-2110`
+2. Chave repetida com estágios diferentes conserva o último estágio. `app/config/crons.py:2101`
+3. Raiz declarada em dois horários ainda causa recusa na produção. `app/config/orcamento_cron.py:40`
+4. Ordem entre correntes e crons independentes continua aproximada. `app/config/crons.py:2111`
+5. Sem carimbo após uma falha, a produção pode tentar novamente. O conjunto `feitos` elimina essa segunda tentativa. `bin/cron_run.sh:22-26`, `app/config/crons.py:2106-2108`
+
+HEAD, mensagem gravada, guarda, APROVA-DIFF e execução real em produção [nao verificado]. Nenhuma suíte rodada. [nao verificado]
 
 ## 02/01 01:37 · sessao 85a85476da87 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2098,20 +2141,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: RED do lote 2 | onde: 
 4. O aviso informa 751 contas, mas 26 + 719 somam 745. As seis restantes estão [nao verificado].
 5. Os anexos foram lidos pelo texto fornecido. Seu registro na cópia e o hash Git estão [nao verificado].
 
-## 02/01 01:09 · sessao 47613ea926bb · - · - · origem=Ronald (tmux)
-
-**AP28 — achado.** `_cadastro_incompleto` reconhece somente código nulo ou vazio literal. O juiz considera vazio também o texto sem conteúdo após `strip()`. `app/api/views_mensageria.py:1289-1310`, `app/colaboradores/services/cadastro.py:50,84-97`.
-
-**Construção estimada em cinco linhas de produto.** Reutilizar `pendencias_do_colaborador`, selecionar os colaboradores com pendência `codigo_folha`, contar a lista resultante e apresentar os primeiros 20 na ordem atual de empresa e nome. Preservar o recorte de ativos, não isentos, das empresas visíveis. `app/api/views_mensageria.py:1292-1310`, `app/colaboradores/services/cadastro.py:84-97`.
-
-**RED estimado em nove linhas de teste.** Reutilizar a fixture existente e conferir quantidade e lista para código vazio, espaços, tabulação, código numérico preenchido e código não numérico preenchido. Somente os três primeiros são pendência de preenchimento. `app/api/tests/test_api_mensageria_pend_cadastro.py:43-74`, `app/colaboradores/services/cadastro.py:53-60,84-97`.
-
-O endpoint distinto `cadastro-pendente/` já consulta o juiz. `app/api/views_mensageria.py:1717-1735`, `app/colaboradores/services/cadastro.py:109-140`.
-
-O contrato JSON permanece igual. O robô recebe e repassa os blocos completos. `mensageria/nucleo/core_client.py:419-421`, `mensageria/nucleo/ferramentas.py:1361-1375`.
-
-A decisão está coberta pela L-002, L-110 e L1/L2 da UI. Nenhuma pergunta nova de lei. `app/docs/LEIS.md:60,138`, `app/docs/LEIS-UI.md:12-29`.
-
-O passivo da guarda nesta cópia ainda contém FE05, que pertence ao lote de férias. `app/core/juizes.py:2126-2131`.
-
-_3330 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
