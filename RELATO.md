@@ -33890,3 +33890,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:03 colhido PIRAMIDE-DOS-JUIZES construtor_lote2c/r.rc (01:58 rc=0): entregue, conferir e gravar.
 - 02:03 colhido PIRAMIDE-DOS-JUIZES juiz5_dossie/r.rc (01:54 rc=0): dossiê pronto; os quatro do CADA-JUIZ estão prontos.
 - 02:03 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: verif_vizinhos79b -> Codex
+- 02:07 colhido O280 r_f11c/r.rc (02:00 rc=0): 21 defeitos pegos, quatro rodadas verdes; verif_f11c segura um defeito (saída recusada volta à semana), AVISO no topo com duas opções.
+- 02:07 c79 rodada e: quatro peças (cerca, trava, texto cru, documento da pirâmide), topo 44e3c18831; a rodada d foi parada por mim. A regularização estava em 41 linhas de produto (teto 40) e vai ao c80 com a peça do registro de recusas embaixo.
+- 02:07 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_vizinhos79b/r.rc (02:02 rc=0): bloqueia 2; o CPF entra também por motivo, colab e objeto, e quatro testes de ponto/ e folha/ esperam o formato antigo; vira peça própria.
+- 02:07 DESPACHO PIRAMIDE-DOS-JUIZES: lote 5 -> Codex construtor | leitura da última volta do lote 2 -> Codex
+- 02:08 colhido GESTAO-DE-CAMPO-CELULAR r_validar2d/r.rc (02:06 rc=0): Validar com o código certo verde (179 testes) e os dois defeitos refeitos pegos.
+- 02:08 superado GESTAO-DE-CAMPO-CELULAR r_validar2/r.rc (01:44 rc=1): a rodada do código certo caiu num teste já curado; refeita em r_validar2d.
+- 02:08 superado GESTAO-DE-CAMPO-CELULAR r_validar2b/r.rc (01:45 rc=1): idem, refeita em r_validar2d.
+- 02:08 colhido PIRAMIDE-DOS-JUIZES r_lote7b/r.rc (02:00 rc=0): lote dos crons, oito de oito.
+- 02:08 colhido PIRAMIDE-DOS-JUIZES r_lote1b/r.rc (01:57 rc=0): Inteligência, três de três.
+- 02:08 DESPACHO PILULA-UMA-MEDIDA: leitura do Editar colaborador -> Codex | DESPACHO REGISTRO-DE-RECUSA-SEM-CPF: entrada -> Codex
