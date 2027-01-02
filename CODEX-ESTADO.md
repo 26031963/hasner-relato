@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:01** · publicado em **01/01/2027 21:01** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:01** · publicado em **01/01/2027 21:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:01 · sessao 46f625acc0c0 · - · - · origem=Ronald (tmux)
+
+- **2781 — FECHAR.** Fonte sem erro comprovado em 23/12. Restam 71 perguntas de 54 pessoas já distribuídas entre DP e admin. Sonda somente leitura pelo `_fonte_viva` e pelo juiz do turno. [BACKLOG:2780], [RELATO:2239-2248], [CORTES:955].
+- **2782 — FECHAR.** Arquivada em 18/12. Processamento continua síncrono, mas o levantamento de 11/11 atribuiu a demora ao crescimento do lote, com custo unitário estável. [BACKLOG:2781,2343], [RELATO-ARQUIVO:46810], [views_cobrar.py:492-501].
+- **2785 — JA FAZ para o passivo de horas validado e carimbado; cobertura individual do item 07 [nao verificado].** O E4b excluía o caso, mas existe reparador próprio que usa a classificação do vigia de carimbo e o escritor canônico. Residual comprovado fica com O261. [RELATO-ARQUIVO:46989,47532], [vigia_carimbo.py:65-128], [passivo_validado.py:316-398,584-650], [test_o317_passivo_pela_porta.py:201-222].
+
+Consultas, cortes e referências encaminhados ao agente principal. Nenhum arquivo alterado.
 
 ## 01/01 21:01 · sessao a38a77094596 · O280 · leitura · origem=Code
 
@@ -797,32 +805,4 @@ O arquivo `x_1_linhas.md` não existe na cópia. Usei o anexo do pedido e confer
 
 **Nenhuma obra independente abre.** A remoção do órfão pertence à ESMERIL-7-ACHADOS. A20 e DECLARADO-X-GRAVADO merecem as sondas antes de nova entrada. As três telas ficam fechadas pelo alcance medido. CLAUDE.md:264-283, app/docs/BACKLOG.md:1943,2643,2663,2688-2690.
 
-## 01/01 20:40 · sessao 261a498640a0 · QUARENTENA-VENCIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/colaboradores/views.py:570
-
-Troca aplicada. Nenhuma discordância com o anexo. Os cinco hashes resultantes do diff coincidem com os apresentados, inclusive o da fixture com CPF raspado (`app/pautas/tests/test_pauta_do_dia.py:51`).
-
-- **Q-1:** ficha recebe `pautas_do_colab(colaborador)` (`app/colaboradores/views.py:32,570`).
-- **Q-2:** três entradas retiradas da quarentena, preservando o cabeçalho (`app/core/testes_em_quarentena.txt:1-5`).
-- **Q-3:** relógio congelado em 20/09/2026 12:00 (`app/ponto/tests/test_esmeril_espelho.py:20`).
-- **Q-4:** teste exige que a pauta da outra pessoa fique fora da ficha (`app/pautas/tests/test_pauta_do_dia.py:51-57`).
-- **Q-5:** retirada a entrada do esmeril da lista de testes sem relógio (`app/core/tests/testes_sem_relogio.txt:349`, BASE).
-
-**Teto (`git diff --numstat HEAD`)**
-
-- Produto: **2/3** linhas.
-- Testes: **5/15** linhas. [nao verificado]
-- Listas: 4 exclusões.
-
-**Leitores:** usuários autenticados com `ver_cadastro` passam a ver até 20 pautas vinculadas ao colaborador ou aos dias dele (`app/colaboradores/views.py:559-570`, `app/pautas/services.py:492-496`, `app/templates/colaboradores/detalhe.html:78-84`).
-
-**RED e mutantes previstos:**
-
-- Remover a atribuição do contexto deve derrubar a asserção de presença da pauta (`app/pautas/tests/test_pauta_do_dia.py:56`).
-- Retirar o filtro por colaborador deve derrubar a asserção de isolamento (`app/pautas/tests/test_pauta_do_dia.py:57`).
-- Remover o congelamento e seu import deve tornar vermelho o selo de relógio (`app/core/tests/test_selo_teste_sem_relogio.py:67-70`).
-
-`git diff --check HEAD` passou. Diff entregue na cópia, sem commit. RED, mutantes e suíte aguardam execução pela sessão [nao verificado]. [nao verificado]
-
-_3167 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3168 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
