@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:08** · publicado em **01/01/2027 23:08** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:10** · publicado em **01/01/2027 23:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:10 · sessao 6d44ebb395cd · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 14 | fila 3 | proximo: corrigir e plantar os casos abaixo | onde: app/ponto/calculador/fechamento.py:62
+
+C = `app/ponto/calculador/`. T = `app/ponto/tests/`. M = `T/test_o280_fechamento.py`.
+
+**BLOQUEIOS — contraprovas por leitura**
+
+1. D-1. Corte 1 é permitido pelo cadastro, mas vira corte 2. Fevereiro retorna 02/01–01/02. O RED contorna isso passando janela explícita. `app/colaboradores/models.py:46`, `app/ponto/janelas.py:62`, M:51.
+2. D-1/D-3. Janela civil com empresa de corte 21 deixa competências oficiais incompletas na carga. Folga autorizada pode ficar indeterminada mesmo com cadastro suficiente. C/dia_e_pares.py:111, C/he_diaria.py:100.
+3. D-4. Segunda de feriado recusado, 480 trabalhados de 528 previstos, demais quatro dias completos: 480+4×528−2.520=72 extras semanais. `_retidos(-48)` devolve os 480 inteiros. A semana perde os 72. C/he_diaria.py:67,99, C/ajustes_semanais.py:95.
+4. D-4. CCT sem prorrogação, jornada 22–05, previsto 360, trabalho 22–06 sem pausa, decisão pendente: 60 indenizados e 60 extras pendentes. Ambos ocupam 05–06. Com quatro dias diurnos de 525, excedente semanal=540+2.100−2.520=120. Desconta somente 60 e reaproveita outros 60. C/he_diaria.py:26,146,164, C/noturno.py:101, C/ajustes_semanais.py:36.
+5. D-2. CCT, 180 extras, primeiras 120 declaradas, restantes 60 pendentes. O degrau de 50% já acabou. A composição lança espera de 60 em HE50 e zero em HE100. C/he_diaria.py:150, C/fechamento.py:62.
+6. D-2. CCT, cinco dias de 528, carga 2.520: 120 extras semanais autorizadas sem classe definida. Publica 120 conhecidos em HE50 e HE100 zero respondido. A destinação permanece desconhecida. C/ajustes_semanais.py:96, C/fechamento.py:87.
+7. D-2. Mesma semana de 2.640 com consulta de decisões indisponível: espera de 120 sai como `decisao`. A falha da consulta se perde no transporte semanal e no reflexo. C/dia_e_pares.py:99, C/noturno.py:115, C/fechamento.py:39,84.
+8. D-8. Mês inteiro fora da vigência, sem dias lavrados: existe pendência de vínculo, mas previsto e trabalhado saem zero respondido por soma vazia. C/fechamento.py:43,101,110.
+9. D-8/D-2. Uma saída isolada no buraco entre vínculos gera `saida orfa`, sem par. `_dia` responde trabalhado zero e não registra pendência desse dia. C/dia_e_pares.py:49, C/fechamento.py:53,104.
+10. D-9. Isento com 240 minutos efetivamente trabalhados em folga autorizada: `propria` zera trabalhado e a atualização do isento zera também folga trabalhada. Os 240 desaparecem dessas rubricas. C/fechamento.py:66,71–73.
+11. D-2. Horista com semana em dúvida: `horista=None`, sem texto específico de descanso do horista. A composição omite a rubrica e o mês pode responder zero ou somente as outras semanas. C/ajustes_semanais.py:143–154, C/fechamento.py:93.
+12. D-2/D-10. Plantão cíclico com turno aberto e HE indeterminada: cotas vazias e pendência nula fazem `ha=False`. Reflexo mensal vira zero respondido. C/noturno.py:70, C/ajustes_semanais.py:119, C/fechamento.py:82.
+13. D-13. O selo escapa de apelido por atribuição anotada: `a: object = fechar_mes_v3`, seguido de `a()`. Reconhece `ast.Assign`, mas não `ast.AnnAssign`. T/test_s5b_porta_unica.py:94,706. Execução desse mutante [nao verificado].
+14. A1/A5. Falta a rubrica financeira total de HE50+HE100 na resposta mensal e nas partes. C/fechamento.py:29–31. Seu preenchimento na 11b [nao verificado].
+
+**ONZE CASOS E ORIGEM — contas refeitas**
+
+- A1. 20×504=10.080, dividido em quatro semanas conservadas. Teste correto. M:61, C/fechamento.py:58,110.
+- A2 e origem. 10.080+3×120=10.440. Conhecidos 120, pendentes 120, reflexo conhecido 120/6=20 e outros 20 pendentes. Teste correto na janela injetada. M:66, C/ajustes_semanais.py:139,151.
+- A3. 10.080−504−504−120=8.952. Falta 504, abono 504+60=564, atraso 60. Perde um descanso. M:72, C/ajustes_semanais.py:141.
+- A4. 14×660=9.240. Dobra cadastrada acrescenta 660 à HE100, também identificada no subconjunto feriado. Reflexo zero. M:78, C/he_diaria.py:108–113.
+- A5. 20×420=8.400 relógio; 8.400×8/7=9.600 legais. Teste correto. M:85, C/noturno.py:78.
+- A6. Março: 23×504+120=11.712; abril: 22×504=11.088, mais reflexo 20 no domingo 04/04. M:88, C/ajustes_semanais.py:52.
+- A7. Dez dias×504=5.040. Limites inclusivos de 08 a 21/02. M:94, C/fechamento.py:129.
+- A8. 10×504+7×660=9.660; menos 60 de atraso e 120 de antecipada=9.480. M:99, C/fechamento.py:27.
+- A9. Isento sem batidas: previsto 10.080, trabalho e rubricas de ponto zero. Teste correto para esse recorte. M:106, C/fechamento.py:72.
+- A10. 19×504+240=9.816 conhecidos; saldo 264 em dúvida. Teste correto. M:110, C/fechamento.py:68.
+- A11. 10.080+120=10.200 trabalhados, sem adicional presumido no órfão. Teste usa 13/02, portanto a virada ficou sem prova. M:115, C/fechamento.py:52.
+
+**CONFERÊNCIA D-1 A D-13**
+
+- D-1: porta e cargas em lote, C/fechamento.py:116–146, M:46. Ressalvas 1–2.
+- D-2: estrutura e soma corretas; ressalvas 5–7, 11–12. C/fechamento.py:35–46, M:155.
+- D-3: domingo para semana, dia para extra diária. M:88, C/fechamento.py:98–100.
+- D-4: origem fica correta, contrastada pelos bloqueios 3–4. M:120, C/noturno.py:107.
+- D-5: resto do dia correto nos cinco controles: 480−480=0; 480−300−180=0; 480−540+60=0; folga e feriado em folga: 0−540+540=0. C/lavratura_dia.py:90–92, T/test_v3_lavratura_dia.py:93–97.
+- D-6: dia calado torna extra semanal indeterminada. C/fechamento.py:86, M:150.
+- D-7: folga de 240 autorizada ou pendente fica na rubrica própria, trabalho 10.080; recusada dá 10.320 trabalhados. Reflexo zero. M:138, C/fechamento.py:66.
+- D-8: órfão fechado correto, ressalvas 8–9. M:115, C/fechamento.py:52–57.
+- D-9: controle sem batidas correto, ressalva 10. M:106, C/fechamento.py:72.
+- D-10: cíclica e SDF excluídas da semana. Extra cíclica de 60 dá reflexo não respondido. M:143, C/ajustes_semanais.py:19–24, C/fechamento.py:80–83.
+- D-11: reutiliza `sobra`, com ressalva na FAMILIA. C/he_diaria.py:64, C/lavratura_dia.py:90.
+- D-12: resposta financeira em memória, sem campos administrativos. C/fechamento.py:23–32.
+- D-13: chamadores diretos e apelido simples cobertos. Ressalva 13. T/test_s5b_porta_unica.py:67–102.
+
+**GUARDAS E FILA**
+
+- Soma das partes: `_soma` conserva subtotais e esperas; o teste confirma a identidade, mas aceita subtotais semanticamente errados dos bloqueios 5–6. C/fechamento.py:43–46, M:52–59.
+- Consultas: cargas principais chamadas em lote, como no patch anterior. Contagem real por pessoa e dia [nao verificado]. C/fechamento.py:121–127.
+- Comando: formato e ordem das linhas preservados no caminho concluído. Valores corrigidos mudam. `app/ponto/management/commands/diff_calculador.py:74–78`. Igualdade em produção [nao verificado].
+- Teto: pelo patch fornecido, 184/205 produto, 181/200 testes, 13 do selo excluídas. `numstat` e hash [nao verificado], pois a cópia acessível não tem `.git`. [nao verificado]
+- Placar fornecido informa os 33 defeitos pegos e as quatro curas verdes. Execução independente [nao verificado].
+- FAMILIA 1. Comparação direta de `he100_feriado_min` com zero ignora `sobra`. Resíduo inferior a um segundo fica na fila. C/lavratura_dia.py:90.
+- Fila 2. O teste mensal embaralha batidas, mas sempre passa uma pessoa. Falta provar ordem e isolamento entre pessoas. M:40–51,159. [nao verificado]
+- Fila 3. Falta RED mensal específico para SDF e órfão exatamente na virada. M:115,143; cobertura semanal em T/test_v3_ajustes_semanais.py:224.
+
+Leitura somente. Nenhum teste, banco ou arquivo alterado. [nao verificado]
 
 ## 01/01 23:08 · sessao 7847d16a014a · ENTRADA-LOTE70-0101 · leitura · origem=Code
 
@@ -790,39 +856,4 @@ O aviso de abono teve medida de alcance em 19/12 às 02:55: comp11, 37 pessoas/5
 
 **Nenhuma obra independente abre.** Os casos financeiros ficam sujeitos às autorizações já registradas, as perguntas órfãs seguem a dona RAIZ e a lista ao DP. Não há pedido de construtor elegível neste lote. CLAUDE.md:263–289; app/docs/BACKLOG.md:2173,2953; app/docs/CORTES.md:3400–3410.
 
-## 01/01 22:51 · sessao fec1a4dd9116 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir exposição do nome e preservar o digitado | onde: app/colaboradores/views.py:3318
-
-**Bloqueios**
-
-1. A supervisão recebe permissão para regularizar, mas sua visibilidade é limitada à empresa. A view busca qualquer colaborador e agora exibe seu nome no título e na confirmação. A gaveta já respeita esse recorte. `app/colaboradores/mixins.py:258-262,395-397`, `app/colaboradores/views.py:3300,3318,3344`, `app/templates/colaboradores/regularizar.html:5`.
-2. Uma observação digitada com espaços nas pontas perde esses espaços na recusa. O `.strip()` serve ao gravado antigo, mas o formulário recebe o texto já aparado. `app/colaboradores/views.py:3323,3340`, `app/templates/colaboradores/partials/_form_regularizar.html:12`.
-
-**Conferência**
-
-- **Painel e pendências.** Ambos abrem a mesma gaveta por `fetch`. O Referer é a página que os contém, com sua consulta. O placar prova a volta a `/colaboradores/vincular/?estado=pendentes`, com menu e confirmação. `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/pendencias_disputa.html:10`, `app/templates/core/_drawer_generico.html:29`, `app/chamados/tests/test_regularizacao_criar_view.py:62-79`.
-- **Lista.** Abre pelo link publicado. O endereço `/escala/cadastro-x-realidade/?assinatura=C9&pagina=2` sobrevive inteiro à volta, conforme o teste. `app/templates/escala/cadastro_x_realidade.html:31`, `app/chamados/tests/test_regularizacao_criar_view.py:66-79`.
-- **Diagnóstico.** Publica a mesma porta. Com Referer interno, volta à página de origem com a consulta. Com origem ausente ou externa, volta ao Início. `app/ponto/services/diagnostico_escala.py:221-224`, `app/core/respostas.py:80-95`.
-- **Duas recusas.** O envelope original é herdado e o Voltar continua apontando para a primeira origem. Cada recusa do teste conserva o envelope. `app/core/templatetags/nav_extras.py:63-70`, `app/colaboradores/views.py:3320`, `app/chamados/tests/test_regularizacao_criar_view.py:104`.
-- **Recarregar.** Reenviando o mesmo POST, conserva a origem. Um GET novo depende novamente do Referer. Comportamento efetivo no navegador [nao verificado]. `app/core/respostas.py:38-48,80-88`.
-- **Gravado.** Dia sem hora continua gerando item com horas `None`. Hora sem dia continua ignorada. Listas desiguais mantêm o pareamento por posição, a ordem e as horas ausentes. `app/colaboradores/views.py:3324-3329`, `x_1_peca.patch`.
-- Espaços continuam aparados antes do escritor. Categoria desconhecida impede a chamada. Motivo vazio continua permitido. Colaborador, autor, categoria, motivo e itens chegam ao mesmo escritor transacional. `app/colaboradores/views.py:3322-3337`, `app/chamados/services/regularizacao_ext.py:234-260`.
-- **Datas e horas tortas.** `ValueError` da conversão é capturado, incluindo dia impossível e hora 25:00. A recusa escapa o texto pelo template Django, sem `safe`. `app/colaboradores/views.py:3326-3334`, `app/templates/colaboradores/regularizar.html:6`.
-- Categoria desconhecida fica sem opção selecionada. Datas e horas inválidas aparecem no motivo da recusa, mas sua permanência nos controles nativos do navegador está [nao verificado]. `app/templates/colaboradores/partials/_form_regularizar.html:7-20`.
-- **Endereço externo.** O Voltar e o redirecionamento usam o mesmo validador de destino, que rejeita host externo. `app/core/respostas.py:51-71,88-95,186-192`.
-- **Gaveta.** Conserva o desenho e o botão `+ dia`. O único montador de produção usa `contexto_drawer`, que fornece a linha vazia. `app/templates/colaboradores/partials/_form_regularizar.html:14-26`, `app/colaboradores/services/drawer.py:161`, `app/colaboradores/views.py:3302-3303`.
-- **Selo.** Migração justificada pelo sucesso via `resposta_acao` com `volta_padrao`. Permanecem as 75 identidades e as guardas dos desvios. `app/core/tests/test_selo_volta_ao_contexto.py:59,72,639-663`.
-- **Testes antigos.** As asserções de criação, chamado, dois itens e permissão foram preservadas. O 403 continua igual. `app/chamados/tests/test_regularizacao_criar_view.py:38-55`, `app/colaboradores/views.py:3316-3317`.
-- **Placar.** 415 testes nas duas rodadas, um pulado. Os 15 defeitos plantados foram detectados. `x_5_placar.txt:1-17`. [nao verificado]
-- **Teto.** Pelo patch fornecido, produto 39/40 e testes 59/70. Nenhum arquivo do Proibido atingido. `x_7_construtor.md:20-27`, `x_1_peca.patch`. [nao verificado]
-
-**Fila**
-
-1. Diagnóstico da escala publica o endereço pela API. A abertura real pelo consumidor ficou [nao verificado]. `app/api/views_mensageria.py:2025-2027`.
-2. Prova visual das três entradas, nas duas resoluções e por teclado, [nao verificado].
-3. Hora impossível numa linha sem data continua ignorada, inclusive junto de outro dia válido. Preserva a gravação antiga, mas merece definição no aval. `app/colaboradores/views.py:3327-3329`.
-4. Envelope apontando a um parcial interno continua admissível. Falta prova desse caso pelas entradas normais. `app/core/respostas.py:80-118`.
-5. Numstat real e mensagem do commit, frase a frase, [nao verificado]. A cópia não contém metadados Git. [nao verificado]
-
-_3233 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3234 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
