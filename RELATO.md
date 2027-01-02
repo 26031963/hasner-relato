@@ -33928,3 +33928,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:26 Lote 2 da pirâmide (Férias) REPROVADO na leitura final (final/laudo_lote2.md) por uma linha de teste; produto certo. Linha trocada de lugar e mensagem acertada em e9402637e5, 32/40 e 90/90; prova r_lote2d largada com a lista certa; r_lote2c superada.
 - 02:26 superado PIRAMIDE-DOS-JUIZES r_lote2c/r.rc (02:25 rc=9): parada por mim, trocada por r_lote2d.
 - 02:26 DESPACHO PIRAMIDE-DOS-JUIZES: releitura final do lote 2 -> opus independente
+- 02:28 colhido PILULA-UMA-MEDIDA laco_posto3/r.rc (02:22 rc=0): segue com o conserto do segundo Esc, dentro do teto; longitude zero não existe em nenhum dos 236 postos.
+- 02:28 DECIDIDO PELA LEI PARADA 3 (c) e ENTRADA-DE-OBRA (5): a gaveta do posto troca duas linhas já dela, sem volta nova | contestável
+- 02:28 superado PILULA-UMA-MEDIDA r_posto2/r.rc (02:28 rc=9): trocada por r_posto3, no commit 9dcc2ed0db.
+- 02:28 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_e/elos/r.rc (02:26 rc=0): conferência dos quatro elos verde.
+- 02:29 colhido REGISTRO-DE-RECUSA-SEM-CPF verif1/r.rc (02:28 rc=0): bloqueia 3; CPF com espaço ou só traço passa; B3 descartado (conta de onze dígitos não existe). Segunda volta largada (construtor2); r_registro1 parada.
+- 02:29 superado REGISTRO-DE-RECUSA-SEM-CPF r_registro1/r.rc (02:29 rc=9): a peça muda na segunda volta.
+- 02:29 colhido PILULA-UMA-MEDIDA laco_posto3/r.rc (02:21 rc=0): segue com o conserto.
+- 02:29 DESPACHO REGISTRO-DE-RECUSA-SEM-CPF: volta 2 -> Codex construtor
+- 02:30 Lote 2 da pirâmide (Férias) APROVADO na releitura final (final/laudo_lote2d.md), bloqueia 0, fila 9; falta a prova r_lote2d.
+- 02:30 BUG NO CAMINHO: a leitura de Férias achou, no ar, duas portas que não pedem login e mostram dados de férias da pessoa na recusa (app/ferias/views.py:421 e 471); nos registros de acesso guardados não há nenhum pedido a elas. Obra PORTA-SEM-LOGIN aberta, com censo da classe inteira.
+- 02:30 DESPACHO PORTA-SEM-LOGIN: entrada e censo -> Codex | construtor -> Codex | leitura final -> opus
+- 02:31 colhido REGISTRO-DE-RECUSA-SEM-CPF construtor2/r.rc (02:30 rc=0): gravado em 60055e711c, 7/15 e 50/50; prova r_registro2, leitura verif2 e leitura final largadas.
+- 02:31 Lote 5 da pirâmide (miúdos) APROVADO na leitura final (final/laudo_lote5.md), bloqueia 0, fila 5; no pouso, encerrar EMPATES-SEM-VIGENCIA.
+- 02:31 colhido PORTA-SEM-LOGIN entrada/r.rc (02:30 rc=0): o Codex respondeu sem ler nada; pedido refeito em passos (entrada2).
