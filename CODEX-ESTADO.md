@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:34** · publicado em **02/01/2027 01:35** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:36** · publicado em **02/01/2027 01:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:36 · sessao ba7140754e80 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes, suíte e opus final | onde: app/holerite/matriz.py:496
+
+Diff entregue na cópia, sobre a BASE `2c78f38b0f36a17784d940f1885f9a79bc93f87d`.
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| H-1 | Escolha comum do primeiro recibo sem ciência. `app/holerite/matriz.py:496` |
+| H-2 | Canal associado à instância escolhida. `app/holerite/matriz.py:259`, `app/holerite/views.py:305` |
+| H-3 | Envio, reenvio, maço e relatório consomem a escolha da origem. `app/holerite/views.py:299,583,739,931,996` |
+| H-4 | Escritor único da entrega, com sessão opcional. `app/holerite/views.py:1253`, `app/api/views.py:1283` |
+| H-5 | Carimbo após abertura do arquivo nos dois downloads. `app/holerite/views.py:1452`, `app/api/views.py:1280` |
+| H-6 | Titularidade e preservação do primeiro visto. `app/holerite/views.py:1268-1272` |
+| H-7 | Ciência centralizada, preservando recusas, trilha e formatos das respostas. `app/holerite/views.py:1496-1522`, `app/api/views.py:1313` |
+| H-8 | Concorrência protegida pela unicidade da assinatura, com teste em duas conexões. `app/holerite/models.py:192`, `app/holerite/tests/test_selo_api_ciencia.py:102` |
+| H-9 | O diff contém exclusivamente os oito arquivos autorizados. A emenda da L3 cabe à sessão. |
+
+### Teto medido
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `holerite/matriz.py` | 8 | |
+| `holerite/views.py` | 29 | |
+| `api/views.py` | 8 | |
+| `test_selo_badge_viaja.py` | | 31 |
+| `test_selo_hb_ciencia_e_ato.py` | | 13 |
+| `test_selo_api_ciencia.py` | | 40 |
+| `test_selo_matriz_dp.py` | | 1 |
+| `test_selo_verbos.py` | | 5 |
+| **Total** | **45/45** | **90/90** |
+
+Contagem pelo `git diff --numstat HEAD`.
+
+### Oito defeitos a plantar
+
+| Mutante | Teste que deve reprová-lo | [nao verificado]
+|---|---|
+| 1. Gaveta escolhe sempre o primeiro recibo. | `test_selo_badge_viaja.py:282` |
+| 2. Barra escolhe sempre o primeiro recibo. | `test_selo_badge_viaja.py:282` |
+| 3. Dois sem ciência passam a escolher o último. | `test_selo_badge_viaja.py:130` |
+| 4. Web Push é associado ao recibo errado. | `test_selo_badge_viaja.py:289` | [nao verificado]
+| 5. Envio volta a selecionar o primeiro recibo. | `test_selo_badge_viaja.py:282` |
+| 6. Download web grava somente a sessão. | `test_selo_hb_ciencia_e_ato.py:77`, `test_selo_verbos.py:125` |
+| 7. Download da API volta a gravar sessão. | `test_selo_api_ciencia.py:87` |
+| 8. API recupera seu próprio `get_or_create` de ciência. | `test_selo_hb_ciencia_e_ato.py:151` |
+
+O RED adicional de H-5 deve reprovar o mutante que antecipa o carimbo da API à abertura do arquivo. `app/holerite/tests/test_selo_api_ciencia.py:95`.
+
+### Conferência
+
+A contagem estática pela AST passou de **2 para 1 escritor** em cada operação, visto, sessão de entrega e ciência. `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:151`.
+
+A classe `ApiCienciaTest` passou a usar `TransactionTestCase` para comportar a prova concorrente dentro do teto. `app/holerite/tests/test_selo_api_ciencia.py:43,102`.
+
+RED executados, mutantes, suíte e comportamento em produção permanecem **[nao verificado]**, conforme o rito reservado à sessão. [nao verificado]
+
+**AVISO AO RONALD:** quem baixou pelo site passa a ser dispensado do reenvio de holerites não lidos. `app/holerite/servicos.py:103-105`. O lembrete automático de ciência conserva sua elegibilidade. `app/holerite/management/commands/lembrar_holerites.py:77-84`. Quantidade de pessoas afetadas **[nao verificado]**.
+
+## 02/01 01:36 · sessao ca8521f6f7d8 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | proximo: segunda volta, L-3 e L-5 | onde: app/ferias/services.py:889
+
+### 1. Decisões entregues
+
+- **L-1 cumprida.** Agendar consulta `pode_agendar` e o passivo está vazio. `app/templates/ferias/saldo.html:46`, `app/core/juizes.py:2125`.
+- **L-2 cumprida.** Cancelar consulta `pode_cancelar_em` com o dia da view. `app/ferias/views.py:121`, `:840`, `app/templates/ferias/saldo.html:70`.
+- **L-4 cumprida.** Lista e PDF consultam `vencendo` antes do corte e da contagem, respectivamente. `app/ferias/views.py:76`, `app/relatorios/services.py:323`.
+- **L-6 cumprida.** Simulação escolhe a porta pelo juiz e desfaz a transação. `app/ferias/management/commands/listar_ferias_dp.py:98-111`.
+- **L-7 cumprida.** Nenhuma alteração em `app/ferias/models.py`, conferida pelo diff contra a BASE.
+- **L-8 cumprida.** Cancelamento comum, leitor do robô e acesso ao saldo preservados. `app/ferias/services.py:256`, `:661`, `app/ferias/views.py:119`.
+- **L-9 cumprida.** Os quatro controles consultam a autorização entregue pela view. `app/ferias/views.py:122`, `app/templates/ferias/saldo.html:10`, `:46`, `:70`, `:88`.
+
+### 2. Antes e depois, para quem usa
+
+- **Vencido em 29/12:** em 31/12, com estado gravado adquirido, aparecia na lista e no PDF. Agora sai de ambos. O válido de 03/01 entra, respeitado o saldo. `app/ferias/models.py:99-106`, `:257-263`. Aval «perguntam a vencendo» (`x_2_aval.txt:7`).
+- **Direito totalmente consumido:** antes poderia entrar pelo estado adquirido atrasado. Agora sai se o saldo for zero ou negativo. Ciclo realmente em curso também sai. `app/ferias/models.py:99-103`.
+- **Agendamento em gozo ou cancelado:** o estado do agendamento é irrelevante para esse filtro. Entra o período adquirido com saldo e limite na janela, inclusive saldo devolvido por cancelamento. `app/ferias/models.py:99-106`, `:257-263`, `app/ferias/services.py:670`.
+- **Estado gravado atrasado:** antes excluía períodos válidos marcados em curso, vencido ou concedido. Agora entram quando o juiz responde adquirido. `app/ferias/views.py:65-78`.
+- **Corte:** antes carregava até 300 candidatos da lista; agora carrega todos os candidatos dentro do limite superior, inclusive vencidos antigos, julga e mostra até 300. Na cena do teste, carrega 302 e mostra 2. O KPI já consultava o juiz. `app/ferias/views.py:37`, `:65-79`, `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-90`. Aval «antes do corte das 300 linhas» (`x_2_aval.txt:7`).
+- **PDF:** conta todos os períodos aprovados pelo juiz, sem corte de 300. `app/relatorios/services.py:322-325`.
+- **Novo período e Criar primeiro período:** antes qualquer leitor do saldo via os links quando aplicáveis; agora só quem tem `editar_ferias`. `app/templates/ferias/saldo.html:10`, `:88`.
+- **Agendar:** para quem tem direito, o predicado é idêntico ao anterior; para quem não tem, desaparece. `app/ferias/models.py:235-236`, `app/templates/ferias/saldo.html:46`.
+- **Cancelar:** antes bastava estado agendado. Agora exige direito e início posterior ao dia da view. No caso de origem, aparece na véspera e desaparece em 31/12. `app/ferias/models.py:336-343`, `app/templates/ferias/saldo.html:70`. Aval «com o dia da view» (`x_2_aval.txt:7`) e «só aparecem para quem tem editar_ferias» (`x_3_aval_saldo.txt:2`).
+- **Impacto:** o aval informa 719 contas de saldo próprio e nenhuma abertura em sete dias. Quantas pessoas ou linhas mudariam na lista e no PDF em produção [nao verificado]. `x_3_aval_saldo.txt:4`.
+
+### 3. Contexto, direito e simulação
+
+- O contexto entrega colaborador, períodos, hoje e os novos atributos usados pelo saldo. Sobram `aviso_a_partir`, `vencendo_no_dia`, `iniciado_no_dia` e `editavel_no_dia`, usados pela seção compartilhada. `app/ferias/views.py:827-842`, `app/templates/ferias/saldo.html:14-88`.
+- Antes, `hoje` vinha diretamente de `date.today()`; agora vem de `_hoje_ferias`, que conserva a data da request. A ordem dos ciclos continua decrescente por início e a dos agendamentos crescente por início. `app/ferias/views.py:16-20`, `:832`, `app/ferias/models.py:461`.
+- Mesmo prefetch e mesma sincronização por período. Os três predicados do agendamento leem atributos em memória. Nenhuma consulta por agendamento nem escrita adicional introduzida pelo contexto. `app/ferias/views.py:832-840`, `app/ferias/models.py:336-343`, `app/ferias/services.py:382-402`. Contagem executada [nao verificado].
+- O direito é exatamente o mesmo das quatro portas. Cancelar exige também POST, que o formulário envia. Nenhuma autorização divergente encontrada. `app/ferias/views.py:122`, `:128`, `:284`, `:344`, `app/templates/ferias/saldo.html:71`.
+- DP: antes passava `True` para todos; agora passa `False` para agendado e em gozo, `True` para concluído, inclusive antigo. As três situações continuam aceitas pelo escritor nas condições anteriores. A transação externa continua voltando integralmente. `app/ferias/models.py:353-357`, `app/ferias/services.py:695-708`, `app/ferias/management/commands/listar_ferias_dp.py:98-116`.
+
+### 4. Guarda e testes [nao verificado]
+
+- O passivo está vazio para os dois padrões reconhecidos pela guarda. A busca na casa não encontrou outra ocorrência produtiva desses padrões. A guarda inteira executada [nao verificado]. `app/core/management/commands/gerar_diagrama.py:1119-1173`.
+- M3 continua conferindo detecção, multiplicidade e exceção morta sobre textos de ensaio. A guarda viva continua lendo os arquivos reais. `app/core/tests/test_piramide_dos_juizes.py:44`, `:166-173`, `:409-423`, `:452-467`.
+- L-1 fica vermelha na BASE pelo passivo e pega a volta do predicado próprio. Pode escapar uma condição incompleta, como somente `p.status == 'adquirido'`. `app/core/tests/test_piramide_dos_juizes.py:166-173`, `app/ferias/test_hj090_volta7.py:346-351`.
+- L-2 pega a condição antiga e o uso do relógio da parede. Compara consultas com um e dois agendamentos. `app/ferias/test_hj090_volta7.py:311-327`.
+- L-4: o teste da lista pega corte prematuro e estado atrasado; o do PDF pega filtro antigo pelo total e pelos nomes. Faltam casos de saldo zero e ciclo realmente em curso. `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-98`.
+- L-6 pega `True` fixo e confere saldo, estado, observação e ausências após rollback. A trilha de auditoria não é conferida. `app/ferias/test_hj090_um_juiz.py:81-92`.
+- L-9 pega a retirada do direito de qualquer dos quatro controles. `app/ferias/test_hj090_volta7.py:329-351`. RED e mutantes executados [nao verificado].
+
+### 5. Fila — seis itens
+
+1. **L-3.** Em `app/ferias/services.py:889-891`, testar `not vivo.pode_excluir` e contar os não cancelados somente para a mensagem. Prova curta em duas conexões: criação vence a trava, agendamento fica com estado vazio, exclusão espera e recusa com contagem 1. Preservar o teste de somente cancelados em `app/ferias/test_hj090_um_juiz.py:409`.
+2. **L-5.** Após `app/ferias/services.py:696`, recusar com `AgendamentoNaoCancelavel` se `permitir_concluido` e o objeto travado não puder corrigir concluída. Trocar a mensagem de `app/ferias/views.py:450-451` pela frase do aval. Provar com remarcação vencedora para o futuro, POST concorrente HTMX e comum, conferindo mensagem, saldo, datas, ausências e trilha.
+3. A lista pode mostrar **Vencido** dentro de Vencendo se o estado gravado estiver atrasado. O PDF também continua imprimindo o estado gravado. `app/templates/ferias/_tabela_ferias.html:29`, `app/relatorios/services.py:342-355`.
+4. O saldo calcula `vencendo_no_dia`, mas o aviso ainda consulta a data da parede por `vencendo_em_breve`. Possível divergência na virada do dia. `app/templates/ferias/saldo.html:28`, `app/ferias/models.py:230-232`.
+5. Lacunas de testes identificadas acima. Para liberar teto, unir lista e PDF na mesma cena congelada (`app/ferias/test_ferias_em_gozo_pelo_juiz.py:84-98`), compartilhar cenário de saldo dos testes de direito e data e condensar as verificações repetidas (`app/ferias/test_hj090_volta7.py:311-351`). Reaproveitar a espera concorrente de `app/ponto/tests/test_abono_a4_portas.py:485-519`, `:615-620` para ambas as provas. Cabimento exato [nao verificado].
+6. **Mensagem do commit:** a frase «Agendar e Cancelar aparecem quando a porta aceita» é imprecisa. O cancelamento comum ainda aceita férias iniciadas, e agendamento tem validações adicionais. Corrigir a frase para os juízes dos botões. `app/ferias/services.py:661-674`, `app/ferias/views.py:240-270`. As demais afirmações funcionais e o caso de origem conferem nos termos acima.
+
+**Tetos conferidos contra a BASE:** produto **18/40**, testes **90/90** (`git diff --numstat`). Correspondem à entrega `x_6_entrega.md`. Sem execução de suíte ou banco. [nao verificado]
 
 ## 02/01 01:34 · sessao a79b08769fbf · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1993,98 +2110,4 @@ RESUMO: verde | fila 4 | proximo: prova r_validar2 e preparar a sonda antes da s
 
 **Fila (4):** corrida de leitura, histórico incompleto, arredondamento da distância e formulário antigo da central. app/core/views_gestao_campo.py:139; app/ponto/services/geofence.py:109,102; app/colaboradores/views.py:1071. A subida ainda depende da medida exigida pelo aval.
 
-## 02/01 01:00 · sessao 800a78c6ca7f · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir ultima volta da 11a e reservar item (2) ao lote 5 | onde: CLAUDE.md:195 [nao verificado]
-
-**a) Conferência por item**
-
-- (1) VERDE. A volta expressamente autorizada respeita o escopo literal do aval. Esgotado o teto, guarda com AVISO. CLAUDE.md:28,277–281. [nao verificado]
-- (2) VERDE. Perguntas distintas justificam autoridades distintas. app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24,38.
-- Os dois avisos devem baixar como RESPONDIDA. .claude/skills/paradas-e-avais/SKILL.md:53.
-
-**b) Teto e alcance**
-
-- Correto: uma volta, 35 linhas de produto e 45 de teste entrando, sem folga adicional. Totais máximos de 255 e 290. Anexos x_1:1 e x_2:2. [nao verificado]
-- O horista do c78 cabe expressamente na autorização do primeiro defeito. Anexo x_2:1.
-- A 11b e a 12 seguem conforme x_4, depois da leitura verde da 11a. A 13 permanece fechada. Anexo x_4:15–18. [nao verificado]
-
-**c) Registro dos juízes**
-
-- Cumpre o aval: `data_do_chamado` responde pela data declarada e `dia_do_fato` pelo dia a que o chamado se refere. app/chamados/catalogo/modulos.py:241–247; app/chamados/juizes.py:92–103.
-- São duas funções existentes. Documentar suas perguntas não cria predicado novo. app/core/juizes.py:301,1460.
-
-**d) Leis das quatro curas**
-
-1. Entrada recusada e horista: L-097, F9-6 e Portaria 2.041, art. 11, §4. app/docs/LEIS.md:117; app/docs/CORTES.md:4989,4997–5002.
-2. Feriado sem duplicar pausa indenizada: L-031 e L-095. app/docs/LEIS.md:79–80,115; app/ponto/tests/test_v3_he_diaria_dos_julgados.py:76–83.
-3. Espera noturna: L-035, L-097 e F7-N. app/docs/LEIS.md:85,117; app/docs/CORTES.md:4991.
-4. Consulta indisponível: L-097 distingue consulta ausente de consulta vazia. O próprio carregador preserva essa distinção. app/docs/LEIS.md:117; app/ponto/calculador/dia_e_pares.py:93–100; anexo x_4:7.
-
-Nenhuma das quatro curas exige lei nova. CLAUDE.md:200–207.
-
-**Observações**
-
-1. Na cópia, somente `data_do_chamado` consta formalmente em `JUIZES`. Uma eventual inclusão formal de `dia_do_fato` deve observar a PARADA 5 e a L-011. A documentação textual cabe no aval. app/core/juizes.py:301,1460; app/docs/LEIS.md:69; .claude/skills/paradas-e-avais/SKILL.md:41–45.
-2. Os anexos foram lidos no texto fornecido. Seus arquivos e os avais posteriores não foram encontrados na cópia. [nao verificado]
-3. O cabimento efetivo do conserto, seus testes e o impacto na árvore guardada ainda dependem da prova da volta. [nao verificado] [nao verificado]
-
-## 02/01 00:58 · sessao 53a0c79bdb84 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 5 | proximo: reforçar os testes | onde: app/inteligencia/tests/test_piramide_lote1.py:50
-
-**Decisões do aval**
-
-- L-1 — Cumprida. A data escolhida chega ao campo, texto, painel, detalhe e PDF. app/templates/inteligencia/index.html:33,37,255; app/inteligencia/views.py:116,261,514,577.
-- L-2 — Cumprida. Fora do personalizado, a data final recebida é ignorada. app/inteligencia/views.py:65.
-- L-3 — Cumprida. Final vazio ou inválido vale hoje, futuro é limitado e intervalo invertido produz ausência de resultados nas consultas do período. app/inteligencia/views.py:64-75,116.
-- L-4 — Cumprida. Cartão e detalhe consultam `_sem_ausencia`. app/inteligencia/views.py:129,254.
-- L-5 — Cumprida. Os três leitores usam `custo_mensal`, com dias úteis calculados previamente. Zero funciona. app/colaboradores/models.py:979-985; app/colaboradores/views.py:2492-2495; app/inteligencia/views.py:180,464.
-- L-6 — Cumprida. VA tem função comum e ambas as parcelas são somadas em Decimal. app/inteligencia/views.py:83-88,180-182,478.
-- L-7 — Cumprida. Totais e consulta de extras são compartilhados. O limite continua estritamente acima de 10h. app/inteligencia/views.py:90-97,151,156,397,533.
-- L-8 — Cumprida. Conta agendamentos, inclui ambas as pontas e exclui cancelados. Caso de origem dá **1 e a pessoa na lista**, pela leitura estática. app/inteligencia/views.py:77-81,136,297-300.
-- L-9 — Cumprida. Pendência retirada e lista efetivamente reduzida de 105 para 104, contadas por AST. app/core/juizes.py:778; app/core/tests/test_contract_juiz_tela.py:90.
-- L-10 — Cumprida. Nenhum juiz novo no diff do registro. app/core/juizes.py:990-994.
-
-**Números antes e depois**
-
-| Número | Antes → depois | Aval |
-|---|---|---|
-| Férias em 30 dias | 0 → 1 no caso de origem. Duas frações → 2. | Sim. app/inteligencia/views.py:77-81 |
-| Ausências, mês atual com final antigo no endereço | Janela truncada → até hoje | Sim. app/inteligencia/views.py:65,116 |
-| Ausências, personalizado | Detalhe recebia hoje → recebe final escolhido | Sim. app/templates/inteligencia/index.html:255 |
-| Sem ausência, pessoa com falta somente amanhã | Excluída → incluída | Sim. app/inteligencia/views.py:73-75 |
-| VT | Mesma fórmula, agora Decimal | Sim. app/inteligencia/views.py:180 |
-| VA | Mesmos ativos por empresa, agora Decimal | Sim. app/inteligencia/views.py:83-88 |
-| Benefícios | 206,60 em float → 206,60 em Decimal no exemplo | Sim. app/inteligencia/views.py:180-182 |
-| Jornada, inconsistências, abertos, extras e DSR | Mesmos totais | Sim. app/inteligencia/views.py:90-97 |
-
-- VA com várias configurações. A unicidade de empresa/mês/ano impede duplicatas nessa competência. A agregação também opera por configuração. Não identifiquei multiplicação indevida. app/colaboradores/models.py:1007; app/inteligencia/views.py:84-88.
-- Formato monetário preservado. Cartões arredondam para reais inteiros, detalhes retornam strings com duas casas e o gráfico não recebe valores financeiros. A correção Decimal pode alterar arredondamentos limítrofes. app/templates/inteligencia/index.html:207,211,215,380-400; app/inteligencia/views.py:470,482-483.
-- Quantidades efetivas de pessoas e valores em produção [nao verificado].
-
-**Demais leitores e direitos**
-
-- Nenhum consumidor executável encontrado lendo `custo_mensal` sem parênteses. A referência textual restante no teste identifica o método pelo nome. app/core/tests/test_medida_turno_do_par.py:365.
-- Em 05/01, corte 21 dá 21/12–20/01 e corte 2 dá 02/01–01/02, antes e depois. Corte vazio ou ausente usa 21. O campo cadastrado é obrigatório e tem default 21. app/ponto/janelas.py:22-75,130-132; app/colaboradores/models.py:46.
-- Dashboard do supervisor e contador de projeções vencidas preservam a janela. app/core/views.py:440-442; app/ponto/services/fechamento.py:2223-2229.
-- O filtro repetido de empresa era redundante. ID inexistente produz conjunto vazio, ID malformado continua sujeito ao erro de conversão anterior. app/ponto/janelas.py:128-133.
-- Permissões preservadas. As novas pessoas nas listas de férias e sem ausência decorrem das regras autorizadas. app/inteligencia/views.py:44-48,73-81; app/colaboradores/views.py:2471-2473.
-
-**Fila — cinco achados**
-
-1. `test_MORDE_periodo` aceita uma implementação que sempre retorna todos os ativos. Falta ausência dentro do intervalo. O teste de final também não verifica Sem ausência com falta futura. app/inteligencia/tests/test_piramide_lote1.py:50-68.
-2. `test_MORDE_beneficios` verifica valores do painel e detalhe VT, mas não verifica valor do detalhe VA nem custo exibido na tela de transporte. app/inteligencia/tests/test_piramide_lote1.py:70-78.
-3. `getsource` encontra até chamadas em comentários ou código morto. O teste de leitores comuns também não compara os totais efetivos do painel e PDF. app/inteligencia/tests/test_piramide_lote1.py:80-87.
-4. O teste de consultas soma quatro requisições e aumenta três dimensões simultaneamente. Falta verificar isoladamente cada leitor e cada crescimento. app/inteligencia/tests/test_piramide_lote1.py:89-99.
-5. A ordenação do detalhe de férias passa de colaborador/período para data do agendamento. app/ferias/models.py:138,461; app/inteligencia/views.py:297.
-
-Os testes de origem e limites de férias, período e final fora do personalizado têm casos que distinguem a BASE da cura. A execução dos vermelhos permanece [nao verificado]. [nao verificado]
-
-**Mensagem do commit e tetos** [nao verificado]
-
-- As frases sobre férias, datas, ausência e contas compartilhadas conferem com L-1 a L-8. O PDF compartilha os totais de jornada e o período. app/inteligencia/views.py:508-585.
-- Nenhum escritor de folha alterado no diff. Igualdade dos valores pagos em produção [nao verificado].
-- HEAD `b45e6bffbc2356f62777e6bf04620861b40cd9da`. Numstat confirmado: **produto 65/65, testes 100/100**. Sem suíte executada e sem alterações de arquivos.
-
-_3327 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

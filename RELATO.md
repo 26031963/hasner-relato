@@ -20320,6 +20320,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 01:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:de689558ba (514 car., na trilha privada)
+
 **02/01 01:06:51 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
 
 **02/01 01:06:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
@@ -33847,3 +33849,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:31 Leitura final opus do lote 1 da pirâmide, Inteligência: APROVADO, bloqueia 0, fila 8 (final/laudo_lote1.md); falta a prova certa de r_lote1b.
 - 01:31 colhido GESTAO-DE-CAMPO-CELULAR medida_telas2/r.rc (01:31 rc=0): com 100 pessoas e 12.000 batidas com posição, mediana de 10 aberturas: Postos 0,37 s e tela do posto 0,12 s; o aval pede até 2 s. superado GESTAO-DE-CAMPO-CELULAR medida_telas tempo: relógio do teste congelado.
 - 01:31 Pedidos dos lotes 5 e 6 da pirâmide escritos (construtor_lote5 e construtor_lote6), à espera de vaga.
+- 01:32 colhido PILULA-UMA-MEDIDA r_cal1/r.rc (01:28 rc=1): os defeitos do calendário foram pegos, e a prova certa do navegador caiu na gaveta com mouse; ensaio em ensaio_cal_gaveta; entra na última volta.
+- 01:32 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_a/elos/r.rc (01:28 rc=0): os seis elos do c79 conferidos um a um, verdes.
+- 01:34 colhido PILULA-UMA-MEDIDA ensaio_cal_gaveta/r.rc (01:33 rc=0): a prova certa do calendário caía porque o teste clicava com a gaveta em movimento; com uma linha a mais na espera, verde nas duas cascas.
+- 01:34 PUXADA PILULA-UMA-MEDIDA -> próxima vaga: última volta do calendário da pessoa (construtor_cal2), seis pontos, V-1 a V-6.
+- 01:34 Ordem do c80 ensaiada no topo do c79: Uniformes, Validar, Uniformes no celular, lote 1 e lote 7 da pirâmide; o conteúdo de cada uma igual ao provado; Validar antes de Uniformes no celular porque as duas mexem na mesma página.
+- 01:36 superado O280 ensaio_f11c/r.rc (01:34 rc=0): o ensaio mostrou que o defeito é mais largo: qualquer dia com atraso e saída tardia recusada devolve à semana os minutos da saída (L-097); ensaio_f11c2 tenta a cura na forma certa.
