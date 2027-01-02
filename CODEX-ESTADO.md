@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:57** · publicado em **01/01/2027 23:57** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:00** · publicado em **01/01/2027 23:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:00 · sessao d54fed063d40 · - · - · origem=Ronald (tmux)
+
+Dossiê de testes enviado ao agente principal, incluindo os contratos de navegação, as provas das duas cascas, o censo dos testes relacionados, dez mutantes propostos e o caso RED da barra de lote sem alvos. Nenhum arquivo alterado. Execução da suíte e comportamento visual [nao verificado]. [nao verificado]
+
+## 01/01 23:59 · sessao a97f2a6afc12 · - · - · origem=Ronald (tmux)
+
+- Edição grava pela porta `salvar_inteiro`, com transação, proteção de CPF/conta e preservação dos valores definidos pelo sistema. `app/colaboradores/views.py:1590-1657`, `app/colaboradores/services/colaborador.py:156-180`.
+- T — `data_admissao` e `data_nascimento` chegam como texto à reexibição, mas passam pelo filtro `date`. Usar o POST diretamente no render de recusa e ampliar o teste existente. `app/core/reexibir.py:21-46`, `app/templates/colaboradores/editar.html:78,95`, `app/colaboradores/tests/test_bug109_form_nao_descarta.py:45-82`.
+- T — Salvar perde a origem, inclusive quando a recusa devolve HTML. Inserir envelope oculto e conservar sua query no redirect para a própria edição, seis linhas estimadas. `app/templates/colaboradores/editar.html:25-26`, `app/core/templatetags/nav_extras.py:49-75`, `app/colaboradores/views.py:1648-1650`, `app/core/respostas.py:38-49,185-193`.
+- B — DP padrão vê Transferir, mas não possui `editar_postos`. `app/colaboradores/mixins.py:401-410`, `app/colaboradores/views.py:1666`, `app/templates/colaboradores/editar.html:214-225`.
+- B — Editor sem `gerir_credenciais_app` vê ações de senha/onboarding para alvo comum e recebe recusa. `app/colaboradores/views.py:1655,1788,1811,1831,1889`.
+- B — Empresa atualmente invisível não aparece na seleção, permitindo troca inadvertida da empresa ao salvar outro campo. `app/colaboradores/queries.py:83-92`, `app/templates/colaboradores/editar.html:82-84`, `app/colaboradores/views.py:1592`.
+- B — JavaScript exige cadastro completo, embora o juiz só exija nome na edição. `app/templates/colaboradores/editar.html:299`, `app/colaboradores/services/cadastro.py:63-75`.
+- B — Reset onboarding sem limpar as datas de câmera/GPS pode manter `onboarding_completo=True`. Disparar em pessoa sem etapas pendentes também não abre modal. `app/core/credenciais.py:253-259`, `app/colaboradores/models.py:408-427`, `app/core/views.py:180-184`.
+
+Casos propostos por leitura. Execução e ocorrência em produção [nao verificado].
+
+## 01/01 23:59 · sessao 830ae26f8df2 · - · - · origem=Ronald (tmux)
+
+Inventário de testes, guardas, proposta de RED e dez defeitos plantados entregue ao agente principal com referências. A leitura confirmou os contratos de preservação do formulário, CPF, direitos, confirmação de desligamento e cascata CSS. Nenhuma suíte executada, nenhum arquivo gravado. [nao verificado]
+
+## 01/01 23:59 · sessao a32cda4e70c4 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir trava e tres cacas | onde: app/docs/LEIS-UI.md:222
+
+**a) Conferência por item**
+
+- **(1) Verde.** A L13 prevê preencher a lista após aprovação. A peça própria inclui teste, atendendo à L-106. app/docs/LEIS-UI.md:216-227; app/docs/LEIS.md:134.
+- **(2) Verde.** A caça e o destino dos achados respeitam o escopo literal e a triagem. CLAUDE.md:170-177. [nao verificado]
+- **(3) Verde.** Os três defeitos do calendário estão demonstrados. O período e seus destinos podem sair prontos do serviço. app/templates/colaboradores/calendario_partial.html:43-67; app/colaboradores/services/calendario.py:415-451.
+- **(4) Verde.** A moldura do posto e a correção de `badge-info` têm autorização expressa no aval fornecido. app/static/css/hasner-ponto.css:440-487,590-593.
+- **SO REGISTRAR — Verde.** A classe e os destinos dos relatórios conferem. app/static/css/hasner-ui.css:1391; app/docs/BACKLOG.md:3045-3046,3141,3604.
+
+**b) LEIS-UI**
+
+- L1–L7 continuam exigindo fonte única, ações verdadeiras, retorno de ações lentas e filtros coerentes. app/docs/LEIS-UI.md:12-85.
+- L8–L11 preservam diálogos da casa, ícones e medidas. app/docs/LEIS-UI.md:87-201.
+- L12 e L13 permitem as mudanças expressamente pedidas neste aval. app/docs/LEIS-UI.md:203-227.
+
+**c) As dez aprovações e suas provas existentes**
+
+As frases abaixo vêm dos avais fornecidos. Os caminhos indicam as provas encontradas na cópia.
+
+| Tela | Frase de aprovação | Prova |
+|---|---|---|
+| Painel Situacional | “no Painel Situacional: aprovada” — DUAS-RESPOSTAS | app/docs/CORTES.md:4896; app/core/tests/test_modelo_da_casa.py:85 |
+| Ausências com gaveta | “a gaveta da Ausencia” — SUPERVISOR, (9) | app/core/tests/test_modelo_da_casa.py:88; app/ponto/tests/test_smoke_gaveta_ausencia.py:186 |
+| Colaboradores | “a lista de Colaboradores” — SUPERVISOR, (9) | app/colaboradores/tests/test_lista_no_modelo.py:60 |
+| Gaveta da ficha | “a gaveta da ficha” — SUPERVISOR, (9) | app/colaboradores/tests/test_gaveta_da_ficha.py:93 |
+| Ficha completa | “a ficha completa” — SUPERVISOR, (9) | app/colaboradores/tests/test_ficha_no_modelo.py:50 |
+| Postos | “Postos, Configuracoes e o chamado aberto estao aprovadas” | app/colaboradores/tests/test_postos_no_modelo.py:70 |
+| Configurações | Mesma frase — TRES-TELAS-APROVADAS | app/core/tests/test_configuracoes_no_modelo.py:29 |
+| Chamado aberto | Mesma frase — TRES-TELAS-APROVADAS | app/chamados/tests/test_chamado_no_modelo.py:88 |
+| Central | “Central e Vincular Colaboradores eu aprovo agora” — x_1 | app/core/tests/test_modelo_da_casa.py:91 |
+| Vincular Colaboradores | Mesma frase — x_1 | app/core/tests/test_modelo_da_casa.py:94 |
+
+**d) VEZ, TETO e emendas**
+
+- VEZ correta conforme o corte fornecido. Preserva a vaga do motor e o comboio montado. CLAUDE.md:212-215.
+- TETO correto — 10/40, uma volta; 100/150, 90/110 e 110/110, duas voltas cada. Adicional de 20/30 por peça somente para defeitos da caça, conforme x_1. CLAUDE.md:277-281.
+- Emendas corretas e restritas ao calendário e à gaveta do posto. app/docs/CORTES.md:4854,4866,5129,5140.
+
+**e) Mão única**
+
+- Rodei o juiz sobre os caminhos expressamente previstos. As três peças e a trava são mão dupla. Qualquer inclusão de teste sob `ponto/` ou `folha/` exige nova classificação e, sendo mão única, opus final. CLAUDE.md:163-177; bin/mao_unica.py:234-292.
+
+**Observações**
+
+1. Os dois anexos foram fornecidos no pedido. Seus arquivos e os avais mais recentes estão [nao verificado] na cópia. Os números de produção também estão [nao verificado].
+2. Ausências teve a volta pedida pela gaveta. O SUPERVISOR aprova expressamente a gaveta, e o aval atual inclui a tela inteira na lista. app/docs/CORTES.md:4896.
+3. A guarda já reprova nome sem prova. O vínculo das dez provas deve evitar execução duplicada. app/core/tests/test_modelo_da_casa.py:28-32,103-108,178-180.
+4. O B3 admite também liberação por ERRO-BOBO com outro opus independente. Aguardar Ronald é a opção mais restritiva. .claude/skills/paradas-e-avais/SKILL.md:20-31.
+5. O smoke do Ronald pode ocorrer depois do pouso, respeitando a exigência anterior ao push nas duas cascas. app/docs/LEIS.md:101.
 
 ## 01/01 23:57 · sessao a98f0ceb6502 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -838,284 +912,4 @@ Cabe na estimativa, sem folga. Diff efetivo e execução dos seis defeitos [nao 
 
 Leitura somente. Banco, logs, suíte e confirmação independente do hash Git [nao verificado]. [nao verificado]
 
-## 01/01 23:27 · sessao 7a2dc281b261 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
-
-RESUMO: a porta de Uniformes comporta o modo supervisor | proximo: RED do recorte pelo posto do pedido | onde: app/colaboradores/services/uniformes.py:75
-
-## 1. Modo próprio do supervisor
-
-- Hoje `proprio=True` identifica o colaborador pelo login em `pedir`, limita seus pedidos em `recorte` e permite confirmar recebimento em `_passar`. `ler_pedidos` atende à central. `app/colaboradores/services/uniformes.py:47,60,75,143,231`
-- Proposta: acrescentar `campo=True`, exclusivo em relação a `proprio`, em `pedir`, `_passar` e `ler_pedidos`. Usar `recorte_gestao_campo` para obter os postos efetivamente pertencentes ao supervisor. `app/colaboradores/services/estrutura.py:454`
-- Preservar integralmente `pode_ver`, `exigir` e `recorte`. As chamadas sem o modo novo continuam sujeitas aos direitos da central. `app/colaboradores/services/uniformes.py:38,42,60`
-- `test_campo_recusado` já protege lista, PDF, gaveta e gravações da central. `test_pilula_sem_direito_e_barra_igual` protege a pílula. Falta repetir ambos com o login pessoal de supervisor habilitado. `app/colaboradores/tests/test_uniformes.py:168,327`
-
-## 2. Lista e número
-
-- Usar `PedidoUniforme.posto_id` dentro dos postos retornados pelo recorte, inclusive quando a pessoa já foi transferida. A ficha atual serve para escolher quem pode receber pedido novo. `app/colaboradores/models.py:1185-1187`
-- Reutilizar `ler_pedidos`, seus dias úteis e seus relacionamentos carregados em lote. No modo campo, ordenar Separado primeiro e depois por antiguidade. Preservar a ordem da central. `app/colaboradores/services/uniformes.py:215,231-254`
-- Mostrar pessoa, posto, peça, tamanho, motivo, dias úteis, foto e Entreguei quando Separado. `app/colaboradores/models.py:1181-1193`
-- Na leitura proposta, estimam-se cinco consultas de dados para 100 pessoas com pedidos: duas do recorte, pedidos, passos com autores e feriados. Consultas da sessão e permissões são adicionais. `app/colaboradores/services/estrutura.py:242,454`; `app/core/feriados.py:96` [nao verificado]
-- Meu dia reutiliza os IDs de postos que já possui e conta Separados pelo mesmo queryset em uma consulta `COUNT`. `app/core/views_gestao_campo.py:56`; `app/docs/LEIS-UI.md:12`
-- O seletor de pessoas usa `vinculos_do_dia_carregado` em lote, com duas a três consultas previstas pelo carregador. `app/escala/alimentacao.py:340`
-
-## 3. Entreguei e Pedir
-
-- Entreguei chama `_passar` no modo campo, exclusivamente para `entregue`, partindo de Separado. Grava o usuário pessoal em `autor` e dispara o aviso após o commit. `app/colaboradores/services/uniformes.py:143-171`
-- Preservar `recebido_em` para a confirmação posterior da própria pessoa. O comando de aviso já atende app e PWA. `app/colaboradores/services/uniformes.py:151,168`; `app/colaboradores/management/commands/avisar_uniforme.py:23-31`
-- A ordem proposta de travas é posto, colaboradores envolvidos e pedido. Relê o recorte sob a trava do posto, compartilhada com a troca de supervisor. Conferir também ligação viva e alterações da equipe durante a espera. `app/colaboradores/services/estrutura.py:317,328,487`; `app/chamados/models.py:3264`
-- Pedir exige pessoa ativa com posto da ficha pertencente ao supervisor. Havendo vínculo do dia, o posto desse vínculo também precisa pertencer a ele. A gravação usa a regra existente de `posto_do_pedido`. `app/colaboradores/services/estrutura.py:462`; `app/colaboradores/services/uniformes.py:71,85`
-- Aplicar essa conferência no seletor e novamente na gravação, após a trava. `app/colaboradores/views_uniformes.py:167-175`; `app/colaboradores/services/uniformes.py:83`
-- Continua existindo um único pedido aberto por pessoa e peça. Se estiver no posto do pedido pretendido, devolver o existente. Se estiver em outro posto, informar **Há um pedido aberto na central.** sem devolver seu identificador. `app/colaboradores/models.py:1197`; `app/colaboradores/services/uniformes.py:90-95`; anexo `x_1_aval.txt:17`
-- Separar, Recusar e cadastro de peças conservam suas portas atuais. `app/colaboradores/services/uniformes.py:179,191,197`
-
-## 4. Foto
-
-- `/media/uniformes/` é bloqueado inclusive para staff. `app/core/media_protegida.py:11-18`
-- A URL própria serve a foto ao titular ou à central autorizada, responde 404 fora do recorte e usa `FileResponse` sem cache. `app/colaboradores/views_uniformes.py:237-255`
-- Acrescentar endereço de foto da Gestão de campo que reutilize essa entrega de arquivo, aplicando exclusivamente o recorte pelo posto do pedido. A porta pessoal existente continua atendendo Meus pedidos. `app/colaboradores/views_uniformes.py:239`; `app/core/views_gestao_campo.py:44`
-- Endereço direto de foto ou Entreguei de outro supervisor deve responder 404, inclusive depois de troca de dono. `app/colaboradores/services/estrutura.py:454`; anexo `x_1_aval.txt:17`
-
-## 5. Nome
-
-- Hoje `nome_autor` reconhece o titular do pedido. Para qualquer outro autor, devolve nome completo ou username, que pode ser CPF no login pessoal. `app/colaboradores/services/uniformes.py:221-228`; `app/colaboradores/views.py:1438-1441`
-- Buscar o colaborador ligado ao usuário autor por `autor__colaborador` no carregamento existente. Havendo vínculo, mostrar seu nome cadastrado. Para conta da central sem colaborador, manter o retorno atual. `app/colaboradores/models.py:353`; `app/colaboradores/services/uniformes.py:233`
-- A apresentação de autores alimenta lista, histórico, PDF, gaveta e mensagem de confirmação. A expressão “A própria pessoa” na lista de abertos tem corte próprio. `app/colaboradores/views_uniformes.py:64-68,135`; `app/templates/colaboradores/uniformes/lista.html:27`; `app/templates/colaboradores/uniformes/_gaveta.html:10`; `app/docs/CORTES.md:4780`
-
-## 6. Só registrar
-
-- **Histórico da Gestão de campo não reconhece esses atos.** Ele lê `LogAuditoria` e `HistoricoVinculo`, enquanto Pedir e Entreguei gravam `PassoPedidoUniforme`. A atribuição histórica também segue as contas ligadas, pelo usuário da conta de gestão. `app/core/atos_de_gestao.py:577-596,640,710-724`; `app/colaboradores/services/uniformes.py:105,166`
-- **Meu dia com aviso pendente:** qualquer aviso pendente ou falho impede a leitura lavrada quando há universo restrito. Meu dia então refaz a fila viva. O tempo efetivo não foi medido. `app/chamados/services/resolver_lavrado.py:137-140`; `app/core/views_gestao_campo.py:81-84` [nao verificado]
-
-## 7. Cruzamento com a outra peça
-
-- O supervisor escolhido na central pode cruzar `recorte`, `ler_pedidos`, `pilula` e a conferência de posto em `pedir`. Manter a seleção da central dentro de seu modo e o recorte móvel em ramo próprio. `app/colaboradores/services/uniformes.py:60,88,231,257`
-- Já existe `recorte_supervisor` em estrutura, cujo resultado inclui postos e colaboradores pela ficha atual. O recorte móvel de Uniformes precisa dos postos do pedido. `app/colaboradores/services/estrutura.py:260-270`
-- Aval integral e andamento da outra peça em espera [nao verificado].
-
-## 8. CENSO
-
-**LEITORES**
-
-- Central: lista, histórico, PDF, gaveta, peças, seletor de pessoas e mensagens dos atos. `app/colaboradores/views_uniformes.py:45,119,133,154,184`
-- Pessoa: Meus pedidos, foto e contador individual. `app/colaboradores/views_uniformes.py:214,239`; `app/colaboradores/services/uniformes.py:266,287`
-- Pílula central, painel do aplicativo nos dois servidores e tela principal da PWA. `app/colaboradores/views.py:3063`; `app/api/painel_do_app.py:90`; `app/api/views.py:398`; `app/api/views_core.py:376`; `app/core/views.py:261`
-- Aviso de mudança de estado e trilha de autores. `app/colaboradores/management/commands/avisar_uniforme.py:19`; `app/colaboradores/services/uniformes.py:249`
-- Gestão de campo partilha a casca e o recorte entre Meu dia, Postos e Pessoa. `app/templates/core/gestao_campo.html:6-14`; `app/core/views_gestao_campo.py:56,132,148,219`
-
-**ESCRITORES**
-
-- Pedido e primeiro passo em `pedir`, foto em `_gravar_foto`, estados e passos em `_passar`, catálogo em `salvar_peca`. `app/colaboradores/services/uniformes.py:103,109,164,197`
-- A restrição de uma porta escritora para os três modelos está registrada. `app/core/portas.py:488-490`
-- Atribuição de postos pela porta `_executar_supervisao`, com trava antes da alteração. `app/colaboradores/services/estrutura.py:295,317,347`
-
-**PROVAS**
-
-- Estados, repetição, recusa, permissões, recorte por posto, ordem, consultas e concorrência. `app/colaboradores/tests/test_uniformes.py:56,77,139,168,185,254,433,440,449`
-- Nome, foto, confirmação pessoal, aviso após commit e concorrência. `app/colaboradores/tests/test_uniformes_pessoa.py:52,75,123,161,202,256`
-- Navegador nas cascas. `app/colaboradores/tests/test_smoke_uniformes.py:111`; `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:117`; `app/core/tests/test_gestao_campo.py:673`
-- Selos da porta escritora, juiz dos dias úteis e ordem de travas. `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:92`; `app/core/juizes.py:772`; `app/core/tests/test_medida_turno_do_par.py:375`; `app/chamados/tests/test_e1_v7_catracas.py:387`
-
-**TESTES QUE CAEM com a mudança** [nao verificado]
-
-- Se alargar a central, caem as provas de direito e recorte. Se alterar a ordem comum, cai a prova dos 500 pedidos. `app/colaboradores/tests/test_uniformes.py:168,201,270`
-- Se trocar a confirmação pessoal pela entrega administrativa, cai a prova de preservação do autor e de `recebido_em`. `app/colaboradores/tests/test_uniformes_pessoa.py:161-178`
-- Atenção ao orçamento existente do Meu dia, 48 consultas com fonte lavrada e 95 com leitura viva. A consulta adicional precisa caber. `app/core/tests/test_gestao_campo.py:632`
-- Os testes antigos de GET/HEAD e recusa de POST continuam válidos. A proposta preserva seus contratos. Nenhum teste executado nesta leitura. `app/core/tests/test_gestao_campo.py:597-611` [nao verificado]
-
-**Contrato de entrada**
-
-- Novos endereços de lista e foto por GET, Pedir e Entreguei por POST com CSRF. Sessão pessoal, direito `gestao_campo`, carimbo do aplicativo e recorte relido no servidor. `app/core/views_gestao_campo.py:44,111-124`; `app/config/settings/base.py:59`
-- Pedir recebe pessoa, peça, tamanho e motivo. Entreguei recebe o ID do pedido. Usuário, posto autorizado e estado vêm do servidor. `app/colaboradores/services/uniformes.py:75,143`
-
-**Matriz de transições — cada linha é um RED proposto**
-
-| Entrada | Resultado esperado |
-|---|---|
-| Pedir sem aberto | Pedido e um passo, autor supervisor. `uniformes.py:103` |
-| Pedir com aberto no mesmo posto | Mesmo pedido e passo. `uniformes.py:90` |
-| Pedir com aberto em outro posto | Mensagem da central, zero gravações. Anexo `x_1_aval.txt:17` |
-| Pedido → Entreguei | Recusa do ato. `uniformes.py:159` |
-| Separado → Entreguei | Entregue, um passo e um aviso. `uniformes.py:164-170` |
-| Entregue → Entreguei | Já registrado, autor original preservado. `uniformes.py:156` |
-| Recusado → Entreguei | Estado preservado, zero aviso. `uniformes.py:157` |
-| Entregue → Recebi pelo titular | Confirmação pessoal, passo preservado. `uniformes.py:151-158` |
-| Perdeu o posto antes do ato | 404, zero gravações. `estrutura.py:454` |
-
-Padrões realizados: **Single Writer Principle**, **Policy Enforcement Point** e contador igual ao universo. `app/docs/GLOSSARIO.md:12,33`; `app/docs/LEIS-UI.md:12,23`
-
-**Teto estimado, linhas acrescentadas**
-
-- Produto: `services/uniformes.py` 80, `views_gestao_campo.py` 52, `views_uniformes.py` 8, `core/urls.py` 4, `gestao_campo.html` 6, `_gestao_campo_meu_dia.html` 3, novo parcial Uniformes 40. **193/200**. [nao verificado]
-- Teste: novo `test_gestao_campo_uniformes.py` 160, `test_gestao_campo.py` 50, `test_uniformes_pessoa.py` 10. **220/220**. [nao verificado] [nao verificado]
-
-## 9. Oito defeitos para plantar
-
-1. Recortar pela ficha atual, vazando pedido de outro posto na lista e no número. `app/colaboradores/services/uniformes.py:67`
-2. Abrir foto fora do recorte. `app/colaboradores/views_uniformes.py:243`
-3. Entregar pedido alheio ou de posto perdido durante a espera. `app/colaboradores/services/estrutura.py:317,454`
-4. Permitir Separar ou Recusar pelo modo campo. `app/colaboradores/services/uniformes.py:179,191`
-5. Permitir Pedir para pessoa com ficha em posto alheio. `app/colaboradores/services/estrutura.py:462`
-6. Ignorar vínculo do dia em posto alheio. `app/colaboradores/services/uniformes.py:86`
-7. Dois toques produzirem dois passos ou dois avisos. `app/colaboradores/services/uniformes.py:146,156,168`
-8. Retornar o username pessoal como autor na central. `app/colaboradores/services/uniformes.py:225-228`
-
-## 10. PERGUNTAS
-
-Zero. As decisões de produto estão no aval fornecido, itens (8) a (11). `x_1_aval.txt:16-19`
-
-**Produção:** a sonda informa 79 colaboradores e 24 postos. Quantidade de pedidos, fotos, tempos de abertura e hash da cópia [nao verificado]. Nenhum arquivo alterado.
-
-## 01/01 23:26 · sessao 97448b218e20 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: iniciar peca 1 e esclarecer a dependencia das pecas 2 e 3 | onde: app/docs/CORTES.md:3150
-
-**a) Conferência por peça**
-
-- **Peça 1 — verde. Segue.** Corrige os dois defeitos herdados, preservando o juiz e a porta de encerramento. app/ponto/services/geofence.py:258,420-462.
-- **Peças 2 e 3 — divergência comum de VEZ.** O COBERTURA-BASE exige a cobertura antes de qualquer tela do supervisor no celular. A dispensa posterior alcança somente as telas de leitura. Os itens (4), (5), (8) e (9) introduzem gravação sem emendar expressamente essa dependência. app/docs/CORTES.md:3150,3624.
-- A cobertura ainda consta como registrada na cópia. Basta Ronald esclarecer a dispensa para essas ações. A peça 1 segue independentemente. app/docs/BACKLOG.md:3088.
-
-**b) LEIS-UI**
-
-- Contadores, listas e ações devem compartilhar a mesma fonte. Botões aparecem somente quando podem agir. Ações acima de um segundo exigem feedback. app/docs/LEIS-UI.md:12-29,39-65.
-- Validar pode usar a confirmação da casa, disponível nas duas cascas. Diálogo nativo é proibido. app/docs/LEIS-UI.md:87-93, app/templates/core/_dialogo.html:16-19.
-- Preservar a volta ao Meu dia ou aos Postos, usando a autoridade existente de destino. app/templates/core/gestao_campo.html:15-16, app/docs/CORTES.md:1021.
-- O mapa e os três botões pedidos são compatíveis com as leis de aparência. app/docs/LEIS-UI.md:203-228.
-
-**c) Proibido**
-
-- Peça 1 cabe sem migration, juiz novo ou versão do aplicativo. Os campos da batida e o juiz já existem. app/ponto/models.py:63-105, app/core/juizes.py:1230.
-- Peça 2 cabe usando coordenadas existentes e `atualizar_posto`, que grava somente os campos recebidos. A trilha deve ser estrita, na mesma transação. app/colaboradores/models.py:265-271, app/colaboradores/services/estrutura.py:157-176, app/core/observ.py:94-110.
-- Peça 3 cabe com os modelos existentes, modo próprio e recorte do supervisor. As portas da central permanecem fechadas à conta de campo. app/colaboradores/models.py:1181-1204, app/colaboradores/services/uniformes.py:38-43,60-105.
-- Ambas as cascas já carregam o código de mapas. Leaflet também existe localmente. app/templates/base.html:88-89, app/templates/base_app.html:80-81, app/templates/ponto/bater_ponto_v2.html:6,138,237.
-- Política de conteúdo efetivamente servida em produção e funcionamento no aparelho [nao verificado].
-
-**d) Ordem das travas**
-
-- Correta. O código já declara expressamente que Posto precede Colaborador. A ordem interna Colaborador → Disputa → Chamado → Pergunta continua válida. app/chamados/services/acoes_chamado.py:55-72, app/chamados/models.py:3264-3273.
-
-**e) Encerramento GPS**
-
-- Já coberto. A edição do posto dispara a reavaliação após o commit, pela porta existente de retratação, com trilha e recusas preservadas. A cura da peça 1 é suficiente em desenho. app/ponto/signals.py:331-346, app/ponto/services/geofence.py:420-462, app/chamados/reconciliador.py:562-602.
-
-**f) VEZ, TETO e rito**
-
-- Tetos e duas voltas conforme o aval fornecido. Merge e deploy no mesmo ato e comboio montado preservado. CLAUDE.md:269-281, .claude/skills/raias-e-pouso/SKILL.md:43-47.
-- Observação: se houver alteração em `static/js` ou template base, o smoke de Ronald nas duas cascas antecede o pouso. .claude/skills/front-ui/SKILL.md:14-16.
-- Posição real das vagas, SUPERVISOR-GRUDADO, c78, medidas de produção e registro local do aval novo [nao verificado].
-
-## 01/01 23:24 · sessao 26d89968ef8f · ENTRADA-LOTE71-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: IMPORT-TARDIO-PREMISSA-DO-TOPO, RED do import de topo em memória velha | onde: bin/import_tardio_contra_o_ar.py:64
-
-A numeração do BACKLOG na tabela segue o anexo. Na cópia, as linhas estão uma posição antes, em `app/docs/BACKLOG.md:3018-3043`. Hash conferido pelo Git [nao verificado].
-
-## Leitura dos instrumentos
-
-- **3019 — DIETA.** Substituída e incorporada. As duas regras estão no wrapper e têm selo próprio. Medida anterior: 12/12, 20,5 mil caracteres por sed, pico de 142 mil, 173 sessões consumindo 695 MB. Pouso registrado em 13/12, 14:06. `bin/codex_pergunta.sh:970-971`, `bin/tests/test_codex_pergunta.sh:1456-1465`, `app/docs/RELATO.md:10271`.
-- **3020 — MENOS-E-MAIS.** Item 1 pousado na validação do intervalo. Item 2 incorporado literalmente ao PRINCIPIO. Pouso conjunto registrado em 11/12, 18:56. `CLAUDE.md:179-184`, `app/docs/BACKLOG.md:3024`, `app/docs/RELATO.md:8945`.
-- **3021 — ENTRADA.** Já contém caso de origem, estratificação, laço por classe, impacto, teto e revisão das obras vivas. Aplicação efetiva a todas elas [nao verificado]. `CLAUDE.md:46-49,222-233,255-291`.
-- **3022 — CODEX-EFFORT.** Divergência ainda presente. Em 11/12, 18:35, foi pedido medium para sonda/censo. Hoje o wrapper envia high. Custo dessa diferença [nao medido]. Sonda mínima: comparar tempo e tokens da mesma pergunta nos dois esforços. Sem dano demonstrado, fecha a entrada independente. `bin/codex_pergunta.sh:1149,1159`, `app/docs/BACKLOG.md:3021`.
-- **3023 — CANÁRIO.** Itens 1 e 3 tiveram medições em 12/12, às 01:21 e 09:38, com 39 e 195 chamadas, respectivamente, sem inválidas. Item 2, comparativo de até três voltas, resultado [nao verificado]. `app/docs/RELATO.md:9202,9287-9299`, `app/docs/BACKLOG.md:3022`.
-- **3024 — UPDATE.** Rito permanente escrito. Registro de 26/12 informa 0.177.3 em uso e três selos restantes. Fumaça e reversão [nao verificado]. `app/docs/CORTES.md:1025`, `app/docs/RELATO.md:653`.
-- **3028 — SELO-PERFORMANCE.** Pousado 13/12, 09:47. Erro anterior: 94 consultas contra 53. A fixture agora antecede o relógio congelado, com teste específico dessa propriedade. `app/core/tests/test_selo_performance.py:339-342,375-380`, `app/docs/BACKLOG.md:3027`.
-- **3029 — SMOKE.** Pousado 13/12, 09:48. Antes, prazo de 30 ms e uma queda em 20.075 testes. Hoje o teste admite 5 segundos e verifica recolhimento da pane abaixo de 1 segundo. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66-78,100-108`.
-- **3035 — IMPORT.** Defeito vivo. Em 30/12, 10:40, 48/48 conferências verdes no c56u, embora a troca de arquivos quebrasse três memórias. O checador ignora imports de topo. Deve acusar essa classe. Um trem reprovado, exceção à moratória de ferramenta. `bin/import_tardio_contra_o_ar.py:15-18,64-81`, `app/docs/RELATO.md:30833-30836`, `app/docs/BACKLOG.md:3034,3445`.
-- **3036 — MAPA.** A linha perdida em 30/12, 09:35, foi reposta. O selo continua ignorando `JUIZES['tela']`. Medida: uma linha perdida. Até autorização, regenerar e comparar byte a byte. Cruza PIRAMIDE pelo leitor `app/core/juizes.py`. ESMERIL reaberta exclusivamente para a receita de prova. Autoriza corrigir o selo de todas as famílias? `bin/tests/test_mapa_juizes.sh:26-43`, `app/core/juizes.py:756-773`, `app/docs/MAPA-JUIZES.md:174`, `app/docs/CORTES.md:5147-5162`.
-
-Para esses instrumentos, pessoas/dias de 12/2026 e 01/2027 [nao medido]. Os caminhos citados operam sobre chamadas, arquivos e provas. A sonda correspondente é contar chamadas, falhas ou selos, conforme cada caso. Teto de zero voltas novas para entradas encerradas. `CLAUDE.md:259-283`.
-
-## Produto
-
-**3025 — INTERVALO.** Já faz. O mesmo juiz recusa o cadastro e alimenta a lista ao DP. Pouso em 13/12, 09:53. Saldo fechado em 01/01, 07:40, incluindo a fila de nove itens. Novo caso errado [nao verificado]. `app/escala/models.py:653-667,889-895`, `app/relatorios/pendencias.py:138-165`, `app/docs/BACKLOG.md:3024-3026`.
-
-**3034 — SALDOS C60.** Complementos registrados, sem dano monetário próprio medido. `app/docs/BACKLOG.md:3033`.
-- (1) O prazo vencido deixa de dar dono pelo juiz. A foto ainda imprime o prazo gravado. Exemplo de teste: 06/01/2027, 00:00, prazo 05/01; foto ainda diz "até 05/01". O corte manda a vencida ao DP pela manhã. PDF ainda tem coluna de 26 mm. Fechar entrada independente. `app/chamados/services/tarefa_do_dia.py:814-819`, `app/folha/portas_retencao.py:484-492`, `app/folha/views_retrato.py:502`, `app/docs/CORTES.md:4235-4239`.
-- (2) Filtro de lado ainda seleciona a gaveta. Abrir nome em outra aba contorna o acionamento JavaScript. Caso em produção [nao medido]. Complemento da próxima intervenção na Folha/Resolver. `app/chamados/views_resolver.py:568`, `app/chamados/services/resolver.py:335`, `app/templates/folha/_gestao_lista.html:35`.
-- (3) Parcial aprovada já deixa de virar falta. Consulta adicional e textos antigos permanecem. Medida da cura original em 30/12, 16:22: cinco pessoas, 887 minutos nas competências 10–12, nenhuma em 01. Medida das sobras [nao medido]. O texto de `app/ponto/views.py` cruza livro dos toques. `app/folha/export.py:132-146`, `app/relatorios/cartao_pela_celula.py:441-446`, `app/ponto/models.py:599`, `app/ponto/views.py:2873-2877`, `app/docs/CORTES.md:4210-4226`.
-
-**3039 — GPS.** Continua registrado. Em 30/12, 08:46, 237 chamados vivos, quatro com todas as batidas dentro do posto atual. Chamado 40590: 29 de 29 dentro, deveria encerrar com trilha. A troca da pessoa ainda carece do evento. Cadastro antigo pode sobrescrever empresa, e o recálculo lê posto atual mesmo com posto efetivo na batida. Corrida de edição concorrente [nao verificado]. O estoque cabe em `reconciliar_geofence`. Cruza os leitores do juiz em `app/core/juizes.py:1230`, `app/api/views.py:2367` e `app/api/views_core.py:936`. `app/colaboradores/services/colaborador.py:169-178`, `app/ponto/services/geofence.py:433-451`, `app/ponto/signals.py:326-346`, `app/docs/CORTES.md:4074-4082,4156`. Teto próprio ainda por autorizar. Autoriza abrir GPS-REVE-NA-TROCA-DE-POSTO com a revisão e o estoque?
-
-**3040 — QUADRO.** Corte de 30/12, 15:06, exige palavra individual. Registro sem prazo final. `app/docs/CORTES.md:4180-4182`.
-- (1) Calendário móvel ainda corta: 30/12, tela 375 px, grade de 418 px. Cruza a gaveta da Resolver. Autoriza ajustar antes da abertura aos supervisores? `app/templates/chamados/partials/_resolver_pessoa.html:33-44`, `app/docs/BACKLOG.md:3593`.
-- (2) Plano etapas 3 e 4 já no ar em 31/12, 10:15 e 10:18. 426 escalas, 204 com gente, 577 pessoas. Falta clique final. Teto original de uma volta cada cumprido conforme registro. `app/docs/BACKLOG.md:3040`, `app/escala/views.py:388-487`, `app/docs/CORTES.md:4201-4203`.
-- (3) Cartões em lote conserva sua tela e job. Autoriza adequar a tela ao padrão? `app/templates/relatorios/espelho_lote.html:1-38`, `app/relatorios/models.py:81-145`.
-- (4) Ausências ainda separadas. Cruza aparência nos templates de ausência. Autoriza unificar Absenteísmo, Atestados e Afastados? `app/templates/relatorios/index.html:170-200`, `app/docs/CORTES.md:4590`.
-- (5) Relatórios ainda tem telas separadas. Espera validações da Resolver, Folha e Supervisores. Autoriza o desenho residual depois dessas validações? `app/templates/relatorios/index.html:150-210`, `app/docs/BACKLOG.md:3141`.
-- (6) Regularização ainda expõe identificador de batida e lote. Espera POS-20 e CADEIA-DO-CONTRATO-20. Autoriza a adequação depois da cadeia? `app/templates/chamados/regularizacao_editar.html:46-75`, `app/docs/BACKLOG.md:1326`.
-- (7) Tela do colaborador: quatro defeitos no smoke de 22/12, 23:34. Uma volta, depois da TELA-DO-COLAB-NAVEGADOR-V2 nos arquivos comuns. Autoriza a volta visual? `app/docs/BACKLOG.md:2747`. Cruzamento de leitura com PILULA em `app/static/css/hasner-ponto.css`, pelas duas cascas.
-- (8) Lista de emojis pronta em 31/12, 10:57: 57 telas, 285 pontos, 71 arquivos. A troca acontece por tela, quando autorizada. Postos e ficha já têm destino na PILULA. `app/docs/BACKLOG.md:3047`, `app/docs/CORTES.md:4180,5122,5129`.
-
-**3043 — ATESTADO.** Backend já oferece anexo pelo chamado visível e possui porta de upload. Botão do aplicativo nativo [nao verificado]. Medida específica [nao medido]. Registro sem construir até novo aval. Cruza livro dos toques e ESMERIL-V2 se mudar `app/api/views.py`. Autoriza oferecer diretamente o anexo quando se espera documento? `app/api/views.py:1045-1065,1155,3076-3133`, `app/docs/CORTES.md:4241`.
-
-**3044 — ESCALA REPETIDA.** Wizard ainda salva sem aviso de duplicidade. Em 30/12, 15:07, 19 grupos, 41 escalas, 213 pessoas. Igualdade integral [nao verificado]. Cabe em aviso simples. Autoriza esse aviso após medir igualdade integral? `app/escala/views_wizard.py:124-160`, `app/escala/services/cadastro_tipo.py:392-423`, `app/docs/CORTES.md:4197`.
-
-## Sondas mínimas, somente leitura
-
-Para cada empresa `e` e competência `(m,a)=(12,2026),(1,2027)`, obter `i,f=janela_competencia(e,m,a)`. Contar no conjunto `P` de pares distintos pessoa/data `len({p[0] for p in P}),len(P)`. `app/folha/export.py:51-55`. Todas as contagens abaixo [nao medido].
-
-- **3025:** `CelulaDia.objects.filter(colaborador__empresa=e,data__range=(i,f),trabalha=True,escala_geradora__isnull=False)`. Para cada célula, consultar `escala_geradora.tipo_escala.violacoes_intervalo_piso_legal()` e selecionar o piso violado no dia da semana. Exposição à validação. `app/escala/models.py:889-895,1978-1996`.
-- **3034(1):** `RetratoFolha.objects.filter(empresa=e,mes=m,ano=a).values_list('linhas',flat=True)`. Selecionar `(l['colab'],r['data'])` em `l['tarefas_retencao']` quando `r['acao']['prazo_documento']` antecede hoje e `tarefa_do_dia(colab,data,agora)` já não publica esse prazo. `app/folha/models.py:451-464`, `app/chamados/services/tarefa_do_dia.py:1317-1328`.
-- **3034(2):** `PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,f))`. Selecionar pares com `pergunta_viva(p,agora=agora)` e `chamados_por_lado(agora).get(chamado_que_lista(p))=='cobrar'`. Provar omissão na gaveta pelo navegador. `app/chamados/models.py:3051-3077`, `app/chamados/juizes.py:963`, `app/chamados/services/resolver.py:42-56`.
-- **3034(3):** `Ausencia.objects.filter(colaborador__empresa=e,status='aprovada',tipo__in=('atraso','saida_antecipada'),data__lte=f)`. Expandir `datas_no_periodo(aus,i,f)`, selecionar `parcial_sem_falta(aus,d,e)`. A frequência da consulta adicional requer medição da tela. `app/ponto/models.py:775-790,840`, `app/folha/export.py:67-73,144-146`.
-- **3039:** `ChamadoColaborador.objects.filter(colaborador__empresa=e,subcategoria='gps_fora_geofence',status_local__in=VIVOS)`. Usar `reavaliar_chamados_geofence(qs,aplicar=False)` e recuperar os `batida_id` por `ocorrencias_do_chamado`. Contar pares de `Batida.colaborador_id` e data local de `timestamp` dentro da janela. Separadamente, `HistoricoVinculo.objects.filter(colaborador__empresa=e,tipo='posto',data__range=(i,f)).values_list('colaborador_id','data').distinct()`. A corrida de edição exige reprodução concorrente. `app/chamados/models.py:52-81`, `app/ponto/models.py:28-29,94-105`, `app/colaboradores/models.py:550-589`.
-- **3043:** `Ausencia.objects.filter(colaborador__empresa=e,data__lte=f,status='aguardando_documento').filter(Q(documento='')|Q(documento__isnull=True))`. Excluir as ausências cujos IDs aparecem em `chamados_visiveis_colab(c).filter(modulo_origem='ausencia_colab')`, pelo `contexto_json['ausencia_id']`. Expandir `dias_da_ausencia(tipo,data,data_fim,i,f)`. Mede falta de oferta no servidor. `app/ponto/models.py:771-815,835-838`, `app/ponto/turnos.py:3056-3070`, `app/chamados/services/janela_colab.py:56-76`.
-- **3044:** Agrupar `TipoEscala` por todos os campos concretos, excluindo `id,codigo,descricao,template_nome,apelido`, mais `blocos_ciclo.values_list('dia_ciclo','hora_inicio','hora_fim').order_by('dia_ciclo','hora_inicio','hora_fim')`. Selecionar IDs de grupos com mais de uma escala. Para todos os pares pessoa/data da janela, contar os de `vinculos_dos_dias(pares)` cujo `tipo_escala_id` integra esses grupos. `app/escala/models.py:103-268,1130-1136,1801-1823`, `app/escala/alimentacao.py:352-360`.
-- **3040:** A contagem de usuários afetados por aparência ou quebra de layout [nao verificado]. Sonda mínima de navegador a 375, 1366 e 1920 px, pelos casos e portas citados. Teto novo [nao verificado]. Nenhum dos ajustes de tela autoriza gravação de escala, vínculo, competência exportada ou migration. `CLAUDE.md:193-196`.
-
-## Fecho
-
-| BACKLOG do anexo | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| 3019 | DIETA a/b | JA FAZ | Wrapper e selo vigentes | `bin/codex_pergunta.sh:970` |
-| 3020 | 1 | JA FAZ | Validação e lista ao DP | `app/docs/BACKLOG.md:3024` |
-| 3020 | 2 | JA FAZ | Princípio incorporado | `CLAUDE.md:179` |
-| 3021 | ENTRADA, inclusive 6 | JA FAZ | Perguntas e revisão escritas | `CLAUDE.md:255-291` |
-| 3022 | Effort | FECHAR | Divergência sem dano medido | `bin/codex_pergunta.sh:1159` |
-| 3023 | 1 | JA FAZ | Sonda medida | `app/docs/RELATO.md:9202` |
-| 3023 | 2 | FECHAR | Comparativo sem resultado comprovado | `app/docs/BACKLOG.md:3022` |
-| 3023 | 3 | JA FAZ | Conferente medido | `app/docs/RELATO.md:9299` |
-| 3024 | Update | JA FAZ | Versão em uso, saldo de rito | `app/docs/RELATO.md:653` |
-| 3025 | Intervalo | JA FAZ | Guarda pousada | `app/escala/models.py:653` |
-| 3028 | Performance | JA FAZ | Relógio controlado | `app/core/tests/test_selo_performance.py:375` |
-| 3029 | Smoke | JA FAZ | Prazo corrigido | `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66` |
-| 3034 | 1 | FECHAR | Vencimento já destinado ao DP pela manhã | `app/docs/CORTES.md:4237` |
-| 3034 | 2 | FECHAR | Complemento futuro, dano não medido | `app/docs/BACKLOG.md:3033` |
-| 3034 | 3 | FATIA DE livro dos toques | Texto em arquivo comum, demais sobras registradas | `app/ponto/views.py:2873` |
-| 3035 | Import | OBRA | Selo cego reprovou um trem | `bin/import_tardio_contra_o_ar.py:64` |
-| 3036 | Mapa | ESPERA PALAVRA | ESMERIL liberada somente para receita | `app/docs/CORTES.md:5147` |
-| 3039 | GPS | ESPERA PALAVRA | Revisão automática separada e registrada | `app/docs/CORTES.md:4156` |
-| 3040 | 1 Calendário | ESPERA PALAVRA | Corte exige autorização individual | `app/docs/CORTES.md:4180` |
-| 3040 | 2 Plano | JA FAZ | Dois passos no ar | `app/docs/BACKLOG.md:3040` |
-| 3040 | 3 Cartões | ESPERA PALAVRA | Tela registrada | `app/docs/BACKLOG.md:3045` |
-| 3040 | 4 Ausências | ESPERA PALAVRA | Unificação registrada | `app/docs/CORTES.md:4590` |
-| 3040 | 5 Relatórios | ESPERA PALAVRA | Espera três validações | `app/docs/BACKLOG.md:3141` |
-| 3040 | 6 Regularizar | ESPERA PALAVRA | Espera cadeia e aval | `app/docs/BACKLOG.md:1326` |
-| 3040 | 7 Colaborador | ESPERA PALAVRA | Quatro defeitos, autorização pendente | `app/docs/BACKLOG.md:2747` |
-| 3040 | 8 Emojis | JA FAZ | Lista entregue, cura por tela autorizada | `app/docs/BACKLOG.md:3047` |
-| 3043 | Anexo | ESPERA PALAVRA | Registro expresso sem construir | `app/docs/CORTES.md:4241` |
-| 3044 | Escala repetida | ESPERA PALAVRA | Medir igualdade integral primeiro | `app/docs/CORTES.md:4197` |
-
-## Pedido do construtor — IMPORT-TARDIO-PREMISSA-DO-TOPO
-
-**CASO-DE-ORIGEM** — 30/12/2026, c56u, 10:40, 48 conferências verdes apesar da incompatibilidade entre disco e memória. Detectar a classe que deixou escapar. `app/docs/RELATO.md:30833-30836`.
-**ARQUIVOS** — `bin/import_tardio_contra_o_ar.py`, `bin/tests/test_import_tardio_contra_o_ar.sh`.
-**decisoes** — Corrigir a análise e a premissa de import de topo alcançado por carregamento tardio. Preservar o caso histórico. Pouso próprio pela L-105. `app/docs/LEIS.md:133-135`.
-**RED** — Em cópia, módulo novo carregado tarde importa no topo símbolo ausente do módulo já carregado. Exigir vermelho. Hoje `_tardios()` só coleta imports internos a funções. `bin/import_tardio_contra_o_ar.py:64-81`.
-**leitores** — Selo de host e montagem de comboio. `bin/tests/test_import_tardio_contra_o_ar.sh:23-44`, `app/docs/CORTES.md:4123`.
-**escritores** — Checador emite diagnóstico e código de retorno. `bin/import_tardio_contra_o_ar.py:215-222`.
-**perguntas de lei (número)** — Zero novas. L-005, L-105, L-107, L-123. `app/docs/LEIS.md:63,133-146`.
-**PROIBIDO** — Alterar produto, deploy, regra de pouso, lista de exceções, motor, competência, escala, vínculo ou migration. [nao verificado]
-**TETO** — Uma volta proposta. RED, mutantes e verificador antes do pouso. Se exceder, aplicar ENTRADA-DE-OBRA (5). `CLAUDE.md:277-283`. [nao verificado]
-
-## 01/01 23:22 · sessao b6fca3b61ee1 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: quatro pontos de interpolação relatados [nao verificado] | proximo: revisar o escape contextual e os testes de segurança | onde: app/templates/ponto/fila_justificativas.html:68 [nao verificado]
-
-- **A.** Verificar a codificação do parâmetro `status` antes de inseri-lo em JavaScript. [nao verificado]
-- **B.** Verificar o tratamento de nomes nas três telas indicadas e substituir inserções de texto em `innerHTML` por `textContent`, quando aplicável. [nao verificado]
-- Para valores estruturados em JavaScript, considerar `json_script`. [nao verificado]
-
-A leitura do repositório não foi realizada. Permissões, entradas de dados, ocorrências adicionais, testes existentes e critérios de ENTRADA-DE-OBRA permanecem [nao verificado]. [nao verificado]
-
-_3262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3266 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
