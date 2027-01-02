@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:36** · publicado em **02/01/2027 01:36** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:37** · publicado em **02/01/2027 01:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:37 · sessao 85a85476da87 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: impedir elo dobrado entre raízes | onde: app/config/crons.py:2102
+
+**1. Produção**
+
+- A produção percorre `corrente()` pela sequência `linhas()` → `encadeado.sh` → `crons corrente` → `corrente_com_prazos()`. Hoje a única raiz com corrente é `processar_cartorio`, com 16 elos. `app/config/crons.py:2065`, `bin/encadeado.sh:45`, `app/core/management/commands/crons.py:45`, `app/config/orcamento_cron.py:36`.
+
+**2. Antes e agora**
+
+- Importei o módulo sem banco. Comparei as 82 linhas, incluindo minuto, comando, argumentos e estágio. Resultado de 82/82 iguais, nenhuma perdida, dobrada ou deslocada. `app/config/crons.py:2071-2108`.
+- A cópia veio sem `.git`. Reconstituí o anterior em memória pelas linhas removidas de x_2. O conteúdo efetivo de `HEAD^` permanece [nao verificado].
+
+**3. Casos executados em memória**
+
+- **Ramificação:** produção `a,a1,b`; antes `a,b,a1`; agora `a,a1,b`, nos minutos 443, 444 e 444. Cura correta. `app/config/crons.py:2008-2028,2102-2107`.
+- **BLOQUEIO 1 — duas raízes:** com `x` pendurado em `r` e `s`, e `y` pendurado em `x`, antes saía um `y`; agora saem dois, nos minutos 389 e 391. A produção protege `y` pelo carimbo diário. O ensaio executa ambos. `app/config/crons.py:2102-2106`, `bin/encadeado.sh:83-86`, `bin/sombra.sh:507`.
+- **Fila 1 — comando repetido e ciclo:** numa mesma corrente, duas declarações de `x` saem duas vezes, antes e agora. A produção pula a segunda após o carimbo. Ciclo isolado fica ausente nos três percursos. Ciclo alcançável termina, mas pode repetir comando. Defeitos anteriores à peça. `app/config/crons.py:2008-2028`, `bin/encadeado.sh:85-86`.
+- **Fila 2 — gatilho às 06:27 e 08:27:** ambos os ensaios põem o elo às 08:28. A produção levanta `ValueError` ao exigir uma única entrada da raiz. `app/config/orcamento_cron.py:40`.
+- **Gatilho ausente:** nenhum dos três percursos inclui seu elo. `app/config/crons.py:2012-2017,2102-2106`.
+
+**4. Estágios**
+
+- Hoje, 16 chaves distintas, nenhum estágio ausente ou inválido. `corrente()` devolve o gatilho original da declaração. `app/config/crons.py:24-26,59,2026`.
+- **Fila 3:** duas declarações com a mesma chave e estágios diferentes recebem ambas o último estágio no ensaio novo. Antes cada uma preservava o seu. Reproduzido em memória. `app/config/crons.py:2101,2106`.
+
+**5. Ordenação**
+
+- O minuto nunca diminui dentro da corrente e o `sort` estável preserva os empates. `app/config/crons.py:2105-2107`.
+- **Fila 4:** a ordem entre a corrente e crons independentes continua aproximada. A produção espera carimbos e pode executar em outra ordem. As chamadas concorrentes também usam trava por elo. Ordem efetiva de produção [nao verificado]. `bin/encadeado.sh:83-99`.
+
+**6. Outros leitores**
+
+- `crons sombra` imprime o bloco, e `sombra.sh` executa suas linhas em sequência. A lista atual permanece igual. `app/core/management/commands/crons.py:50-54`, `bin/sombra.sh:478-512`.
+- O tabuleiro e o desenho leem as declarações diretamente. A peça não altera essas declarações. `app/core/management/commands/gerar_diagrama.py:166-188,235-244`.
+
+**7. Testes** [nao verificado]
+
+- Executei isoladamente os dois métodos novos. O MORDE falhou no anterior pela inversão de `b` e `a1`, e passou no atual. O segundo passou nos dois. `app/chamados/tests/test_contract_crons.py:604-620`.
+- Faltam casos de duas raízes com descendente comum, chave repetida e comparação integral de estágio e minuto no bloco real. `app/chamados/tests/test_contract_crons.py:610-620`.
+
+**8. Mensagem x_3**
+
+- Conta própria anterior, leitura compartilhada agora, caso `a,a1,b` e igualdade das 82 linhas com 16 elos: confirmados. `app/config/crons.py:1984-2028,2099-2108`.
+- A afirmação de equivalência geral da ordem precisa da ressalva do bloqueio e da fila 4. Nenhum juiz novo na peça fornecida. `app/config/crons.py:2101-2107`.
+- Mensagem efetivamente gravada no commit [nao verificado]. [nao verificado]
+
+**9. Tetos**
+
+- Pelo x_2, produto 8/15 e teste 19/25. Dentro do aval. `app/config/crons.py:2099-2106`, `app/chamados/tests/test_contract_crons.py:11,603-620`.
+
+Nenhuma suíte rodada. Uma janela de leitura excedeu o limite solicitado sem justificativa prévia (`app/config/crons.py:1970-2117`). Guarda, prova plantada em `r_lote7` e produção real [nao verificado].
 
 ## 02/01 01:36 · sessao ba7140754e80 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -2061,53 +2114,4 @@ A decisão está coberta pela L-002, L-110 e L1/L2 da UI. Nenhuma pergunta nova 
 
 O passivo da guarda nesta cópia ainda contém FE05, que pertence ao lote de férias. `app/core/juizes.py:2126-2131`.
 
-## 02/01 01:09 · sessao 4c1d46c07eda · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: prova r_validar2 e preparar a sonda antes da subida | onde: app/ponto/services/geofence.py:474
-
-**1–2. Leitura anterior e decisões**
-
-- Bloqueio 1: vai à fila por decisão expressa de R-4. A corrida na leitura continua possível. app/core/views_gestao_campo.py:139,158
-- Bloqueio 2 e R-2: curados. A segunda transferência ocorre fora da transação desfeita pelo 404. app/core/tests/test_gestao_campo.py:319-329
-- Bloqueio 3 e R-3: curados. Comprovante adulterado e sem assinatura têm teste próprio. app/core/tests/test_gestao_campo.py:311-317
-- R-1: cumprida. Idade em períodos de 24 horas, com comentário e teste correspondente. app/ponto/services/geofence.py:123-124
-- R-4: cumprida pelo diff fornecido. Comparação independente com o commit anterior [nao verificado]. [nao verificado]
-
-**3–4. Dias e janela**
-
-- Sim. Batidas com idades de 86.399, 86.401 e 172.801 segundos ocupam três períodos. Dois segundos depois, ocupam dois. O POST refaz a conta e pode pedir nova conferência. app/ponto/services/geofence.py:124-128; app/core/views_gestao_campo.py:182-195
-- Os extremos são inclusivos. Idade zero entra no período 0. Exatamente 720 horas entra no período 30. Depois desse instante, sai da janela. app/ponto/services/geofence.py:108-114
-- Sim, dentro do mesmo dia civil em Brasília. A nova expressão subtrai 30 dias da data local. Com UTC−3 constante, ambas as expressões dão a mesma data. app/ponto/services/geofence.py:111; app/config/settings/base.py:95-97
-- O teste cruza a meia-noite com minutos de diferença. A classificação por calendário produziria três dias onde existem dois períodos. app/ponto/tests/test_lugar_da_equipe.py:24-26,56-61
-
-**5–6. Provas**
-
-- v14 deve cair pelo motivo certo: a primeira assinatura adulterada conserva as coordenadas válidas. Sem a conferência, grava e falha a exigência do aviso. app/core/tests/test_gestao_campo.py:314-317; app/core/views_gestao_campo.py:185-195
-- v2 deve cair no POST: retirada a segunda conferência do dono, retorna 302 em vez de 404. app/core/tests/test_gestao_campo.py:325-326; app/core/views_gestao_campo.py:179-198
-- Nenhuma conferência foi retirada nas junções apresentadas. app/core/tests/test_gestao_campo.py:300-359; app/ponto/tests/test_lugar_da_equipe.py:34-85
-- Resultado dos defeitos plantados e da catraca [nao verificado].
-
-**7. Medida obrigatória antes da subida**
-
-- Obter `ids, _ = recorte_gestao_campo(usuario)` e os postos por `postos_e_donos(ids)`. Chamar `lugares_da_equipe(postos, timezone.now())` e contar os resultados por `caso`. app/colaboradores/services/estrutura.py:454; app/core/views_supervisao_campo.py:24; app/ponto/services/geofence.py:105
-- Para cada posto em a/b, usar o queryset do evento e `reavaliar_chamados_geofence(qs, aplicar=False, posto_editado=pk)`. app/ponto/signals.py:343-347
-- **Pendência da sonda:** essa função ainda relê as coordenadas do banco. Falta uma entrada para o pino proposto em memória. O retorno seco conta perdas de premissa, sujeitas ainda às recusas do encerramento. app/ponto/services/geofence.py:474,489-524
-- Cronometrar dez chamadas GET de `gestao_campo_postos(request)` com usuário habilitado, incluindo renderização, e calcular a mediana. app/core/views_gestao_campo.py:133-148
-- Quantidades e tempos em produção [nao verificado].
-
-**8. Tetos**
-
-- Pelas adições do patch fornecido, **158/190 produto e 210/210 teste**. Teto respeitado. `git diff --numstat HEAD~1` [nao verificado]. [nao verificado]
-
-**9. Mensagem do commit** [nao verificado]
-
-- Validação pelo supervisor, mediana, períodos de 24 horas, releitura do dono e gravação exclusiva das coordenadas: corretos. app/core/views_gestao_campo.py:173-193; app/ponto/services/geofence.py:124-148
-- Corrigir a descrição do mapa: no caso b há um ponto e nenhuma distância. O quadro c também existe, sem botão. app/templates/core/gestao_campo.html:25-40
-- Precisar o limite de 50 m: a distância é inteira. app/ponto/services/geofence.py:102; app/core/views_gestao_campo.py:188
-- «Nenhum pino anda sem o toque» precisa ressalvar a edição pela central. app/colaboradores/views.py:1050-1072
-- Caso de origem e trilha cobertos nas duas cascas. Execução [nao verificado]. app/core/tests/test_smoke_validar_posto.py:25-53
-- Exclusividade histórica da central e metadados de autoria [nao verificado].
-
-**Fila (4):** corrida de leitura, histórico incompleto, arredondamento da distância e formulário antigo da central. app/core/views_gestao_campo.py:139; app/ponto/services/geofence.py:109,102; app/colaboradores/views.py:1071. A subida ainda depende da medida exigida pelo aval.
-
-_3329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3330 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
