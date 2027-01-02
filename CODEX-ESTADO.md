@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:21** · publicado em **02/01/2027 11:22** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:25** · publicado em **02/01/2027 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:25 · sessao b65d244d6475 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: certificar RED, mutantes e suite | onde: app/chamados/services/fila_por_causa.py:248
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+### Decisões
+
+- **P-1:** delegação a `feriado_vira_folga`. `app/chamados/services/fila_por_causa.py:248`.
+- **P-2:** reaproveitamento do vínculo e dos feriados carregados em lote. Mesmo número de consultas exigido pelo teste. `app/chamados/services/fila_por_causa.py:230`, `app/chamados/tests/test_fila_por_causa.py:336`.
+- **P-3:** ausência de vínculo segue para o próximo degrau. `app/chamados/services/fila_por_causa.py:248`.
+- **P-4:** preservados os demais degraus, rótulos e total. `app/chamados/services/fila_por_causa.py:96`, `:236`, `:250`.
+- **P-5:** retirada exclusivamente a linha do passivo da base. `app/core/juizes.py:483`.
+
+### Mutantes a plantar
+
+Em `app/chamados/services/fila_por_causa.py:248`, substituir:
+
+```python
+if dia and vinculo is not None and vinculo.feriado_vira_folga(dia, feriados=feriados):
+```
+
+- **P-1:** `if dia and vinculo is not None and dia in feriados:` — esperado vermelho no plantão (`app/chamados/tests/test_fila_por_causa.py:338`).
+- **P-2:** `if dia and vinculo is not None and vinculo.feriado_vira_folga(dia):` — esperado vermelho na contagem de consultas (`:336`).
+- **P-3:** `if dia and (dia in feriados if vinculo is None else vinculo.feriado_vira_folga(dia, feriados=feriados)):` — esperado vermelho no chamado sem vínculo (`:339`).
+
+**RED:** na base, o plantão cai indevidamente em `feriado_nao_lido`, devendo falhar a asserção de `ausencia_sustentada` (`app/chamados/tests/test_fila_por_causa.py:338`). Execução do RED e dos mutantes [nao verificado].
+
+### Teto conferido
+
+| Item | Entradas | Teto |
+|---|---:|---:|
+| Produto | 8 | 25 |
+| Teste | 39 | 40 | [nao verificado]
+| `except` novos | 0 | 0 |
+| `fallback` novos | 0 | 0 |
+
+Sintaxe dos três arquivos e `git diff --check` conferidos. Suíte e banco [nao verificado], conforme o rito solicitado. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/fila_por_causa.py:248, testemunha=EscalaColaborador.feriado_vira_folga, RED=app/chamados/tests/test_fila_por_causa.py:315, quem-mais-le=placar, robô, pauta do DP e da supervisão, juizes novos=0, padrao=Single Source of Truth.
 
 ## 02/01 11:21 · sessao 9b5bda69c5cb · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -650,31 +691,4 @@ RESUMO: vermelho | divergencias 6 | proximo: corrigir o roteiro do banco e liber
 
 Anexos conferidos pelo texto raspado. Arquivos originais, respeito à reserva pelos lançadores e execução futura em produção [nao verificado].
 
-## 02/01 10:07 · sessao aafba489482f · IMPORT-TARDIO-PREMISSA-DO-TOPO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: encerrar conforme aval | onde: x_5_mensagem.txt:5
-
-**1. BLOQUEIA 1 — fechado.**
-
-- O caso `l` depende exclusivamente do corpo velho de `nucleo/views.py`. Sem a união da linha 208, nenhuma tela é alcançada e o retorno passa de 1 para 0, exatamente como demonstra x_6_provas.txt:5-9. bin/import_tardio_contra_o_ar.py:207-218.
-- `k` e `h` começam com `ar`, que restaura todos os arquivos alterados por `l`. O resultado deles permanece igual. bin/tests/test_import_tardio_contra_o_ar.sh:50-55,78-81.
-
-**2. BLOQUEIA 2 — fechado.**
-
-- A premissa das rotas já lidas está explícita. As limitações declaradas correspondem ao alcance do grafo. Nenhuma promessa nova excede o código. bin/import_tardio_contra_o_ar.py:15-17,154-218.
-
-**3. BLOQUEIA 3 — ainda aberto.**
-
-- A janela entre disco novo e memória velha e a explicação do import de topo estão corretas. bin/import_tardio_contra_o_ar.py:15-17,67-84,207-218.
-- Os oito verdes estão corretos segundo x_3_laudo_que_reprovou.md:8.
-- **A frase “acha no commit do ar o que cada servidor lê ao subir” continua imprecisa.** O grafo inclui rotas que só são lidas no primeiro pedido, conforme a própria docstring corrigida. x_5_mensagem.txt:5, bin/import_tardio_contra_o_ar.py:15-17,206-207.
-- O caso de origem e a acusação da peça 2 conferem com x_3_laudo_que_reprovou.md:10 e app/docs/RELATO.md:30828.
-- A declaração LEI-AKITA confere com os anexos e bin/volta_intermediaria.sh:71.
-
-**4. Teto — verde.** Contados pelos patches fornecidos, 90 linhas entram no instrumento e 38 no selo. A última volta acrescenta duas linhas de teste e substitui três linhas de texto. Zero alteração de código no instrumento nessa volta. bin/tests/test_import_tardio_contra_o_ar.sh:78-79, bin/import_tardio_contra_o_ar.py:15-17.
-
-**5. Sem argumento — verde.** Percurso e saída preservados pela leitura do código e pelas provas fornecidas. bin/import_tardio_contra_o_ar.py:231-246,284-300, x_6_provas.txt:1-3.
-
-Comparação independente pelo Git e nova execução do selo [nao verificado].
-
-_3572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
