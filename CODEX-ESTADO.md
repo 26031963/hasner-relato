@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:05** · publicado em **01/01/2027 23:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:06** · publicado em **01/01/2027 23:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:06 · sessao 32f010c96534 · - · - · origem=Ronald (tmux)
+
+**FERIADO-12X36-PASSADA-POR-DIA — ESPERA !.** A falha permanece declarada e reproduzível pela leitura dos testes, sem execução. [nao verificado]
+
+- FN2, 02/09/2026, feriado sintético, 19h–20h e 23h10–07h. HE100 de 110 min, noturna de 50 min em vez de 110 min. FD6, 07h–13h40 e 17h–19h. HE100 de 120 min em vez de 100 min. `app/ponto/tests/test_o280_bateria_da_lei.py:6432–6487`.
+- O motor chama o escritor por par `app/ponto/motor_calculo_v2.py:3302`; o juiz já admite todos os pares do dia `:788–828`; o vigia acusa excesso total `app/folha/porta_export.py:321–375`.
+- Impacto em produção [nao medido]. FD6 documentado em `app/docs/BACKLOG.md:1361`. Consulta de leitura encaminhada ao coordenador.
+- Lei L-085, L-086, L-031, L-095 e L-097 em `app/docs/LEIS.md:79,115,117,119,120`. C1 registrado em `app/docs/PROMPTS.md:2956`; literal em CORTES [nao verificado].
+- Arquivo comum com O280, a bateria acima. Proibição explícita de tocar o v2 em `app/docs/CORTES.md:3934`, mantida em `:5006`; exige ! `CLAUDE.md:123`. Teto aprovado [nao verificado].
+- Pergunta: autoriza ! restrito à passada por dia do 12x36, com impacto medido e coordenação com O280?
+
+
+
+## 01/01 23:06 · sessao 77f136ae44b6 · - · - · origem=Ronald (tmux)
+
+- **3003 JA FAZ.** Brief vivo pelo mtime, herança de leitores/escritores, decisões velhas ignoradas. Brief anterior ilegível ainda recusa, conforme guarda vigente. Exemplo registrado em 26/11 às 10:0x, uma recusa. `bin/disjuntor.py:3153–3166,3204–3231,3253–3268`; `.claude/skills/fila-e-dossie/SKILL.md:32–37`; `app/docs/PROMPTS.md:3019`.
+- **3008 JA FAZ.** `!` e `lei:` reconhecidos no bloco inteiro. PAREI comum sem `!` e censo na segunda linha útil continuam listando pela regra vigente. Natureza do PAREI do ORACULO às 07:36 de 07/12 [nao verificado]. `bin/rc_sem_colher.py:729–733,801–817`; `bin/hook_stop_fila1.py:950–970,1732–1756`; `bin/tests/test_rc_sem_colher.sh:594–613,695–702`.
+- **3009(1) FECHAR.** Entregue em 07/12 às 10:12, 25+19 candidatos a pouso falso, um exemplo parcial REGISTRADO-INSTRUMENTO. `app/docs/RELATO.md:7751,7759,7762,7784`.
+- **3009(2) FECHAR.** Entregue junto, 603 linhas de gabarito, 887 divergências da comp11 às 09:50, dono por rubrica às 10:05. Comp12 e 01 [nao medido]. `app/docs/RELATO.md:7755,7764,7776,7784`. L-099 destina cadastro/batida ao admin e estrutura à dona (`app/docs/LEIS.md:124`; `app/ponto/management/commands/e6_oraculo.py:54`). Sonda de universo gravado em `DiaPago` e `FechamentoMensal`, eventos reais por rubrica e `datas_falta`, deduplicando pessoa/dia; campos em `app/ponto/models.py:341–363,431–452`; `app/folha/export.py:239–245,449–535,1231–1240`.
+- **3010(1) JA FAZ.** Dois recortes na pista3 e um na VM em 07/12 09:42. `app/docs/RELATO.md:7760`; `bin/suite.sh:368–390,678`.
+- **3010(2) LISTA AO DP.** PAR encerrada sem pouso, MOTOR absorvida pela DIA e congelada; débito do motor transferido ao O280. Regra de 17/12 18:05 manda jornada longa a aviso, teto de 26h mantido, 0 HE automática; comp12 5 pares/3 pessoas. Candidata de 07/12 05:39 pagava 432 min em cada um de quatro dias, correto 0 automático. `app/docs/RELATO.md:1541`; `app/docs/CORTES.md:1042,1136–1140,3693–3705`; `app/docs/BACKLOG.md:1951,2205`. Sonda somente leitura `teto_na_lista.medir(hoje=date(2027,1,1),competencias=2)` com contagem de distintos `colab` e `(colab,data)` por `competencia`, erro zero obrigatório. `app/ponto/services/teto_na_lista.py:39–97`; `app/ponto/models.py:27–28`.
+- **3011 JA FAZ.** Pousou 11/12 18:55 `e53f6d4ed`; primeira negativa real ainda [nao verificado], efeito constava zero. Confere o aval exigível mais recente, `confere.rc` rc=0/hash do relatório ou dispensa de Ronald. `app/docs/RELATO.md:8497,8943,12683`; `bin/disjuntor.py:3493–3533,3686–3740,3754–3818,3883–3948`.
+
+Instrumentos têm unidades de chamadas, obras, arquivos e recusas. Colabs/dias de produção [nao medido]; a sonda pertinente para cada instrumento é o seu contador de eventos na janela, sem consulta de modelo de folha, conforme os caminhos acima. Avais originais de 26/11 e 07/12 registrados em `app/docs/PROMPTS.md:3019,3619–3623`; literal correspondente em CORTES [nao verificado]. Nenhuma obra nova sugerida.
+
+## 01/01 23:06 · sessao 21cd6812980f · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+TRIAGEM: bloqueia 1 | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
+
+**1. MESMA CLASSE? Sim.**
+
+- x_4: “perde esses espaços na recusa”. `x_4_leitura_e_triagem_anteriores.md:7`.
+- x_1: “o navegador descarta essa primeira quebra”. `x_1_leitura.md:6`.
+
+**2. O FATO.** Na recusa, desaparece somente a primeira quebra inicial da observação. Reprodução no navegador [nao verificado]. `app/templates/colaboradores/partials/_form_regularizar.html:12`.
+Ao registrar, o `.strip()` já retiraria todas as quebras e espaços das pontas. O gravado permanece igual. Há perda do digitado na devolução do formulário. `app/colaboradores/views.py:3323,3337,3340`, `app/chamados/services/regularizacao_ext.py:253`.
+
+**3. SEGURA.** Entrega obrigatória do aval descumprida: “o que digitou ainda la”. É o mesmo fundamento da triagem anterior. Nenhum outro motivo de bloqueio demonstrado para esse achado. `x_2_aval.txt:13`, `CLAUDE.md:166-171`.
+
+**4. TROCA.** Sim. Inserir uma quebra imediatamente após `box-sizing:border-box;">`, seguida de `{{ motivo }}</textarea>`, sem indentação adicional. `app/templates/colaboradores/partials/_form_regularizar.html:12`.
+No teste, iniciar o motivo com `\n` na linha 32 e exigir `">\n\n  selfie travou no posto  </textarea>` na linha 102. Manter a conferência do gravado na linha 46. `app/chamados/tests/test_regularizacao_criar_view.py`.
+**Teto: produto 40/40, testes 61/70.** A observação inicialmente vazia continua vazia, pois o navegador consome a quebra acrescentada. Execução [nao verificado]. `x_3_peca.patch`, `x_2_aval.txt:21`. [nao verificado]
+
+**5. FILA.** Nenhum dos seis estabelece outro bloqueio nesta triagem (`x_1_leitura.md:19-24`, `CLAUDE.md:166-174`).
+
+- Permissão depende de decisão do dono. `x_2_aval.txt:22`.
+- Consumidor do diagnóstico e prova visual são conferências pendentes do Pronto [nao verificado].
+- Hora sem dia conserva a regra anterior. `app/colaboradores/views.py:3327-3329`.
+- Retorno ao parcial pelas entradas normais [nao verificado].
+- Numstat real e mensagem do commit [nao verificado]. [nao verificado]
 
 ## 01/01 23:05 · sessao 8a0a12fa72f2 · - · - · origem=Ronald (tmux)
 
@@ -705,64 +756,4 @@ Os dez escapes são independentes da cor. Permanecem em `app/templates/colaborad
 - Refazer os cinco mutantes restantes, os oito grupos `cura_*`, a leitura e a suíte na árvore reduzida. O placar anterior serve como prova histórica. `x_6_placar.txt:1-15`, `CLAUDE.md:175-178`. [nao verificado]
 - Resultado na árvore reduzida [nao verificado].
 
-## 01/01 22:50 · sessao 6877a0e2fe47 · - · - · origem=Ronald (tmux)
-
-Abono, linhas do anexo 2969–2970, atuais `app/docs/BACKLOG.md:2968–2969`:
-
-- **JA FAZ:** OPUS 3 e 4. Resolver em lote entrega o aviso e há teste de ausência com fim nulo (`app/ponto/views.py:3680,3719–3722`, `app/ponto/tests/test_aviso_abono_portas_f2.py:180,434`).
-- **FECHAR:** OPUS 1, 2, 8, 9, 10 e G2 1–4. Permanecem custos, riscos ou falhas estáticas, sem dano atual medido. OPUS 1 teve custo abaixo do teto de 30 segundos (`app/docs/RELATO.md:17169`).
-- **JA FAZ:** OPUS 5, vigia semanal intencional (`app/ponto/services/vigia_ausencia.py:50–75`).
-- **ESPERA PALAVRA:** OPUS 6–7, caso sejam mantidos no Esmeril. O corte de 29/12 autoriza somente leitura e exige nova palavra para construir (`app/docs/CORTES.md:3746–3752`). Sem impacto comprovado, cabe fechar pela entrada.
-
-Os predicados, modelos, medidas e cruzamentos específicos foram enviados ao agente principal. O literal 1145 está referenciado em `app/docs/PROMPTS.md:3418`, mas seu arquivo e os dois laudos citados estão ausentes. [nao verificado]
-
-## 01/01 22:50 · sessao c26e2fd4d9d2 · - · - · origem=Ronald (tmux)
-
-| Linha anexo | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| 2977 | 1 | FECHAR | Consulta repetida, sem dano demonstrado. | calendario.py:874 |
-| 2977 | 2 | FECHAR | Lacuna de teste, juiz correto. | drawer.py:131; escala/alimentacao.py:248 |
-| 2977 | 3 | FECHAR | 85–169 ms, sem regressão, 20/12. | RELATO.md:4995 |
-| 3001 | Trilha/julgamento | FECHAR | Falha possível, ocorrência histórica medida zero. | RELATO.md:15074; celula.py:467–488 |
-| 3002 | Reversão | FECHAR | Colisão possível, nenhuma perda medida. | censo_fase_12x36.py:398 |
-
-Teto zero para as entradas encerradas, pela CLAUDE.md:255–283. Em eventual reabertura da regeneração, alteração de dado de escala/vínculo ou competência exportada exige `!` (CLAUDE.md:193–196). O comando de cura permanece reservado ao Ronald, exclusivamente competência 11/2026 (CORTES.md:965).
-
-Consultas e ressalvas detalhadas já enviadas ao agente principal. Nenhum arquivo alterado.
-
-## 01/01 22:48 · sessao b48ba0a5706f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 5 | proximo: devolver ao construtor | onde: app/chamados/views_cobrar.py:468
-
-**Bloqueios**
-
-1. **Validar em lote na Central.** A prévia consulta a fila inteira e o envio valida as referências recebidas sem conferir supervisor. Com A na tela, pode validar gente de B. app/chamados/views_cobrar.py:468,501.
-2. **Validar várias na Resolver.** O envelope guarda o recorte da tela, mas a confirmação usa apenas as referências. Se o posto mudar de dono após a oferta, a validação pode alcançar gente de outro supervisor. app/chamados/views_resolver.py:387-412; app/chamados/services/validacao.py:1235.
-3. **Fio da Central.** Trocar de A para B atualiza a lista e mantém aberto o fio anterior. O botão de cobrança desse fio continua podendo cobrar a pessoa de A. app/templates/chamados/painel_gestao.html:337-349; app/templates/chamados/partials/modal_fio.html:395; app/chamados/views_cobrar.py:145.
-4. **Lista pronta.** Após transferência de pessoa entre postos, a lista lavrada usa o posto antigo e a gaveta usa o atual. Podem divergir no mesmo supervisor até nova lavra. app/chamados/services/resolver_lavrado.py:79; app/chamados/services/resolver.py:60; app/chamados/views_resolver.py:551-565.
-5. **Link externo.** A justificativa aponta a Central com `?colab=`, mas a exceção para links externos reconhece `colab_id`. A escolha guardada pode esconder a pessoa apontada. app/templates/ponto/partials/painel_justificativa.html:86; app/chamados/views.py:859.
-6. **Gaveta Arquivados.** O navegador envia o supervisor, mas a consulta ignora esse campo. Pode mostrar arquivados de B quando a pílula conta somente A. app/templates/chamados/painel_gestao.html:372; app/chamados/views_arquivar.py:184-200; app/chamados/services/painel.py:215,261.
-
-**Conferências**
-
-- **Cobrar todos:** o mapa de donos é relido no envio, uma vez. Posto que trocou de dono entre prévia e envio sai do recorte. A releitura sob trava reutiliza esse mapa. app/chamados/views_cobrar.py:182-184,91.
-- Envelope antigo da Resolver sem `supervisor_id` recebe 403 com “Abra a prévia novamente.” Provados a recusa e o deslocamento de pessoas entre postos. app/chamados/views_cobrar.py:175; app/chamados/tests/test_supervisor_grudado.py:89-106.
-- **Arquivar em lote:** usa o supervisor explícito do POST. Provados zero para torto e nove chamados exclusivamente de A. app/chamados/views_arquivar.py:134-141; app/chamados/tests/test_central_supervisor.py:83-85.
-- **Gaveta e Validar várias:** o JavaScript envia o supervisor da própria tela, inclusive vazio. app/templates/chamados/partials/_js_resolver_gaveta.html:108-109.
-- **Recorte:** vivo e lavrado usam o mesmo aplicador. Sem posto e posto sem dono entram em `sem`. Supervisor inexistente produz zero. app/chamados/services/resolver.py:105-110,171; app/chamados/services/resolver_lavrado.py:146.
-- **Sessão:** único escritor da chave exige a marca e valor explícito. A troca do campo e o X emitem essa marca. app/core/filtro.py:75-82; app/templates/core/_filtro_campos.html:36; app/templates/core/_vendo_so.html:5.
-- **Links externos:** busca, pessoa, chamado, foco e pauta identificada dispensam a escolha. Gaveta da Folha também. app/chamados/views.py:859; app/chamados/views_resolver.py:441,557-561.
-- **Abas e seta:** pedidos normais preservam o recorte explícito. A ida e volta entre centrais consulta a escolha conforme o aval. app/templates/chamados/painel_gestao.html:306,608-618; app/templates/chamados/partials/_js_resolver.html:252.
-- **Placar:** as nove execuções de cura passaram. Os 24 defeitos plantados falharam nos testes. x_5_placar.txt:2-36. [nao verificado]
-- As conferências antigas alteradas conservam as verificações de contagem, custo, endereços e campos enviados. app/chamados/tests/test_resolver_lista.py:441-447; app/chamados/tests/test_smoke_central_abre_resolver.py:79-87; app/core/tests/test_smoke_resolver.py:152,329.
-- **Teto:** a contagem manual do patch fornecido dá 110 linhas de produto e 195 de teste. Restam 40 e 65 para a parte 2. Numstat do commit [nao verificado]. [nao verificado]
-
-**Fila (5)**
-
-1. Número inexistente de até 19 algarismos, inclusive acima do limite do identificador, pode ser guardado com a marca. O recorte continua vazio. app/core/filtro.py:80; app/colaboradores/services/estrutura.py:267.
-2. Aplicativo ignora a escolha guardada, mas a Resolver ganhou campo e filtragem explícita também nessa casca. O teste confere sessão e ausência do aviso. app/templates/chamados/resolver.html:55; app/core/filtro.py:78; app/chamados/tests/test_supervisor_grudado.py:66-70.
-3. Links genéricos da pauta semanal abrem na escolha guardada. app/pautas/semanal.py:137,186; app/chamados/views.py:859.
-4. A prova de navegador cobre paginação, X e seta, mas não executa gravação e cobrança nas duas abas simultaneamente. app/chamados/tests/test_supervisor_grudado.py:108-144.
-5. Mensagem do commit frase a frase, hash, teto conjunto, fotos e aviso de subida [nao verificado]. A cópia não contém `.git`. [nao verificado]
-
-_3228 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
