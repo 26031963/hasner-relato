@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:00** · publicado em **02/01/2027 01:00** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:09** · publicado em **02/01/2027 01:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:09 · sessao 47613ea926bb · - · - · origem=Ronald (tmux)
+
+**AP28 — achado.** `_cadastro_incompleto` reconhece somente código nulo ou vazio literal. O juiz considera vazio também o texto sem conteúdo após `strip()`. `app/api/views_mensageria.py:1289-1310`, `app/colaboradores/services/cadastro.py:50,84-97`.
+
+**Construção estimada em cinco linhas de produto.** Reutilizar `pendencias_do_colaborador`, selecionar os colaboradores com pendência `codigo_folha`, contar a lista resultante e apresentar os primeiros 20 na ordem atual de empresa e nome. Preservar o recorte de ativos, não isentos, das empresas visíveis. `app/api/views_mensageria.py:1292-1310`, `app/colaboradores/services/cadastro.py:84-97`.
+
+**RED estimado em nove linhas de teste.** Reutilizar a fixture existente e conferir quantidade e lista para código vazio, espaços, tabulação, código numérico preenchido e código não numérico preenchido. Somente os três primeiros são pendência de preenchimento. `app/api/tests/test_api_mensageria_pend_cadastro.py:43-74`, `app/colaboradores/services/cadastro.py:53-60,84-97`.
+
+O endpoint distinto `cadastro-pendente/` já consulta o juiz. `app/api/views_mensageria.py:1717-1735`, `app/colaboradores/services/cadastro.py:109-140`.
+
+O contrato JSON permanece igual. O robô recebe e repassa os blocos completos. `mensageria/nucleo/core_client.py:419-421`, `mensageria/nucleo/ferramentas.py:1361-1375`.
+
+A decisão está coberta pela L-002, L-110 e L1/L2 da UI. Nenhuma pergunta nova de lei. `app/docs/LEIS.md:60,138`, `app/docs/LEIS-UI.md:12-29`.
+
+O passivo da guarda nesta cópia ainda contém FE05, que pertence ao lote de férias. `app/core/juizes.py:2126-2131`.
+
+## 02/01 01:09 · sessao 4c1d46c07eda · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: prova r_validar2 e preparar a sonda antes da subida | onde: app/ponto/services/geofence.py:474
+
+**1–2. Leitura anterior e decisões**
+
+- Bloqueio 1: vai à fila por decisão expressa de R-4. A corrida na leitura continua possível. app/core/views_gestao_campo.py:139,158
+- Bloqueio 2 e R-2: curados. A segunda transferência ocorre fora da transação desfeita pelo 404. app/core/tests/test_gestao_campo.py:319-329
+- Bloqueio 3 e R-3: curados. Comprovante adulterado e sem assinatura têm teste próprio. app/core/tests/test_gestao_campo.py:311-317
+- R-1: cumprida. Idade em períodos de 24 horas, com comentário e teste correspondente. app/ponto/services/geofence.py:123-124
+- R-4: cumprida pelo diff fornecido. Comparação independente com o commit anterior [nao verificado]. [nao verificado]
+
+**3–4. Dias e janela**
+
+- Sim. Batidas com idades de 86.399, 86.401 e 172.801 segundos ocupam três períodos. Dois segundos depois, ocupam dois. O POST refaz a conta e pode pedir nova conferência. app/ponto/services/geofence.py:124-128; app/core/views_gestao_campo.py:182-195
+- Os extremos são inclusivos. Idade zero entra no período 0. Exatamente 720 horas entra no período 30. Depois desse instante, sai da janela. app/ponto/services/geofence.py:108-114
+- Sim, dentro do mesmo dia civil em Brasília. A nova expressão subtrai 30 dias da data local. Com UTC−3 constante, ambas as expressões dão a mesma data. app/ponto/services/geofence.py:111; app/config/settings/base.py:95-97
+- O teste cruza a meia-noite com minutos de diferença. A classificação por calendário produziria três dias onde existem dois períodos. app/ponto/tests/test_lugar_da_equipe.py:24-26,56-61
+
+**5–6. Provas**
+
+- v14 deve cair pelo motivo certo: a primeira assinatura adulterada conserva as coordenadas válidas. Sem a conferência, grava e falha a exigência do aviso. app/core/tests/test_gestao_campo.py:314-317; app/core/views_gestao_campo.py:185-195
+- v2 deve cair no POST: retirada a segunda conferência do dono, retorna 302 em vez de 404. app/core/tests/test_gestao_campo.py:325-326; app/core/views_gestao_campo.py:179-198
+- Nenhuma conferência foi retirada nas junções apresentadas. app/core/tests/test_gestao_campo.py:300-359; app/ponto/tests/test_lugar_da_equipe.py:34-85
+- Resultado dos defeitos plantados e da catraca [nao verificado].
+
+**7. Medida obrigatória antes da subida**
+
+- Obter `ids, _ = recorte_gestao_campo(usuario)` e os postos por `postos_e_donos(ids)`. Chamar `lugares_da_equipe(postos, timezone.now())` e contar os resultados por `caso`. app/colaboradores/services/estrutura.py:454; app/core/views_supervisao_campo.py:24; app/ponto/services/geofence.py:105
+- Para cada posto em a/b, usar o queryset do evento e `reavaliar_chamados_geofence(qs, aplicar=False, posto_editado=pk)`. app/ponto/signals.py:343-347
+- **Pendência da sonda:** essa função ainda relê as coordenadas do banco. Falta uma entrada para o pino proposto em memória. O retorno seco conta perdas de premissa, sujeitas ainda às recusas do encerramento. app/ponto/services/geofence.py:474,489-524
+- Cronometrar dez chamadas GET de `gestao_campo_postos(request)` com usuário habilitado, incluindo renderização, e calcular a mediana. app/core/views_gestao_campo.py:133-148
+- Quantidades e tempos em produção [nao verificado].
+
+**8. Tetos**
+
+- Pelas adições do patch fornecido, **158/190 produto e 210/210 teste**. Teto respeitado. `git diff --numstat HEAD~1` [nao verificado]. [nao verificado]
+
+**9. Mensagem do commit** [nao verificado]
+
+- Validação pelo supervisor, mediana, períodos de 24 horas, releitura do dono e gravação exclusiva das coordenadas: corretos. app/core/views_gestao_campo.py:173-193; app/ponto/services/geofence.py:124-148
+- Corrigir a descrição do mapa: no caso b há um ponto e nenhuma distância. O quadro c também existe, sem botão. app/templates/core/gestao_campo.html:25-40
+- Precisar o limite de 50 m: a distância é inteira. app/ponto/services/geofence.py:102; app/core/views_gestao_campo.py:188
+- «Nenhum pino anda sem o toque» precisa ressalvar a edição pela central. app/colaboradores/views.py:1050-1072
+- Caso de origem e trilha cobertos nas duas cascas. Execução [nao verificado]. app/core/tests/test_smoke_validar_posto.py:25-53
+- Exclusividade histórica da central e metadados de autoria [nao verificado].
+
+**Fila (4):** corrida de leitura, histórico incompleto, arredondamento da distância e formulário antigo da central. app/core/views_gestao_campo.py:139; app/ponto/services/geofence.py:109,102; app/colaboradores/views.py:1071. A subida ainda depende da medida exigida pelo aval.
 
 ## 02/01 01:00 · sessao 800a78c6ca7f · O280 · verificador · origem=Code
 
@@ -697,98 +762,4 @@ RESUMO: verde | fila 3 | proximo: conferir as duas curas e os treze defeitos pla
 
 Verde nesta leitura. Aprovação da sessão condicionada à prova que ainda roda. [nao verificado]
 
-## 02/01 00:38 · sessao 9bb6d18d1c3b · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: corrigir leitura concorrente e conferir os defeitos plantados | onde: app/core/views_gestao_campo.py:137
-
-**Decisões**
-- V-1. Cumpre. Uma função em lote, usada nas três portas. app/ponto/services/geofence.py:105
-- V-2. Cumpre os filtros pedidos, dependendo da integridade do histórico. app/ponto/services/geofence.py:109
-- V-3. Cumpre mediana, arredondamento, quantidade, dias e concentração. app/ponto/services/geofence.py:128
-- V-4. Cumpre os quatro casos. app/ponto/services/geofence.py:138
-- V-5. Cumpre quadro, textos, mapa e destaque de pessoa única. app/templates/core/gestao_campo.html:22
-- V-6. Cumpre marca curta e leitura em lote. app/templates/core/gestao_campo.html:67
-- V-7. Cumpre POST, confirmação, trava, releitura e comparação em metros inteiros. app/core/views_gestao_campo.py:172
-- V-8. Cumpre gravação exclusiva das coordenadas e trilha atômica. app/core/views_gestao_campo.py:189
-- V-9. Cumpre dois toques com a mesma amostra. app/core/tests/test_gestao_campo.py:343
-- V-10. **Bloqueio 1.** Na leitura, o dono pode mudar entre o recorte e `postos_e_donos`, que já carrega o novo dono, mas as telas ignoram essa informação. app/core/views_gestao_campo.py:137,157; app/core/views_supervisao_campo.py:30
-- V-11. Cumpre portas somente de leitura e aumento de um no teto. app/core/tests/test_gestao_campo.py:249,263
-- V-12. Cumpre. Grava a mediana refeita pelo servidor. app/core/views_gestao_campo.py:190
-
-**Conferências**
-- Sem ficha ou desligada, entra somente com posto efetivo. Admitida recentemente entra se ativa e elegível. Ordem de substituição sem posto efetivo fica fora. app/ponto/services/geofence.py:115
-- Histórico ausente pode atribuir batidas antigas ao posto atual. Inclusive há uma porta que omite histórico quando os textos dos dois postos coincidem. app/colaboradores/views.py:450; app/colaboradores/services/historico_vinculo.py:10
-- O histórico guarda data informada e data de registro separadamente. Transferências normais usam hoje. Data retroativa anterior ao intervalo ou futura escapa do filtro. app/colaboradores/models.py:579,586; app/colaboradores/views.py:1697
-- Os 30 dias são uma janela móvel de 720 horas. Dias distintos e datas do histórico usam o fuso de São Paulo. app/ponto/services/geofence.py:108,126; app/config/settings/base.py:95
-- Ato relê dono e posto ativo sob trava. Comprovante vazio, adulterado ou de outro posto é recusado. Posto sem pino pode ser validado. app/core/views_gestao_campo.py:179; app/ponto/services/geofence.py:138
-- A trilha estrita participa da transação. A revisão GPS acontece após o commit. Há também o sinal síncrono de revalidação de disputas enquanto a trava está presa. app/core/observ.py:110,136; app/ponto/signals.py:348; app/colaboradores/signals.py:49
-- A cura usa o posto de cada ocorrência e preserva chamado que ainda acusa. app/ponto/services/geofence.py:486,511
-- Consultas adicionais: uma na lista com 100 postos e uma no detalhe. Existe índice de timestamp. Plano efetivamente escolhido [nao verificado]. app/ponto/models.py:113; app/ponto/tests/test_lugar_da_equipe.py:30
-- Botão funciona com o mapa indisponível ou `L` ausente, desde que o JS próprio carregue. app/static/js/gestao-campo-lugar.js:2
-- Ambas as cascas recebem o JS. O SW não grava essas páginas no cache e os estáticos de produção têm hash. Aplicativo instalado [nao verificado]. app/templates/base.html:392; app/templates/base_app.html:142; app/static/sw.js:45; app/config/settings/saas.py:111
-- Coordenadas ficam na trilha exigida. O sinal registra ID e eventual exceção. Conteúdo dos logs reais [nao verificado]. app/core/views_gestao_campo.py:191; app/ponto/signals.py:339
-
-**Prova e teto**
-- **Bloqueio 2.** O teste de mudança de dono cria o vínculo dentro da transação que o próprio 404 desfaz. A leitura seguinte espera 404 com a transferência já revertida. app/core/tests/test_gestao_campo.py:313; app/core/views_gestao_campo.py:178
-- **Bloqueio 3.** Falta teste de comprovante inválido em posto próprio para demonstrar que a assinatura é indispensável. Resultado do defeito plantado v14 e dos demais [nao verificado]. app/core/tests/test_gestao_campo.py:301,343
-- Nenhuma conferência anterior aparece removida no patch fornecido. Teto de consultas passou de 14/15 para 15/16. app/core/tests/test_gestao_campo.py:249
-- Pelo patch fornecido, produto **157/190** e teste **210/210**. Conferência por `git diff --numstat HEAD` [nao verificado]. [nao verificado]
-
-**Fila da obra**
-1. Histórico incompleto ou com data fora da janela. app/ponto/services/geofence.py:109
-2. Distância inteira permite deslocamento físico entre 50 e 51 metros. app/ponto/services/geofence.py:102
-3. Formulário antigo da central pode regravar o pino anterior. app/colaboradores/views.py:1051,1071
-
-**Medida antes da subida**
-- Usar `lugares_da_equipe(postos, agora)` para contar a/b/c/d e cronometrar `gestao_campo_postos`. app/ponto/services/geofence.py:105; app/core/views_gestao_campo.py:133
-- `reavaliar_chamados_geofence(..., aplicar=False)` conta perda de premissa, mas ainda relê os pinos do banco. Falta permitir o pino proposto em memória para a medida exigida. app/ponto/services/geofence.py:473,488,517
-- Quantidades, tempos e resultados da pista [nao verificado].
-
-## 02/01 00:36 · sessao e178d086c69f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: lotes (1) e (6) nas brechas | onde: x_1_aval.txt:13 (anexo fornecido) [nao verificado]
-
-**a) Conferência por lote**
-
-- (1) Verde. O objetivo complementa o desenho vigente. ADR/0004-piramide-dos-juizes-camada-aberta.md:17.
-- (2) Verde. A unificação preserva os efeitos distintos para folha e cobrança. app/ponto/turnos.py:2733,3027.
-- (3) Verde. O novo juiz resolve pergunta expressamente sem autoridade. app/core/juizes.py:378,520.
-- (4) Verde. A aposentadoria está expressamente autorizada. x_1_aval.txt:8,11. [nao verificado]
-- (5) Verde. As retiradas e a declaração nova têm aval literal. x_1_aval.txt:9,11. [nao verificado]
-- (6) Verde. O envelope de leitura é o previsto pela casa. .claude/skills/codex-e-agentes/SKILL.md:19.
-
-**b) Impacto**
-
-Nenhum lote autoriza mudança de valor pago, gravado de competência exportada, migration ou motor. O N4 altera o momento do aviso e seu carimbo de envio. x_1_aval.txt:16; app/ponto/management/commands/escalonar_chamados_supervisao.py:169,178. Impacto efetivo em produção [nao verificado].
-
-**c) Janela comercial**
-
-Não contraria L-060 nem L-101. O comando é classificado como alerta, roda a cada cinco minutos e preserva o SLA do N1. app/docs/LEIS.md:96,129; app/config/crons.py:425,2411; app/chamados/catalogo/motor.py:76.
-A cura também fecha FERI-11. app/docs/BACKLOG.md:3413.
-
-**Observação 1.** Converter somente a janela N4 para Brasília. `agora` também serve ao silêncio, idade, SLA e carimbos dos cinco níveis. app/ponto/management/commands/escalonar_chamados_supervisao.py:47,65,90,97,104,139,159,162,178,194.
-
-**d) Porta antiga**
-
-Único chamador encontrado fora dos testes: `diff_e3_sombra.py:144`. O comparador consta como instrumento de uma vez. app/config/crons.py:918.
-**Observação 2.** A proibição da Folha independe da existência da função. O selo examina nomes, imports e atributos por AST. app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:21,48. Adaptar também o teste que usa `mock.patch`. app/chamados/tests/test_e3_leitores_c17_chamadores.py:194.
-
-**e) Lista certa**
-
-**Observação 3.** A guarda usa os cinco pelo registro geral. `resumo_atestados`, `abono_oferecido_no_dia` e `escala_descreve_a_pessoa` possuem composições declaradas a reconciliar. app/core/tests/test_piramide_dos_juizes.py:45,56; app/core/juizes.py:1703,2092,2110.
-Os outros dois têm cadastro próprio de prazo, que sustenta o selo e deve permanecer. app/config/crons.py:2189,2316; bin/tests/test_papel_prazo_nao_deriva.sh:260.
-Nasceram por corte `turno_aberto_ha`, `lembrete_fim_turno`, `abono_oferecido_no_dia` e `escala_descreve_a_pessoa`. app/docs/CORTES.md:792,793,3426,3732. `resumo_atestados` está na base histórica. bin/tests/juizes_antes_da_trava.txt:43.
-**Observação 4.** As duas perguntas da tranca são K4 e K7. `tranca_viva` já é a consulta comum de K7. app/core/juizes.py:343,355; app/ponto/services/fechamento.py:1849,1855,1862.
-
-**f) Mão única**
-
-Lotes (2), (3), (4) e (5). O (4) também apaga arquivo de comando. (1) mão dupla e (6) leitura. bin/mao_unica.py:27,226,283.
-
-**g) Vez, ordem e teto**
-
-Corretos. (1) e (6) já nas brechas, depois dos sete lotes a ordem 3, 2, 5, 4, com alternância e prioridades herdadas. Tetos conferem, duas voltas, linhas retiradas não contam e saldo sai com AVISO. x_1_aval.txt:13-15; x_3_PIRAMIDE-FECHA-OS-LUGARES-0201-0010.txt:16.
-**Observação 5.** O lote documental fecha seu próprio marco, conforme L-106. A referência dos testes é a regra, conforme L-110. app/docs/LEIS.md:134,138.
-**Observação 6.** Data final anterior à inicial pode diferenciar a consulta antiga da Folha. O modelo recusa esse caso; contar o legado na sombra. app/ponto/models.py:936; app/folha/export.py:91; app/ponto/turnos.py:3027.
-**Observação 7.** Os arquivos x_1 a x_4 não estão na cópia. Conferi os três literais fornecidos. O registro de 06/12 existe em app/docs/PROMPTS.md:3602. Literal integral do x_4, hash Git e números das sondas [nao verificado].
-
-_3309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
