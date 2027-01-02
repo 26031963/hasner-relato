@@ -34240,3 +34240,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:56 PUXADA EVENTO-ADIADO-SEM-FIM -> vaga 1 do Codex, leitura de entrada: cinco pessoas com eventos da célula sem baixa, a mais antiga desde 07/12; em três, há resposta do colaborador sem decisão do DP
 - 08:56 CONHECIDO: o placar das 08:40 cai desde 17/12 porque o ensaio não cabe na madrugada; a cura é o ensaio reduzido, no c82
 - 08:57 colhido CENTRAL-DE-ACAO-LISTA-F5 c82/akita/r.rc (08:57 rc=0): o selo da mensagem passa nas duas peças do c82; suíte e bateria só depois do c81 no ar
+- 09:01 colhido EVENTO-ADIADO-SEM-FIM entrada/r.rc (09:00 rc=0): não abre obra (ENTRADA-DE-OBRA item 2, 5 pessoas); as etapas rodam a cada minuto e só a baixa espera; as respostas sem decisão são do DP, na Resolver e na fila por causa; na fila: o vigia das 15 em 15 pula quem tem evento parado, e a frase do log chama de teto o que é guarda
