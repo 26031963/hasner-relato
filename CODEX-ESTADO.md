@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:07** · publicado em **02/01/2027 02:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:09** · publicado em **02/01/2027 02:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:09 · sessao 128f87166579 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: garantir recusa sem escrita na resposta HTMX | onde: app/ferias/views.py:871
+
+### 1. L-3 — exclusão
+
+- Nos quatro estados oficiais, a decisão permanece igual. Estado vazio ou qualquer outro texto não cancelado passa a impedir a exclusão. O campo aceita textos sem restrição de escolhas no banco definido pelas migrations. `app/ferias/models.py:247-248,321`, `app/ferias/migrations/0001_initial.py:68`.
+- A contagem da mensagem corresponde ao predicado da recusa. Período vazio ou somente com cancelados continua excluível. `app/ferias/services.py:892-898`.
+- Quantos períodos reais mudam de resposta [nao verificado].
+
+### 2. L-5 — todos os chamadores produtivos
+
+Legenda: G = aceita a gravação, R = recusa. Antes → depois, sem corrida e satisfeitas as demais condições.
+
+| Porta | Agendado | Em gozo | Concluída | Concluída antiga | Cancelado |
+|---|---|---|---|---|---|
+| Corrigir concluída (`app/ferias/views.py:433-446`) | R→R | R→R | G→G | G→G | R→R |
+| Simulação DP (`app/ferias/management/commands/listar_ferias_dp.py:98-116`) | G→G | G→G | G→G | G→G | R→R |
+| Admin individual (`app/ferias/views.py:385-392`) | G→G | G→G | R→R | R→R | R→R |
+| Lote (`app/ferias/views.py:581,610-614`) | G→G | G→G | R→R | R→R | R→R |
+
+- O robô consulta férias, sem chamar o escritor. `app/api/views_mensageria.py:919-922`, `mensageria/nucleo/core_client.py:168-176`.
+- A simulação desfaz integralmente suas gravações. Nenhuma correção legítima perde acesso fora da corrida nos estados examinados. `app/ferias/services.py:695-710`, `app/ferias/management/commands/listar_ferias_dp.py:109-116`.
+
+### 3. Relógio
+
+- `pode_corrigir_concluida` usa exclusivamente o estado gravado, sem consultar data. Vale igualmente para tela, porta e comando. O teste congela 02/01/2027, mas a data é indiferente ao predicado. `app/ferias/models.py:353-357`, `app/templates/ferias/_secao_colab.html:163`, `app/ferias/test_hj090_um_juiz.py:429`.
+- Sem mudança de estado, direito ou justificativa insuficiente, não há divergência causada pelo relógio. `app/ferias/views.py:430-446`.
+
+### 4. Bloqueio — recusa ainda pode gravar
+
+- O escritor recusa antes de devolver saldo, alterar agendamento ou rejeitar ausências. A transação impede devolução parcial. `app/ferias/services.py:691-710`.
+- **O POST recusado em HTMX ainda sincroniza todos os períodos do colaborador ao montar a resposta.** Um período adquirido, com saldo e limite vencido em 31/12, pode ser gravado como vencido em 02/01 durante essa resposta. Também existe recálculo de dias de direito. A exigência de recusar sem gravar nada fica incompleta. `app/ferias/views.py:425-429,450-453,836,871`, `app/ferias/services.py:385-399`, `app/ferias/models.py:99-106`.
+- O teste novo mantém o período válido até dezembro de 2027 e não confere seu estado gravado. Esse caso escapa. `app/ferias/test_hj090_um_juiz.py:74-76,419,435`.
+
+### 5. Testes [nao verificado]
+
+- Pelo patch fornecido, as conferências anteriores da lista, PDF, direito, calendário, quantidade de consultas e simulação foram preservadas. `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-89`, `app/ferias/test_hj090_volta7.py:310-334`, `app/ferias/test_hj090_um_juiz.py:82-92`.
+- Sem a cura L-3, o teste falha pela exclusão indevida do período com estado vazio. Sem L-5, falha pela alteração do agendamento remarcado. Os testes têm condições para detectar esses defeitos. `app/ferias/test_hj090_um_juiz.py:407-410,423-438`. Execução [nao verificado].
+
+### 6. Mensagem x_5 e fila
+
+1. Lista, PDF e corte em 300 conferem, assim como o caso de origem. Porém, a situação impressa ainda pode dizer Vencido. `app/ferias/views.py:76-79`, `app/relatorios/services.py:323-325,342-355`, `app/templates/ferias/_tabela_ferias.html:29`.
+2. Agendar e Cancelar consultam os juízes dos botões. A afirmação de que consultam exatamente o juiz das portas é imprecisa. `app/ferias/services.py:584-587,669`, `app/ferias/models.py:235-236,342-343`. Corrigir a mensagem.
+3. Os quatro controles respeitam o direito. O acesso ao saldo está preservado. O aviso Vencendo ainda consulta o relógio da parede. `app/ferias/views.py:119-123`, `app/templates/ferias/saldo.html:10,28,46,70,88`, `app/ferias/models.py:230-232`.
+4. Os testes simulam a mudança antes da trava, sem duas conexões concorrentes. Permanecem as lacunas de cobertura da leitura anterior. `app/ferias/test_hj090_um_juiz.py:396-439`.
+5. A cópia não contém metadados Git. `git show` e `git diff --numstat` falharam. Comparação direta com a base e tetos de produto 32/40 e testes 90/90 informados em x_6 [nao verificado]. [nao verificado]
+
+A mensagem sobre as duas portas sob trava confere no escritor. A promessa de que nada é alterado precisa da correção do bloqueio acima. `app/ferias/services.py:696-700,892-895`, `app/ferias/views.py:871`.
 
 ## 02/01 02:07 · sessao d30c42b81be3 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1798,57 +1848,4 @@ Casos executados em memória.
 
 HEAD, mensagem gravada, guarda, APROVA-DIFF e execução real em produção [nao verificado]. Nenhuma suíte rodada. [nao verificado]
 
-## 02/01 01:37 · sessao 85a85476da87 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: impedir elo dobrado entre raízes | onde: app/config/crons.py:2102
-
-**1. Produção**
-
-- A produção percorre `corrente()` pela sequência `linhas()` → `encadeado.sh` → `crons corrente` → `corrente_com_prazos()`. Hoje a única raiz com corrente é `processar_cartorio`, com 16 elos. `app/config/crons.py:2065`, `bin/encadeado.sh:45`, `app/core/management/commands/crons.py:45`, `app/config/orcamento_cron.py:36`.
-
-**2. Antes e agora**
-
-- Importei o módulo sem banco. Comparei as 82 linhas, incluindo minuto, comando, argumentos e estágio. Resultado de 82/82 iguais, nenhuma perdida, dobrada ou deslocada. `app/config/crons.py:2071-2108`.
-- A cópia veio sem `.git`. Reconstituí o anterior em memória pelas linhas removidas de x_2. O conteúdo efetivo de `HEAD^` permanece [nao verificado].
-
-**3. Casos executados em memória**
-
-- **Ramificação:** produção `a,a1,b`; antes `a,b,a1`; agora `a,a1,b`, nos minutos 443, 444 e 444. Cura correta. `app/config/crons.py:2008-2028,2102-2107`.
-- **BLOQUEIO 1 — duas raízes:** com `x` pendurado em `r` e `s`, e `y` pendurado em `x`, antes saía um `y`; agora saem dois, nos minutos 389 e 391. A produção protege `y` pelo carimbo diário. O ensaio executa ambos. `app/config/crons.py:2102-2106`, `bin/encadeado.sh:83-86`, `bin/sombra.sh:507`.
-- **Fila 1 — comando repetido e ciclo:** numa mesma corrente, duas declarações de `x` saem duas vezes, antes e agora. A produção pula a segunda após o carimbo. Ciclo isolado fica ausente nos três percursos. Ciclo alcançável termina, mas pode repetir comando. Defeitos anteriores à peça. `app/config/crons.py:2008-2028`, `bin/encadeado.sh:85-86`.
-- **Fila 2 — gatilho às 06:27 e 08:27:** ambos os ensaios põem o elo às 08:28. A produção levanta `ValueError` ao exigir uma única entrada da raiz. `app/config/orcamento_cron.py:40`.
-- **Gatilho ausente:** nenhum dos três percursos inclui seu elo. `app/config/crons.py:2012-2017,2102-2106`.
-
-**4. Estágios**
-
-- Hoje, 16 chaves distintas, nenhum estágio ausente ou inválido. `corrente()` devolve o gatilho original da declaração. `app/config/crons.py:24-26,59,2026`.
-- **Fila 3:** duas declarações com a mesma chave e estágios diferentes recebem ambas o último estágio no ensaio novo. Antes cada uma preservava o seu. Reproduzido em memória. `app/config/crons.py:2101,2106`.
-
-**5. Ordenação**
-
-- O minuto nunca diminui dentro da corrente e o `sort` estável preserva os empates. `app/config/crons.py:2105-2107`.
-- **Fila 4:** a ordem entre a corrente e crons independentes continua aproximada. A produção espera carimbos e pode executar em outra ordem. As chamadas concorrentes também usam trava por elo. Ordem efetiva de produção [nao verificado]. `bin/encadeado.sh:83-99`.
-
-**6. Outros leitores**
-
-- `crons sombra` imprime o bloco, e `sombra.sh` executa suas linhas em sequência. A lista atual permanece igual. `app/core/management/commands/crons.py:50-54`, `bin/sombra.sh:478-512`.
-- O tabuleiro e o desenho leem as declarações diretamente. A peça não altera essas declarações. `app/core/management/commands/gerar_diagrama.py:166-188,235-244`.
-
-**7. Testes** [nao verificado]
-
-- Executei isoladamente os dois métodos novos. O MORDE falhou no anterior pela inversão de `b` e `a1`, e passou no atual. O segundo passou nos dois. `app/chamados/tests/test_contract_crons.py:604-620`.
-- Faltam casos de duas raízes com descendente comum, chave repetida e comparação integral de estágio e minuto no bloco real. `app/chamados/tests/test_contract_crons.py:610-620`.
-
-**8. Mensagem x_3**
-
-- Conta própria anterior, leitura compartilhada agora, caso `a,a1,b` e igualdade das 82 linhas com 16 elos: confirmados. `app/config/crons.py:1984-2028,2099-2108`.
-- A afirmação de equivalência geral da ordem precisa da ressalva do bloqueio e da fila 4. Nenhum juiz novo na peça fornecida. `app/config/crons.py:2101-2107`.
-- Mensagem efetivamente gravada no commit [nao verificado]. [nao verificado]
-
-**9. Tetos**
-
-- Pelo x_2, produto 8/15 e teste 19/25. Dentro do aval. `app/config/crons.py:2099-2106`, `app/chamados/tests/test_contract_crons.py:11,603-620`.
-
-Nenhuma suíte rodada. Uma janela de leitura excedeu o limite solicitado sem justificativa prévia (`app/config/crons.py:1970-2117`). Guarda, prova plantada em `r_lote7` e produção real [nao verificado].
-
-_3349 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
