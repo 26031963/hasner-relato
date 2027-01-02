@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (21:04 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (21:33 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 RESPONDIDA por REARMA B3 QUARENTENA-VENCIDA (01/01 21:17:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! QUARENTENA-VENCIDA B3 | espera Ronald (21:13 01/01) -- as pautas na ficha: a leitura final reprovou uma vez por uma linha de lista de teste, a volta foi aprovada por outra leitura às 20:55 com zero bloqueios, e a trava não solta sozinha porque nove commits de prova, da sessão, saíram sem a linha da obra. Custo de esperar: é a primeira peça do comboio c77 e segura as outras duas, a ciência de HE e a tabela do livro, a partir do pouso
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
@@ -33512,3 +33512,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:22 DESPACHO PILULA-UMA-MEDIDA: construtor do item (10), a gaveta da ficha diz a verdade (construtor_verdade) -> Codex, prova r_verdade2 na pista
 - 21:23 colhido ENTRADA-LOTE67-0101 r.rc (21:22 rc=0): 15 linhas lidas, nenhuma vira obra; destinos no BACKLOG; esperam palavra FAIXA-NO-CADASTRO (pede migration), a cura dos becos do BACKFILL-UNICO e duas limpezas do ESMERIL
 - 21:24 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: construtor do supervisor escolhido, parte 1, Central e Resolver (construtor_sup1) -> Codex; a parte 2, Uniformes, abre em cima dela e sobem juntas
+- 21:29 colhido O280 verif_f9i/r.rc (21:25 rc=0): a leitura da 9b segurou um ponto novo, o descanso perdido de quem recebe por hora saía em branco em vez de zero. Cura ensaiada na cópia, dentro do teto (74 de 75 e 66 de 66), três defeitos plantados pegos. A prova da 11a foi parada por mim, porque a 11a nasce em cima desta peça
+- 21:29 superado O280 r_m6/r.rc (21:27 rc=9): parada por mim, refaz na árvore nova
+- 21:29 DESPACHO O280: laço da 9b (mesma classe? e a tabela inteira das saídas) -> Codex
+- 21:32 DESPACHO PILULA-UMA-MEDIDA: a página solta da regularização, item (8) do SUPERVISOR-GRUDADO: construtor_casa -> Codex; prova r_casa na pista, com 14 defeitos plantados (39 de 40 linhas de produto, 58 de 70 de teste)
