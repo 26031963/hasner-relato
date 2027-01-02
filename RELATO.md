@@ -34000,3 +34000,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:05 superado PIRAMIDE-DOS-JUIZES r_juiz2/r.rc (03:04 rc=9): parada por mim; os 11 defeitos foram pegos, vale r_juiz2b.
 - 03:11 colhido PILULA-UMA-MEDIDA r_posto3/r.rc (03:08 rc=0): gaveta do posto provada, 18 defeitos pegos; entra no c81.
 - 03:11 PIRAMIDE-DOS-JUIZES: dia útil APROVADO no opus (final/laudo_juiz3.md, bloqueia 0, fila 2); falta a corrida verde de r_juiz3c (3 de 4). F2: conferindo se o mapa de juízes do c80 ficou velho.
+- 03:17 colhido PILULA-UMA-MEDIDA r_editar1/r.rc (03:10 rc=0): Editar colaborador provada, 16 defeitos pegos; entra no c81.
+- 03:17 colhido PIRAMIDE-DOS-JUIZES r_juiz3c/r.rc (03:14 rc=0): dia útil provado, com o laudo final já aprovado; entra no c81.
+- 03:17 colhido PIRAMIDE-DOS-JUIZES r_juiz2b/r.rc (03:13 rc=1): datas da ausência, um teste com dublê caiu na segunda corrida; em acerto.
+- 03:17 DESPACHO PIRAMIDE-DOS-JUIZES: lista certa dos juízes -> Codex construtor, armado; datas da ausência, leitura -> Codex, armada. As duas largam quando a bateria do c78 soltar a VM.
+- 03:17 O c80 ganha os três mapas gerados no lote 1, que a prévia acusou; a prova da prévia também acusa um arquivo de tela novo fora da lista publicada, em leitura.
