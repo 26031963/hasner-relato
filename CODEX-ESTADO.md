@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:58** · publicado em **02/01/2027 01:58** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:59** · publicado em **02/01/2027 01:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:59 · sessao d43024ffbefa · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: r_cal2 | onde: app/templates/colaboradores/calendario_partial.html:42
+
+Os dois bloqueios da leitura anterior estão fechados pelo código. A execução dos RED e da prova de defeitos plantados permanece [nao verificado].
+
+## 1. Decisões da volta
+
+| Decisão | Aval | Evidência |
+|---|---|---|
+| V-1 | Cumprida | Seis botões, sem `href`, com destinos, textos, ordem e modo aceso preservados. `app/templates/colaboradores/calendario_partial.html:41–64` |
+| V-2 | Cumprida | Os seis têm `type="button"`. Mesmo dentro de formulário, não disparam submissão. |
+| V-3 | Cumprida | Datas, quantidade de dias, batida, status e resumo têm valores esperados explícitos. `app/colaboradores/tests/test_cal_competencia_nucleo.py:110–119` |
+| V-4 | Cumprida | Ambos os textos das setas são conferidos nos quatro modos. `app/colaboradores/tests/test_smoke_calendario_periodo.py:67–79` |
+| V-5 | Cumprida | As conferências anteriores foram preservadas, com a substituição expressamente pedida em V-3. `app/colaboradores/tests/test_ui_cal_competencia.py:85–175` |
+| V-6 | Cumprida | Espera pela borda direita da gaveta conforme a expressão pedida. `app/colaboradores/tests/test_smoke_calendario_periodo.py:38` |
+
+## 2. Os seis controles
+
+- Os textos continuam disponíveis como nomes acessíveis dos botões. Tab e Enter têm teste com gestos reais. Leitura efetiva por leitor de tela [nao verificado]. `app/templates/colaboradores/calendario_partial.html:42–64`, `app/colaboradores/tests/test_smoke_calendario_periodo.py:22–34`.
+- Clique do meio não tem mais destino de hiperlink. Ctrl também não dispõe de `href` para abrir outra aba. `app/templates/colaboradores/calendario_partial.html:42–64`.
+- O endereço da página conserva o comportamento anterior de navegação HTMX com substituição local. `app/templates/colaboradores/calendario_partial.html:44–64`.
+- Os seletores dependentes de `a[hx-get]` foram ajustados na prova da gaveta e na Folha. A classe CSS continua atendendo aos controles. `app/colaboradores/tests/test_calendario_na_gaveta.py:98`, `app/folha/tests/test_smoke_gestao_folha.py:761`, `app/static/css/hasner-ponto.css:352–392`.
+
+## 3. Números e bordas
+
+A prova de V-3 agora tem referência independente do resultado do serviço.
+
+| Modo | Janela | Dias | Abertos | Sem dados |
+|---|---|---:|---:|---:|
+| Mês | 01–30/09/2026 | 30 | 1 | 29 |
+| Competência | 21/08–20/09/2026 | 31 | 1 | 30 |
+
+A entrada isolada de 08/09 permanece aberta porque não há escala que determine sua expiração. Os demais contadores esperados são zero. A regra anterior foi preservada pelo diff. `app/colaboradores/tests/test_cal_competencia_nucleo.py:110–119`, `app/ponto/turnos.py:2100–2130`, `app/ponto/status_dia.py:290–339`, `app/colaboradores/services/calendario.py:1106–1125`.
+
+- **Corte 26** — competência de setembro continua de 26/08 a 25/09, com teste preexistente preservado. `app/ponto/janelas.py:23–36,66–69`, `app/colaboradores/tests/test_cal_competencia_nucleo.py:63–69`.
+- **Fevereiro** — segunda quinzena termina em 28 ou 29, conforme o ano. Março termina em 31. `app/colaboradores/services/calendario.py:442–448`.
+- **Virada de ano e semana entre meses** — as setas usam as pontas da quinzena e deslocamentos semanais de sete dias. `app/colaboradores/services/calendario.py:1053–1064`.
+- **Datas livres** — conservam a janela solicitada e as setas mensais anteriores. `app/colaboradores/services/calendario.py:449–463,1053–1055`.
+
+## 4. Grade e celular
+
+O arquivo `_calendario_grade.html` tem o mesmo hash de conteúdo da BASE `19fbde4036`. O diff preserva integralmente a montagem dos dias e os contadores. `app/templates/colaboradores/partials/_calendario_grade.html:1`, `app/colaboradores/services/calendario.py:466–1041,1106–1125`.
+
+No celular, os controles mantêm a medida da casa e permitem quebra de linha. A volta não introduziu alteração na geometria da grade. A prova de navegador cobre 1366 e 1920 pixels de largura. Ausência de recorte em celular real [nao verificado]. `app/templates/colaboradores/calendario_partial.html:40–52`, `app/colaboradores/tests/test_smoke_calendario_periodo.py:114`.
+
+## 5. Os cinco defeitos da caça
+
+| Cura | Testemunha preservada |
+|---|---|
+| Volta para a quinzena correta | `app/colaboradores/services/calendario.py:1164`, `app/colaboradores/tests/test_volta_calendario_chamado.py:138–143` |
+| Erro da gaveta e nova tentativa | `app/templates/core/_drawer_generico.html:194–203`, `app/colaboradores/tests/test_smoke_calendario_periodo.py:39–48,118–119` |
+| Nome da aba Espelho | `app/templates/colaboradores/partials/painel_colaborador.html:56` |
+| Título Espelho na Resolver | `app/templates/chamados/partials/_resolver_pessoa.html:229` |
+| Barra de lote somente com dia selecionável | `app/colaboradores/services/calendario.py:1163`, `app/templates/colaboradores/calendario_partial.html:72`, `app/templates/colaboradores/partials/_calendario_grade.html:161–163` |
+
+## 6. Testes e contratos [nao verificado]
+
+- A prova do botão do meio verifica o gesto `auxclick`, a conservação do título e a ausência de pedido de Quinzena. `app/colaboradores/tests/test_smoke_calendario_periodo.py:54–58,110–111`.
+- A prova das setas reúne as mesmas comparações antes feitas separadamente. Nenhum destino esperado desapareceu. `app/colaboradores/tests/test_cal_competencia_nucleo.py:88–96`.
+- O selo das duas cascas inspeciona atributos `hx-target`, independentemente da etiqueta HTML. Continua aplicável aos botões. `app/chamados/tests/test_e3_r3_c14_sem_banco.py:36–103`.
+- Os selos da legenda, da barra de lote e do envelope de retorno conservam suas testemunhas. `app/core/tests/test_selo_espelho_sinais.py:98–110`, `app/ponto/tests/test_veredito_view.py:265–269`, `app/core/tests/test_selo_volta_ao_contexto.py:632–637`.
+- Em `app/folha/tests/`, a única alteração é o seletor na linha 761, confirmado pelo diff.
+
+Na busca em `core/tests`, `chamados/tests`, `ponto/tests`, `folha/tests` e `bin/tests`, não encontrei contrato incompatível com a troca. Resultado da suíte [nao verificado]. [nao verificado]
+
+## 7. Fila
+
+1. Dia inválido ou ausente na Semana ainda pode deslocar a referência para hoje. Comportamento herdado. `app/colaboradores/services/calendario.py:426–432`.
+2. Navegação além dos anos 2000–2100 ainda recai no ano atual. Comportamento herdado. `app/core/sanitiza.py:31–35`.
+3. O estado aceso continua comunicado por classe visual, e os controles substituídos por `outerHTML` não têm restauração explícita de foco. O teste procura o próximo controle com Tab, até 220 vezes. Limitação anterior à volta. `app/templates/colaboradores/calendario_partial.html:42–64`, `app/colaboradores/tests/test_smoke_calendario_periodo.py:24–26`.
+
+## 8. Mensagem e tetos
+
+As afirmações funcionais de x_5 conferem pelo código, inclusive o caso de origem, a navegação dos quatro modos, a uniformização da legenda e as cinco curas. `app/colaboradores/services/calendario.py:1044–1164`, `app/templates/colaboradores/calendario_partial.html:40–73`, `app/templates/colaboradores/partials/_calendario_legenda.html:7,26,28`.
+
+**Tetos conferidos pelo diff e pelos hashes dos arquivos da cópia:**
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | 71 | 120 |
+| Testes | 180 | 180 | [nao verificado]
+
+A exportação de leitura não contém `.git`. Os hashes de conteúdo coincidem com x_3 e com o diff da worktree indicada em x_1. A existência de um único commit na exportação permanece [nao verificado]. [nao verificado]
+
+Nenhuma suíte executada, nenhum arquivo alterado. Próximo passo é a prova `r_cal2`. [nao verificado]
 
 ## 02/01 01:58 · sessao 247c2adb547b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1788,61 +1875,4 @@ RESUMO: achado | bloqueia 0 | fila 6 | proximo: segunda volta, L-3 e L-5 | onde:
 
 **Tetos conferidos contra a BASE:** produto **18/40**, testes **90/90** (`git diff --numstat`). Correspondem à entrega `x_6_entrega.md`. Sem execução de suíte ou banco. [nao verificado]
 
-## 02/01 01:34 · sessao a79b08769fbf · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir foco e rolagem dos avisos | onde: app/templates/core/_drawer_generico.html:109
-
-**Bloqueios**
-
-1. **Postos e Gestão de campo perdem o foco.** A gaveta guarda o botão original, mas Postos substitui o conteúdo da célula e Gestão de campo recria as linhas. Quando o botão desaparece, a devolução do foco falha. `_drawer_generico.html:109-113`, `_gaveta_posto_script.html:262-267`, `_supervisores_script.html:278-289`.
-2. **Avisos compridos podem esconder a gaveta.** O POST coloca os avisos de todas as pessoas antes do painel. Esse bloco fica fora da área que rola. Com avisos suficientes, o painel pode ficar sem altura disponível. `app/colaboradores/views.py:737-741,853`, `app/static/css/hasner-ponto.css:444-456`.
-
-**Decisões**
-
-- G-1 — Parcial. Moldura, título e foco inicial corretos. Falta devolver o foco após redesenho. `_drawer_generico.html:16-45,109-113`.
-- G-2 — Cumprida. Editar no alto, Desativar/Reativar em Dados. `painel_posto.html:14-35,135-144`.
-- G-3 — Parcial. Equipe, Semana e Dados seguem o modelo. A rolagem dos avisos tem o bloqueio 2. `painel_posto.html:57,108-126`, `_posto_semana.html:20`.
-- G-4 — Cumprida com o acréscimo de contexto autorizado por T4. `painel_posto.html:5-12,32`, `posto_form.html:17`.
-- G-5 — T1 a T5 entregues. T6 ficou na fila. `_gaveta_posto_script.html:43-53,184-192`.
-- G-6 — Cumprida na separação dos commits. Identificação dos trechos abaixo. A resposta original do construtor [nao verificado]. [nao verificado]
-
-**Portas, foco e rolagem**
-
-- Postos e Gestão de campo chamam a mesma rota. `_gaveta_posto_script.html:31`, `_postos_tabela.html:14`, `_supervisores_script.html:469`.
-- A Gestão de campo do aplicativo possui outra rota, de página inteira, com equipe e escala. Está fora da moldura da gaveta. `app/core/urls.py:26`, `app/templates/core/gestao_campo.html:14-27`.
-- Na ficha, o nome do posto é texto. Não encontrei gesto para abrir essa gaveta de dentro dela. `painel_colaborador.html:79-87`, `_cabecalho_drawer.html:39`.
-- Abrir a ficha pela Equipe usa o drawer comum. Ao fechar, devolve ao gatilho externo original, enquanto conectado. `painel_posto.html:70`, `_drawer_generico.html:18,44,109,149`.
-- Ficha e ausência conservam a regra anterior de devolução pelo `painel.origemFoco`. `_drawer_generico.html:108-113`.
-- Em computador, há uma área de rolagem vertical e rolagem horizontal nas tabelas quando necessário. O mapa mantém 300px. No celular, a rolagem externa é liberada. `hasner-ponto.css:440-456,487-490`, `painel_posto.html:56,125-126`, `_posto_semana.html:19`. Dimensões efetivas nas resoluções pedidas [nao verificado].
-
-**Permissões e defeitos**
-
-- Editar, Tirar e Desativar continuam sob `editar_postos`. Trocar supervisor exige posto ativo e `editar_gestao_de_campo`. `app/colaboradores/views.py:730-733`, `painel_posto.html:19,31,71,135`.
-- T1 — Correto. Com vínculo aplicável, a mudança começa amanhã ou na vigência futura. Sem vínculo ou retornando ao posto já registrado na escala, pode não haver troca de vínculo. A empresa permanece. `app/colaboradores/views.py:827-843`, `app/colaboradores/services/vinculo.py:1243-1252,1274-1284`.
-- T2 — Correto. O limite é ±365 dias. A seta desaparece quando segunda alcança o limite inferior ou domingo alcança o superior. A semana que contém o dia exato continua acessível. `gaveta_posto.py:63,72-79`, `app/escala/services/semana_do_posto.py:51-56`.
-- T3 — Corrige a divergência entre lista e gaveta. `_postos_tabela.html:24-25`, `painel_posto.html:119`.
-- T4 — Destinos externos passam pela validação de origem da casa. Salvar, Cancelar, Voltar e os links do formulário recusado usam o mesmo destino. `app/core/respostas.py:51-120`, `app/colaboradores/views.py:927,1034,1061,1071,1083-1095`, `posto_form.html:8,17,134`.
-- Novo posto, pelo botão existente, continua voltando à lista. O contexto explícito agora também é aceito na criação. `postos.html:28`, `app/colaboradores/views.py:924-927,1068-1071`.
-- A recusa de CEP ou tamanho passa a mostrar empresas e praças, com as mesmas consultas do formulário inicial. `app/colaboradores/views.py:925-927,1034,1061`, `posto_form.html:26-39`.
-- T5 — Correto. Mostra o motivo antes do GET e repõe o texto no painel substituído caso o GET funcione. Uma mensagem visível por vez. `_gaveta_posto_script.html:141-145,184-192`.
-
-**Diff e testes** [nao verificado]
-
-- Os escritores de pessoas e supervisor, URLs e métodos permanecem iguais no diff. `colaboradores/urls.py:47-54`, `app/colaboradores/views.py:798-884`, `_gaveta_posto_script.html:113-115,161-162,197,229-230,295,319`.
-- T1: `painel_posto.html:99`. T2: `gaveta_posto.py:63`, `_posto_semana.html:13,15`. T3: `_postos_tabela.html:24-25`. T4: `painel_posto.html:2,32`, `views.py:927,935,940,1034,1061,1071-1072,1083`, `posto_form.html:8,17,134`. T5: `_gaveta_posto_script.html:186`.
-- Nenhum teste existente foi afrouxado fora das adaptações autorizadas. A verificação dos extremos da semana ficou mais forte. `test_gaveta_da_ficha.py:82-84`, `test_gaveta_do_posto.py:183-199,527-529`. [nao verificado]
-- O teste da moldura espera a borda chegar a menos de 1px da posição final e usa eventos reais de mouse e teclado. Não exercita a devolução após redesenho. `app/core/tests/test_smoke_gaveta_do_posto.py:38-54`.
-- As primeiras quatro afirmações visuais da mensagem da peça estão ressalvadas pelos bloqueios acima. Permissões, tabelas e contratos conferem pelo diff. A mensagem dos cinco defeitos confere, com a condição de aplicabilidade de T1. Casos de origem executados [nao verificado].
-- Tetos conferidos por `git diff --numstat`. Peça `a7b5a586`: **60/90 produto, 110/110 teste**. Defeitos `039462d6`: **20/20 produto, 30/30 teste**. `test_smoke_gaveta_do_posto.py:36,383`.
-
-**Fila**
-
-1. T6 — Resposta velha da semana. `_gaveta_posto_script.html:39-49`.
-2. B1 — Postos oferece abertura a quem não possui ambas as permissões. `_postos_tabela.html:14`, `views.py:720-723`.
-3. B2 — Pôr aceita destino inativo. `views.py:809-845`.
-4. GPS com coordenada zero continua tratado como ausente nas duas telas. `_postos_tabela.html:24-25`, `painel_posto.html:119`.
-5. Reforçar testes de fronteira exata das setas, volta externa, criação, foco após redesenho e avisos longos. `test_gaveta_do_posto.py:201-214,527-529`, `test_smoke_gaveta_do_posto.py:50-54,383-390`. [nao verificado]
-
-Execução dos testes, navegador e produção [nao verificado]. [nao verificado]
-
-_3346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
