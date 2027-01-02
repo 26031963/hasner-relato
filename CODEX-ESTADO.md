@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:13** · publicado em **02/01/2027 15:13** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:25** · publicado em **02/01/2027 15:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:25 · sessao a8b2537577b1 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: zerar a espera semanal inteira inferior a um segundo antes do fechamento | onde: app/ponto/calculador/ajustes_semanais.py:107
+
+**1. Chamadores e ruído**
+
+- Os chamadores das linhas 55, 56, 58, 60, 75 e 97 não fornecem `espera`. Somente `extra_50`, `extra_50_noturna` e `reflexo` fornecem esse argumento. `app/ponto/calculador/fechamento.py:93-95`
+- Em Python puro, somei minutos com fator 8/7. A precisão ao redor de 2.520 minutos é de 2,7 × 10⁻¹¹ segundo. Mesmo cem operações ficam na ordem de 10⁻⁸ segundo. Nenhum ruído acima do limite encontrado. Casos com quantidade extrema de trechos [nao verificado]. `app/ponto/calculador/ajustes_semanais.py:87-107`
+
+**2. Bloqueador — espera inteira abaixo de um segundo**
+
+- As linhas 96–97 zeram o excedente pequeno. Porém, a linha 108 filtra somente a causa. A linha 111 conserva `pendente` positivo. `app/ponto/calculador/ajustes_semanais.py:96-111`
+- Reproduzi pelas funções da cópia, em memória. Cinco jornadas das 13h19 às 23h10, pausa das 17h às 18h. Cada jornada soma 531 + 70/7 = 541 minutos legais. Segunda-feira com atraso tolerado de 239,5 segundos. Carga semanal de 2.160 minutos. Sexta recusada, quinta sem decisão. `app/ponto/calculador/pontualidade.py:183`, `app/ponto/calculador/noturno.py:27`
+- Excedente = 5 × 541 − 239,5/60 − 2160 = 541,008333 minutos. Sexta absorve 541 recusados. Restam 0,5 segundo noturno à espera. A semana publica esse valor sem causa. `app/ponto/calculador/ajustes_semanais.py:103-111`
+- Antes, as três rubricas respondiam zero. Agora `extra_50` e `extra_50_noturna` publicam `(None,0,0.008333333,'decisao')`, gerando duas pendências. O reflexo continua zero pelo filtro anterior à divisão. Viola R-1 de x_4. `app/ponto/calculador/fechamento.py:37,93-95,113`, `app/ponto/calculador/ajustes_semanais.py:157`
+- Porta de produção identificada. Batidas fracionárias, decisão por dia e carga semanal independente da grade. Incidência gravada [nao verificado]. `app/ponto/models.py:28`, `app/ponto/calculador/dia_e_pares.py:82,97`, `app/ponto/calculador/cadastro.py:54`
+- O teste de 0,9 segundo cobre o reflexo e a espera diária zerada. A rubrica diária pode continuar em decisão, comportamento anterior ao conserto. `app/ponto/tests/test_o280_fechamento.py:220-229`, `app/ponto/calculador/he_diaria.py:245`
+
+**3. Parte autorizada e parte à espera pequena**
+
+- Na mesma reprodução, autorizando a sexta, a HE50 passa de 541 minutos respondidos para `(None,541,0.008333333,'decisao')`. O reflexo permanece respondido em 541/6 = 90,166667 minutos. A mudança de estado contraria o limite mantido por x_2 e x_4. Mesma causa do bloqueador. `app/ponto/calculador/fechamento.py:37,93`, `app/ponto/calculador/ajustes_semanais.py:157`
+
+**4. Col218**
+
+- Espera exata de x_5: 0,018533333 minuto = 1,112 segundo. Reflexo = 1,112/6 = 0,185333 segundo, ou 0,003088889 minuto. `app/ponto/calculador/ajustes_semanais.py:151-157`
+- O mês publica as três rubricas sem valor. Esperas de `extra_50`, `extra_50_noturna` e `reflexo` respectivamente 0,018533333, 0 e 0,003088889 minuto. Estado `decisao` nas parcelas demonstradas. Subtotais conhecidos do mês inteiro [nao verificado]. `app/ponto/calculador/fechamento.py:39,43-46,60-69,95`
+- Cinco pendências conforme x_5, quatro do dia 14 e uma de reflexo no dia 15. `app/ponto/calculador/fechamento.py:113`
+
+**5. Testes e teto** [nao verificado]
+
+- Nenhum `assert` existente alterado em x_1. A prova x_6 informa 452 testes executados com sucesso, incluindo 19 falhas esperadas. Suíte reexecutada nesta leitura [nao verificado]. [nao verificado]
+- M8 derruba o teste novo por asserção. Com o filtro antigo, o reflexo de 1,1 segundo volta respondido. M9 derruba o teste existente da causa semanal, sem cobrir a nova dúvida encontrada acima. `app/ponto/tests/test_o280_fechamento.py:226`, `app/ponto/tests/test_v3_ajustes_semanais.py:219`
+- Teto de x_1 cumprido. Produto 1/10, teste 25/25, zero `except` e zero `fallback` novos. `app/ponto/calculador/fechamento.py:37`, `app/ponto/tests/test_o280_fechamento.py:6-7,218-241`
+
+Fila 9 herdada de x_3, sem revalidação nesta leitura [nao verificado].
 
 ## 02/01 15:13 · sessao f8598e2d6cfb · O280 · construtor · origem=Code
 
@@ -1128,38 +1164,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar L14 | onde: 
 - **Obs. 4:** preservar a identificação de medidas com concorrência na pista, a entrega parcial e a linha diária no RELATO (app/docs/CORTES.md:5696-5701).
 - **Obs. 5:** a etapa 2 mantém classificação, prova e teto proposto das rotinas. O critério de ordenação das telas fica para definição técnica (app/docs/CORTES.md:5691; x_1_aval.txt:15).
 
-## 02/01 13:49 · sessao 6a1b6107766e · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutante e suíte | onde: app/ponto/calculador/he_diaria.py:121
-
-**Construção entregue na cópia, sem commit.** [nao verificado]
-
-- R-1. Decisão por unanimidade dos blocos, preservada a prioridade da consulta indisponível. `app/ponto/calculador/he_diaria.py:121`
-- R-2. Captura de `decisao` corrigida. `app/ponto/tests/test_o280_fechamento.py:280`
-- R-3. `indenizavel=True` nas duas chamadas solicitadas. `app/ponto/tests/test_o280_fechamento.py:252,262`
-- RED cobre as três combinações, exigindo 60 minutos à espera e nenhuma cota paga. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:140`
-
-**Defeito a plantar** em `he_diaria.py:125`.
-
-Trecho literal:
-```python
-return decisao if all(r.decisao == decisao for r in rs) else None
-```
-
-Trocar por:
-```python
-return decisao
-```
-
-**Teto conferido por `git diff --numstat`**
-
-| Categoria | Entraram | Teto |
-|---|---:|---:|
-| Produto | 4 | 4 |
-| Testes | 12 | 12 | [nao verificado]
-
-Sintaxe dos três arquivos e `git diff --check` conferidos. RED na BASE, morte do mutante e suíte [nao verificado]. [nao verificado]
-
-Perguntas de lei = 0.
-
-_3641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3642 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
