@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:01** · publicado em **02/01/2027 11:02** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:07** · publicado em **02/01/2027 11:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:07 · sessao bbe8fb9206fe · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 3 | proximo: corrigir roteiro do banco e liberar o robô | onde: x_3_troca.txt:169-174,204-213,300-335
+
+**a) Regras vivas**
+
+- Banco autorizado expressamente. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2 contempla registro sem construção. `app/docs/CORTES.md:3751,3769`.
+- Pirâmide contempla a emenda expressa deste conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+
+**b) Roteiro do banco**
+
+- (a) Reserva, trava, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:264-285`.
+- (b) Duas cópias integrais, conferidas com hora, tamanho e quantidade de tabelas. `x_3_troca.txt:112-127`.
+- (c) **Divergência 1:** a conferência do ambiente aceita variáveis adicionais no contêiner antigo. Uma variável removida do compose pode desaparecer na recriação, contrariando a exigência de manter os parâmetros. A conferência posterior chega tarde. `x_3_troca.txt:204-213,348-357`, `x_1_aval.txt:5`.
+- (d) Serviços e próxima batida contemplados. `x_3_troca.txt:348-380`.
+- **Divergência 2:** `responde()` encerra as tentativas quando falta um segundo. Pode iniciar a reversão mesmo que o banco responda dentro dos 120 segundos autorizados. `x_3_troca.txt:169-174,290-299`, `x_1_aval.txt:6`.
+- (e) A última pergunta após encerrar a sonda corrige o ponto da conferência anterior. Os dois novos casos estão no ensaio. `x_3_troca.txt:324-332`, `x_5_ensaio.txt:17-18`.
+- **Divergência 3:** a referência de subida é colhida depois da resposta inicial e da reconexão da rede. Uma religação despercebida nesse intervalo escapa também da comparação final. Além disso, uma religação detectada apenas pelo horário não entra nos intervalos usados para identificar rotinas caídas. O AVISO pode omitir essas rotinas. `x_3_troca.txt:147-166,290-335,383-387`, `x_1_aval.txt:7`.
+- (f) O código confirma a inclusão de public quando consta na lista de schemas. `scripts/backup_all.sh:7-22`, `scripts/backup_tenant.sh:10`. As 12 tabelas efetivamente copiadas estão [nao verificado].
+
+**c) Proibidos**
+
+- Nenhum comando encontrado apaga volume, baixa versão ou recria outro serviço. A marca exclusiva impede repetição e o início está limitado às 21:35. `x_3_troca.txt:141-144,284-300`, `x_4_alvo.txt:25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado FERI-01, carregamento em lote, teto, retirada do passivo, Pronto e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `app/escala/alimentacao.py:354-380`, `app/escala/models.py:1662-1693`, `x_7_pedido_do_robo.md:9-43`.
+- Observação: nesta cópia, o passivo está em `app/core/juizes.py:501`.
+- Topo efetivo do c81, respeito à reserva pelos lançadores e emissão dos AVISOS [nao verificado].
+- Anexos x_1 a x_9 conferidos pelo texto fornecido. Sua presença física na cópia está [nao verificado].
 
 ## 02/01 11:01 · sessao 0c4067e244a8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -639,35 +671,4 @@ RESUMO: verde | divergencias 0 | observacoes 2 | proximo: executar o roteiro | o
 
 Anexos físicos, documentos posteriores e estado vivo [nao verificado]. Conferência feita pelos anexos colados e código da cópia.
 
-## 02/01 09:56 · sessao c012c8f489c5 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/templates/chamados/painel_gestao.html:308
-
-Diff entregue na cópia.
-
-**V-1 — Cura construída.** O pedido da lista leva uma única ocorrência do supervisor, com o valor do campo. `painel_gestao.html:310-314`.
-
-- Mutante: trocar `document.getElementById('f-supervisor')?.value` pelo supervisor de `#filtros-efetivos`.
-
-**V-2 — Cura construída.** A marca acompanha a escolha pendente até o swap da lista. `painel_gestao.html:315-325`.
-
-- Mutante: retirar `if (escolhaSupervisorPendente) e.detail.headers['X-Supervisor-Escolha'] = '1';`.
-- Mutante do controle: retirar `escolhaSupervisorPendente = false;` do `afterSwap`.
-
-**V-3 — RED escrito.** Cobre a ida, o X, a página 2, o supervisor fora da lista e o controle sem escolha pendente. Confere prévia, envio e destinatários dos lotes. `test_supervisor_grudado.py:155-174`.
-
-- Mutante: trocar `supervisor_id: filtros.supervisor_id || ''` por `supervisor_id: ''`. `painel_gestao.html:72`.
-- Arquivar em lote tem somente a porta de envio. A prévia pedida está ausente no código da base. `views_arquivar.py:114-169`. O teste exercita o POST existente. [nao verificado]
-
-**V-4 — F2 continua aberto.** Resolver navega diretamente, sem outro pedido da lista. Não há cura desta regra para plantar mutante. `painel_gestao.html:610-628`.
-
-**Teto por linhas que entram**
-
-| | Anterior | Acrescentadas | Total | Teto |
-|---|---:|---:|---:|---:|
-| Produto | 152 | 7 | 159 | 160 |
-| Teste | 263 | 22 | 285 | 285 | [nao verificado]
-
-`git diff --check` e AST Python conferidos. RED no navegador, mutantes e suíte **[nao verificado]**, conforme o rito de certificação reservado ao Code. [nao verificado]
-
-_3568 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
