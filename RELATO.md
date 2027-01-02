@@ -33816,3 +33816,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:02 PUXADA comboio c79: montado às 01:02 em cima do topo do c78, seis elos, topo 8f5033a0df; suíte na pista3; a bateria só larga com o c78 no ar.
 - 01:05 colhido CENTRAL-DE-ACAO-LISTA-F5 r_uniformes4/r.rc (01:04 rc=0): Uniformes com a prova completa, treze defeitos pegos e duas partes certas verdes; pronta para o c80.
 - 01:05 Validar: a catraca acusava a janela de 30 dias pelo nome da variável; a janela passou a sair do dia de hoje, uma linha por outra, e a catraca ficou verde. Commit refs/rescaldo/validar2, prova em r_validar2 e r_validar2b, leitura em verif_validar2.
+- 01:07 Aval SALDO-DE-FERIAS-ESCONDE-0201-0105 registrado: os quatro lugares do saldo entram na decisão L-9 do lote 2, Férias; conferência no Codex, e o construtor (construtor_lote2b) só abre com ela verde.
+- 01:07 superado PIRAMIDE-DOS-JUIZES construtor_lote2/r.rc (01:06 rc=8): o pedido velho, sem os quatro lugares do saldo; nada foi construído.
+- 01:07 Lote 1 da pirâmide: a parte certa da prova caiu em test_MORDE_consultas, porque a primeira volta paga consultas que só acontecem uma vez; o teste passou a comparar da segunda em diante. Os defeitos 12 e 13 não valiam como pegos e se refazem em r_lote1b, com a parte certa.

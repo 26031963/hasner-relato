@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:10** · publicado em **02/01/2027 01:10** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:11** · publicado em **02/01/2027 01:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:11 · sessao b9103a05f0be · - · - · origem=Ronald (tmux)
+
+NC4 confirmado na cópia.
+
+- A seleção canônica segue `respondida_em, pk`, com teto de 200. A apresentação segue `data_evento, pk`. A API deve preservar essa apresentação e devolver as referências canônicas separadamente. `app/chamados/juizes.py:1998-2003`, `app/chamados/services/validacao.py:1583-1611`, `app/chamados/views_cobrar.py:397-414,470-478`.
+- Os dois lugares do robô ainda refazem a conta. `mensageria/nucleo/ferramentas.py:176-221,1526-1545`. O código está na cópia, embora o serviço tenha implantação própria. `docker-compose.mensageria.yml:2-14`.
+- A proposta sem referências não chega ao executor. `mensageria/nucleo/views.py:154-158`, `app/core/views_ia.py:137-162`.
+- Preservar o detalhe antigo usando delta previamente calculado uma única vez e apenas no caminho da API. A Central mantém o cálculo sob demanda. `app/chamados/services/validacao.py:1505-1548,1586-1599`, `app/chamados/juizes.py:2165-2211,2271-2288`.
+- Para 200 perguntas de hora com fallback à grade, há 400 chamadas a delta hoje e 200 depois. Com escala e tipo acessados, o trecho faz 800 consultas hoje e 400 depois. Sem escala, 400 e 200. O total do endpoint depende das perguntas e da situação de cada uma, portanto está [nao verificado]. `app/chamados/juizes.py:2117-2141,2165-2185`.
+- Estimativa NC4 de 24–30 linhas de produto [nao verificado]. Ajustar o teste de ordem existente e as duas famílias de testes de mensageria. `app/chamados/tests/test_fila_validar_lote.py:465-520`, `mensageria/nucleo/tests/test_proposta_lote.py:30-88`, `mensageria/nucleo/tests/test_contagem_do_lote.py:9-22`.
+
+Nenhuma escrita realizada.
+
+## 02/01 01:10 · sessao 5b44b90aa7c8 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutantes e suíte, seguido do Opus verificador | onde: app/ponto/calculador/he_diaria.py:169
+
+Diff entregue na cópia, dentro dos dois tetos. Sintaxe dos seis arquivos verificada. Resultado da suíte e dos mutantes [nao verificado]. [nao verificado]
+
+## Q-1 a Q-8
+
+| Decisão | Construção |
+|---|---|
+| Q-1 | Desconta a entrada já excluída e prioriza a retenção das pontas efetivamente trabalhadas. `app/ponto/calculador/he_diaria.py:169` |
+| Q-2 | O descanso do horista recebe somente os trechos físicos retidos. `app/ponto/calculador/noturno.py:117` |
+| Q-3 | Retira a pausa indenizada antes de calcular a espera do feriado. Conserva a causa da consulta quando a indenização é indeterminada. `app/ponto/calculador/he_diaria.py:105` |
+| Q-4 | Transporta a espera por rubrica, incluindo a parte noturna e sua eventual indeterminação. `app/ponto/calculador/he_diaria.py:174`, `app/ponto/calculador/fechamento.py:63` |
+| Q-5 | Conserva a causa literal `decisão indisponível` na semana. `app/ponto/calculador/ajustes_semanais.py:81` |
+| Q-6 | Vizinhos examinados abaixo. |
+| Q-7 | Cinco REDs acrescentados nas classes `TestCase` existentes. `app/ponto/tests/test_v3_ajustes_semanais.py:126`, `app/ponto/tests/test_o280_fechamento.py:193` |
+| Q-8 | A retenção fracionada conserva a precisão já utilizada por `sobra`. `app/ponto/calculador/he_diaria.py:64`, `app/ponto/calculador/he_diaria.py:171` |
+
+## RED-CERTO
+
+Vermelhos esperados na BASE, conforme leitura do código e ensaio x_7. Execução nesta cópia [nao verificado].
+
+| RED | Vermelho na BASE | Resultado pela regra |
+|---|---|---|
+| Q-1 | 60 autorizados | 5 × 528 − 2.520 = **120** |
+| Q-1, saída tardia | 60 autorizados | 180 de excedente − 60 retidos = **120** |
+| Q-1, noturno | 214,286 autorizados | 282,857 − 60 = **222,857** |
+| Q-1, partido | 12 autorizados | 480 + 4 × 528 − 2.520 = **72** |
+| Q-2 | 390 de descanso | 2.400 ÷ 6 = **400** |
+| Q-3 | 540 à espera | 540 − 60 = **480** |
+| Q-4 | Zero de espera noturna | **60**; na convenção, 120/120 e 60/60 |
+| Q-5 | `duvida` | **`consulta`**, porque o piso pode ser 15 ou 60 |
+
+Testemunhas dos REDs Q-1 e Q-2 em `app/ponto/tests/test_v3_ajustes_semanais.py:126` e `:143`. Q-3 a Q-5 em `app/ponto/tests/test_o280_fechamento.py:193`, `:200` e `:210`.
+
+## Q-6 — Vizinhos
+
+Contas conferidas por leitura. Execução [nao verificado].
+
+| Vizinho | Conta e comportamento esperado |
+|---|---|
+| 12x36 | 14 × 660 = 9.240 minutos. Feriado com dobra de 660. Ciclo permanece fora da apuração semanal. `app/ponto/tests/test_o280_fechamento.py:86`, `app/ponto/calculador/ajustes_semanais.py:19` |
+| Folga trabalhada recusada | 2.520 + 240 − 2.520 − 240 = **0** de HE semanal. `app/ponto/calculador/he_diaria.py:101` |
+| Duas jornadas | Controle existente: 630 + 420 = 1.050 trabalhados, sendo 300 noturnos na segunda jornada. Em composição com 60 de HE noturna pendente e 240 de folga pendente, cada rubrica recebe sua própria quantidade. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:136`, `app/ponto/calculador/noturno.py:118` |
+| Entrada recusada e saída sem decisão | 180 − 60 efetivamente retidos = **120** de HE semanal autorizável. A porta de origem fornece uma única decisão por dia. Se decisões distintas forem artificialmente injetadas na mesma jornada, permanece a limitação preexistente da espera diária agrupada. `app/ponto/calculador/pausa_janela.py:59`, `app/ponto/calculador/he_diaria.py:87` |
+| Hora reduzida na convenção | Para 60 minutos noturnos adicionais, a régua legal retém 60 × 8/7 = 68,571 minutos legais, correspondentes a 60 de relógio. `app/ponto/calculador/he_diaria.py:136`, `app/ponto/calculador/he_diaria.py:174` |
+| Espera zero | HE50 = HE100 = 0. A condição com `sobra` encerra a expressão antes da divisão. `app/ponto/calculador/he_diaria.py:174` |
+
+Ajustei a troca ensaiada para transportar as esperas por rubrica desde a origem. Isso evita que, num dia com duas jornadas, a espera noturna normal seja transportada enquanto seu total fique atribuído à folga. `app/ponto/calculador/he_diaria.py:77`, `app/ponto/calculador/noturno.py:118`, `app/ponto/calculador/fechamento.py:63`.
+
+## Mutantes a plantar
+
+| Decisão | Arquivo:linha | Trecho literal → troca |
+|---|---|---|
+| Q-1 | `app/ponto/calculador/he_diaria.py:169` | `retido = max(0,sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))` → `retido = sem_aval` |
+| Q-2 | `app/ponto/calculador/noturno.py:117` | `for t in h.retidos` → `for t in _retidos(trabalho,janela,h.pendente_min)` |
+| Q-3 | `app/ponto/calculador/he_diaria.py:107` | `trechos = _fora(trabalho,_pausa(trabalho,intra.indenizado,janela)) if feriado else trabalho` → `trechos = trabalho` |
+| Q-4 | `app/ponto/calculador/he_diaria.py:177` | `pendente_noturna=espera_noturna` → `pendente_noturna=(0,0)` |
+| Q-5 | `app/ponto/calculador/ajustes_semanais.py:81` | Apagar o `if (n.semana is None or n.pendente_min is None) and any('decisão indisponível' in causa for causa in n.nao_decide.values()):` e seu `causas.append('decisão indisponível')`. |
+| Q-6, prioridade das pontas | `app/ponto/calculador/he_diaria.py:170` | `pontas = _retidos(_dentro(livres,ponta),janela,retido,fator)` → `pontas = ()` |
+
+Certificação da morte de cada mutante [nao verificado].
+
+## Teto conferido pelo `git diff --numstat`
+
+| Arquivo | Adições |
+|---|---:|
+| `he_diaria.py` | 22 |
+| `noturno.py` | 5 |
+| `fechamento.py` | 6 |
+| `ajustes_semanais.py` | 2 |
+| **Produto** | **35/35** |
+| `test_v3_ajustes_semanais.py` | 22 |
+| `test_o280_fechamento.py` | 21 |
+| **Testes** | **43/45** | [nao verificado]
+
+`git diff --check` limpo. Novos `except` e `fallback` no diff: **0 e 0**, conforme os quatro arquivos de produto acima.
+
+Propriedades de repetição, ordem das batidas, soma das partes e independência do previsto conservadas nos controles existentes. `app/ponto/tests/test_o280_fechamento.py:63`, `:214`. Execução [nao verificado].
+
+**LEI-AKITA:** origem=app/ponto/calculador/he_diaria.py:169, testemunha=trechos do trabalho e causa julgada, RED=app/ponto/tests/test_v3_ajustes_semanais.py:126 e app/ponto/tests/test_o280_fechamento.py:193, quem-mais-le=semana, mês, lavratura e diff_calculador, juizes novos=0, padrao=Single Source of Truth.
 
 ## 02/01 01:10 · sessao 2fb4e496fb20 · - · - · origem=Ronald (tmux)
 
@@ -668,61 +764,4 @@ Preserva a conferência anterior e acrescenta a da abertura, mantendo 40/40 e 70
 
 **5. DECIDIDO PELA LEI CLAUDE.md:231 — reduzir | contestável.** A troca elimina a revelação indevida dentro do teto autorizado (app/colaboradores/views_uniformes.py:117; x_3_aval.txt:2). A prova cabe na linha existente, sem ampliar permissões (app/colaboradores/tests/test_uniformes.py:251).
 
-## 02/01 00:47 · sessao 97ab131ae791 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | fila 1 | proximo: pousar lote (1) | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:7
-
-1. Sim. As quatro perguntas e os cinco destinos correspondem integralmente ao aval (`ADR 0004:15-26`, `x_2_aval.txt:5`).
-2. Nenhuma regra, passo, portão ou meta adicional (`ADR 0004:9-29`).
-3. Sim. `tranca_viva` devolve as trancas vigentes e `competencia_trancada` devolve um booleano (`app/ponto/services/fechamento.py:1855-1869`).
-4. Sem contradição com o restante do ADR (`ADR 0004:48-76`).
-5. Teto respeitado: 24 linhas acrescentadas, de 30 permitidas (`x_1_secao.patch:5`, `x_2_aval.txt:15`).
-
-Fila 1: o corte citado em `ADR 0004:11` não foi localizado em `app/docs/CORTES.md`. O aval fornecido confirma seu conteúdo (`x_2_aval.txt:1-5`). Registro do corte [nao verificado].
-
-## 02/01 00:39 · sessao 3c9a0a79c605 · PIRAMIDE-DOS-JUIZES · sonda · origem=Code
-
-RESUMO: achado | fila M | proximo: medir decisões dos leitores | onde: app/chamados/rejuncao.py:83
-
-**1. Os números** — dado raspado fornecido, arquivo da sonda [nao verificado].
-
-| Grupo | Inteiro | Fortes |
-|---|---:|---:|
-| Vivos | 7.684 | 7.684 |
-| Iguais | 6.700 | 6.700 |
-| Dia diferente | 0 | 0 |
-| Só a lista responde | 0 | 0 |
-| Só `dia_do_fato` responde | 657 | 61 |
-| Nenhuma responde | 327 | 923 |
-| Soma conferida | 7.684 | 7.684 |
-
-**2. As causas** — a lista lê a chave declarada. O juiz começa pela célula e desce até os carimbos (app/chamados/catalogo/modulos.py:241; app/chamados/juizes.py:92).
-
-- **6.700 iguais:** 6.667 pela célula e 33 pela chave do catálogo. Distribuição por módulo [nao verificado].
-- `disputa_supervisao`: 296 pela menor data das perguntas, 47 pela célula e 15 por carimbo fraco. `disputa_supervisao_manual`: 33 pelas perguntas, 9 pela célula e 1 por `data_turno`. Ambas têm chave de catálogo nula (app/chamados/catalogo/modulos.py:142; app/chamados/juizes.py:61; app/chamados/juizes.py:124).
-- `gps_fora_geofence` (241) e `gps_ausente` (11): dia da batida identificada. O catálogo deixa a chave nula de propósito (app/ponto/services/geofence.py:344; app/chamados/catalogo/modulos.py:49; app/chamados/juizes.py:53).
-- `justificativa_colab` (4): dia da célula, embora o módulo declare chave nula (app/chamados/catalogo/modulos.py:190; app/chamados/juizes.py:105).
-- Dos 327 sem resposta, **18 são cadastro**: 12 `sem_previsao_escala`, com início vazio, e 6 `geofence`, revisão de vínculo sem dia próprio. O início do período representa o defeito cadastral (app/chamados/catalogo/modulos.py:126; app/chamados/catalogo/modulos.py:164; app/ponto/management/commands/detectar_ausencias.py:231).
-- Outros 16 têm `data_turno` vazio: 14 `batida_fora_escala_leve` e 2 `turno_aberto_24h` (app/chamados/catalogo/modulos.py:109; app/chamados/catalogo/modulos.py:168).
-- Os 293 restantes têm chave nula e nenhum degrau encontrado: `chamados` 281, `ping_geo_fora` 4, `gps_fora_geofence` 3, `agenda_dia` 2, `beneficio`, `gps_ausente` e `acesso_bloqueado` 1 cada (app/chamados/catalogo/modulos.py:147; app/chamados/catalogo/modulos.py:187; app/chamados/catalogo/modulos.py:195).
-
-**3. Quem lê a lista**
-
-- Rejunção e vigia descartam 597 vivos sem célula cujo juiz inteiro encontra dia. Existência da célula a ligar [nao verificado]. (app/chamados/rejuncao.py:83).
-- Validação da resolvedora permite a passagem por falta de data declarada. Até 653 vivos de escopo DIA entram nessa diferença. Costuras erradas [nao verificado]. (app/chamados/juizes.py:2614).
-- Cobrança exclui por falta de data. Os 252 GPS já ficam fora da cobrança em massa por natureza. Impacto nos outros 405 [nao verificado]. (app/chamados/services/cobranca_folha.py:65; app/chamados/catalogo/natureza.py:18; app/chamados/views_cobrar.py:177).
-- Repasse pode deixar passar dia reservado à lista do admin por desconhecer a data. Ocorrências efetivas [nao verificado]. (app/chamados/services/disputa_emissao.py:1044).
-- Cobrança de marcos e leitura da ata restringem-se a `batida_ausente`. Nenhum dos 657 pertence ao módulo (app/chamados/services/disputa_emissao.py:833; app/chamados/services/disputa_emissao.py:1344).
-- Diagnóstico de pergunta no app restringe-se aos módulos de cobrança isentável. Nenhum dos 657 pertence a eles (app/chamados/services/pergunta_no_app.py:241; app/chamados/catalogo/modulos.py:257).
-- Cobertura passada já reconhece os 60 pela célula. Perde os outros 597 na seleção por dia. Fechamentos afetados [nao verificado]. (app/ponto/services/cobertura.py:235).
-- Mapa de divergência omite datas sem chave da sua métrica. Não decide chamados (app/ponto/management/commands/mapa_divergencia.py:293).
-- Detector de ausências usa a data na referência da nota. O próprio `dia_do_fato` também lê o catálogo (app/ponto/management/commands/detectar_ausencias.py:573; app/chamados/juizes.py:120).
-
-**4. As duas saídas** (contagens do dado raspado, fonte app/chamados/juizes.py:92).
-
-- **(a)** Só `dia_do_fato`: 657 ganham data no modo inteiro, ou 61 no forte. Zero trocam de data.
-- **(b)** Duas perguntas explícitas — «Qual data foi declarada?» e «De qual dia trata o fato?». Preserva as respostas atuais e explicita a diferença nos mesmos 657 vivos, dos quais 596 dependem dos degraus inferiores.
-
-**5. Limites:** correção real das datas, quantidade de dias dentro de cada disputa, decisões efetivamente alteradas, chamados encerrados e distribuição por módulo dos iguais [nao verificado]. O `git grep` não funcionou porque a cópia não contém repositório Git. Conferi os leitores com `rg`, incluindo importações com apelidos.
-
-_3313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
