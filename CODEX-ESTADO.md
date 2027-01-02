@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:07** · publicado em **02/01/2027 12:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:07** · publicado em **02/01/2027 12:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:07 · sessao 98c117851d34 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 4 | proximo: corrigir os caminhos de fecho e repetir o ensaio | onde: x_3_troca.txt:42-496
+
+**Os quatro pontos da 5ª rodada**
+
+- D1. Parcial. A espera agora recalcula os trechos com a vigia ligada, mas uma queda durante `encerra_vigia()` pode deixar rotinas sem esperar. x_3_troca.txt:174-194,434-447,490-493.
+- D2. Fechou. Segundos e rotinas usam `trechos()`. x_3_troca.txt:188,422-447.
+- D3. Parcial. Religa a vigia e espera as rotinas, mas permanece um caminho de erro incompleto. x_3_troca.txt:42-57.
+- D4. Fechou imediatamente após religar a rede. Permanece uma brecha nas conferências posteriores. x_3_troca.txt:457-460,473-474.
+
+**O que segura hoje**
+
+1. **(e)** D1: uma queda na última pergunta pode provocar a volta e atingir novas rotinas depois da espera de 900 segundos. A lista final não espera essas rotinas terminarem. x_3_troca.txt:490-496.
+2. **(d/e)** D3: `caiu()` pode conservar os 512 MB sem conferir serviços, batida ou executar o vigia das pautas. Se o erro original estiver em `quedas()`, o próprio tratamento repete a função defeituosa. x_3_troca.txt:48-57.
+3. **(d)** Ao vencerem os 120 segundos, `volta()` ainda espera `foto()`, cujo teto é de 60 segundos, antes de restaurar o arquivo. x_3_troca.txt:33-39,77-80,287-289,381-386.
+4. **(c)** D4: diferença de configuração detectada nas conferências posteriores somente produz erro no resultado. Pode deixar o banco novo diferente do autorizado. x_3_troca.txt:439-447,473-474,491-496.
+
+**Demais conferências**
+
+- (a) Reserva, trava e releitura dos impedimentos contempladas. x_6_lancador.txt:10-20; x_3_troca.txt:327-350.
+- (b) Duas cópias integrais, conferência, hora e tamanho contemplados. x_3_troca.txt:138-155.
+- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. Janela e marca exclusiva contempladas. x_3_troca.txt:168-171,345-350.
+- (d/e) Batida verdadeira e vigia pela porta dos crons contemplados no caminho normal. x_3_troca.txt:481-489; bin/cron_run.sh:11-25.
+
+**Observações**
+
+- Ensaio a 256 MB com vigia completo, reserva efetiva e publicação do AVISO [nao verificado].
+- Os anexos `x_*` estão ausentes da cópia. Conferência feita pelo dado raspado.
+- A revisão vermelha impede a largada. x_6_lancador.txt:8-9.
 
 ## 02/01 12:07 · sessao 53edfdf90627 · O280 · leitura · origem=Code
 
@@ -927,30 +958,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir os dois RED | on
 4. A prova de 358 testes informa 23 falhas esperadas. A execução consta do anexo, sem confirmação independente. `x_6_ensaio_do_motor.txt:8-10`. [nao verificado]
 5. Na classificação da Central, conferir também a exigência de opus final por concorrência. `CLAUDE.md:176-177`.
 
-## 02/01 11:29 · sessao cc8245127dd8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 5 | proximo: corrigir e repetir o ensaio | onde: x_3_troca.txt:333-459
-
-**Divergências**
-
-1. **(c)** Se a reconexão da rede falhar, o roteiro acusa a diferença, mas mantém o banco alterado e sem a rede anterior. `x_3_troca.txt:333-335,377-384,431-432`
-2. **(d)** Entre a última chamada de `segura()` e a última sondagem, o banco pode desaparecer. O roteiro termina com erro sem iniciar a volta. O ensaio prevê essa queda. `x_3_troca.txt:391-409,453-459; x_5_ensaio.txt:17`
-3. **(e)** Na volta, `fixos` transforma todo o intervalo desde o ato em indisponibilidade, inclusive segundos em que o banco respondia. Pode inflar os segundos e a lista de rotinas caídas. `x_3_troca.txt:348-367,417`
-4. **(c/d)** Uma exceção ao iniciar o Compose depois de trocar o arquivo deixa a configuração nova instalada. Uma recriação posterior poderá aplicar a troca fora da janela. `x_3_troca.txt:35-46,149-158`
-5. **(d)** A consulta aceita qualquer novo ID de batida, inclusive uma marcação retroativa plantada por disputa, como prova da próxima batida de verdade. `x_4_alvo.txt:56-57; app/ponto/models.py:17-24`
-
-**Demais pontos**
-
-- (a) Impedimentos, espera pelo contador e exigência do ensaio contemplados. `x_3_troca.txt:84-115,298-314`
-- (b) Cópia integral dos dois bancos, conferência e registro de tamanho contemplados. `x_3_troca.txt:118-135`
-- (d/e) Serviços, vigia pela porta dos crons e tratamento do rc 2 contemplados. `x_3_troca.txt:421-459; bin/cron_run.sh:22-25`
-- Nenhum comando explícito apaga volume, baixa versão ou para outro serviço. A janela inicial e a marca exclusiva impedem repetição. `x_3_troca.txt:155-158,318-323`
-
-**O que segura hoje**
-
-- Esta revisão vermelha impede a largada. `x_6_lancador.txt:8-9`
-- Às 11:24 havia `sombra.sh` e um contêiner excedente. `x_5_ensaio.txt:61-64`
-- Ensaio efetivo a 256 MB com vigia completo, reserva às 20:30, exclusão de todo apply de folha e publicação imediata do AVISO no RELATO [nao verificado].
-- Os anexos foram analisados pelo dado raspado. Sua presença física na cópia [nao verificado].
-
-_3594 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
