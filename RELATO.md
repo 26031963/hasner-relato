@@ -33837,3 +33837,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:24 GESTAO-DE-CAMPO-CELULAR: leitura final opus de Validar APROVADA (laudo_validar.md), bloqueia 0, fila 8; faltam para subir a prova fechar, o tempo das duas telas e as fotos.
 - 01:26 colhido PIRAMIDE-DOS-JUIZES lote7_dossie/r.rc (01:24 rc=0): dossiê dos crons lido; quem constrói é o opus.
 - 01:26 Lote 1 da pirâmide medido em produção, só leitura: férias nos próximos 30 dias de 0 para 2; sem ausência no mês de 553 para 557; os outros valores iguais. Leitura final opus pedida.
+- 01:28 colhido O280 verif_f11c/r.rc (01:22 rc=0): bloqueia 1, fila 2; no turno partido com a entrada e a saída recusadas no mesmo dia, os minutos da saída voltam pela semana (52 onde a regra dá 32). Os quatro casos da volta fecharam. A prova segue.
+- 01:28 colhido PIRAMIDE-DOS-JUIZES lote5_dossie/r.rc (01:26 rc=0): os três lugares do lote 5 seguem abertos; cabe no teto.
+- 01:28 Lote 7 da pirâmide construído pela sessão em wt-crons7-0127: o ensaio percorre a mesma função da produção; 82 linhas e 16 elos, iguais antes e depois; 70 testes verdes sem banco.
+- 01:28 PILULA-UMA-MEDIDA, calendário: a prova certa do navegador caiu 5 vezes, sempre na gaveta com mouse, nas duas pistas. Ensaio de uma linha no teste, a gaveta parar antes do clique, rodando em ensaio_cal_gaveta.
+- 01:30 colhido PIRAMIDE-DOS-JUIZES construtor_lote2b/r.rc (01:27 rc=0): lote 2, Férias, primeira volta: 18 de 40 de produto e 90 de 90 de teste; faltam L-3, Excluir, e L-5, a pergunta sob a trava, para a segunda volta; leitura e prova com 10 defeitos largadas.
+- 01:30 colhido PIRAMIDE-DOS-JUIZES lote6_dossie/r.rc (01:27 rc=0): os cinco lugares do lote 6 seguem abertos; cabe em uma volta.
+- 01:30 PUXADA PILULA-UMA-MEDIDA, Editar colaborador -> vaga 1, às 01:29, sobre a gaveta do posto construída.
+- 01:31 Leitura final opus do lote 1 da pirâmide, Inteligência: APROVADO, bloqueia 0, fila 8 (final/laudo_lote1.md); falta a prova certa de r_lote1b.
+- 01:31 colhido GESTAO-DE-CAMPO-CELULAR medida_telas2/r.rc (01:31 rc=0): com 100 pessoas e 12.000 batidas com posição, mediana de 10 aberturas: Postos 0,37 s e tela do posto 0,12 s; o aval pede até 2 s. superado GESTAO-DE-CAMPO-CELULAR medida_telas tempo: relógio do teste congelado.
+- 01:31 Pedidos dos lotes 5 e 6 da pirâmide escritos (construtor_lote5 e construtor_lote6), à espera de vaga.
