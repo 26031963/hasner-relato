@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:55** · publicado em **02/01/2027 05:55** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:56** · publicado em **02/01/2027 05:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:56 · sessao d5725039164a · ENTRADA-LOTE80-0201 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:933
+
+O anexo `x_1_linhas.md` não existe na cópia. As 15 linhas fornecidas conferem com o BACKLOG. O hash Git está [nao verificado].
+
+**Régua comum.** Abaixo de 10 colaboradores, sem dinheiro exportado errado, cabe saída existente. Alterar motor v2, dados de escala, vínculo ou competência exportada exige `!` (CLAUDE.md:123,266-281; app/docs/LEIS.md:67,149). Nenhuma sonda foi executada.
+
+### Entrada dos itens
+
+- **874 — Docstring.** Ainda descreve o mutante ao contrário. Remover a condição atual deixa a marca visível na grade preenchida. Os testes cobram corretamente a marca. Dano [nao medido]. FECHAR, teto 0. (app/escala/tests/test_editor_calendario_tres_grades.py:17,94-112; app/templates/escala/folga_calendario_editar.html:47).
+- **876 — Validado por.** O cartão omite o autor vigente, mas a autoria está gravada e tem leitor próprio. O histórico nem sempre mostra o nome. Caso real com dia e hora [nao verificado]. A entrada de 13/12 determinou só registro, sem vaga. Cruza Central/supervisor. Teto 0. (app/chamados/models.py:4239-4257; app/chamados/services/validacao.py:923; app/templates/chamados/partials/modal_fio.html:229; app/docs/BACKLOG.md:876).
+- **879 — Itens 1, 3 e 4.** Pousados. Projeção de dois meses, calendário padrão, título e link já existem. Caso original cal 51→154, dia/hora [nao verificado]. Cruza PILULA-UMA-MEDIDA, painel do vínculo. Teto 0. (app/colaboradores/views.py:358-394; app/templates/colaboradores/partials/painel_vinculo.html:207-224; app/docs/CORTES.md:4178).
+- **882 — Criar, copiar, excluir.** A falta de trilha geral persiste. Exceção de carga tem trilha, edição comum/cópia/exclusão não garantem. Exemplo sintético em 02/01 às 10h, uma cópia normal gera 0 linhas, L-007 exige 1. Em 12/12 às 23:58, três colaboradores em 27 dias. FECHAR. Alterar dados exigiria `!`. (app/escala/services/cadastro_tipo.py:408-421,508-535; app/docs/LEIS.md:65; app/docs/BACKLOG.md:882).
+- **888 — Régua e comentário.** Pousados em 28/10 às 04h3x. A porta registra antes/depois, autor, motivo e só mudanças reais. O teste descreve 100→80, uma linha. Limite corrigido para 20 por avaliação. Falha excepcional da auditoria ainda pode ser absorvida, ocorrência produtiva [nao verificado]. Teto 0. (app/colaboradores/services/vinculo.py:1166-1200; app/escala/regua_defesa.py:578; app/core/auditoria.py:8-26).
+- **889 (1) — Duração.** Colisão antiga fechada. Em 27/10 às 16h3x, 72 min exigiam início 04:01 abaixo do piso 04:05. Hoje a cópia calcula 00:13 + 200 min + 2 min = 03:35, antes de 04:25. Instrumento por comando existe. Noite real [nao verificado]. (app/config/crons.py:248-249,291-311; app/config/crons_duracao.json:91,127; bin/sombra.sh:521-524; app/docs/CORTES.md:2564).
+- **889 (2)/925 — Portão.** Incremental e cobertura já existem. O deploy ainda exige ensaio inteiro do dia. Saldo absorvido por CRON-NAO-CABE-SOMBRA-155-MIN. Corte de 30/12 liberou duas voltas, 180 linhas de instrumento, 120 de teste, zero produto. (bin/sombra.sh:195-231,545-568; bin/deploy.sh:144-145; app/docs/CORTES.md:4069-4070).
+- **910 — Folha.** K2 ainda julga retenção pela célula. C6/C19 não formam o juiz determinado pelo corte. Exemplo condicional, 02/01 às 10h, uma pergunta viva com ação humana, sem isenção L-033 e demais portas liberadas, K2 diz entra, a regra exige fora. Caso produtivo [nao medido]. Cruza PIRAMIDE e autoridade da folha. O121 fechada em 24/12, sem liberar esta construção. (app/folha/export.py:1174-1178,1574; app/docs/BACKLOG.md:1419; app/docs/CORTES.md:956-957).
+- **910 — ESPERA PALAVRA.** CORTE-FOLHA-UNIDADE-1711 e JUIZ-PESSOA-SEGURA-A-FOLHA-1725 exigem novo aval citando o pré-desenho. Teto de construção [nao verificado]. Ronald autoriza construir o juiz pessoa_segura_a_folha_por_pergunta após remedir? (app/docs/CORTES.md:956-957).
+- **931 (D) — Instrumento.** Já varre semanticamente AST, atributos, literais e apelidos. Teto caiu de 3 para 1. Em 27/10 às 22h2x, card 4165→3524, saíram 478 registrados e 163 silenciados. (app/core/tests/test_tripwire_contagem_de_pendencia.py:7-34,132-142; app/docs/CORTES.md:836).
+- **931 — Badge.** Já conta mensagens humanas não lidas. Nenhuma divergência comprovada nesta finalidade. Teto 0. (app/chamados/services/pergunta_no_app.py:134-165; app/api/views.py:337; app/api/views_core.py:317).
+- **932 (1)/933 — Silêncio.** Defeito ainda está no código. Exemplo sintético, 02/01 às 10h, cobrança com silêncio vencido às 09h, juiz conta 1, lista mostra 0; correto 1/1. O total da lista também inclui silenciosos sem verbo. Cruza Central e PIRAMIDE. (app/chamados/services/painel.py:193-194,346-360; app/chamados/services/verbos.py:48-51; app/chamados/juizes.py:1837-1869).
+- **933 — Medida e saída.** Em 28/10 às 07:22, lista 2957, juiz 2935, 12 omitidos e 34 incluídos. Em 24/12 às 00:59, saldo de um caso legítimo para conferir, chamado 37690, col123, 08/11, hora [nao verificado]; zero nas duas competências então medidas. Fechamento mantido, lista ao admin. Janeiro atual [nao medido]. (app/docs/BACKLOG.md:933; app/docs/CORTES.md:842,855; app/docs/LEIS.md:98).
+- **932 (2).** Fio já usa juiz da fila. Medida de 28/10, 604→442 colaboradores com contador. Cruza supervisor em views.py. Teto 0. (app/chamados/views.py:1092-1096).
+- **932 (3).** Ranking já usa juiz da fila. Em 28/10 saíram 43 silenciados de 26 linhas. Teto 0. (app/escala/services/furos_diarios.py:192-215).
+- **941 — Ata.** Ainda reproduzível pelo código. Col211 em 03/09, entrada 14:51, pausa 21:01–22:00, batida solta 21:02, saída 02:50. Ata correta 660 min, recálculo 599. A condição exige pontas adjacentes. (app/escala/utils.py:480; app/ponto/tests/test_v3_par_nao_adjacente.py:22-35,98-110).
+- **941 — Saída.** Pago 09 correto. Abertas, seis pessoas, sete dias, zero minutos em 24/12 às 00:49. LISTA AO DP e caso da V3, cruza O280 e juiz do turno. Alterar exportada ou motor exige `!`. (app/docs/BACKLOG.md:941,1383; app/docs/LEIS.md:119,121,127).
+- **945 — Cobertura.** MAPA gerado do código, com contadores e selos. Já faz. Cruza PIRAMIDE em `core/juizes.py`. Corte liberou apenas a camada de cobertura, restante espera 20/20. Teto 0. (app/docs/MAPA.md:85-105; app/core/management/commands/gerar_diagrama.py:1340-1403; app/docs/CORTES.md:824).
+- **913 — Índice.** Já corrigido. O regex aceita espaços e parênteses. Conferência estática encontrou 730 IDs e zero ausentes, ante 72 em 16/11. Teto 0. (bin/tests/test_leis_indice.sh:37-53; app/docs/LEIS.md:212-962).
+- **907 (3).** Em 17/11 às 14h2x, 351 dias: 48 iguais, 96 diferença de 4 min, 50 par único, 8 ímpares, 149 sem marca. Erro estrutural individual, horários e dono [nao verificado]. Lista de conferência. (app/docs/BACKLOG.md:907; app/docs/LEIS.md:124).
+- **907 (4).** Trabalhadas 0/13 batem, noturno 9/13. Divergência financeira efetiva [nao verificado]. Sete pessoas aguardam mapa nominal. Texto integral do aval [nao verificado]. Ronald entrega o mapa dos sete restantes? (app/docs/BACKLOG.md:907).
+
+### Sondas exatas propostas, somente leitura
+
+Usar ORM Django com as classes dos arquivos citados. Para `(m,a)` em `(12,2026),(1,2027)`, definir `J(c)=janela_fechamento(m,a,c.empresa)`, `D(c)=[ini+timedelta(days=i) for i in range((fim-ini).days+1)]`, onde `ini,fim=J(c)`. Para cada conjunto **P** de pares pessoa-dia, contar `len({p for p,d in P}),len(P),len({d for p,d in P})`. (app/ponto/janelas.py:66; app/colaboradores/models.py:285,323).
+
+- **874/879.** `P={(c.pk,d) for c in Colaborador.objects.all() for d in D(c) for e in EscalaColaborador.objects.filter(q_vinculo_cobre_a_data(d),colaborador=c) if d in datas_que_o_calendario_manda(e.folga_calendario or e.tipo_escala.folga_calendario_padrao,d.year,d.month)}`. Mede exposição ao calendário. Dano da docstring não é mensurável por banco. (app/escala/models.py:145,1131-1149; app/escala/alimentacao.py:235; app/escala/folgas.py:47).
+- **876.** `P={(c.pk,d) for c in Colaborador.objects.all() for d in PerguntaDisputa.com_validacao_vigente(PerguntaDisputa.objects.filter(colaborador=c,data_evento__range=J(c),conversa=False)).filter(validacao_vigente_em__isnull=False).values_list('data_evento',flat=True)}`. Exposição ao selo sem autoria, dano [nao medido]. (app/chamados/models.py:3051-3077,4239).
+- **882.** `P={(e.colaborador_id,d) for e in EscalaColaborador.objects.select_related('colaborador__empresa') for d in D(e.colaborador) if vinculo_cobre_a_data(e,d) and LogAuditoria.objects.filter(modelo='TipoEscala',objeto_id=e.tipo_escala_id,criado_em__date__range=J(e.colaborador)).exists()}`. Conta exposição aos atos rastreados. Sem trilha histórica, não se contam exatamente os atos omitidos. (app/core/models.py:349-370; app/escala/alimentacao.py:223-235).
+- **888.** `P={(e.colaborador_id,timezone.localtime(l.criado_em).date()) for e in EscalaColaborador.objects.select_related('colaborador__empresa') for l in LogAuditoria.objects.filter(modelo='EscalaColaborador',objeto_id=e.pk,descricao__startswith='regua do vinculo:',criado_em__date__range=J(e.colaborador))}`. Mede mudanças auditadas. Falhas históricas da gravação [nao medido]. (app/core/models.py:349-370; app/colaboradores/services/vinculo.py:1197).
+- **910.** Percorrer `FechamentoMensal.objects.filter(mes=m,ano=a).select_related('colaborador__empresa')`. Para cada `f`, `c=f.colaborador`, selecionar pessoas sem `competencia_entregue(c.empresa_id,m,a)` e com `classificar_export(c.empresa,m,a,fechamentos=[f])[0]['status']=='entra'`. (app/ponto/models.py:431-438; app/folha/export.py:731,960).
+- Para essas pessoas, selecionar `PerguntaDisputa.objects.filter(colaborador=c,conversa=False,data_evento__range=J(c))`; incluir `(c.pk,p.data_evento)` em P quando `pergunta_viva(p,agora=t)`, houver `any(x['de'] in ('admin','colaborador') for i in tarefa_do_dia(c,p.data_evento,t)['instancias'] for x in i['acoes'])` e a célula do dia não satisfizer `nao_retem_pela_pausa`. `t=timezone.now()`. (app/chamados/models.py:3051-3063; app/chamados/juizes.py:963; app/chamados/services/tarefa_do_dia.py:76,1317; app/folha/export.py:1409).
+- **931–933.** `B=qs_vivos(); F=set(qs_na_fila(_base=B,agora=t).values_list('pk',flat=True)); M=particionar_verbos(B,agora=t)['mapa']; L=set(B.filter(status_local__in=COBRANCA).exclude(pk__in=[k for k,v in M.items() if v in FORA_DA_LISTA_PADRAO]).values_list('pk',flat=True))`. (app/chamados/services/painel.py:139,162,346; app/chamados/services/verbos.py:30).
+- Sondar separadamente `I=F-L`, `I=L-F` e, para 933, `I=(F-L)&set(B.filter(silenciado_ate__lte=t).values_list('pk',flat=True))`. Contar `P={(ch.colaborador_id,d) for ch in ChamadoColaborador.objects.filter(pk__in=I).select_related('colaborador__empresa') if (d:=dia_do_fato(ch,fortes=True)) and J(ch.colaborador)[0]<=d<=J(ch.colaborador)[1]}`. (app/chamados/models.py:52,61-66,105; app/chamados/juizes.py:92).
+- **932 (2)/(3).** Repetir P com `I=set(B.values_list('pk',flat=True))-F`. No ranking restringir aos módulos `CALADOS_POR_ISENCAO` ou `sem_previsao_escala/nunca_bateu` e à coorte `FuroDiario.objects.filter(data__range=J(c),colaborador=c)`. (app/escala/services/furos_diarios.py:175-215; app/escala/models.py:2183-2184).
+- **941.** Para cada fechamento da competência, consultar `turnos_do_colab(c,*J(c),ate=t)`. Em cada turno fechado, obter índices dos timestamps ordenados de `t.batidas`. Selecionar `(c.pk,t.data_turno)` quando um par de `intervalos_do_turno(t)+pausas_abaixo_do_piso(t)` tiver índices não adjacentes. Conferir minutos contra `CelulaDia.objects.filter(colaborador=c,data=t.data_turno).values_list('ata',flat=True)`. Sonda da classe candidata, saldo [nao medido]. (app/ponto/turnos.py:499,546,1993; app/escala/models.py:1978,2077).
+- **907.** Extrair `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor').values_list('colaborador_id','data','minutos_realizados','horas_trabalhadas','horas_noturnas')` e marcas dos turnos pelo leitor anterior. Contar divergências após juntar pelo mapa físico pessoa-dia, indisponível. (app/ponto/models.py:341-377; app/ponto/turnos.py:1993).
+- **889/925/945/913.** Sem entidade pessoa-dia aplicável. Sondas mínimas são duração por comando, cobertura do carimbo, `gerar_diagrama --check` e comparação dos IDs de CORTES.json com LEIS.md. (bin/sombra.sh:521-524; app/core/management/commands/gerar_diagrama.py:1539-1559; bin/tests/test_leis_indice.sh:37-53).
+
+### Fecho
+
+| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---:|---|---|---|---|
+| 874 | Docstring | FECHAR | Erro textual sem dano demonstrado | app/escala/tests/test_editor_calendario_tres_grades.py:17 |
+| 876 | Autor | FECHAR | Registro de tela sem vaga | app/docs/BACKLOG.md:876 |
+| 879 | 1, 3, 4 | JA FAZ | Projeção, título e padrão pousados | app/colaboradores/views.py:358 |
+| 882 | Criar, copiar, excluir | FECHAR | Três pessoas medidas, abaixo do teto | app/docs/BACKLOG.md:882 |
+| 888 | Trilha e comentário | JA FAZ | Porta auditada e comentário corrigido | app/colaboradores/services/vinculo.py:1166 |
+| 889 | 1 | JA FAZ | Instrumento pousado e colisão antiga encerrada | app/docs/CORTES.md:2564 |
+| 889/925 | 2 | FATIA DE CRON-NAO-CABE-SOMBRA-155-MIN | Contrato vigente do ensaio | app/docs/CORTES.md:4069 |
+| 910 | Retenção | ESPERA PALAVRA | Exige novo aval após pré-desenho | app/docs/CORTES.md:957 |
+| 931 | AST | JA FAZ | Tripwire semântico existente | app/core/tests/test_tripwire_contagem_de_pendencia.py:132 |
+| 931 | Badge | JA FAZ | Conta mensagem não lida | app/chamados/services/pergunta_no_app.py:134 |
+| 932 | 1 | FECHAR | Saldo absorvido pela entrada 933 | app/docs/BACKLOG.md:933 |
+| 932 | 2 | JA FAZ | Fio consulta juiz | app/chamados/views.py:1092 |
+| 932 | 3 | JA FAZ | Ranking consulta juiz | app/escala/services/furos_diarios.py:192 |
+| 933 | Silêncio | FECHAR | Saldo de novembro na lista do admin | app/docs/BACKLOG.md:933 |
+| 941 | Ata | LISTA AO DP | Pago correto, caso registrado na V3 | app/docs/BACKLOG.md:941 |
+| 945 | Cobertura | JA FAZ | Mapa gerado do código | app/docs/MAPA.md:85 |
+| 913 | Índice | JA FAZ | Zero IDs ausentes na conferência estática | bin/tests/test_leis_indice.sh:37 |
+| 907 | 3 e 4 | LISTA AO DP | Divergências exigem identificação do dono | app/docs/LEIS.md:124 |
+| 907 | Sete restantes | ESPERA PALAVRA | Falta mapa nominal | app/docs/BACKLOG.md:907 |
+
+Nenhuma obra independente abre pelas perguntas da ENTRADA-DE-OBRA (CLAUDE.md:259-283).
 
 ## 02/01 05:55 · sessao 632df7f3f643 · - · - · origem=Ronald (tmux)
 
@@ -731,12 +806,4 @@ PROIBIDO — Apagar automaticamente contêiner ou volume, tocar produção, cont
 
 TETO — 25 linhas de produto, 15 de teste, uma volta. Proposta conforme CLAUDE.md:277-281. [nao verificado]
 
-## 02/01 05:14 · sessao 6b2482e79a72 · - · - · origem=Ronald (tmux)
-
-- A: FERI-01 continua livre, mas está declarada como desvio do juiz F2 (`app/docs/BACKLOG.md:3403`, `app/core/juizes.py:323,501`). Destino proposto FATIA DE PIRAMIDE-DOS-JUIZES, com ESPERA PALAVRA para construir. A P4 segue fechada, e cada conserto necessita de palavra específica (`app/docs/CORTES.md:4693,4701,4708,4714`).
-- AEJ, Central e Gestão de Campo não apresentam cruzamento direto comprovado com FERI-01. Seus contratos tratam de outros leitores e autoridades (`app/docs/CORTES.md:4950,4965,4801-4819,3617-3625,3154-3165`).
-- B: OBRA de instrumento. O corte FIM-DAS-FERRAMENTAS-0412-1830 permite instrumento novo por bug provado travando fila (`app/docs/PROMPTS.md:3502`). A moratória anterior foi suspensa (`app/docs/CORTES.md:986`). A recriação exclusivamente do contêiner de ensaio, preservando o volume, não consta nas hipóteses de `!` (`CLAUDE.md:193-196`). Pouso próprio, L-105 (`app/docs/LEIS.md:133`).
-- Item (6) exige rever (1), (3) e (5) na próxima colheita de verificador de obra de produto com passo nas últimas 24 horas, ou quando ganhar vaga (`CLAUDE.md:284-289`).
-- Leis aplicáveis L-001, L-002, L-005 e L-105 (`app/docs/LEIS.md:59-60,63,133`). Nenhuma pergunta de lei nova identificada.
-
-_3434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
