@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:10** · publicado em **02/01/2027 00:10** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:13** · publicado em **02/01/2027 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:13 · sessao a32f5a7c691b · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: conferir e escrever o lote 1 | onde: CLAUDE.md:214 [nao verificado]
+
+**a) Conferência por lote**
+
+1. **Inteligência — verde.** Caso de origem confirmado: status `aprovado` inexistente nas férias. IN06 também confirmado. `app/inteligencia/views.py:111,255` e `app/ferias/models.py:298`.
+2. **Férias — verde.** Juízes existentes. A conferência após a trava reforça a proteção do saldo. `app/ferias/models.py:235,247,342,353` e `app/ferias/services.py:695`.
+3. **Holerites — verde.** A emenda expressa da L3 permite a mudança pretendida. A ciência continua sendo ato do titular. `app/docs/LEIS-UI.md:31` e `app/holerite/views.py:1485`.
+4. **Robô e aplicativo — verde.** A consulta do lote é somente leitura. A validação das opções já tem autoridade definida. `app/chamados/services/validacao.py:1583` e `app/chamados/services/disputa_emissao.py:1616`.
+5. **Miúdos — verde.** As três mudanças reaproveitam regras existentes. `app/pautas/services.py:322`, `app/escala/models.py:1235` e `app/core/regua_cct.py:279`.
+6. **Ponto e folha — verde.** Adesão, DNA e descrição de rubricas têm fontes existentes. `app/ponto/services/adesao.py:32`, `app/escala/models.py:378` e `app/folha/rubricas.py:11`.
+7. **Crons — verde.** A travessia da produção pode servir ao ensaio. Construtor opus correto. `app/config/crons.py:1984,2106` e `.claude/skills/codex-e-agentes/SKILL.md:24`.
+8. **SO REGISTRAR — verde.** Observação 1: o defeito atual contraria a L4, mas seu destino foi expressamente determinado pelo aval. As portas recusam quem não tem direito. `app/docs/LEIS-UI.md:39` e `app/ferias/views.py:290,350`.
+
+**b) Dinheiro, gravado, migration e registro**
+
+Nenhum lote prevê alterar valor pago, gravar fechamento exportado, criar migration ou declarar juiz novo. FE09 acrescenta uma recusa antes das escritas existentes. `CLAUDE.md:193`, `app/ferias/services.py:695` e `app/core/juizes.py:2127`. Resultado futuro na sombra [nao verificado].
+
+**c) Holerites**
+
+A emenda é compatível com a matriz, que conta pessoas com pelo menos um recibo sem assinatura. A seleção para envio já utiliza o recibo da linha. `app/holerite/matriz.py:154` e `app/holerite/views.py:584`.
+O primeiro visto pelo titular é compatível com a regra de entrega e com o comportamento atual do aplicativo. `app/api/views.py:1273` e `app/holerite/views.py:1463`.
+Observação 2: o caso de PDF indisponível merece prova, pois a entrega pode devolver 404. `app/holerite/views.py:1368`.
+Observação 3: o AVISO sobre lembrete precisa de precisão. O reenvio manual considera o visto, mas o cron continua lembrando quem não assinou. `app/holerite/servicos.py:103` e `app/holerite/management/commands/lembrar_holerites.py:76`.
+
+**d) Extra declarada**
+
+Só troca a fonte da leitura da célula nova. O método de `TipoEscala` devolve os mesmos dois valores. Não exige `!` nesse escopo. `app/escala/models.py:378,392,1480`, `app/ponto/management/commands/gerar_celulas.py:128` e `CLAUDE.md:193`.
+
+**e) Mão única**
+
+Executei `bin/mao_unica.py` sobre os caminhos previstos. Mão única: **3, 5 e 6**. O **2** também será se tocar `ferias/models.py`. Seus demais caminhos previstos deram mão dupla. **1, 4 e 7** deram mão dupla. A classificação definitiva depende do diff. `bin/mao_unica.py:26,31,254`. A leitura final dos cinco lotes expressamente exigidos permanece obrigatória.
+
+**f) Vez, alternância e teto**
+
+Corretos. Lote impedido cede a vaga ao seguinte. Respeitam-se a alternância, os tetos individuais, as duas voltas e o comboio montado. `CLAUDE.md:214,277` e `.claude/skills/raias-e-pouso/SKILL.md:42`.
+
+Observação 4: preservar os consumidores atuais da propriedade `custo_mensal` ao permitir dias úteis previamente calculados. `app/colaboradores/views.py:2487`.
+Observação 5: anexos locais ausentes. Conferência feita pelos textos fornecidos. Estado efetivo da produção, construtores abertos e registro dos avais recentes [nao verificado].
 
 ## 02/01 00:10 · sessao dacf60baf390 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -927,86 +968,4 @@ Não identifiquei obra independente que satisfaça a entrada neste bloco. [CLAUD
 
 Leitura concluída das três linhas da Central, com decisões, referências e sondas encaminhadas ao agente principal. Nenhuma obra independente abre. Os saldos sem dano medido fecham pela ENTRADA-DE-OBRA (CLAUDE.md:255-283). Os cinco campos futuros aguardam palavra do Ronald (app/docs/CORTES.md:2310-2319). O resultado em produção após os pousos permanece [nao verificado].
 
-## 01/01 23:50 · sessao 85aac8d42245 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/geofence.py:423
-
-Cura construída na cópia solicitada, com o HEAD na BASE original e sem commit. Os quatro arquivos compilam em memória e `git diff --check` passou. Execução dos testes e certificação [nao verificado]. [nao verificado]
-
-## D-1 a D-9
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | Cada batida consulta `posto_para_calculo` e o juiz existente. `app/ponto/services/geofence.py:441` e `:461` |
-| D-2 | Exclui retiradas pela autoridade `batidas_apuraveis`. Chamado sem ocorrência restante permanece vivo. `app/ponto/services/geofence.py:440-459` |
-| D-3 | Ocorrência legada conserva posto da ficha e precisão desconhecida. `app/ponto/services/geofence.py:441` |
-| D-4 | Posto ausente ou sem pino impede encerramento. `app/ponto/services/geofence.py:457-459` |
-| D-5 | Transação por chamado, postos em PK crescente, trava da pessoa pela porta única, releitura e retratação sob trava. `app/ponto/services/geofence.py:450-468` |
-| D-6 | Julgamento compartilhado entre aplicação e leitura. Sem `aplicar`, usa `nullcontext`. `app/ponto/services/geofence.py:450-467` |
-| D-7 | Seleção inclui substituições de pessoas de outros postos. A ocorrência vinculada é conferida antes de encerrar. `app/ponto/signals.py:343-347`, `app/ponto/services/geofence.py:459` |
-| D-8 | Preserva retorno, recusas, nota e auditoria. `app/ponto/services/geofence.py:463-479` |
-| D-9 | Evento limitado à edição do posto. `app/ponto/signals.py:332-348` |
-
-## RED-CERTO
-
-Motivos esperados por leitura da BASE. Vermelhos executados [nao verificado].
-
-| Caso | Motivo do vermelho na BASE | Teste | [nao verificado]
-|---|---|---|
-| Origem inteira | Encerra indevidamente o quarto chamado, julgando-o pela ficha. | `app/ponto/tests/test_reconciliar_geofence.py:128` |
-| Pessoa de outro posto | O evento deixa seu chamado fora da seleção. | `app/ponto/tests/test_reconciliar_geofence.py:128` |
-| Retirada fora, outra dentro | A retirada continua sustentando a acusação. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
-| Todas retiradas | Encerra mesmo sem batida de pé. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
-| Posto efetivo sem pino | Usa o pino da ficha e encerra. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
-| Edição concorrente | A segunda conexão consegue adquirir a trava do posto durante o encerramento. | `app/chamados/tests/test_resolver_atos.py:533` |
-| Pino alterado durante a espera | O julgamento antigo prevalece. | `app/chamados/tests/test_resolver_atos.py:579` |
-| Transferência durante a espera | Encerra sem conferir a dependência do novo posto. | `app/chamados/tests/test_resolver_atos.py:579` |
-
-Proteções existentes preservadas por leitura:
-
-- Ocorrência legada e precisão desconhecida. `app/ponto/tests/test_reconciliar_geofence.py:76`
-- Recusa por competência entregue. `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524`
-
-## Oito mutantes para a sessão plantar
-
-| Mutante | Trecho literal e troca |
-|---|---|
-| M1 — Julgar pela ficha | `b.posto_para_calculo if b else ch.colaborador.posto` → `ch.colaborador.posto`. `app/ponto/services/geofence.py:441` |
-| M2 — Contar retiradas | `batidas_apuraveis(None, batidas=dados.values())` → `dados.values()`. `app/ponto/services/geofence.py:440` |
-| M3 — Encerrar sem batida de pé | Suprimir `or not occ`. `app/ponto/services/geofence.py:457` |
-| M4 — Soltar antes de encerrar | Mover o bloco iniciado por `ok, motivo = _rec.retratar_com_motivo(...)` para fora do `with transaction.atomic()`. `app/ponto/services/geofence.py:468` |
-| M5 — Pessoa antes do posto | Mover `PerguntaDisputa.trava_na_ordem(...)` para antes do `select_for_update(no_key=True)`. `app/ponto/services/geofence.py:452-454` |
-| M6 — Evento sem substitutos externos | Suprimir `\| Q(colaborador_id__in=instance.batidas_como_efetivo.values('colaborador_id'))`. `app/ponto/signals.py:344` |
-| M7 — Não reler os postos | Mover `occ = ocorrencias_de_pe(ch)` para antes das travas e usar esse `occ` também na descoberta dos postos. `app/ponto/services/geofence.py:452-456` |
-| M8 — Aceitar posto sem trava | Suprimir `or (aplicar and p.pk not in travados)`. `app/ponto/services/geofence.py:458` |
-
-Morte dos oito mutantes [nao verificado].
-
-## Idas ao banco
-
-Contagem estática para os querysets dos leitores de produção, que carregam a pessoa e o posto antecipadamente.
-
-- **Seleção do evento:** uma consulta com subconsulta. `app/ponto/signals.py:343-346`
-- **Dry-run:** até uma consulta por chamado. `app/ponto/services/geofence.py:436-442`
-- **Apply:** até sete consultas por chamado até o julgamento, incluindo duas leituras das batidas, uma trava dos postos, três consultas da porta global e uma releitura do chamado. `app/ponto/services/geofence.py:452-461`, `app/chamados/models.py:3312-3356`
-
-Consultas internas da retratação e contagem efetiva em execução [nao verificado].
-
-## Teto
-
-| Arquivo | Linhas adicionadas |
-|---|---:|
-| `app/ponto/services/geofence.py` | 35 |
-| `app/ponto/signals.py` | 5 |
-| **Produto** | **40/40** |
-| `app/ponto/tests/test_reconciliar_geofence.py` | 50 |
-| `app/chamados/tests/test_resolver_atos.py` | 40 |
-| **Teste** | **90/90** | [nao verificado]
-
-Medido por `git diff --numstat HEAD`. Funções de teste alteradas ou novas têm entre 12 e 40 linhas. Novos `except` **0**, novos `fallback` **0**. O tratamento legado D-3 está explícito em `app/ponto/services/geofence.py:441`.
-
-LEI-AKITA: origem=app/ponto/services/geofence.py:423, testemunha=app/ponto/models.py:103 e app/ponto/services/geofence.py:101, RED=app/ponto/tests/test_reconciliar_geofence.py:128, quem-mais-le=app/ponto/signals.py:347 e app/ponto/management/commands/reconciliar_geofence.py:34, juizes novos=0, padrao=Single Writer Principle.
-
-**PERGUNTAS DE LEI: 0.**
-
-_3276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3277 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
