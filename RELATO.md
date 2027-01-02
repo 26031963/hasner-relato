@@ -34052,3 +34052,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:04 DESPACHO AEJ-GERADOR: prova da contagem no vigia, sete defeitos plantados, r_livrov2 -> pistas
 - 04:05 DESPACHO PIRAMIDE-DOS-JUIZES: leitura da lista certa (verif_juiz5) -> Codex, espera a prova verde e a bateria do c78
 - 04:05 DESPACHO AEJ-GERADOR: leitura da contagem no vigia (verif_livrov2) -> Codex, espera a prova verde e a bateria do c78
+- 04:07 colhido AEJ-GERADOR r_livrov2/r.rc (04:07 rc=0): contagem do livro no vigia, 1.551 testes verdes nos quatro grupos e sete defeitos plantados pegos; a leitura do Codex está armada e espera a bateria do c78
+- 04:08 DESPACHO ENTRADA-LOTE74-0201: sonda dos vínculos sobrepostos, da caixa de hora extra 100% e da gaveta de feriado, refeita em três partes com teto de dentro (sonda2) -> só leitura em produção, espera a bateria do c78
