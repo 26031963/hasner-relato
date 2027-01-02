@@ -33574,3 +33574,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:33 DESPACHO PILULA-UMA-MEDIDA: a foto que faltou, a regularização recusada em 1366, refeita na pista3 (foto_0101b)
 - 22:34 clear nao dado, seguiu
 - 22:34 CENTRAL-DE-ACAO-LISTA-F5: ensaio de junção do c78 sobre o topo do c77: gaveta da ficha, página da regularização e supervisor escolhido encaixam sem conflito; os dois erros de tela batem com a gaveta só num arquivo de teste, e os dois lados ficam; plano em c78/plano.txt, entra quem tiver leitura verde
+- 22:41 colhido PILULA-UMA-MEDIDA foto_0101c/r.rc (22:40 rc=0): as duas fotos da recusa da regularização em 6 s; a que faltava está em foto_0101/depois
