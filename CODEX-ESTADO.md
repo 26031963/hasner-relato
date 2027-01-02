@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:42** · publicado em **02/01/2027 05:42** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:43** · publicado em **02/01/2027 05:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:43 · sessao 368c4bc91cca · - · - · origem=Ronald (tmux)
+
+- **809 — ESPERA PALAVRA e !.** O motor v2 mantém 10 min por marcação; o corte vigente determina tolerância pelo Sindicato, com padrão 5/10. A correção do motor antigo está congelada. O motor novo já aplica a régua diária. [motor_calculo_v2.py:2431] [CORTES.md:3695] [CORTES.md:4640] [calculador/pontualidade.py:148]
+- **811 — FECHAR sem dano medido, ou ESPERA PALAVRA se a sonda provar caso.** A divergência estrutural permanece. `classificar_export` pode retornar `entra` para mensal exportado, enquanto a montagem o exclui. O juiz K2 cruza a Pirâmide, cujo corte exige outra palavra para os consertos. [folha/export.py:862] [folha/export.py:911] [folha/export.py:980] [core/juizes.py:341] [CORTES.md:4702]
+- **820 — FECHAR.** A regra ainda consulta o flag corrente e o DNA não o congela. A decisão de 13/12 registra 0 de 31 colab-comp afetados. Dezembro/janeiro [nao medido]. [BACKLOG.md:820] [calculador/regras.py:448] [escala/models.py:1662] [gerar_celulas.py:107]
+
+Sondas com campos e assinaturas conferidos foram encaminhadas ao agente principal. Nenhuma consulta produtiva ou suíte executada. [nao verificado]
+
+## 02/01 05:43 · sessao 2d224e1867b4 · - · - · origem=Ronald (tmux)
+
+- 780 (1–3), 788 e 845 — **JA FAZ**. Precedência do colaborador, alcance da porta e K6 das 163 conferidos em `app/chamados/services/tarefa_do_dia.py:848–876`, `app/folha/fora_da_folha.py:72–96` e `app/chamados/services/materializacao.py:888–910`.
+- 860 — **LISTA AO DP**, preservando as perguntas entregues. `app/docs/BACKLOG.md:860`, `app/docs/LEIS.md:153`, `app/chamados/services/validacao.py:421–445`.
+- 868 K9 e (d) — **JA FAZ**. `app/ponto/services/declarar_dia.py:98–134`, `app/chamados/services/tarefa_do_dia.py:1075–1093`.
+- 868 (a), (b), (c), (e) — **FECHAR**, dano atual [nao medido]. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:534`, `app/chamados/rejuncao.py:133–152`, `app/chamados/services/fio.py:1436–1461,1591–1600`, `app/chamados/models.py:3038,3580`.
+
+Consultas e referências complementares enviadas ao agente principal. Produção atual [nao verificado].
 
 ## 02/01 05:42 · sessao d7e4c356a807 · - · - · origem=Ronald (tmux)
 
@@ -870,27 +887,4 @@ Teto desta entrada: **zero voltas de construção**. Alterar escala, vínculo, e
 
 Consultas detalhadas, exemplos, medidas e ressalvas encaminhados ao agente principal. Nenhuma consulta de produção ou escrita realizada.
 
-## 02/01 04:56 · sessao 1e268c468e5b · - · - · origem=Ronald (tmux)
-
-- 3508 → BACKLOG:3506, **FECHAR**. Triagem entregue 11/11 08:3x, 13/13. As identidades dos 13 casos e os dias não constam do raspado. Somente triagem pelo corte PROMPTS:2089.
-- 3525 → BACKLOG:3523, **ESPERA PALAVRA**. Nascimento ainda não consulta C20 (chamados/models.py:3501-3720). A vida da pergunta respeita a tranca (chamados/juizes.py:1622-1635). Medidos 58 casos de três pessoas em 12/11. Registro sem construção PROMPTS:2170; juiz único CORTES:871. Atravessa PIRAMIDE.
-- 3526 → BACKLOG:3524, **ESPERA PALAVRA**. Oito perguntas, acervo trancado. A reativação não reativa a escala (colaboradores/services/desligamento.py:340-365). Regra geral permanece por decidir; PROMPTS:2170.
-- 3535 → BACKLOG:3533, **ESPERA PALAVRA**. 37 conflitos em 16/11 14:0x. C5 existe, porém possui outro universo e conta sem deduplicação (auditar_invariantes_chamados.py:1543-1583). Contrato apenas, PROMPTS:2406.
-- 3553 → BACKLOG:3551, **FATIA DA CENTRAL-DE-ACAO-DEPOIS**, sujeita à palavra pelo registro CORTES:2129. F0 refeito BACKLOG:3544. Censo 17/12 concluído. O filtro por supervisor não modifica permissões (CORTES:4805-4815); continua o veto de área legítimo (chamados/utils.py:40-80, resolver_caso.py:486-493).
-- 3555 → BACKLOG:3553, **JA FAZ** no caso col1032, 13/11 08:52. Print ainda pendente. Defeito lateral de seleção de EC permanece (api/views.py:915-972), já abaixo da régua, seis pessoas e 46 dias em 17/12 (BACKLOG:3554). Corte de registro PROMPTS:2212.
-
-Sondas e detalhes das fontes encaminhados à raiz.
-
-## 02/01 04:56 · sessao 6179812ac67e · - · - · origem=Ronald (tmux)
-
-- **3580 (atual 3578), FECHAR a entrada independente.** O rótulo ainda mente, pois nenhuma idade é filtrada. O achado de texto cruza AEJ-GERADOR pelo arquivo do vigia, guardado até nova palavra. A D3 foi fechada com lista ao DP/admin. Teto de construção atual zero. `app/chamados/management/commands/vigiar_fio_morto.py:239-240`, `app/chamados/services/vigia_fio.py:881-902`, `app/docs/BACKLOG.md:2660,2940`, `app/docs/CORTES.md:4967-4970`.
-
-- **3584 (atual 3582), JA FAZ ambos.** Push lê a espera real do lançamento e lote anuncia apenas CSV/ZIP. Pouso registrado às 03:15, f14753762. Medida anterior de 17/12, 25 chamados/12 pessoas em 90 dias, um chamado em 30 dias. Cliques no PDF [nao medido]. `app/docs/RELATO.md:4914`, `app/ponto/services/ausencia.py:1012-1014`, `app/ponto/services/dia_decidido.py:147-149`, `app/templates/relatorios/atestados_lote.html:46-47`.
-
-- **3597 (atual 3595), FECHAR os seis itens como entrada de obra**, incorporando os achados medidos ao aviso de 03/01 da obra pousada. O horário pós-consumo, a trava longa, a perda de hora por remoção, a empresa oculta e o refazimento sem mudança persistem no código. A condição de pedido em aberto é equivalente nos dois leitores. O raspado mede 21/571 rodadas puladas, até 19 linhas refeitas, 1/8 competências atrasada, uma pessoa esperando conta, zero pessoas/preferências ocultas. `app/chamados/management/commands/consumir_eventos_celula.py:19-42`, `app/folha/management/commands/lavrar_retrato_folha.py:58,91-103,126-131,177-190`, `app/folha/views_retrato.py:163-177,216-218`, `app/chamados/reconciliador.py:1700`, `app/docs/BACKLOG.md:2848,3595`.
-
-- **3613 (atual 3609), FECHAR os dois itens duplicados**, já incluídos acima. Teto original 160/260, duas voltas; terceira autorização 10/20 exclusivamente para espera da conta, já consumida. A próxima saída contratada é aviso de três dias, sem alteração de motor ou juiz. `app/docs/CORTES.md:4321-4327,4360,4560`, `app/docs/BACKLOG.md:2848,3609`.
-
-Sondas por competência e empresa, modelos conferidos, foram encaminhadas ao agente principal. Histórico de execução pulada, trava e linha removida exige registro que os modelos atuais não conservam. `app/chamados/management/commands/consumir_eventos_celula.py:19-42`, `app/folha/models.py:447-464`.
-
-_3424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3426 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
