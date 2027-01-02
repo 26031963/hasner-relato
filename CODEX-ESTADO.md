@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:16** · publicado em **02/01/2027 01:16** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:21** · publicado em **02/01/2027 01:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:21 · sessao 0aca378e1314 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: RED-CERTO pelo Code e segunda volta para T6 | onde: app/templates/colaboradores/partials/_gaveta_posto_script.html:43
+
+Diff entregue na cópia, com HEAD em `4c8034c50d54daa982c3244e82ba6e58350415f7`.
+
+### Decisões
+
+| Decisão | Entrega |
+|---|---|
+| G1 | Moldura da ficha aplicada ao Posto, título, foco e rolagem. `app/templates/core/_drawer_generico.html:16,40,108` e `app/static/css/hasner-ponto.css:440,488`. |
+| G2 | Editar no alto e Desativar/Reativar em Dados. `app/templates/colaboradores/partials/painel_posto.html:14,32,137`. |
+| G3 | Equipe e Semana com `hx-table-modelo`. Dados com `colab-dados` e mapa. `painel_posto.html:57,108,125` e `_posto_semana.html:20`. |
+| G4 | Atributos `data-*` conferidos contra a BASE. Escritores preservados em `app/colaboradores/views.py:799,857,1066,1094`. |
+| G5 | T1 a T5 construídos. T6 fica na segunda volta. |
+| G6 | Separação dos trechos para os dois commits indicada abaixo. | [nao verificado]
+
+### Tetos
+
+Contagem de linhas adicionadas por `git diff --numstat HEAD`.
+
+| Grupo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Peça visual | 59/90 | 110/110 |
+| T1 a T5 | 20/20 | 30/30 |
+| **Total** | **79/110** | **140/140** |
+
+### Trechos do commit dos defeitos [nao verificado]
+
+| Defeito | Produto | RED |
+|---|---|---|
+| T1 | `painel_posto.html:99` | `test_gaveta_do_posto.py:234` |
+| T2 | `gaveta_posto.py:63`, `_posto_semana.html:13,15` | `test_gaveta_do_posto.py:527` |
+| T3 | `_postos_tabela.html:24,25` | `test_gaveta_do_posto.py:197` |
+| T4 | `painel_posto.html:2,32`, `views.py:927,935,940,1034,1061,1071,1072,1083`, `posto_form.html:8,17,134` | `test_gaveta_do_posto.py:201` |
+| T5 | `_gaveta_posto_script.html:186` | `test_smoke_gaveta_do_posto.py:383` |
+
+Em T4, usei `next_para` e o envelope da casa para Editar. O toggle resolve a origem pelo `destino_volta` com `da_pagina_pai=True` (`app/colaboradores/views.py:1083`).
+
+### Dez mutantes para plantar
+
+| Mutante | Teste que deve morrer | [nao verificado]
+|---|---|
+| 1. Retirar a rota do Posto da opção de moldura. | `test_smoke_gaveta_do_posto.py:112` |
+| 2. Retirar o Posto da regra móvel. | `test_smoke_gaveta_do_posto.py:121` |
+| 3. Devolver Editar à aba Dados. | `test_smoke_gaveta_do_posto.py:117` |
+| 4. Retirar a condição de permissão de Editar. | `test_smoke_gaveta_do_posto.py:123` |
+| 5. Remover `hx-table-modelo` da Equipe. | `test_smoke_gaveta_do_posto.py:119` |
+| 6. Restaurar a promessa falsa sobre a escala. | `test_gaveta_do_posto.py:233` |
+| 7. Restaurar as setas incondicionais. | `test_gaveta_do_posto.py:523` |
+| 8. Aceitar GPS com latitude isolada. | `test_gaveta_do_posto.py:183,197` |
+| 9. Restaurar o destino fixo de Editar e toggle. | `test_gaveta_do_posto.py:201` |
+| 10. Apagar o `dizer` anterior à releitura. | `test_smoke_gaveta_do_posto.py:374,383` |
+
+### AVISO — saldo da primeira volta
+
+- **T6** ficou fora pelo teto adicional esgotado. `_gaveta_posto_script.html:43`.
+- **T4** preserva os filtros presentes no endereço. A seleção exclusiva em memória da Gestão de campo ainda precisa de tratamento. `_supervisores_script.html:475`.
+- A cena de 20/01/2027 cobre a aparência nas duas portas e cascas. As provas funcionais existentes de Pôr, Tirar e supervisor continuam disponíveis, mas a sequência inteira nessa nova data permanece [nao verificado].
+
+A conferência estática de Python, dos atributos e dos blocos de template passou. JavaScript, navegador, suíte, RED e mutantes [nao verificado]. A certificação fica com o Code e o verificador. [nao verificado]
+
+**LEI-AKITA:** origem=app/templates/colaboradores/partials/painel_posto.html:14, testemunha=app/templates/core/_drawer_generico.html:16 e app/core/respostas.py:80, RED=app/core/tests/test_smoke_gaveta_do_posto.py:79, quem-mais-le=Postos e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
+
+## 02/01 01:21 · sessao 2b41d42813cc · - · - · origem=Ronald (tmux)
+
+PA10 continua aberto. `app/pautas/views.py:58` repete a condição sobre pauta feita; o escritor decide autoria e estado em `app/pautas/services.py:329-334`.
+
+Extrair a recusa para função comum no próprio service preserva as mensagens e o cancelamento idempotente. A view consulta essa função e o botão continua consumindo seu resultado em `app/templates/core/_copiloto.html:433-440`. Estimativa de 10 linhas de produto e 12 de teste [nao verificado].
+
+Os testes existentes de autoria, estado, renderização e clique permanecem válidos. O RED novo deve forçar uma recusa pelo juiz compartilhado e provar que tanto a oferta quanto o POST a respeitam. `app/pautas/tests/test_selo_p2b_vivas.py:147-163`, `app/pautas/tests/test_selo_p2b_render.py:47-62`, `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:147-167`.
+
+A diferença lógica no universo oferecido é zero, pois a listagem já restringe às pautas próprias e não canceladas. Quantidade de pautas e pessoas em produção [nao verificado]. `app/pautas/services.py:368-372`.
+
+A L2 e a L4 respondem à questão de lei, em `app/docs/LEIS-UI.md:23-29,39-49`. Nenhuma pergunta pendente para PA10.
 
 ## 02/01 01:16 · sessao 8d8f445f3ee1 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1188,110 +1264,4 @@ A junção do preparo preserva as cinco variáveis e suas inicializações. Nenh
 
 Resultado da prova `r_uniformes4` [nao verificado].
 
-## 02/01 00:51 · sessao d52c415c6c7c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 8 | proximo: corrigir a confirmação dos lotes | onde: app/chamados/views_cobrar.py:504
-
-**Bloqueios**
-
-1. **Central — confirmação sem vínculo com a prévia.** O servidor confia no supervisor e nas referências enviados pelo formulário. Alterações nesses campos podem permitir validações fora da prévia exibida. app/templates/chamados/partials/_lote_preview.html:22-23; app/chamados/views_cobrar.py:503-505.
-2. **Central e Resolver — mudança simultânea de dono.** Sob a trava, o escritor relê o posto da pessoa, mas utiliza os identificadores de postos obtidos antes da trava. Uma mudança de supervisor nesse intervalo pode passar despercebida. app/colaboradores/services/estrutura.py:267-270,319-328; app/chamados/services/validacao.py:1343-1357.
-
-**Conferência dos 11 pontos**
-
-1. A prévia da Central corrige referências, totais e classes pelo supervisor escolhido. Todos conserva a fila global. Mudança de dono anterior à leitura do envio é respeitada. A recusa aparece como “Caso nao encontrado no recorte do supervisor.” app/chamados/views_cobrar.py:467-476,504; app/chamados/services/validacao.py:1356; app/templates/chamados/partials/_lote_preview.html:7-9.
-2. Na Resolver, o envelope assinado protege recorte, referências e identidade das respostas. Transferência de pessoa é conferida sob trava. Envelope antigo recebe 403 e “Abra a prévia novamente.” Resta o bloqueio 2. app/chamados/views_resolver.py:350-351,390-418; app/chamados/services/validacao.py:1351-1362.
-3. **Lista pronta curada.** Divergência de posto aciona a consulta viva, usando o mesmo filtro da gaveta. Acrescenta uma consulta coletiva, sem consulta por linha. Tempo real [nao verificado]. app/chamados/services/resolver_lavrado.py:142-150; app/chamados/views_resolver.py:457-462,575-576.
-4. **Justificativa curada.** `colab` dispensa a escolha guardada e efetivamente filtra a pessoa. Os demais endereços identificados usam parâmetros reconhecidos. Links genéricos da pauta semanal ainda herdam a escolha. app/templates/ponto/partials/painel_justificativa.html:86; app/chamados/views.py:859-869; app/pautas/semanal.py:137,186.
-5. **Arquivados.** A consulta aplica supervisor. A reabertura recebe o campo, mas age pelo chamado individual exibido. A pílula conta arquivamento vigente e a gaveta inclui históricos e encerrados pela tranca, conforme seu contrato anterior. app/templates/chamados/partials/_busca_arquivados.html:73-85; app/chamados/views_arquivar.py:61-99,174-207; app/chamados/services/verbos.py:46-51.
-6. **Fio.** A triagem procede. A troca do filtro conserva o fio identificado pelo nome e seu botão individual. A exclusão dessa cobrança consta do aval anterior. app/templates/chamados/painel_gestao.html:342-360,490-497; app/chamados/views_cobrar.py:140-145; app/docs/CORTES.md:4820.
-7. **Chamadores antigos.** Os argumentos opcionais preservam os caminhos existentes:
-   - Escritor de validação — porta JSON, intermediário da tela e IA. app/chamados/views_cobrar.py:374,492; app/core/views_ia.py:200.
-   - Filas viva e lavrada — Gestão de campo, com entradas vazias e universo próprio. app/core/views_gestao_campo.py:81-83.
-   - Montagem e apresentação — lavra, lista e gaveta. app/chamados/services/lista_resolver_lavrada.py:145; app/chamados/services/resolver.py:185; app/chamados/services/resolver_lavrado.py:186; app/chamados/views_resolver.py:207,491,575.
-   - Recorte e donos — painel, placar, estrutura, supervisão, cadastro e furos diários. app/chamados/services/painel.py:134,214; app/chamados/views.py:997; app/colaboradores/services/estrutura.py:267,328,408,461,615; app/core/views_supervisao_campo.py:31,187; app/colaboradores/views.py:724; app/colaboradores/mixins.py:232; app/escala/services/furos_diarios.py:144.
-8. **Placar.** H1, H2 e H4 pegam prévia, envio e campo oculto. H6–H9 pegam transferência, envelope antigo, escritor e lavra. H10–H12 pegam link e arquivo. Os ensaios correspondem aos testes. app/chamados/tests/test_supervisor_grudado.py:43,154,168; app/chamados/tests/test_resolver_validacao_lote.py:94,101,217; app/chamados/tests/test_f9_busca_historico.py:53; x_6_placar.txt:33-44.
-   - H3 e H5 morreram na repetição correta. O teste exige a URL com supervisor e a exceção do HTMX. app/chamados/tests/test_fila_validar_lote.py:425-434; x_6_placar.txt:45-49.
-9. **Relógio.** Retirada correta. A classe inteira agora tem `freeze_time`. app/chamados/tests/test_f9_busca_historico.py:16; app/core/tests/testes_sem_relogio.txt:74-76.
-10. **Teto.** Contagem das linhas acrescentadas no x_2 fornecido: 150 de produto e 260 de teste. X_7 já está incluído. Mensagem do commit, hash efetivo e numstat do Git [nao verificado], pois a cópia veio sem `.git`. [nao verificado]
-11. **Virada do relógio.** Troca correta. O temporizador dispara na fronteira dos 120 segundos. O dublê responde somente ao endereço exato com `null`, que o placar aceita sem alterar números. As verificações de navegação e erros continuam. app/templates/chamados/painel_gestao.html:276-279,328-333; app/chamados/tests/test_smoke_central_abre_resolver.py:63-87; app/core/tests/smoke_feriado_chromium.js:303; x_6_placar.txt:50-53.
-
-**Fila (8)**
-
-- Permanecem os cinco registros da leitura anterior, com o teto do patch agora conferido. x_3_leitura_anterior.md.
-- Fio aberto, conforme triagem. app/templates/chamados/painel_gestao.html:490.
-- Arquivados: conferir a reabertura após transferência e esclarecer a diferença de universos da pílula e gaveta. app/chamados/views_arquivar.py:61-99,184-207.
-- Resolver: quando toda a seleção sai do recorte antes da prévia, o texto fica vazio, sem explicar a recusa. app/templates/chamados/partials/_js_resolver.html:497-498.
-
-Ocorrência em produção e reexecução independente dos testes [nao verificado]. [nao verificado]
-
-## 02/01 00:50 · sessao 2b43de37015b · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/colaboradores/tests/test_smoke_calendario_periodo.py:111
-
-Cura entregue na cópia, sem commit. HEAD permanece `19fbde40368a19c085a501707eda646cf5a7c11f`.
-
-## Decisões atendidas
-
-| Decisão | Implementação |
-|---|---|
-| C-1 | Destinos e título produzidos pelo serviço. Campos legados preservados. `app/colaboradores/services/calendario.py:1044–1064,1145–1162` |
-| C-2 | Setas avançam conforme o período aceso. `app/colaboradores/services/calendario.py:1053–1064` |
-| C-3 | Quinzena e Semana recebem o dia de entrada adequado. `app/colaboradores/services/calendario.py:1153` |
-| C-4 | Semana conserva o mês da data de referência. `app/colaboradores/services/calendario.py:424–433,1136` |
-| C-5 | Títulos dos intervalos e Março com cedilha. `app/colaboradores/services/calendario.py:1149,1155–1162` |
-| C-6 | Seis links com `href`, medida da casa e modo aceso em azul. `app/templates/colaboradores/calendario_partial.html:41–68` |
-| C-7 | Letra uniforme na legenda, preservadas cores, ordem, palavras e dicas. `app/templates/colaboradores/partials/_calendario_legenda.html:7,26,28` |
-| C-8 | Grade e cálculo dos dias intactos no diff. `app/templates/colaboradores/partials/_calendario_grade.html:75`, `app/colaboradores/services/calendario.py:997,1106` |
-| C-9 e C-10 | T5 a T9 implementados, com trechos discriminados abaixo. |
-
-## T5 a T9 — segundo commit [nao verificado]
-
-| Defeito | Trecho exato de produto | RED e mutante |
-|---|---|---|
-| T5 | `app/colaboradores/services/calendario.py:1164` | Restaurar `GET.get('dia')` para Quinzena. `test_volta_calendario_chamado.py:138` detecta a volta com dia herdado incorreto. |
-| T6 | `app/templates/core/_drawer_generico.html:194,201–204` | Suprimir a verificação de `r.ok`. `test_smoke_calendario_periodo.py:116` cobra aviso em 403 e 500 e nova tentativa. |
-| T7 | `app/templates/colaboradores/partials/painel_colaborador.html:56` | Restaurar `{{ mes_atual }}`. `test_volta_calendario_chamado.py:123` cobra o nome Espelho. |
-| T8 | `app/templates/chamados/partials/_resolver_pessoa.html:229` | Restaurar o título externo dependente do período. `test_calendario_na_gaveta.py:110` cobra Espelho na Resolver. |
-| T9 | `app/colaboradores/services/calendario.py:1163` e `app/templates/colaboradores/calendario_partial.html:76` | Retirar `and tem_lote`. `test_calendario_na_gaveta.py:115` cobra ausência do lote sem dia selecionável. |
-
-## Dez defeitos a plantar
-
-| Mutante | Teste que deve capturá-lo | [nao verificado]
-|---|---|
-| 1. Seta de Quinzena pede Mês. | `test_smoke_calendario_periodo.py:111` |
-| 2. Seta de Semana anda um mês. | `test_smoke_calendario_periodo.py:111` |
-| 3. Semana anda seis dias. | `test_cal_competencia_nucleo.py:88` |
-| 4. Semana guarda o mês da segunda-feira. | `test_smoke_calendario_periodo.py:111` |
-| 5. Quinzena fixa `dia=1`. | `test_smoke_calendario_periodo.py:111` |
-| 6. Semana usa o dia atual em outro mês. | `test_smoke_calendario_periodo.py:111` |
-| 7. Datas livres conservam `modo=custom` nas setas. | `test_cal_competencia_nucleo.py:101` |
-| 8. Competência perde seu modo nas setas. | `test_cal_competencia_nucleo.py:106` |
-| 9. Retirar `href` dos controles. | `test_smoke_calendario_periodo.py:111` |
-| 10. Trocar a palavra Hora extra na legenda. | `test_legenda_calendario.py:14` |
-
-Mutantes descritos para plantio e certificação pelo Code [nao verificado].
-
-## Tetos
-
-Contagem pelo `git diff --numstat HEAD`, incluindo separadamente as 117 linhas do arquivo novo mediante `git diff --no-index`.
-
-| | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Peça principal | 64/100 | 150/150 |
-| T5–T9 | 10/20 | 30/30 |
-| Total | **74/120** | **180/180** |
-
-Composição do teste novo em `app/colaboradores/tests/test_smoke_calendario_periodo.py:1–117`. T6 ocupa as linhas 44–51, 55 e 115–117.
-
-## Verificação pendente
-
-- A matriz de navegador contempla as 16 combinações de casca, resolução, porta e gesto. A segunda casca é exercitada mediante troca do template pai no teste. `app/colaboradores/tests/test_smoke_calendario_periodo.py:95–114`.
-- A guarda dos dias e números compara Mês e Competência com as respectivas janelas em datas livres. `app/colaboradores/tests/test_cal_competencia_nucleo.py:113`.
-- AST dos seis arquivos Python e `git diff --check` conferidos. Sintaxe JavaScript, RED executado, mutantes, Chromium e suíte [nao verificado]. O executável Node não está disponível na cópia. [nao verificado]
-
-**LEI-AKITA:** origem=app/colaboradores/services/calendario.py:1053, testemunha=contexto_calendario, RED=app/colaboradores/tests/test_smoke_calendario_periodo.py:111, quem-mais-le=ficha completa, gaveta, Resolver, Furos e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
-
-Perguntas de lei: 0.
-
-_3317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

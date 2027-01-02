@@ -33825,3 +33825,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:13 O defeito v16 de Validar escapou: o teste só usava troca feita hoje. Passou a cobrar troca de hoje, de 15 e de 30 dias, no mesmo teto; refeito em r_validar2c.
 - 01:15 colhido O280 construtor_f11c/r.rc (01:11 rc=0): a volta dos quatro defeitos do mês fechado, 35 de 35 linhas de produto e 43 de 45 de teste; conferida e junta num commit só (602cac7b5e).
 - 01:15 Motor 11a: prova em r_f11c (21 defeitos e a parte certa em quatro grupos), leitura em verif_f11c; depois o dinheiro na sombra e a leitura final no opus. Sobrando defeito, guarda com AVISO, sem outra volta.
+- 01:17 Validar: a parte certa da prova pediu a função nova na lista CLASSIFICAR; registrada no mesmo commit (f87ae00a40), teto 158 e 210; prova refeita em r_validar2d; v16 pego em r_validar2c.
+- 01:17 superado GESTAO-DE-CAMPO-CELULAR r_validar2c/r.rc (01:17 rc=9): parei eu, para provar o commit novo em r_validar2d.
+- 01:17 Dossiê do lote 3, Holerites, lido; pedido escrito em construtor_lote3. Decidi que o carimbo de entrega só se grava depois de o PDF abrir, para arquivo que falta não marcar a pessoa como quem leu (PARADA 5, contestável).
+- 01:17 colhido PIRAMIDE-DOS-JUIZES lote3_dossie/r.rc (01:13 rc=0): cinco lugares abertos, 45 linhas estimadas.
+- 01:19 Comboio c79 armado: mensagens e importação verdes no topo 8f5033a0df; suíte e conferência dos elos rodando; a bateria e o pouso esperam o c78 subir; os seis avisos prontos em c79/avisos_das_subidas.txt.
+- 01:19 colhido PIRAMIDE-DOS-JUIZES lote4_dossie/r.rc (01:16 rc=0): quatro lugares abertos; pedido escrito em construtor_lote4, a parte de mensageria/ é da sessão.
+- 01:19 Dossiês dos lotes 5, 6 e 7 da pirâmide pedidos ao Codex, sobre o topo do c79.
