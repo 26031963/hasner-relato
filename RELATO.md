@@ -20358,6 +20358,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 10:56:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fa9185133a (347 car., na trilha privada)
+
 **02/01 10:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4b940865c4 (922 car., na trilha privada)
 
 **02/01 10:26:12 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:50c830c9e9 (5949 car., na trilha privada)
@@ -34363,3 +34365,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:55 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:53 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
 - 10:55 RETOMA-VAGA e COLHE-AUTO: perguntei à trava os 37 elos do c78, c80 e c81 com o merge aberto numa cópia à parte. Quinze são recusados, de cinco obras; nas quinze a leitura final aprovou com zero bloqueio e o conteúdo é igual ao lido. Pedido no topo, uma liberação por obra
 - 10:55 armados às 10:55: pouso do c80 (espera a bateria dele); c81: suíte nova (c80 no ar e suite/estaticos_ok.txt), bateria (c80 no ar) e pouso; apaga_16.txt criado com os dois arquivos do aval PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA
+- 10:58 colhido BANCO-E-ROBO-0201-1000 volta12/r.rc (10:56 rc=1): 12ª conferência, um ponto no banco, a sonda podia parar antes de uma segunda queda; agora ela corre até o fim do vigia das pautas; ensaiado 10:57 e 13ª largada 10:59; o robô segue verde
+- 10:58 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:58 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
