@@ -34620,3 +34620,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:16 colhido O280 casos_12/r.rc (15:07 rc=0): dez casos pela regra para a bateria da 12, com a resposta de cada um
 - 15:16 colhido O280 dossie_pequena/r.rc (15:09 rc=0): três achados para a fatia pequena; o pedido do construtor espera a 11b
 - 15:16 colhido AEJ-GERADOR verif_fiscal2b/r.rc (15:06 rc=0): bloqueia 3, fila 4; a batida pode esperar o banco numa consulta nova, os 20 ms não cobrem a gravação inteira, e a migration não tem limite de espera. Volta 2 de 2
+- 15:23 superado CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_g: a prévia dos selos de documento achou um terceiro vermelho, sete itens fechados do BACKLOG sem a forma da casa; acertados, e a rodada h é a mesma peça sobre o commit novo
+- 15:23 colhido O280 construtor_f11k/r.rc (15:13 rc=0): a 11b, 45 linhas de programa e 80 de teste, no teto; li o diff; junta-se à 11a com o conserto e vai à prova
+- 15:23 colhido O280 r_f11l/r.rc (15:18 rc=0): a 11a com o conserto verde, os onze defeitos pegos; a leitura do Codex corre
+- 15:23 O280: a medida do dinheiro da 11a foi parada por mim às 15:20, porque a sombra seguraria a bateria do c81 por mais de uma hora; volta depois do pouso do c82
+- 15:23 DESPACHO AEJ-GERADOR: desenho da volta 2 de 2, os três pontos do laudo -> Codex leitura | construção -> Codex construtor | prova e leitura final -> sessão e opus

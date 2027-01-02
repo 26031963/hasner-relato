@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:25** · publicado em **02/01/2027 15:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:28** · publicado em **02/01/2027 15:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:28 · sessao 60bea4f6a6bc · AEJ-GERADOR · leitura · origem=Code
+
+RESUMO: cabe | proximo: construir com N-9 reescrita | onde: app/ponto/livro_marcacao.py:39
+
+## 1. B1 — Gravar primeiro
+
+- API core e API alternativa chegam ao livro por `request.user.colaborador`. Essa relação carrega o colaborador, sem carregar a empresa. A autenticação JWT também não consulta Empresa. `app/api/views_core.py:393-401`, `app/api/views.py:416-424`, `app/api/credencial.py:106-123,189-203`, `app/colaboradores/mixins.py:340-345`.
+- Navegador consulta o campo `onboarding_completo` do colaborador e entra no livro antes da triagem. `app/ponto/views.py:264-285`.
+- Portanto, a consulta fiscal introduz uma espera pela empresa antes do toque nas três portas examinadas. `app/ponto/livro_marcacao.py:40-47`. Comportamento efetivamente observado em produção [nao verificado].
+- Sem hora lida e sem hora crua, nenhuma das duas constraints condicionais de unicidade se aplica. A inserção com devolução de PK independe do marco. Não há FK para Empresa. `app/ponto/models.py:120-138`, `app/ponto/migrations/0084_livro_da_marcacao.py:14-37`.
+
+Trocar `app/ponto/livro_marcacao.py:39-56` por:
+
+```python
+        with transaction.atomic():
+            ToqueMarcacao.objects.bulk_create(
+                [toque], ignore_conflicts=bool(toque.hora_lida or toque.hora_aparelho))
+        registra_fiscal(toque, colab.cpf, None, prazo)
+```
+
+Retirar `FalhaFiscal, ler_configuracao,` do import da linha 22.
+
+**Recomendo uma segunda transação, contendo a configuração do limite, a leitura da empresa e, quando necessário, a numeração.** Aproveitar o objeto carregado exigiria uma leitura anterior ao toque. Aproveitar uma consulta posterior da porta deixaria de cobrir recusas anteriores a essa consulta. `app/api/views_core.py:397-418`, `app/api/views.py:420-441`.
+
+| Marco vazio | Antes da P2A | Atual | Proposto |
+|---|---:|---:|---:|
+| Comandos SQL incluindo transação própria | 3 | 4 | 7 |
+| Comandos dentro do TestCase | 3 | 4 | 9 |
+
+Contagem pelo desenho de `app/ponto/livro_marcacao.py:40-47`, `app/ponto/services/livro_fiscal.py:125-145` e `app/ponto/tests/test_livro_da_marcacao.py:282-293`. Medição da proposta [nao verificado].
+
+**N-9 proposta:** uma consulta adicional de dados, um comando de limite e a delimitação da transação fiscal. Marco vazio sem trava consultiva nem registro fiscal. Falha ao consultar o marco gera registro de falha. A N-9 literal precisa dessa alteração.
+
+## 2. B2 — Prazo acumulado
+
+Em `app/ponto/services/livro_fiscal.py`:
+
+- 30-37: receber `prazo` em `ler_configuracao` e chamar `_preparar_sql(prazo)` imediatamente antes do SELECT. Conservar a sanitização da exceção.
+- 94-96: trocar a condição por `if restante < 0.001:` e o retorno por `return int(restante * 1000)`.
+- Acrescentar após a linha 96:
+
+```python
+def _preparar_sql(prazo):
+    _limitar_sql(_restante_ms(prazo))
+    _restante_ms(prazo)
+```
+
+- 59-67: `_identificar(toque, prazo)` e `_preparar_sql(prazo)` antes do `.get()`.
+- 79-80: `_tentar_trava(cnpj, prazo)` chama `_preparar_sql(prazo)`.
+- 99-117: `_gravar` recebe `prazo`. Chamar `_preparar_sql(prazo)` imediatamente antes das consultas das linhas 100, 105, 110 e da criação da 115. Desdobrar a expressão condicional da linha 109 em `if ultimo[1] != '7':` para limitar também aquela leitura.
+- 121-140: `_registrar(toque, cpf, configuracao, prazo)`. Dentro do `atomic`, após guardar os limites anteriores, executar `marco, cnpj_bruto = configuracao or ler_configuracao(toque.empresa_id, prazo)`. Identificação, comparação de hora, trava e `_gravar` ficam sob `if marco is not None:`.
+- 140-145: conferir `_restante_ms(prazo)` antes da confirmação, conservar a restauração no aninhado e conferir novamente após restaurar. Mover `return nsr` para fora do `atomic`, precedido de:
+
+```python
+    if not aninhada and clock_gettime(CLOCK_MONOTONIC) >= prazo:
+        with engolir(LOGGER, 'confirmacao_fiscal', colaborador_id=toque.colaborador_id):
+            raise FalhaFiscal('prazo fiscal ultrapassado após confirmação')
+```
+
+- 148-153: retirar o desempacotamento e retorno antecipado. Chamar `_registrar(toque, cpf, configuracao, prazo)` dentro da proteção existente.
+
+A soma passa a descontar o tempo já gasto antes de cada operação. O comando de configuração, a confirmação, a comunicação com o banco e o próprio INSERT do livro ainda podem ultrapassar o prazo. Uma confirmação tardia bem-sucedida conserva o NSR. `app/ponto/livro_marcacao.py:27-39`, `app/ponto/services/livro_fiscal.py:73-96,121-159`.
+
+**Frase do cabeçalho e da mensagem:** “Tentativa fiscal com prazo de 20 ms, recalculado a cada operação. Confirmação pode ultrapassar o prazo. Falhas fiscais são registradas.”
+
+O relógio e os motivos de disputa ainda podem atravessar uma mudança de vigência. Igualdade absoluta da resposta [nao verificado]. `app/chamados/detector_anomalias.py:73-93`.
+
+Nenhuma das três entradas examinadas abre transação antes do livro. O perfil SaaS também não configura `ATOMIC_REQUESTS`. O ramo aninhado serve aos testes examinados. `app/config/settings/saas.py:83-92`, `app/api/views_core.py:393-401`, `app/api/views.py:416-424`, `app/ponto/views.py:264-311`, `app/ponto/tests/test_livro_fiscal.py:74`.
+
+## 3. B3 — Migration 0068
+
+Inserir antes do `AddField` e depois dele, respectivamente, as operações da 0067. `app/colaboradores/migrations/0068_marco_zero_fiscal.py:6-12`, `app/colaboradores/migrations/0067_uniformes_pessoa.py:7,14`.
+
+```python
+migrations.RunSQL("SET LOCAL lock_timeout = '4s'", reverse_sql=migrations.RunSQL.noop),
+migrations.RunSQL(migrations.RunSQL.noop, reverse_sql="SET LOCAL lock_timeout = '4s'"),
+```
+
+## 4. Fila
+
+- **1 entra.** CNPJ com verificador errado deve ficar sem NSR, conforme N-5. Em `app/ponto/services/livro_fiscal.py:54-56`, acrescentar rejeição de dígitos todos iguais e conferir os dois verificadores por módulo 11, com pesos de 5 a 2 cíclicos para o primeiro e de 6 a 2 para o segundo. Algoritmo proposto [nao verificado].
+- **2 e 3 ficam na fila.** Exigem tratar identidade histórica e reconstrução da cadeia fiscal mascarada. `bin/sombra_mascara.py:42-70,87-89`, `bin/sombra_selo_pessoal.py:31-33`, `app/ponto/services/hash_afd.py:16-21`.
+- **4 entra na mensagem.** A ordem do aval é parte 3, AFD, comprovante. Mensagens originais dos commits [nao verificado]. [nao verificado]
+
+## 5. RED dentro do teto
+
+- **B1:** retirar `test_RED_consulta_empresa_falha_preserva_livro` (`app/ponto/tests/test_livro_fiscal_portas.py:90-102`). Repor em `app/ponto/tests/test_livro_concorrencia.py:95` usando `sessao`, `Barrier(1)` e dois `Event`. Manter `LOCK TABLE colaboradores_empresa IN ACCESS EXCLUSIVE MODE` na conexão principal. O wrapper da outra conexão sinaliza no `finally` do SELECT fiscal e aguarda liberação. Antes de liberar, exigir `ToqueMarcacao.objects.count() == 1` na principal. Depois, exigir resposta `(200, 'ok')`, batida em `FIXO` e zero fiscais. Limitar a espera dos eventos. O teste usa marco vazio.
+- **B2:** substituir o prazo artificialmente zerado de `app/ponto/tests/test_livro_fiscal_portas.py:103-109`. Guardar o patch de 2s da linha 37 de `test_livro_fiscal.py` como `self.prazo_alargado` e pará-lo neste caso. Simular `clock_gettime` começando em zero, acrescentando 6,25 ms após cada SELECT da configuração, trava, NSR existente e último NSR. Capturar chamadas de `_limitar_sql` e exigir `[20, 13, 7, 1]`, zero fiscais, um toque e batida aceita em `FIXO`.
+- B1 libera a tabela após provar o toque confirmado e o retorno da tentativa fiscal. Manter a tabela travada até a resposta poderia bloquear consultas antigas da própria batida. `app/ponto/registro_batida.py:235-236,274-284`, `app/ponto/services/fechamento.py:875`.
+- Trocar o CNPJ `123` por `00000000000190` no RED da linha 83 de `test_livro_fiscal_portas.py`. Ajustar os tetos para 9 nas linhas 43 desse arquivo e 289,293 de `test_livro_da_marcacao.py`. A linha 46 passa a exigir `RETURNING`, pois o toque sem hora ganha PK.
+- Economizar seis linhas da captura em `test_livro_fiscal_portas.py:25-38`, usando diretamente `CaptureQueriesContext` dentro de `medir`. Incorporar o retorno do NSR de `test_livro_fiscal.py:163-170` ao subteste do reenvio das linhas 84-93, acrescentando três linhas. Retirar a conferência redundante da linha 137, mantida na 152. Retirar a conferência de comprimento do texto de ensaio em `test_hash_afd.py:21`, mantendo a conferência integral do código.
+
+## 6. Conta
+
+Estimativa de entradas da volta contra o teto fornecido:
+
+- Programa: `livro_marcacao.py` até +5, `livro_fiscal.py` aproximadamente +12, migration 0068 +2. **Até 316/350.**
+- Teste: `test_livro_fiscal_portas.py` −12, `test_livro_concorrencia.py` +21, `test_livro_fiscal.py` −6, `test_hash_afd.py` −1, `test_livro_da_marcacao.py` +0. **460/460.** [nao verificado]
+
+A cópia não disponibiliza o repositório Git. Numstat contra o pai, execução dos RED e medição em banco [nao verificado].
 
 ## 02/01 15:25 · sessao a8b2537577b1 · O280 · verificador · origem=Code
 
@@ -1132,36 +1233,4 @@ Proposta em `app/chamados/tests/test_projecoes_telas.py`, reutilizando o plantad
 - Neutralizar preferências persistidas por usuário antes de medir e localStorage em simulação de navegador. `app/colaboradores/models.py:199-222`, `app/colaboradores/views.py:2937-2942`, `app/folha/views_retrato.py:165-167`, `app/static/js/hasner-table.js:45-70`.
 - Ensaio fora da suite, dados inventados e pista própria seguem precedente `app/docs/CORTES.md:2635`. Papel de leitura confirmado em `.claude/skills/codex-e-agentes/SKILL.md:16-23`. L14 ainda ausente nesta cópia [nao verificado], pois `app/docs/LEIS-UI.md:222-233` termina em L13.
 
-## 02/01 13:49 · sessao 43217965b813 · O-PROJECOES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar L14 | onde: app/docs/LEIS.md:140
-
-**a) Conferência dos seis passos**
-
-1. Registro compatível com CLAUDE.md:322. **Obs. 1:** os registros novos de x_4 ainda não aparecem na cópia [nao verificado].
-2. L14 autorizada por corte literal do Ronald, conforme a L-117. A L-121 continua vigente (app/docs/LEIS.md:140 e :144).
-3. Estudo somente por leitura permitido pelo CLAUDE.md:326-329.
-4. Tetos separados corretos: 320 linhas para as rotinas, 150 para as telas (app/docs/CORTES.md:5790; x_1_aval.txt:16).
-5. Medição na pista, com gente inventada e na ordem autorizada (app/docs/CORTES.md:5695-5705).
-6. AVISOS e retorno ao Ronald conforme a emenda (x_1_aval.txt:15-18).
-7. Rito de construção e verificação compatível com CLAUDE.md:150-154 e .claude/skills/cura-e-selos/SKILL.md:38-56.
-
-**b) Fidelidade da L14**
-
-- Os seis pontos, o alcance, a exceção das listas curtas e o nascimento do selo correspondem ao aval (x_3_a_lei_escrita.md:1-26; x_1_aval.txt:5-12).
-- **Obs. 2:** na linha 22 de x_3, seria mais preciso escrever «nenhuma tela curada pela L14 ainda». Completar a referência do caso de origem com app/templates/colaboradores/partials/_ps_lote.html:12, conforme app/docs/LEIS-UI.md:3-5.
-
-**c) Compatibilidade com as leis de tela**
-
-- L1, L2, L4, L6 e L9 são preservadas e complementadas (app/docs/LEIS-UI.md:12, :23, :39, :68 e :95).
-- L13 permanece respeitada pela preservação do modelo aprovado (app/docs/LEIS-UI.md:216).
-- O teste encontrado delimita a L13 pelo próximo título `## `. Acrescentar L14 preserva sua leitura (app/core/tests/test_modelo_da_casa.py:104).
-
-**d) Diferenças dos passos 3 a 6**
-
-- Passos 3 e 4 acrescentam definições técnicas legítimas (.claude/skills/paradas-e-avais/SKILL.md:40).
-- **Obs. 3:** explicitar nos passos 5 e 6 a medição das linhas no navegador, incluindo as ocultas pela paginação (app/templates/colaboradores/partials/painel_situacional.html:130-144).
-- **Obs. 4:** preservar a identificação de medidas com concorrência na pista, a entrega parcial e a linha diária no RELATO (app/docs/CORTES.md:5696-5701).
-- **Obs. 5:** a etapa 2 mantém classificação, prova e teto proposto das rotinas. O critério de ordenação das telas fica para definição técnica (app/docs/CORTES.md:5691; x_1_aval.txt:15).
-
-_3642 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
