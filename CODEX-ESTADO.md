@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:52** · publicado em **02/01/2027 02:55** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:56** · publicado em **02/01/2027 02:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:56 · sessao df2fd6229fa7 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED na BASE, mutantes e suíte | onde: app/folha/export.py:91
+
+Construção entregue na cópia, sem commit. Os sete arquivos passaram na análise sintática e o `git diff --check` passou. [nao verificado]
+
+## Decisões
+
+| Decisão | Entrega | Referência |
+|---|---|---|
+| A-1 | Oito delegações para `_q_cobertura`, cujo texto permanece idêntico à BASE. | `app/ponto/turnos.py:3012` |
+| A-2 | Preservados efeitos, tipos, recortes, exclusões, ordenação e desempate. Mantida a avaliação das consultas. | `app/ponto/turnos.py:2752,2771,2973,3084,3615` |
+| A-3 | A Folha passa a selecionar a ausência invertida, cuja expansão produz zero dia e zero minuto. | `app/folha/export.py:91,115,155` |
+| A-4 | Ausência sem fim de tipo não indeterminado continua ocupando somente o dia inicial. | `app/ponto/turnos.py:3016` |
+| A-5 | Zero juízes novos. | `app/core/juizes.py:199,200,266` |
+| A-6 | Três explicações de datas encurtadas, preservando os registros históricos e o corte de desempate. | `app/ponto/turnos.py:2748,2758,3610` |
+
+## Teto
+
+Medido por `git diff --numstat HEAD`.
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/ponto/turnos.py` | 9 | |
+| `app/folha/export.py` | 3 | |
+| `app/ponto/precedencia.py` | 2 | |
+| `app/relatorios/views.py` | 2 | |
+| `app/ponto/tests/test_ausencias_vigentes.py` | | 57 |
+| `app/folha/tests/test_r8_datas_invariantes.py` | | 22 |
+| `app/folha/tests/test_falta_coberta_por_abono.py` | | 11 |
+| **Total** | **16/40** | **90/90** |
+
+## RED entregues
+
+- `test_sete_leitores_perguntam_ao_juiz` — cada leitor encontra o registro com o juiz real e deve retornar vazio com `Q(pk__in=[])`. `app/ponto/tests/test_ausencias_vigentes.py:97`.
+- `test_absenteismo_pergunta_ao_juiz_de_datas` — a mesma prova pela rota do relatório. `app/folha/tests/test_falta_coberta_por_abono.py:279`.
+- `test_invertida_na_janela_sem_dias_nem_minutos` — competência 01/2027, ausência invertida por `QuerySet.update`, seleção esperada e nenhuma parcela de falta. `app/folha/tests/test_r8_datas_invariantes.py:58`.
+- `test_matriz_de_datas_por_leitor` — 14 combinações de datas e tipos, verificadas nos oito leitores por `subTest`, incluindo as duas bordas e os dois controles externos. `app/ponto/tests/test_ausencias_vigentes.py:108`.
+
+## Dez defeitos a plantar
+
+Nas oito restaurações, acrescentar o import local de `Q` quando necessário.
+
+| Nº | Trecho literal atual e substituição | Teste que deve morder | [nao verificado]
+|---:|---|---|
+| 1 | `app/ponto/turnos.py:2752` — `_q_cobertura(ini, fim)` → `Q(data__lte=fim) & (Q(data__gte=ini) \| Q(data_fim__gte=ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_do_periodo`. |
+| 2 | `app/ponto/turnos.py:2771` — `_q_cobertura(data_ref, data_ref)` → `Q(data=data_ref) \| Q(data__lte=data_ref, data_fim__gte=data_ref) \| Q(data__lte=data_ref, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `ausencia_cobre`. |
+| 3 | `app/ponto/turnos.py:2973` — `_q_cobertura(dia, dia)` → `Q(data=dia) \| Q(data__lte=dia, data_fim__gte=dia) \| Q(data__lte=dia, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `afastamentos_no_dia`. |
+| 4 | `app/ponto/turnos.py:3084` — `_q_cobertura(ini, fim)` → `Q(data__gte=ini, data__lte=fim) \| Q(data__lte=fim, data_fim__gte=ini) \| Q(data__lte=fim, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `ausencias_sobrepostas`. |
+| 5 | `app/ponto/turnos.py:3615` — `_q_cobertura(de, ate)` → `Q(data__lte=ate) & (Q(data__gte=de) \| Q(data_fim__gte=de) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_vigentes`. |
+| 6 | `app/folha/export.py:91` — `_q_cobertura(ini, fim)` → `Q(data__lte=fim) & (Q(data_fim__gte=ini) \| Q(data_fim__isnull=True, data__gte=ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_na_janela`, e teste da invertida. |
+| 7 | `app/ponto/precedencia.py:294` — `_q_cobertura(ini, fim)` → `Q(data__gte=ini, data__lte=fim) \| Q(data__lte=fim, data_fim__gte=ini) \| Q(data__lte=fim, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `_ausencias_da_janela`. |
+| 8 | `app/relatorios/views.py:206` — `_q_cobertura(_ini, _fim)` → `Q(data__lte=_fim) & (Q(data__gte=_ini) \| Q(data_fim__gte=_ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | `test_absenteismo_pergunta_ao_juiz_de_datas`. |
+| 9 | `app/ponto/turnos.py:3016` — `Q(data__lte=fim)` → `Q(data__lt=fim)` | Matriz, início igual ao fim da janela. |
+| 10 | `app/ponto/turnos.py:3016` — `Q(data_fim__gte=ini)` → `Q(data_fim__gt=ini)` | Matriz, término igual ao início da janela. |
+
+Os resultados dos RED, dos mutantes, da suíte e da sombra permanecem **[nao verificado]**. Cabem à sessão e ao verificador. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/turnos.py::_q_cobertura, testemunha=_q_cobertura, RED=app/ponto/tests/test_ausencias_vigentes.py:97, quem-mais-le=folha/cobrança/calendário/absenteísmo/robô, juizes novos=0, padrao=Single Source of Truth.
+
+**AVISO AO RONALD:** a consulta da Folha passa a reconhecer o registro antigo invertido, com zero dia e zero minuto pela regra de expansão existente. `app/folha/export.py:91,115`. Impacto efetivo em produção [nao verificado].
 
 ## 02/01 02:52 · sessao cf285cf04474 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -689,33 +751,4 @@ Mutantes descritos, execução [nao verificado].
 
 **Perguntas de lei: 0.**
 
-## 02/01 02:21 · sessao f60bc6affa16 · PILULA-UMA-MEDIDA · sonda · origem=Code
-
-TRIAGEM: segue com x_4 | elimina o foco residual dentro do teto | onde: app/templates/core/_drawer_generico.html:137
-
-**Ponto 1 — Segundo Esc**
-
-1. Sim. Esc dispara o fechamento mesmo com a gaveta fechada. A origem do posto permanece guardada e recebe novamente o foco. É regressão do caminho descrito na volta, comparado com x_2. A base Git [nao verificado]. `_drawer_generico.html:103-145`.
-2. Mesma classe, sim. Em x_2 o foco não voltava quando devia. Em x_1 volta quando não deve. `_drawer_generico.html:113-137`.
-3. O x_4 cura pelo código. Limpa a origem depois da primeira devolução e o teste passa a cobrar o segundo Esc. `_drawer_generico.html:137`, `test_smoke_gaveta_do_posto.py:54-55`. [nao verificado]
-
-   - Ficha e ausência continuam devolvendo pelo `painel.origemFoco`. `_drawer_generico.html:113,136-137`.
-   - Histórico usa sua própria origem. `_supervisores_script.html:721-726`.
-   - A abertura de dentro da gaveta conserva a origem externa até fechar. `_drawer_generico.html:18-20,47`.
-   - Pôr e Tirar podem substituir o painel, mas a origem fica na gaveta externa até fechar. `_gaveta_posto_script.html:147-151,161-162,195-197`.
-   - O vigia continua refocando o botão substituído quando a gaveta está fechada e a origem foi limpa. `_drawer_generico.html:114-134`.
-   - Nenhum outro leitor de `origemFoco` encontrado. A lightbox usa uma propriedade própria. `_drawer_generico.html:97-101`.
-
-4. Pelos quatro trechos do x_4 fornecido, o conserto substitui linhas dentro do teto existente. Cabe como redução da peça, sem terceiro construtor. `CLAUDE.md:231-235,277-281`.
-
-**Ponto 2 — GPS**
-
-5. Pela medida fornecida, dos 236 postos, os 219 com latitude continuam indicando GPS. Nenhum perde informação. Exatamente zero casos com coordenada zero ou longitude faltante entre os que têm latitude. `_postos_tabela.html:24-29`, `painel_posto.html:119-131`.
-   - Latitude sozinha não sustenta indicação de geolocalização completa. A distância exige ambas. `geofence.py:49-59`.
-   - Longitude zero é admitida pelo modelo. O caso possível fica na fila, com zero ocorrência medida. `models.py:265-266`.
-
-**DECIDIDO PELA LEI** `CLAUDE.md:166-171,231-235,251-253,277-281` e pelo teto do x_3 — SEGUE com x_4, por redução ao que cabe, preservando o bloqueio de regressões | contestável.
-
-Execução no navegador, RED, suíte e conferência do teto pelo Git [nao verificado]. [nao verificado]
-
-_3376 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
