@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:16** · publicado em **02/01/2027 02:16** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:19** · publicado em **02/01/2027 02:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:19 · sessao 50548f0f6bf2 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: decidir cobertura do alerta na competência aberta | onde: app/core/views_config.py:382
+
+**BLOQUEIO — NX31: alerta de empate perdido na competência aberta.**
+
+- Em 02/01/2027, com corte no dia 21, a competência de janeiro abrange 21/12 a 20/01. Uma CCT vencida em 31/12 pode ter empatado com outra durante essa competência. `app/ponto/janelas.py:22`
+- Antes havia alerta. Agora ele desaparece, embora o motor continue aplicando o piso legal nos dias empatados de dezembro. `app/core/services/aplicacao_convencao.py:63`, `app/ponto/calculador/cadastro.py:51`
+- O inverso também ocorre: uma segunda CCT começando em 03/01 pode produzir empate no fechamento de 20/01, ainda sem alerta em 02/01. `app/folha/export.py:431`, `app/core/regua_cct.py:297`
+- Empates vigentes hoje continuam acusados. O filtro de hoje cumpre literalmente o aval, mas retira um aviso existente sobre conflitos que alcançam competências ainda abertas. `app/core/views_config.py:382`
+- Ocorrência e impacto em produção [nao verificado].
+
+**Decisões**
+
+- M-1 — Cumprida. Mesmas recusas, mesma ordem e cancelamento repetido sem novo carimbo ou trilha. `app/pautas/services.py:321-343`
+- M-2 — Cumprida. Teto estático compartilhado com a mesma expressão anterior. `app/escala/models.py:1236-1246`, `app/escala/services/fase_na_tela.py:28`
+- M-3 — Cumprida. Predicado único, referência de hoje entregue pela view. `app/core/regua_cct.py:252`, `app/core/views_config.py:382`
+- M-4 — Cumprida. Seleção e consultas preservadas. `app/core/regua_cct.py:277-298`
+- M-5 — Cumprida para hoje. Datas ausentes, vencidas e futuras excluídas, extremos inclusivos e ambos os selos preservados. `app/core/regua_cct.py:253`, `app/templates/core/config/aplicacoes.html:84`
+- M-6 — Cumprida. Relógio fixado dentro da vigência, conferências preservadas. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:46`, `app/core/tests/test_o223_porta_humana_da_aplicacao.py:141`
+- M-7 — Cumprida pelo patch fornecido. Passivo de recálculo vazio. `app/core/juizes.py:2125`
+
+**Pauta — antes e depois**
+
+| Pessoa e estado | Botão | Porta |
+|---|---|---|
+| Autor, aberta | Sim → sim | 204 → 204 |
+| Autor, feita | Não → não | 403 → 403 |
+| Autor, cancelada | Não → não | 204 → 204 |
+| Não autor, qualquer estado | Não → não | 403 → 403 |
+
+Prova: autoria filtrada antes da montagem da resposta, canceladas excluídas de ambos os blocos e exceção convertida em recusa de permissão. `app/pautas/services.py:35,321,337,368,372`, `app/pautas/views.py:63,123`, `app/pautas/models.py:64`, `app/templates/core/_copiloto.html:433`
+
+**Início do turno e convenção**
+
+- Sugestão e cadastro preservam datas, paridade, tratamento de ausência e mensagem de recusa. `app/escala/services/fase_na_tela.py:28-34`, `app/escala/models.py:1232-1246`
+- Sem ciclo de importação identificado na leitura estática, nem consumidor do teto antigo identificado na busca. `app/escala/models.py:1-7`, `app/colaboradores/views_fase.py:43-46`. Importação em execução [nao verificado].
+- Régua mantém a recusa de referência `None`, `datetime` e demais tipos inválidos. CCT sem datas continua descartada. Motor e exportação continuam lendo a mesma régua. `app/core/regua_cct.py:253,384,437`, `app/ponto/calculador/cadastro.py:51`, `app/folha/export.py:441`
+- `listar()` já carrega sindicato, empresa e praça por `select_related`. Sem consulta adicional por linha. `app/core/services/aplicacao_convencao.py:38-43`
+
+**Testes novos — leitura do RED** [nao verificado]
+
+- Pauta: na BASE a oferta ignora a recusa simulada. `app/pautas/tests/test_selo_p2b_render.py:65-71`
+- Âncora: na BASE ambos os subtestes ignoram o teto simulado. `app/escala/tests/test_ancora_no_futuro.py:31-37`
+- Vigência: na BASE falha pelo falso empate da vencida. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76-92`
+- Predicado comum: na BASE aparece o alerta indevido. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:94-99`
+- Os três testes antigos mantêm suas asserções pelo patch fornecido. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:120,133`, `app/core/tests/test_o223_porta_humana_da_aplicacao.py:142`
+- Execução dos REDs e mutantes [nao verificado].
+
+**Mensagem e teto**
+
+- Mensagem verdadeira pela leitura do patch, inclusive o caso de origem e a preservação dos escritores. Ressalva sobre o alcance temporal do aviso descrita no bloqueio. `app/core/views_config.py:382`, `app/pautas/services.py:335-343`
+- Teto pelo patch fornecido: produto **30/30**, testes **50/50**. Numstat independente e HEAD [nao verificado]. A cópia não contém `.git`. [nao verificado]
+- Fila 1 — encerramento documental de EMPATES-SEM-VIGENCIA ainda pendente, conforme encaminhamento de x_4. `app/docs/BACKLOG.md:1830`
 
 ## 02/01 02:16 · sessao 5707b1af99ba · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1891,14 +1946,4 @@ Arquivo concorrente a conferir antes de abrir o construtor é `app/ponto/service
 - Manter o conjunto dinâmico de tipos em aberto e o desempate por data e PK. `app/ponto/catalogo/ausencias.py:435–440,469`, `app/docs/CORTES.md:3383–3387`.
 - Nenhuma pergunta de lei para a unificação das nove consultas. O modelo veta intervalo invertido e a expansão atual produz zero dias para ele. `app/ponto/models.py:935–942`, `app/ponto/turnos.py:3061–3072`. Eventual alteração de folha, direito ou cobrança encontrada na sombra impede o pouso pelo aval fornecido. `CLAUDE.md:29–32,39–45,197–207`.
 
-## 02/01 01:47 · sessao f7742df0d074 · - · - · origem=Ronald (tmux)
-
-O juiz deve conservar o início de uma ausência com range invertido na seleção, inclusive para cobranças. O teste de C6 exige isso expressamente. A expansão para a Folha continua vazia, conforme outro teste existente. Nenhum desses testes deve mudar. `app/chamados/tests/test_e3_c8b_sem_banco.py:363-380`, `app/folha/tests/test_r8_datas_invariantes.py:45-48`.
-
-A única diferença de seleção identificada está em `ausencias_na_janela`, da Folha. Um registro invertido iniciado dentro da janela poderá entrar na consulta, mas não produzirá dias nem parcelas de minutos. `app/folha/export.py:91-95,117-123,161,230-232`.
-
-O censo dos leitores, comandos, testes e possível conflito com a obra DIA-DA-BATIDA-JUIZ-UNICO foi encaminhado ao agente principal. `app/docs/CORTES.md:3525`.
-
-Resultados de testes e quantidade atual de registros invertidos em produção [nao verificado]. [nao verificado]
-
-_3354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
