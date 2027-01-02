@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:01** · publicado em **02/01/2027 00:01** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:03** · publicado em **02/01/2027 00:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:03 · sessao 5a1e07b4b3a8 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: reforçar a regressão | onde: app/core/tests/test_smoke_chromium_interceptacao.py:242
+
+**1. Causa compatível.** Tanto o gesto quanto o aviso passam pela mesma cadeia de promessas. O driver rejeita a promessa com a mensagem recebida do CDP, e o antigo `.catch(falha)` encerrava a medição. `app/core/tests/test_smoke_supervisao_campo.py:151-153`, `app/core/tests/smoke_feriado_chromium.js:202`
+
+Qual dos dois comandos provocou a queda de 01/01 permanece [nao verificado].
+
+**2. As proteções continuam funcionando.**
+
+- Chromium morre: o evento `exit` chama `falha`. `app/core/tests/smoke_feriado_chromium.js:188-191`
+- Aba fecha ou página nova nunca responde: sem veredito válido, o prazo externo de 120 segundos derruba o teste. `app/core/tests/smoke_processo.py:13`, `app/core/tests/smoke_processo.py:74-78`
+- O veredito é relido no contexto atual, e o chamador rejeita medições com motivo de falha. `app/core/tests/smoke_feriado_chromium.js:83-100`, `app/core/tests/test_smoke_chromium.py:183`
+
+**3. FILA — aviso pode soltar o gesto da página nova.** A avaliação usa a sessão sem indicar o contexto de origem. Se a página nova já instalou seu próprio `campoEntradaFeita`, o aviso anterior pode resolver a promessa dela. Essa possibilidade já existia antes da alteração. `app/core/tests/test_smoke_supervisao_campo.py:151-153`, `app/colaboradores/tests/test_ficha_no_modelo.py:18-22`
+
+**4. FILA — ordem do navegador falso limitada.** Ele entrega erro, troca de contexto e veredito novo juntos, sempre nessa ordem. Faltam entregas separadas e em ordem invertida. A ordem do Chromium real permanece [nao verificado]. `app/core/tests/test_smoke_chromium_interceptacao.py:236-244`
+
+Por leitura do código, os testes discriminam as duas mutações corretamente. [nao verificado]
+
+- Sem a cura, RED falha pelo motivo recebido e MORDE passa.
+- Engolindo qualquer erro, RED passa e MORDE falha pela ausência de `Internal error`.
+
+`app/core/tests/test_smoke_chromium_interceptacao.py:262-270`, `app/core/tests/smoke_feriado_chromium.js:79-81`
+
+**5. NODE_OPTIONS.** `patch.dict` restaura o ambiente ao sair do bloco, inclusive em caso de exceção. `app/core/tests/test_smoke_chromium_interceptacao.py:256-258`
+
+Execução dos testes e comportamento em produção [nao verificado]. [nao verificado]
 
 ## 02/01 00:01 · sessao a9f7e772456f · - · - · origem=Ronald (tmux)
 
@@ -626,39 +655,4 @@ LEI-AKITA: origem=app/ponto/calculador/fechamento.py:120, testemunha=respostas j
 
 **PERGUNTAS DE LEI: 0.** Nenhuma divergência com as decisões do brief.
 
-## 01/01 23:37 · sessao 768cbc9019a7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir a fila | onde: CLAUDE.md:214 [nao verificado]
-
-**a) Conferência por item**
-
-- **(1) Uniformes — verde.** Teto próprio de 40/70, uma volta e subida separada. Central e Resolver conservam 150/260. Emenda expressa em x_1_aval.txt:2,5. [nao verificado]
-- **(2) Regularização — verde.** Mais uma volta exclusivamente para a linha em branco, dentro de 40/70. x_1_aval.txt:3; app/docs/BACKLOG.md:3598.
-- **(3) Permissões — verde.** Manter o direito atual e registrar o caso na obra das contas respeita app/docs/CORTES.md:3018 e app/docs/BACKLOG.md:2961.
-- Os dois avisos ganham RESPONDIDA. x_1_aval.txt:1.
-
-**b) LEIS-UI**
-
-- Nenhuma divergência encontrada. O recorte de Uniformes deve ser comum à lista, aos contadores e ao PDF. app/docs/LEIS-UI.md:13,24,69,96.
-- A autorização expressa de aparência consta do aval anterior. Permanecem as medidas da casa. x_2_supervisor_grudado.txt:1; app/docs/LEIS-UI.md:204,217.
-
-**c) VEZ, TETO e RITO**
-
-- Leitura correta. As peças não seguram comboio montado nem uma à outra. As peças móveis 1 e 2 não esperam Uniformes; a 3 espera somente para subir. x_1_aval.txt:7.
-- Estouro de teto ou volta retorna ao Ronald. x_1_aval.txt:9; x_2_supervisor_grudado.txt:21.
-- O rito de construção, revisão, certificação e pouso é compatível com CLAUDE.md:150,163-178 e .claude/skills/raias-e-pouso/SKILL.md:41-49.
-
-**Quatro observações**
-
-1. Os anexos foram lidos pelo texto colado. Registro dos três avais na cópia, estado do c78, contagens de produção e números das duas fichas [nao verificado].
-2. O brief também deve fechar o censo de escritores. .claude/skills/fila-e-dossie/SKILL.md:34.
-3. A regra geral do B3 admite também liberações específicas por revisão independente. Aguardar Ronald é compatível com ela. .claude/skills/paradas-e-avais/SKILL.md:23-38.
-4. Se o diff tocar JS, service worker ou template base, vale a exigência de smoke nas duas cascas antes da subida. .claude/skills/front-ui/SKILL.md:15-16.
-
-**d) Cobertura no servidor**
-
-O aval não responde. Sua emenda ao SUPERVISOR-NO-CELULAR trata exclusivamente da VEZ relativa a Uniformes. x_1_aval.txt:5,7.
-
-O corte anterior dispensou a espera pela cobertura somente para as telas de leitura. app/docs/CORTES.md:3150,3624.
-
-_3270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3271 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
