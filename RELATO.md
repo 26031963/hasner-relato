@@ -33598,3 +33598,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:56 colhido PILULA-UMA-MEDIDA triagem_verdade/r.rc (22:54 rc=0): três pontos: a janela da conta, o Último acesso que reaparece e a contagem do Vincular; cura na volta única
 - 22:56 colhido PILULA-UMA-MEDIDA construtor_tela9/r.rc (22:54 rc=0): o apóstrofo igual ao ensaio, 10 de 25 e 18 de 100; espera a prova r_tela5
 - 22:56 PUXADA O280 -> vaga 2: a fatia 11a do motor, o mês fechado, sobre o commit da 9b
+- 22:59 colhido PILULA-UMA-MEDIDA triagem_casa3/r.rc (22:56 rc=0): segura só o espaço nas pontas da observação; cura de uma linha em construtor_casa4; quem pode regularizar quem fica como pergunta ao Ronald
+- 22:59 colhido CENTRAL-DE-ACAO-LISTA-F5 triagem_grudado1/r.rc (22:56 rc=0): cinco pontos seguram, mais 35 de produto e 52 de teste; DECIDIDO PELA LEI ENTRADA-DE-OBRA item (5), contestável: a Central e a Resolver curam dentro do teto, 145 de 150 e 247 de 260, e Uniformes espera o teto do Ronald
+- 22:59 PUXADA PILULA-UMA-MEDIDA -> Codex: construtor_verdade2, a gaveta da ficha com a janela da ficha, 15 de 15 e 25 de 35
+- 22:59 PUXADA PILULA-UMA-MEDIDA -> Codex: construtor_casa4, a página da regularização, 39 de 40 e 61 de 70
+- 23:00 colhido O280 triagem_f9j/r.rc (22:58 rc=0): segura um ponto, a unidade da extra noturna na base do reflexo, que alcança o mensalista; pergunta à lei escrita em lei_f9j
+- 23:00 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup2/r.rc (22:58 rc=0): Uniformes entregue, 36 de 39 e 65 de 65; ensaio em refs/ensaio/uniformes1, prova a seguir; espera o teto do Ronald para subir
+- 23:00 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> Codex: construtor_sup3, a cura dos cinco pontos na Central e na Resolver
