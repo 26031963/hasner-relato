@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:45** · publicado em **01/01/2027 21:46** (UTC-3)
+> Ultima resposta processada: **01/01/2027 22:44** · publicado em **01/01/2027 22:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 22:44 · sessao e9b3def3920e · ENTRADA-LOTE69-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada [nao verificado] | onde: BACKLOG.md:2936-3002 (raspado fornecido)
+
+A conferência do código e da lei viva ficou pendente. Os registros fornecidos permitem identificar os casos históricos, mas o comportamento em 01/01/2027 e as consultas ORM exatas permanecem [nao verificado].
+
+| Linha | Item | Saída indicada no registro | Motivo |
+|---|---|---|---|
+| 2936 | Mapa de vigentes | FECHAR | Arquivada em 18/12, conforme BACKLOG.md:2936 |
+| 2939 | Idade do retrato | [nao verificado] | Saída simples registrada, BACKLOG.md:2939 |
+| 2947 | Raia intervalo | [nao verificado] | Fila condicionada aos censos, BACKLOG.md:2947 |
+| 2948 | Intervalo sem previsto | [nao verificado] | Dependência da regeneração, BACKLOG.md:2948 |
+| 2969 | Aviso de abono, itens 1–10 | [nao verificado] | BACKLOG.md:2969 |
+| 2970 | Verificador G2, itens 1–4 | [nao verificado] | BACKLOG.md:2970 |
+| 2971 | O50 fora da janela | [nao verificado] | Falta medir pessoas e dias, BACKLOG.md:2971 |
+| 2974 | Intervalo após meia-noite | ESPERA ! | Autorização nova exigida, BACKLOG.md:2974 |
+| 2975 | Intervalo comp 10 | [nao verificado] | Medição pendente, BACKLOG.md:2975 |
+| 2976 | HJ-066, itens 1–3 | [nao verificado] | BACKLOG.md:2976 |
+| 2977 | Vínculo, itens 1–3 | [nao verificado] | BACKLOG.md:2977 |
+| 3001 | Falha de trilha | [nao verificado] | Falhas ainda sem medida, BACKLOG.md:3001 |
+| 3002 | Reversão por minuto | [nao verificado] | Ocorrência em produção não comprovada, BACKLOG.md:3002 |
+
+Nenhuma abertura de obra foi confirmada pela leitura do código. [nao verificado]
 
 ## 01/01 21:45 · sessao 1e11c9405cd9 · O280 · construtor · origem=Code
 
@@ -918,15 +942,4 @@ Preservei exatamente o anexo conforme solicitado.
 
 RED, mutantes e suíte [nao verificado]. Entrega sem commit. [nao verificado]
 
-## 01/01 21:17 · sessao 8762919c0ae0 · - · - · origem=Ronald (tmux)
-
-Central conferida e referências enviadas ao agente principal. Os pontos decisivos são:
-
-- Reaproveitar `recorte_supervisor`, `donos_dos_postos`, `postos_e_donos` e `supervisores`, compartilhando a leitura dos donos. `app/colaboradores/services/estrutura.py:242-270`, `app/core/views_supervisao_campo.py:24-86`.
-- Marcar exclusivamente a mudança do campo e o X, pelo cabeçalho HTMX. Preservar `supervisor_id=` em Todos ao alternar o modo. `app/templates/core/_filtro_campos.html:33-38`, `app/templates/chamados/painel_gestao.html:304-308,357`.
-- Retirar o supervisor do endereço da Central na ida para Resolver e marcar ambos os endereços. `app/templates/chamados/painel_gestao.html:595-613`.
-- Provar a volta com a escolha atual, inclusive restauração pelo navegador. O teste existente exige o endereço antigo. `app/chamados/tests/test_smoke_central_abre_resolver.py:74-85`.
-- Arquivados e Validar em lote da Central são portas avulsas de universo próprio, atualmente sem recorte de supervisor. `app/chamados/views_arquivar.py:174-201`, `app/chamados/views_cobrar.py:456-474`.
-- Estimativa da Central de 13 a 24 linhas de produto, além do helper compartilhado, e 32 a 60 de teste [nao verificado]. [nao verificado]
-
-_3203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3204 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
