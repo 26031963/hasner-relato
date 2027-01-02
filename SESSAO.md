@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 15:59:32.** Transcript: `f21f8750-8f0c-4111-9839-ff66fa14a2f7.jsonl` (1.1 MB). Acoes na janela: **29**.
+**Medido em 02/01/2027 16:05:06.** Transcript: `f21f8750-8f0c-4111-9839-ff66fa14a2f7.jsonl` (1.1 MB). Acoes na janela: **31**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:02:52 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 16:02:50 | Bash |  | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b9lqlsxjd.output; python3 bin/rc_sem_colher.py; echo juiz=$?; R=logs/CENTRAL-DE-ACAO-LISTA-F5; cat $R/c81/rodada_h/host/r.rc $R/c82/rodada_c/suite/r.rc 2>/dev/null; tail -1 $R/c82/rodada_c/suite/volta.log \| cut -c1-160; pgrep -af 'selo-host' \| grep -o 'tes ...` |
 | 15:58:40 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/O-PROJECOES/construtor_e1/LEIA.txt \| head -20 \| cut -c1-500; echo "== placar"; grep -n "PLACAR\\|primeira conta" -r logs/CENTRAL-DE-ACAO-LISTA-F5/c81/aviso_do_c81.txt \| cut -c1-200; tail -5 logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_h/pouso/pouso.log` |
 | 15:58:39 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; echo rc=$?; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_h/host/r.rc 2>/dev/null; ps -p 9167,686963 -o pid,etimes,args \| cut -c1-140; date; uptime` |
 | 15:58:37 | Bash | Registra no RELATO e no PROXIMO a suíte solta | `cd /home/ronald/saas-hasner; F=logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112 python3 $F/dl.py <<'E' DECISAO TECNICA (PARADA 5): a suíte do c82 (06bae253e9) largou na pista3 às 15:58, sem esperar a bateria do c81: a suíte do c81 já estava verde e a pista3, parada. Só o lançador da suíte mudou; a bateria e o pouso do c82 seguem exigindo o c81 no ar. Se a bateria do c81 cair, esta suíte se refaz E p ...` |
