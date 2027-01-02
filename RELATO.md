@@ -34163,3 +34163,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:33 colhido O280 estudo_f11d/r.rc (06:22 rc=0): a troca cabe em seis linhas, os três casos da regra refeitos; espera a letra do AVISO das 02:06
 - 06:33 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO construtor2/r.rc (06:21 rc=0): um fecho por servidor, seis casos do selo verdes, 90 de 90 e 27 de 45 linhas
 - 06:33 DESPACHO BO-354: causa das 17 perguntas de saída vivas com a saída acesa -> Codex sonda
+- 06:38 IMPORT-TARDIO-PREMISSA-DO-TOPO: 30/12 sai vermelho nas peças 1 e 2, as 13 do c80 e as do c81 medidas sem acusação, sete defeitos plantados caem, seis checagens verdes; commit 6fb9a83d5f, 90 e 30 linhas
+- 06:38 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: leitura do diff -> Codex verificador | leitura final -> opus
+- 06:39 DESPACHO ENTRADA-LOTE86-0201, ENTRADA-LOTE87-0201, ENTRADA-LOTE88-0201: 53 linhas da fila antiga -> Codex leitura, com a BO-354 e o conferente são cinco leituras vivas
+- 06:40 colhido BO-354 causa_0201/r.rc (06:39 rc=0): causa das 17 perguntas de saída lida; em conferência
+- 06:40 BO-354: 17 perguntas de saída vivas com a saída já na célula (13 em 12/2026, 4 em 01/2027); cinco causas, nenhuma com dez pessoas: lista ao DP, sem obra. As outras 2.056 pedem saída que falta de verdade
+- 06:40 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/elos/r.rc (06:38 rc=0): 78 de 78 conferências nos 13 elos do c80; falta a bateria, com o c78 no ar
+- 06:40 CENTRAL-DE-ACAO-LISTA-F5: os 17 elos do c81 armados para 07:16, depois da troca de turno
