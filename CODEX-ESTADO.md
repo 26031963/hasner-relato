@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:43** · publicado em **02/01/2027 06:43** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:44** · publicado em **02/01/2027 06:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:44 · sessao f834822e7e96 · - · - · origem=Ronald (tmux)
+
+- **1658 O184 — FECHAR.** Função removida em 25/10, com lápide e testes, pela CASA-ESCALA-E4. Contador vigente usa previsto diário e exclui intermitentes. `app/escala/utils.py:2324-2327`, `app/escala/services/previsto_cego.py:208-278`.
+- **1675 O201 — ESPERA PALAVRA.** Regra 2 continua lendo prosa em diversos contratos, mas já houve migração na escala. Instrumento aguarda ordem própria. `app/chamados/tests/test_contract_juiz_chamado.py:39-40`, `app/escala/tests/test_contract_juiz_escala.py:217-219`, `app/docs/BACKLOG.md:694-695`.
+- **1699 O248 — JA FAZ.** Absorvida pela O258, com autoridade registrada e os dois leitores migrados. `app/docs/CORTES.md:62`, `app/core/juizes.py:247`, `app/ponto/turnos.py:2135-2226`, `app/ponto/services/flip_auto.py:292`, `app/ponto/supra_juiz.py:330-334`.
+- **1715 C7 — JA FAZ.** Fechamento único, portas de exceção, silêncio sem absolvição, vigia do acervo e escritores cercados. `app/chamados/models.py:2154-2186`, `app/colaboradores/services/desligamento.py:270`, `app/chamados/services/competencia_trancada.py:223-227`, `app/chamados/management/commands/arquivar_competencia_encerrada.py:61-68`.
+- **1733 — ESPERA PALAVRA** para unificação residual dos emissores; item 3, item 4, prazos, vínculo do dia e selfie já fazem. Texto do push segue antigo, sem enunciado aprovado. `app/docs/PROMPTS.md:1435`, `app/docs/CORTES.md:94-96`, `app/config/crons.py:2224-2242`, `app/ponto/management/commands/processar_alertas_avancados.py:251`.
+- **1769 O264 — JA FAZ.** Dobra intermitente corrigida pela S6 em 18/11, sob aval específico. `app/docs/BACKLOG.md:2567`, `app/docs/PROMPTS.md:2535-2536`, `app/ponto/motor_calculo_v2.py:4061-4075,1087-1098`, `app/ponto/tests/test_s6_intermitente_feriado.py:119-151`. Trabalho futuro do motor novo pertence à O280.
+
+Consultas exatas, campos dos modelos e exemplos sintéticos foram enviados ao agente principal. Resultados de dezembro/janeiro em produção permanecem [nao verificado]. Nenhum arquivo foi alterado ou teste executado. [nao verificado]
+
+## 02/01 06:43 · sessao b14e2d52ac01 · IMPORT-TARDIO-PREMISSA-DO-TOPO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: corrigir o fecho dos módulos já carregados | onde: bin/import_tardio_contra_o_ar.py:208
+
+### 1. Corrida sem argumento
+
+- Mesmos imports examinados, mesma saída e mesmo rc, por comparação estática com o diff. A execução comparativa direta ficou [nao verificado]. `bin/import_tardio_contra_o_ar.py:229-300`.
+- `_nomes_de_topo` ganhou cache ilimitado. A chave é o texto da fonte e nenhum consumidor altera o conjunto retornado. O resultado permanece equivalente. `bin/import_tardio_contra_o_ar.py:104-133,262-276`.
+- A função chamada `_le_do_ar` na pergunta chama-se `_fonte_no_ar` no arquivo. Com dicionário comum, trocar a indexação por `.get()` preserva inclusive valores `None`. No modo novo, a ausência no cache imutável encerra a busca sem consultar o Git. `bin/import_tardio_contra_o_ar.py:145-151,199-200`.
+- A volta intermediária e as duas chamadas antigas do selo continuam sem argumento. A montagem manda rodar o próprio selo, cujo bloco novo exercita o argumento. `bin/volta_intermediaria.sh:71`, `bin/tests/test_import_tardio_contra_o_ar.sh:23,37,59`, `app/docs/CORTES.md:4123`.
+
+### 2. Falso verde — BLOQUEIO 1 [nao verificado]
+
+O fecho parte corretamente do topo velho, mas usa o **corpo novo das funções dos módulos já carregados**. O servidor conserva o corpo velho. `bin/import_tardio_contra_o_ar.py:207-208`.
+
+Contraexemplo estático usando uma porta real desta cópia:
+
+- O upload de foto do core importa `api.foto_recebida` dentro da função. A UI tem o mesmo import. `app/api/views_core.py:821,842`, `app/api/views.py:848,869`.
+- Tome a cópia atual como o ar. Na próxima peça, suba esses dois imports ao topo e faça `foto_recebida` importar um nome recém-criado em `chamados.models`.
+- O conferente descartará os novos imports de topo dos dois módulos já carregados. Perderá a aresta que alcançava `foto_recebida`. O core velho continuará executando o import interno e poderá ler `foto_recebida` novo, que encontrará `chamados.models` velho. `bin/import_tardio_contra_o_ar.py:202-208,215-218`.
+
+O contraexemplo usa uma rota existente, `app/api/urls_core.py:8`. Sua execução e ocorrência em produção estão [nao verificado].
+
+A mesma falha produz o vermelho inverso: acrescentar um import dentro de `api_upload_foto` que só existe na versão nova fará o conferente acusar uma instrução que o worker velho ainda não executa. `bin/import_tardio_contra_o_ar.py:215-216`, `app/api/views_core.py:821-845`.
+
+A docstring declara expressamente três limites: argumento novo, método novo e import montado por texto. O defeito acima está fora desses limites. `bin/import_tardio_contra_o_ar.py:17`.
+
+### 3. Falso vermelho
+
+- **TYPE_CHECKING:** `chamados/services/fio.py` importa `DiaDoTurno` somente para tipagem. O grafo considera essa aresta executável. Se o nome faltar no ar, pode acusar um import que nunca será executado. `app/chamados/services/fio.py:226-228`, `bin/import_tardio_contra_o_ar.py:168-174`. Commit afetado [nao verificado].
+- **ImportError:** se `PushSubscription` faltar, o próprio código devolve `{'ok': False, 'motivo': 'pywebpush_ausente'}`. O conferente pode anunciar um 500 que esse trecho trata. `app/chamados/push_utils.py:12-18`, `bin/import_tardio_contra_o_ar.py:275-298`. Ausência histórica do símbolo [nao verificado].
+- **Apelido:** `from . import views_core as views` resolve corretamente `api.views_core`. O grafo usa `a.name` e o exportador reconhece `a.asname`. `app/api/urls_core.py:5`, `bin/import_tardio_contra_o_ar.py:122-124,172-187`.
+- **Submódulo:** `from chamados.services import nota as _nota` está coberto pela busca do arquivo e pelo filtro de submódulos lidos tarde. `app/chamados/views.py:32`, `bin/import_tardio_contra_o_ar.py:136-142,218,275-276`.
+- **Reexporte em `__init__`:** o explícito é reconhecido, inclusive com apelido. O reexporte por `import *` não é expandido. Um caso de produção nesta cópia ficou [nao verificado]. `bin/import_tardio_contra_o_ar.py:122-124`.
+
+### 4. Servidor sem entrada
+
+O caminho existe. `_commit_no_ar` aceita qualquer commit fornecido pelo ambiente. `_fecho` descarta sementes ausentes e mantém as demais raízes. Basta um dos fechos ser preenchido para passar pela guarda. `bin/import_tardio_contra_o_ar.py:48-55,189-212`.
+
+A existência de um commit real do ar sem uma dessas entradas ficou [nao verificado]. Fila já registrada. [nao verificado]
+
+### 5. Selo e tetos
+
+- O dado demonstra que os sete defeitos plantados foram rejeitados e as duas curas passaram. `x_3_defeitos.txt:1-9`.
+- **Mutante sobrevivente:** ignorar todos os imports relativos, acrescentando `and not n.level` ao ramo de `ast.ImportFrom`. Os casos do selo usam imports absolutos. Essa mutação comprometeria a entrada real do core. `bin/import_tardio_contra_o_ar.py:172`, `bin/tests/test_import_tardio_contra_o_ar.sh:50-73`, `app/api/urls_core.py:5`.
+- O selo também deixa passar o bloqueio 1. Nenhum caso troca um import interno velho por um import de topo novo no módulo carregado. `bin/tests/test_import_tardio_contra_o_ar.sh:64-73`.
+- **Tetos pelo diff fornecido:** instrumento **90/90** linhas acrescentadas, selo **30/45**. A contagem diretamente contra `f600735826` ficou [nao verificado], pois a cópia não contém o histórico Git.
+
+### 6. Mensagem e texto
+
+A peça 2 foi acusada conforme anunciado. `x_2_pecas.txt:2`. Os 48 verdes históricos estão [nao verificado].
+
+Ficaram falsas ou incompletas as afirmações de que a pergunta é exata, examina apenas imports internos e que toda acusação representa um 500 agendado. `bin/import_tardio_contra_o_ar.py:10-17,125-129,294`.
+
+### Fila — 6 itens
+
+1. Respeitar os imports sob `TYPE_CHECKING`. `app/chamados/services/fio.py:227-228`.
+2. Considerar o tratamento de `ImportError`. `app/chamados/push_utils.py:14-18`.
+3. Exigir a entrada de cada servidor no commit do ar. `bin/import_tardio_contra_o_ar.py:206-212`.
+4. Cobrir imports relativos no selo. `bin/tests/test_import_tardio_contra_o_ar.sh:50-73`.
+5. Corrigir as promessas da docstring e da mensagem de erro. `bin/import_tardio_contra_o_ar.py:10-17,294`.
+6. Conferir a contagem do anexo: aparecem 32 peças, sendo duas vermelhas e 30 verdes. `x_2_pecas.txt:1-33`.
+
+Nenhum arquivo alterado.
+
+## 02/01 06:43 · sessao fc6a9b3c49d2 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Saída | Motivo | Prova |
+|---|---|---|---|
+| 1770 O265 | LISTA AO DP | Foto reage a fatos, resíduos já destinados ao DP | `app/docs/CORTES.md:1045`, `app/docs/BACKLOG.md:2670` |
+| 1851 Controle | ESPERA ! | Ensaio causal ausente; depende de retificação e medida autorizada | `app/chamados/management/commands/materializar_passivo_validado.py:54`, `app/docs/LEIS.md:67` |
+| 1855 Praça | JA FAZ | Praça histórica sai do vínculo do dia | `app/core/regua_cct.py:385` |
+| 1860 Packer | FECHAR | Ato único de deploy, truncamento em produção não demonstrado | `app/config/crons.py:1394` |
+| 1892 R6 | JA FAZ | Selo confronta frase e declarações com juiz | `app/core/tests/test_selo_r6_frase_do_juiz.py:21` |
+| 1895 Tranca | JA FAZ | Contador e opção removidos, selo impede retorno | `app/ponto/services/fechamento.py:1945`, `app/ponto/tests/test_tranca_sem_efeito_nao_e_defeito.py:19` |
+
+Todas as referências, medidas históricas, sondas e ressalvas foram encaminhadas ao agente principal. Impacto de janeiro e dezembro em produção permanece [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 02/01 06:43 · sessao 216853270c45 · - · - · origem=Ronald (tmux)
 
@@ -641,50 +730,4 @@ Em todas, repetir para `(m,a)=(12,2026),(1,2027)`, por empresa ativa, com `i,f=j
 
 **Nenhuma obra independente abre.** A primeira providência é medir as causas restantes e encaminhá-las às obras donas ou às portas existentes (CLAUDE.md:263-283).
 
-## 02/01 06:21 · sessao 63056c0bd353 · - · - · origem=Ronald (tmux)
-
-- **1042 — FECHAR.** Ainda escapa linha de lista e `logs/`, pois selo só lê cabeçalhos do RELATO. Mãe fechada em 11/12. Três ocorrências em 01/11. Dano desde dezembro [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:33–85`, `app/docs/BACKLOG.md:1041–1042`.
-- **1063 — JA FAZ.** Somente handback REPROVADO alimenta o contador. Um disparo registrado em 17/11. `bin/disjuntor.py:880–895,1467–1468`, `app/docs/BACKLOG.md:1063`.
-- **1064 — JA FAZ.** Igualdade da frase completa, formato AST e hash. `bin/tests/test_recusa_estado.sh:137–186,75–83`.
-- **1065 — FECHAR.** Saída ainda descartada e erro genérico. Impacto [nao medido]. `bin/tests/test_recusa_estado.sh:230`.
-- **1066 — FECHAR.** Dois contadores de recusa compartilham dia, outros placares relêem relógio. Igualdade host/container anotada em 17/11. `bin/gerar_estado.py:80,250–256,275,280,407`.
-- **1067 — JA FAZ.** Igualdade e uma atribuição comum de `_hoje_recusa` exigidas. `bin/tests/test_recusa_estado.sh:33–47`.
-- **1068 — FECHAR (ambos).** Selo ainda omite reatribuição de parâmetro `hoje` e `NamedExpr`. Dois mutantes rc=0 em 17/11. `bin/tests/test_recusa_estado.sh:39–47`, `app/docs/BACKLOG.md:1068`.
-- **1069 — JA FAZ para dict**, hash impede medidor alterado, apesar da AST permissiva. **FECHAR** literal duplicado, relógio duplo da CLI e mensagem genérica. `bin/tests/test_recusa_estado.sh:52–83,230`, `bin/recusa_estado.py:41,64–67,81–82`, `app/core/recusa_critica.py:138`.
-- **1104/1105 — ESPERA PALAVRA.** PDC interrompida, nove voltas, nunca pousada. Corte de 31/10 explicitamente cancela próxima volta e estaciona. Pergunta: autoriza reabrir PDC com juiz único da causa da morte do mutante e novo teto? `app/docs/BACKLOG.md:988`, `app/docs/PROMPTS.md:1768`, `app/docs/RELATO-ARQUIVO.md:48136,46220`. CLI e painel atuais tratam disjuntor sem PDC. `bin/disjuntor.py:4913–4918,4829–4832`.
-
-Todos os danos específicos desde 01/12 [nao verificado]. Sonda mínima por item remanescente seria contar ocorrências e consequência nos registros da fila e, quando pertinente, reproduzir o mutante em cópia. Nenhum cruza arquivos guardados pelo escopo descrito. Teto 0 voltas nas saídas propostas. O critério de ferramenta permanece `app/docs/PROMPTS.md:3502`. A moratória específica de 13/12 tinha condição cumprida às 14:22 do mesmo dia, `app/docs/PROMPTS.md:3870`, `app/docs/RELATO.md:11044–11045`. A pasta de logs não está disponível.
-
-## 02/01 06:19 · sessao b7744b515ad7 · - · - · origem=Ronald (tmux)
-
-- **1122 — JA FAZ.** ISENTO-H10 absorveu o item. A impressão inclui a isenção desde a versão 4 da regra, preservando o horizonte anterior. L-124 e corte de 02/11 revogam os avais antigos. Medida histórica conforme BACKLOG:1122. Código `app/ponto/services/cartorio.py:571-582`, `app/docs/LEIS.md:147`, `app/docs/CORTES.md:869`.
-- **1146 (1) — JA FAZ.** DIFF lê HE100 feriado e partilha de folga pelo cálculo existente. `diff_calculador.py:325,339`; `fechamento.py:1241-1258`.
-- **1146 (2), (3) — FATIA DE O280.** A alimentação antiga mantém régua por início da janela, enquanto o cadastro novo resolve por dia. As filhas da V3 pertencem expressamente à O280. `alimentacao.py:488,501-504,662`; `cadastro.py:27-55`; `CORTES.md:3947`.
-- **1146 (4) — LISTA AO DP.** Geradora fora da vigência devolve vínculo ausente, conduzindo ao cadastro. `escala/alimentacao.py:289-306`.
-- **1151 (1) — JA FAZ.** Trava global ordenada e releitura antes dos atos. `chamados/models.py:789-809,3264-3365`; `fio.py:1530-1572`.
-- **1151 (2) — FECHAR.** Trecho citado substituído; ramo morto sem dano demonstrado. `ponto/portas/celula.py:640-670`.
-- **1151 (3) — FATIA DE PIRAMIDE-DOS-JUIZES.** SUPERAR ainda responde na matriz, mas a etiqueta histórica tem leitor legítimo. `chamados/catalogo/motor.py:97,118`; `ponto/services/cluster_espurio.py:140`; L-111 `LEIS.md:139`.
-- **1151 (4) — JA FAZ.** A recusa mantém o furo vivo e desfaz a reata; fechamento e reata são atômicos. `limbo_folgas.py:292-338`.
-- **1151 (5) — FATIA DE PIRAMIDE-DOS-JUIZES.** C2 mantém veto geral sem exceção explícita do marco aceso. `reconciliador.py:1112-1116`; `ponto/marcos.py:169-210`. Dano atual [nao verificado].
-- **1151 (6) — FECHAR.** Comentário sobre fechamento administrativo corresponde à guarda vigente. `chamados/models.py:1441-1455`.
-- **1151 (7) — FECHAR.** Instrumento posterior prova árvore; artefato antigo [nao verificado]. `bin/selos_pouso.py:44,79,102-113`.
-- **1151 (8) — FATIA DE E4C-F5-SILENCIO-ADMIN.** Corte entrega estoque pago ao DP e aberto ao admin; ficha própria exige medida prévia. `CORTES.md:955`; `BACKLOG.md:2264`; `chamados/models.py:1574-1658,4907`.
-- **1183 — JA FAZ.** `analisar()` relê sob trava antes de decidir. Matriz admite análise somente a partir de aberto ou registrado. `chamados/models.py:789-809,894-903`; `chamados/catalogo/motor.py:113-118`. Ocorrência histórica exata [nao verificado].
-
-Todas as sondas detalhadas foram comunicadas ao agente principal. Nenhum arquivo criado, alterado ou apagado, nenhum teste ou consulta de produção executado. [nao verificado]
-
-## 02/01 06:19 · sessao 4f9596a1b508 · - · - · origem=Ronald (tmux)
-
-**1237** — LISTA AO DP. O emissor ainda veta `feriado`, não `folga` avulsa quando a célula permite cobrança. Medida de 17/12, 05:02, 8 faltas/4 pessoas. [BACKLOG:1237] [detect_ausencias.py:618-642] [precedencia.py:254-272]. Sonda de chamados vivos `modulo_origem='batida_ausente'`, `fatos_do_dia(c,d)['faixa']=='folga'`, `fatos['folga_lancada']`, competência pelo corte empresarial. Teto zero.
-
-**1250(3)** — FATIA PIRÂMIDE. Gate ainda retém quando premissa regularizada e `_plano_pergunta_viva('resolvido')` devolve vivas sem reata. 99 chamados em 27/11, caso col824 #36444/#39230, disputa 5271, hora [nao verificado]. [BACKLOG:1250] [chamados/models.py:427-479,1358-1410]. Sonda `ch.premissa_regularizada() and bool(v) and r is None`, com `v,r=ch._plano_pergunta_viva('resolvido')`, por pessoa/dia/competência.
-
-**1250(5)** — FATIA PIRÂMIDE, sem vez. Lei SIM já respondida, PROMPTS.md:3165-3166, RELATO-ARQUIVO.md:56803, corte nominal [nao verificado] em CORTES. C6 mata concordante mas O168 ainda retém resposta sem veredito/materialização. Reconciliador carimba `celula_absolveu`, via nominal `confirmada pela batida` [nao verificado]. [chamados/juizes.py:1537-1599,1648-1658] [chamados/models.py:2120-2151] [chamados/reconciliador.py:753,799-857]. Sonda `DisputaSupervisao.sem_veredito_entre(PerguntaDisputa.objects.filter(conversa=False,data_evento__isnull=False),ignorar_tranca=True)` e concordância `_resposta_concorda_com_a_luz(p,DecisaoPergunta.composta(p).resposta_colab) is True`.
-
-**1310** — ESPERA PALAVRA. 27308, 30/09, 11:20 para 01/09 col900; 17/12, 12/6234, 10 pessoas. [BACKLOG:1310]. Portas de nascimento vetam desligado e não exportada [chamados/models.py:1002-1020,1158-1195]. L-113 permite edição; L-092 protege gravado. [LEIS:127,160] [CORTES:726,1225-1234]. CORTES:3578-3589 guardava nova cobrança da virada, revogada em CORTES:3694-3704, lista DP e DIA congelada até nova palavra. Autoriza guarda só para nascimento automático em competência entregue/paga, preservando ato humano?
-
-Sonda histórica: dia pelo `dia_do_fato(ch,estruturado=True)` [juizes.py:92-143], `(m,a)=competencia_de(d,ch.colaborador.empresa)` [passivo_s84.py:38-48]. `e=ExportacaoDominio.objects.filter(empresa_id=ch.colaborador.empresa_id,mes=m,ano=a,gerado_em__lte=ch.criado_em).order_by('-gerado_em','-pk').first()` e `e and (e.invalidada_em is None or e.invalidada_em>ch.criado_em)`. [folha/models.py:106-125,150-171] [folha/export.py:731-769]. Contar pessoas/pares distintos e módulo. Mudança histórica posterior de empresa/dia [nao verificado].
-
-**1317** — origem JA FAZ: guarda unificada recusa sem resposta, L-130. [materializacao.py:1518-1546,1592-1594]. Rótulo de origem pousado 13/12 [BACKLOG:1894] [ponto/models.py:24]. Passivo ESPERA ! para 09 guardada ou fora do escopo autorizado, PROMPTS.md:278, fechamento.py:39-49. Em 17/12, 819 batidas vivas/191 pessoas/566 dias, 7 folga/258 sem célula [BACKLOG:1317]. `passivo_s84.classificar()` é leitura de turno, célula e batida, por competência e classe [passivo_s84.py:50-105]. Filtrar `i['competencia'] in ('12/2026','01/2027')`, contar `colaborador_id`, pares `(colaborador_id,dia)`. Sem turno à parte. `trabalha=None` cai indevidamente como FOLGA nessa função [passivo_s84.py:88, escala/models.py:1987-1990]. Comando existente escreve até em dry e não chama REGEN na execução lida [passivo_disputa_retro.py:105-114,119-175]. Marca no espelho “lançada sem resposta” [nao verificado], ESPERA PALAVRA. Cruza PIRÂMIDE `ponto/turnos.py` e AEJ `ponto/models.py`; livro aguarda autorização [BACKLOG:2940]. Teto zero.
-
-_3469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
