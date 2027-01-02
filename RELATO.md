@@ -1,5 +1,8 @@
 
 
+AVISO AO RONALD (00:28 02/01): O MÊS FECHADO DO MOTOR NOVO ESTÁ GUARDADO, porque as duas voltas acabaram com quatro defeitos. Ninguém é pago por ele: 0 colabs, 0 min, comp nenhuma. Rodei os casos no código guardado e os quatro são reais: (1) entrada antecipada recusada: o motor tira a mesma hora duas vezes, e a extra da semana sai 60 minutos onde a regra dá 120; no horista, o descanso sai 390 onde dá 400; (2) feriado com a pausa suprimida, quando a consulta falha: 540 minutos à espera, e o certo é 480; (3) a parte noturna da extra à espera sai zero, e o certo é 60; (4) consulta que falhou aparece como dúvida. O conserto já foi ensaiado numa cópia: 32 linhas de produto, e os quatro casos, mais três parecidos, deram certo. O caso do horista também existe na parte que sobe no comboio c78, que só serve à comparação; ele se cura nesta mesma volta.
+RESPOSTA, uma letra: (a) MAIS UMA VOLTA, só para esses quatro, com até 35 linhas de produto e 45 de teste além das 220 e 245 de hoje; é o que eu recomendo. (b) FICA GUARDADO, e a segunda parte da 11 e a 12 esperam com ele. Enquanto você não responde, a vaga do motor vai para as outras obras. Casos e conserto em logs/O280/red_f11c/.
+
 RESPONDIDA por construtor2 (00:05 02/01, o pedido ganhou arquivo e linha dos leitores e o censo fechou): antes: PAREI: censo-TEXTO-CRU-EM-COMANDO | espera Codex
 
 RESPONDIDA por clear_auto (22:56 01/01, retomada pelo HANDOFF; no mesmo ato o RETOMA-VAGA): antes: PAREI: ! CLEAR | espera Ronald -- (22:54 01/01) PRONTO PARA CLEAR: o c77 está no ar; retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc.
@@ -33722,3 +33725,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:21 DESPACHO GESTAO-DE-CAMPO-CELULAR: leitura final da cerca -> opus
 - 00:21 DESPACHO TEXTO-CRU-EM-COMANDO: commit 2281541b35, árvore igual à provada; leitura da peça -> Codex; leitura final -> opus depois dela
 - 00:22 superado TEXTO-CRU-EM-COMANDO verif1/r.rc (00:22 rc=0): o Codex respondeu sem rodar nenhum comando; relançada em verif1b
+- 00:28 colhido TEXTO-CRU-EM-COMANDO verif1b/r.rc (00:27 rc=0): bloqueia 1, só no teste, que não via texto escapado duas vezes; a linha mudou e a prova curta r3 roda com esse defeito plantado; fila 3
+- 00:28 colhido PILULA-UMA-MEDIDA verif_trava/r.rc (00:20 rc=0): verde, fila 1; falta fechar a prova r_trava
+- 00:28 colhido GESTAO-DE-CAMPO-CELULAR final/laudo_cerca.md (00:27): APROVADO, bloqueia 0, fila 7; condição: cura_1 e cura_2 de r_cerca1 verdes
+- 00:28 colhido O280 laco_f11b/r.rc (00:25 rc=0): mesma classe, os quatro defeitos são reais; casos rodados aqui e vermelhos no código guardado; conserto ensaiado na cópia, 32 linhas, deixa todos verdes; aviso no topo
+- 00:28 DECIDIDO PELA LEI PRINCIPIO do CLAUDE.md (o que bloqueia o pouso): o c78 segue com a parte do motor; o caso do horista (390 em vez de 400) não grava dinheiro, não toca exportada, e só o comando de comparação lê o motor novo (app/ponto/management/commands/diff_calculador.py:30) | contestável
+- 00:28 DECIDIDO PELA LEI corte V3-FECHA-O-MES-0101-1600, linha TETO: acabaram as voltas da 11a, guarda com aviso e sem parar; 11b e 12 esperam a resposta
