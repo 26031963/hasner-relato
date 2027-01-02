@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:52** · publicado em **02/01/2027 00:52** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:53** · publicado em **02/01/2027 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:53 · sessao 339f9daa9de5 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/inteligencia/tests/test_piramide_lote1.py:37
+
+Lote 1 construído na cópia, dentro dos dois tetos. Certificação pendente.
+
+### Decisões implementadas
+
+| Decisão | Implementação |
+|---|---|
+| L-1 | Data final efetiva no campo, texto, painel, detalhe e PDF. `app/templates/inteligencia/index.html:33`, `:37`, `:255` |
+| L-2 | Períodos não personalizados terminam hoje. `app/inteligencia/views.py:65` |
+| L-3 | Datas inválidas, futuras e intervalos invertidos tratados. `app/inteligencia/views.py:65`, `:73` |
+| L-4 | Sem ausência consulta o mesmo universo nos dois leitores. `app/inteligencia/views.py:129`, `:254` |
+| L-5 | VT pelo método `custo_mensal`, aceitando zero dias úteis. `app/colaboradores/models.py:979`, `app/colaboradores/views.py:2494`, `app/inteligencia/views.py:180`, `:464` |
+| L-6 | VA por função comum, com total em Decimal. `app/inteligencia/views.py:83`, `:181`, `:478` |
+| L-7 | Jornada e extras pelas funções comuns. `app/inteligencia/views.py:90`, `:96`, `:397`, `:533` |
+| L-8 | Férias conta agendamentos não cancelados, incluindo ambas as pontas. `app/inteligencia/views.py:77`, `:136`, `:297` |
+| L-9 | Pendência removida. Registro conferido estaticamente de 105 para 104, com folga anterior de uma entrada nomeada. `app/core/juizes.py:991`, `app/core/tests/test_contract_juiz_tela.py:90` |
+| L-10 | Funções comuns internas à Inteligência. Zero juízes novos. `app/inteligencia/views.py:73` |
+
+### Teto
+
+| Categoria | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 65 | 65 |
+| Testes | 100 | 100 | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, incluindo separadamente as 99 linhas do novo `app/inteligencia/tests/test_piramide_lote1.py` e uma linha do selo do registro.
+
+### Oito defeitos a plantar
+
+Testes em `app/inteligencia/tests/test_piramide_lote1.py`.
+
+| Mutante | Teste que deve matá-lo | [nao verificado]
+|---|---|
+| M1 — Restaurar hoje em `FILTROS`. | `test_MORDE_periodo`, linha 50 |
+| M2 — Aceitar término antigo em Mês atual. | `test_MORDE_fim_so_personalizado`, linha 63 |
+| M3 — Restaurar multiplicação float no cartão VT. | `test_MORDE_beneficios`, linha 71 |
+| M4 — Restaurar multiplicação própria no detalhe VT. | `test_MORDE_leitores_comuns`, linha 80 |
+| M5 — Restaurar cálculo próprio no detalhe VA. | `test_MORDE_leitores_comuns`, linha 80 |
+| M6 — Restaurar agregação própria no PDF. | `test_MORDE_leitores_comuns`, linha 80 |
+| M7 — Trocar `gt=10` por `gte=10`. | `test_MORDE_leitores_comuns`, linha 85 |
+| M8 — Contar períodos aquisitivos distintos nas férias. | `test_MORDE_ferias_limites_e_fracoes`, linha 41 |
+
+O teste de crescimento de consultas está na linha 89. [nao verificado]
+
+**CASO-DE-ORIGEM:** em 05/01/2027, férias agendadas para 20/01/2027 devem produzir contador 1 e uma linha com o nome da pessoa. `app/inteligencia/tests/test_piramide_lote1.py:37`.
+
+**LEI-AKITA:** origem=app/inteligencia/views.py, testemunha=LinhaTransporte.custo_mensal, AgendamentoFerias e ponto.janelas, RED=app/inteligencia/tests/test_piramide_lote1.py, quem-mais-le=tela de linhas de transporte e PDF da Inteligência, juizes novos=0, padrao=Single Source of Truth.
+
+**Reversão da baixa:** a pendência volta se o contador de férias divergir do universo do detalhe.
+
+**AVISO AO RONALD:** o caso de origem prevê a correção de zero para um em dados de teste. Impacto em produção [nao verificado]. [nao verificado]
+
+Sintaxe Python conferida por AST e diff sem erros de whitespace. RED executado, mutantes, suíte e contagem efetiva de consultas [nao verificado]. A sessão certifica esses portões. [nao verificado]
+
+## 02/01 00:53 · sessao b96dd26b7861 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: leitura final e conferência do verde integral de r3 | onde: app/core/tests/test_smoke_texto_cru.py:21
+
+1. Ponto anterior curado. A sonda exige o texto literal completo, com 11 ocorrências no Dashboard, 1 nos Turnos e 4 na TV. Escape duplo ou texto incompleto reduz essa contagem. app/core/tests/test_smoke_texto_cru.py:10-49.
+2. A sonda pode passar com texto oculto ou cortado visualmente, pois usa `textContent`. A TV inclusive admite reticências. app/core/tests/test_smoke_texto_cru.py:21, app/templates/core/painel_tv.html:53,64,82.
+3. r2 passou nas três partes, com uma omissão declarada (`skipped=1`). r3 passou nos 12 testes informados. Verde integral de r3 [nao verificado]. Anexo x_3_placar.txt:1-15. [nao verificado]
+4. Os doze defeitos falharam, cada qual no teste esperado, segundo o placar. t10 e t11 confirmam a captura do escape duplo. Anexo x_3_placar.txt:5-18. [nao verificado]
+
+Fila anterior de três pontos mantida. Anexo x_2_leitura_anterior.md, seção 5.
 
 ## 02/01 00:52 · sessao a42dd14bc6a8 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
 
@@ -953,256 +1021,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: conferir texto literal na prova | onde: a
 - Resultado dos nove defeitos plantados [nao verificado].
 - Contagem manual do patch fornecido, 36/45 linhas de produto e 80/90 de teste. `git diff --numstat HEAD` [nao verificado], pois a cópia não contém metadados Git. [nao verificado]
 
-## 02/01 00:25 · sessao fe4ce69737c7 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: guardar 11a com os REDs abaixo e submeter nova volta ao Ronald | onde: app/ponto/calculador/he_diaria.py:165
-
-**O280 — leitura do LAÇO**
-
-Referências abreviadas: `C/` = `app/ponto/calculador/`, `T/` = `app/ponto/tests/`. Anexos `x_N` são os fornecidos no pedido.
-
-## 1. Mesma classe? SIM
-
-- Anterior: “A indenização e a espera ocupam 05–06; a união desconta apenas 60 e deixa outros 60 para a semana.” `x_2`, bloqueio 4.
-- Atual: “A entrada antecipada já saiu do trabalho [...] `_retidos` retira mais 60 do trabalho normal.” `x_1`, bloqueio 1.
-
-**Classe: perda da identidade dos minutos julgados, de sua destinação e da causa da indeterminação na passagem do dia para a semana e para o mês.** `C/he_diaria.py:165`, `C/ajustes_semanais.py:36,82`, `C/fechamento.py:63–67,93`.
-
-O número de bloqueios caiu de 14 para quatro, mas o gatilho por classe independe dessa redução. `CLAUDE.md:222–227`.
-
-## 2. Os quatro pontos são verdadeiros?
-
-**Ponto 1 — CONFIRMA, nas quatro variantes numéricas.**
-
-| Variante | Pela regra | Pelo código atual |
-|---|---|---|
-| Diurna | 5 × 528 − 2.520 = **120** | 120 − 60 = **60** |
-| Noturna | 5 × 480 × 8/7 + 60 − 2.520 − 60 = **222,857** | 282,857 − 60 × 8/7 = **214,286** |
-| Partida | 480 + 4 × 528 − 2.520 = **72** | 72 − 60 = **12** |
-| Horista | 2.400 / 6 = **400** | (2.400 − 60) / 6 = **390** |
-
-Regra: `app/docs/LEIS.md:117`, `app/docs/CORTES.md:4989,4997–5001`. Código: `C/pausa_janela.py:122–126`, `C/he_diaria.py:44–50,146–165`, `C/ajustes_semanais.py:27–40,95,159`.
-
-- Diurna e partida: `fora_entrada=60`, mas `trabalho` já começa às 08h. `sem_aval=60`. `_retidos` procura esses 60 no fim do trabalho que sobrou e retira minutos normais. `C/pausa_janela.py:120–130`, `C/he_diaria.py:62–67,127–165`.
-- Noturna: a entrada 21–22 permanece efetivamente trabalhada. A retenção procura os últimos 60 minutos, 06–07, que valem 68,571 legais. A recusa atingia 21–22, que vale 60. `C/noturno.py:17–28`, `C/he_diaria.py:44–50,165`, `C/ajustes_semanais.py:30–40`.
-- Horista: a espera diária de 60 gera `pendentes` contendo trabalho normal. `_extras_do_dia` mede esse trecho e a fórmula do descanso desconta 60. `C/noturno.py:117–118`, `C/ajustes_semanais.py:121,159`.
-
-**Ponto 2 — CONFIRMA.**
-
-- 08–17 sem pausa = 540. Indenização conhecida = 60. Dobra possível = **480**. `C/intrajornada.py:46–61,85–89`, `T/test_v3_he_diaria_dos_julgados.py:78–83`.
-- A consulta falha e o retorno antecipado de `he_diaria` publica 540 pendentes, antes de retirar o intervalo. `_dia` copia 540 para HE100 e seu subconjunto feriado. `C/he_diaria.py:102–111`, `C/fechamento.py:63–67`.
-
-**Ponto 3 — CONFIRMA.**
-
-- 22–06 menos 60 de pausa = 420 previstos. Saída 07h acrescenta 60 de relógio, todos noturnos pela prorrogação. Espera HE50 = 60 e espera HE50 noturna = **60**. `app/docs/CORTES.md:4991,4993`, `C/noturno.py:17–28`.
-- `pendentes` contém 06–07. A composição transporta 60 para HE50 e deixa zero na espera noturna, embora a interseção já seja conhecida. `C/noturno.py:117–118`, `C/fechamento.py:59–67`.
-
-**Ponto 4 — CONFIRMA.**
-
-- 08–14 = 360 minutos, piso de 15. 08–14h30 = 390 minutos, piso de 60. A consulta falhou e o intervalo depende da decisão. Indenização possível de 15 ou 60, portanto sem valor definitivo. `app/escala/models.py:10–24`, `C/intrajornada.py:30–47`.
-- `pendente_min=None`, `semana=None`. A semana incorpora a causa numa representação textual do dicionário, com data. O reflexo fica indeterminado, mas `_rubrica` não encontra a causa literal `decisão indisponível` e responde `duvida`. O estado correto é **consulta**. `C/he_diaria.py:145–149`, `C/noturno.py:115–118`, `C/ajustes_semanais.py:81–92,141–149`, `C/fechamento.py:39,93`.
-
-### Portas de produção
-
-| Ponto | Existe caminho para os fatos? |
-|---|---|
-| 1 | Sim. Cadastro de escalas, inclusive carga acima do limite mediante motivo, `app/escala/services/cadastro_tipo.py:392–426`; vínculo `app/colaboradores/views.py:483–532`; recusa `app/ponto/portas/he.py:187–237`. |
-| 1, horista | Sim, por célula explicitamente trabalhada ou cadastro com `tipo_base='intermitente'`. O intermitente comum tem previsto zero, então a montagem artificial do teste exige essa condição adicional. `app/escala/models.py:1079–1082,1364`, `app/ponto/portas/celula.py:696,785–803`, `app/escala/services/cadastro_tipo.py:176–182`, `C/regras.py:386–387`. |
-| 2 | Sim. Feriado e vínculo que trabalha no feriado; intervalo indenizável pode ser cadastrado pelo admin. `app/escala/models.py:164,1155,1665–1690`, `app/escala/admin.py:20–28`, `C/cadastro.py:76–87`. |
-| 3 | Sim. Marcos noturnos, prorrogação e janela de saída são fatos representáveis. `app/escala/models.py:106–109`, `app/core/models.py:75`, `app/colaboradores/models.py:102`. |
-| 4 | Sim. A diferença de piso é admitida pelo juiz e a falha de consulta tem caminho explícito. `app/escala/models.py:10–24,856`, `C/dia_e_pares.py:95–100`. |
-
-As batidas têm a porta `registrar_batida`, e são carregadas e julgadas pelo motor em `app/ponto/registro_batida.py:171,230` e `C/dia_e_pares.py:76–103`. Nos pontos 2 e 4 uma falha real afeta a consulta do lote inteiro. `C/dia_e_pares.py:93–100`.
-
-**Impacto para a ENTRADA-DE-OBRA (2):** 0 colaboradores pagos, 0 minutos pagos alterados, nenhuma competência, conforme `x_6`, IMPACTO, e a chamada de comparação em `app/ponto/management/commands/diff_calculador.py:74–78`. Incidência e minutos candidatos por competência **[nao verificado]**. O dado fornecido não contém ocorrências individuais dessas contraprovas.
-
-## 3. A última volta criou algum deles?
-
-| Ponto | Antes da volta |
-|---|---|
-| 1 | Já existia. A linha antiga de `x_5`, hunk final de `he_diaria`, já retinha `sem_aval` sobre `livres`. |
-| Horista | **A afirmação de efeito novo é falsa.** A fórmula anterior, removida em `x_5`, também descontava `base+espera`: (2.400 − 60)/6 = 390. A volta mudou a origem dos 60 descontados; nesse caso o erro numérico permaneceu igual. `x_5`, hunk final de `ajustes_semanais`; `C/ajustes_semanais.py:159`. |
-| 2 | Já existia antes da última volta. O ramo de feriado não foi alterado por `x_5`. `C/he_diaria.py:102–111`. |
-| 3 | Já existia na composição anterior. `x_5` acrescentou os trechos pendentes e a divisão HE50/HE100, mas continuou sem transportar a espera noturna. `C/fechamento.py:63–67`. |
-| 4 | Já existia. A volta resolveu a consulta quando há espera quantificada. A consulta com quantidade indeterminada continuou sem causa literal. `x_2`, bloqueio 7; `x_5`, hunk de `descanso_e_reflexo`. |
-
-A data exata de nascimento de cada ramo anterior à 11a **[nao verificado]**.
-
-## 4. Reduzir cabe no teto?
-
-Em número líquido de linhas, há trocas conservadoras para os quatro pontos. No teto de linhas que entram pelo `numstat`, o cabimento de todas é **[nao verificado]**: o contrato contabiliza adições, inclusive substituições de linhas da BASE. `x_4`, TETO.
-
-Estas são as trocas literais possíveis para uma redução. Devem ser consideradas conjuntamente.
-
-```diff
---- a/app/ponto/calculador/noturno.py
-+++ b/app/ponto/calculador/noturno.py
-@@ -115,2 +115,2 @@
--        semana = None if any(t is None for t in indenizados) else TrabalhoSemana(
-+        semana = None if any(t is None for t in indenizados) or (any(h.retidos for h in hes) and any(r.base and r.envelope[0] < r.base[0] for r in rs)) else TrabalhoSemana(
-             trabalho,janela,_unir(t for ts in indenizados for t in ts),_unir(tolerados),'decisão indisponível' if 'decisão indisponível' in pendencias_he else rs[0].decisao)
---- a/app/ponto/calculador/he_diaria.py
-+++ b/app/ponto/calculador/he_diaria.py
-@@ -102,2 +102,2 @@
-         if falhou or (folga and not (autorizada or feriado and certa)):
--            return _resultado(causa=duvida,campos=campos,pendente=_medida(trabalho),retidos=trabalho)
-+            return _resultado(causa=duvida,campos=campos,pendente=None if feriado and (intra.indenizado is None or sobra(intra.indenizado)) else _medida(trabalho),retidos=trabalho)
---- a/app/ponto/calculador/fechamento.py
-+++ b/app/ponto/calculador/fechamento.py
-@@ -60,2 +60,2 @@
-         r[k] = _rubrica(getattr(n, f, 0), conhecido=sum(getattr(q, f, 0) for q in getattr(n, 'cotas', ())),
--                        causas=_textos_de_causas(n.nao_decide.get(f), {}) if n else (), decisao='falta decisão da HE')
-+                        causas=_textos_de_causas(n.nao_decide.get(f), {}) if n else (), decisao=None if k.endswith('_noturna') and n and sobra(n.pendente_min or 0) else 'falta decisão da HE')
---- a/app/ponto/calculador/ajustes_semanais.py
-+++ b/app/ponto/calculador/ajustes_semanais.py
-@@ -142,1 +142,1 @@
--        causas.extend(t for cond,t in ((repousos not in (1,2),'repousos da semana sem cadastro'),(sobra(espera),'decisão indisponível' if consulta else 'falta decisão da HE do dia')) if cond)
-+        causas.extend(t for cond,t in ((repousos not in (1,2),'repousos da semana sem cadastro'),(sobra(espera) or consulta and s.trabalho is None,'decisão indisponível' if consulta else 'falta decisão da HE do dia')) if cond)
-```
-
-- Ponto 1: semana e descanso do horista ficam sem valor quando a retenção pode ter atingido trabalho normal.
-- Ponto 2: conserva o estado da consulta, sem publicar 540 como espera conhecida.
-- Ponto 3: a espera noturna fica em dúvida, conservando eventual subtotal conhecido.
-- Ponto 4: corrige o estado do reflexo para `consulta`.
-
-Essas trocas custam quatro substituições, zero linhas líquidas. Perdem resposta em casos vizinhos mensuráveis, especialmente entradas noturnas corretamente retidas. A redução também precisa de testes, cujo cabimento nas 228 linhas esgotadas **[nao verificado]**. [nao verificado]
-
-## 5. Conserto da classe, se Ronald autorizar
-
-Há duas causas técnicas ligadas pela mesma classe: destinação física dos minutos perdida na retenção, e informação julgada perdida no transporte. A solução é conservar os trechos reais do próprio dia, medir em cada unidade apropriada e levar a causa da consulta até o consumidor. `C/he_diaria.py:129–165`, `C/ajustes_semanais.py:27–40,82`, `C/fechamento.py:59–67`.
-
-O desconto semanal deve usar os minutos legais **dos trechos efetivamente existentes no trabalho**. A quantidade diária pode continuar em minutos de relógio, conforme a sua régua. `app/docs/CORTES.md:4997`, `C/ajustes_semanais.py:30–40`.
-
-Proposta de diff, para nova volta, **[nao verificado] em execução**.
-
-```diff
---- a/app/ponto/calculador/he_diaria.py
-+++ b/app/ponto/calculador/he_diaria.py
-@@ -13,2 +13,2 @@
- HE = namedtuple('HE', 'he50_min he100_min he50_noturna_min he100_noturna_min folga_trabalhada_min '
--                     'folga_noturna_min he100_feriado_min he100_feriado_noturna_min pendente_min cotas nao_decide retidos pendente_100_min', defaults=(0,))
-+                     'folga_noturna_min he100_feriado_min he100_feriado_noturna_min pendente_min cotas nao_decide retidos pendente_100_min pendente_noturna', defaults=(0,(0,0)))
-@@ -70,1 +70,1 @@
--def _resultado(cotas=(), *, causa=None, campos=RUBRICAS[:4], pendente=0, retidos=(), pendente_100=0):
-+def _resultado(cotas=(), *, causa=None, campos=RUBRICAS[:4], pendente=0, retidos=(), pendente_100=0, pendente_noturna=(0,0)):
-@@ -78,1 +78,1 @@
--              pendente,cotas,dict.fromkeys(campos,causa) if causa else {},retidos,pendente_100)
-+              pendente,cotas,dict.fromkeys(campos,causa) if causa else {},retidos,pendente_100,pendente_noturna)
-@@ -100,12 +100,14 @@
-         if folga and any('classificação do cadastro indisponível' in r.pendencias for r in rs):
-             return _resultado(causa='classificação do cadastro indisponível',campos=campos,pendente=None)
-+        if feriado and intra.indenizado is None:
-+            return _resultado(causa=(duvida,'indenização da intrajornada indisponível') if falhou else 'indenização da intrajornada indisponível',campos=campos,pendente=None)
-+        trechos = _fora(trabalho,_pausa(trabalho,intra.indenizado,janela)) if feriado else trabalho
-         if falhou or (folga and not (autorizada or feriado and certa)):
--            return _resultado(causa=duvida,campos=campos,pendente=_medida(trabalho),retidos=trabalho)
-+            return _resultado(causa=duvida,campos=campos,pendente=_medida(trechos),retidos=trechos,
-+                              pendente_100=_medida(trechos) if feriado else 0,
-+                              pendente_noturna=(0,_medida(_dentro(trechos,janela))) if feriado else (0,0))
-         rubrica = rubrica_da_folga(escala_certa=certa,
-                                  folga_e_feriado=feriado,dobra_feriado=feriado,intermitente=False) if folga else 'horas_extras_100_feriado'
-         if rubrica=='horas_trabalhadas':
-             return _resultado()
--        if feriado and intra.indenizado is None:
--            return _resultado(causa='indenização da intrajornada indisponível',campos=campos,pendente=None)
--        trechos = _fora(trabalho,_pausa(trabalho,intra.indenizado,janela)) if feriado else trabalho
-         return _resultado((Cota('feriado' if feriado else 'folga','relogio',trechos,0,_medida(trechos),0,_medida(_dentro(trechos,janela))),))
-@@ -162,4 +164,13 @@
-     livres = _fora(trabalho,_unir(t for q in cotas for t in q.trechos))
-     livres = _fora(livres,_pausa(livres,intra.indenizado,janela)) if intra.indenizado is not None else livres
-+    retido = max(0,sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
-+    pontas = _retidos(_dentro(livres,ponta),janela,retido,fator)
-+    retidos = _unir((*pontas,*_retidos(_fora(livres,pontas),janela,retido-medida(pontas),fator)))
-+    if sobra(retido,medida(retidos)) > 0:
-+        return _resultado(tuple(cotas),causa=(duvida,'destinação indeterminada') if falhou else 'destinação indeterminada',pendente=None)
-+    espera_100 = max(0,pendencia-degrau) if pendencia is not None else 0
-+    noturna = _medida(_dentro(retidos,janela))
-+    espera_noturna = tuple(0 if not sobra(v,minimo=1e-7) else None if sobra(pendencia-medida(retidos)) else noturna*v/pendencia
-+                          for v in ((pendencia or 0)-espera_100,espera_100))
-     return _resultado(tuple(cotas),causa=duvida if pendencia or pendencia is None else None,pendente=pendencia,
--                      retidos=_retidos(livres,janela,sem_aval,fator),pendente_100=max(0,pendencia-degrau) if pendencia is not None else 0)
-+                      retidos=retidos,pendente_100=espera_100,pendente_noturna=espera_noturna)
---- a/app/ponto/calculador/noturno.py
-+++ b/app/ponto/calculador/noturno.py
-@@ -11,2 +11,2 @@
--                     'folga_trabalhada_min folga_noturna_min he100_feriado_min he100_feriado_noturna_min pendente_min cotas semana pendentes pendente_100_min',
--                     defaults=(None,None,None,None,None,(),None,(),0))
-+                     'folga_trabalhada_min folga_noturna_min he100_feriado_min he100_feriado_noturna_min pendente_min cotas semana pendentes pendente_100_min pendente_noturna',
-+                     defaults=(None,None,None,None,None,(),None,(),0,(0,0)))
-@@ -117,3 +117,5 @@
-         pendentes = _unir(t for h in hes if h.pendente_min for t in h.retidos)
--        resposta[dia] = Noturno(_medida(trabalho),n,legais,*valores[:4],duvidas,*valores[4:],tuple(cotas),semana,pendentes,sum(h.pendente_100_min for h in hes))
-+        espera_noturna = tuple(sum(h.pendente_noturna[i] for h in hes) if all(h.pendente_noturna[i] is not None for h in hes) else None
-+                              for i in range(2))
-+        resposta[dia] = Noturno(_medida(trabalho),n,legais,*valores[:4],duvidas,*valores[4:],tuple(cotas),semana,pendentes,sum(h.pendente_100_min for h in hes),espera_noturna)
-     return resposta
---- a/app/ponto/calculador/fechamento.py
-+++ b/app/ponto/calculador/fechamento.py
-@@ -66,2 +66,8 @@
-     if n and sobra(n.pendente_100_min):
-         r['extra_100'] = r['extra_100']._replace(espera=n.pendente_100_min)
-+    if n:
-+        for k, minutos in zip(('extra_50_noturna','extra_100_noturna'), n.pendente_noturna):
-+            if minutos is None:
-+                r[k] = r[k]._replace(valor=None, estado='consulta' if r[k].estado=='consulta' else 'duvida')
-+            elif sobra(minutos):
-+                r[k] = r[k]._replace(espera=minutos)
---- a/app/ponto/calculador/ajustes_semanais.py
-+++ b/app/ponto/calculador/ajustes_semanais.py
-@@ -81,2 +81,4 @@
-+            if (n.semana is None or n.pendente_min is None) and any('decisão indisponível' in causa for causa in n.nao_decide.values()):
-+                causas.append('decisão indisponível')
-             if None in (n.trabalho_min,n.noturno_legais_min,n.noturno_relogio_min) or n.semana is None:
-                 causas.append(f'{dia}: {n.nao_decide or "trabalho ou parcelas indisponíveis"}')
-```
-
-**Contagem proposta contra a cópia atual:** 32 linhas de produto entrando, 40 de teste abaixo. Contagem acumulada contra a BASE **[nao verificado]**. Sem `.git` na cópia, o hash e o `numstat` acumulado também ficam **[nao verificado]**. [nao verificado]
-
-A proposta conserva a divisão proporcional da parcela noturna que `_he` já utiliza. Quando a espera contém entrada excluída cuja parcela noturna não foi determinada, conserva dúvida nessa subdivisão. `C/he_diaria.py:55–57`.
-
-**Três casos adicionais da classe:**
-
-1. Entrada diurna excluída e saída recusada, ambas de 60: excedente semanal de 180, retenção efetiva de 60, HE semanal de 120. L-097, D-4.
-2. Entrada 21h e saída 08h, grade 22–07: retenção legal de 60 + 480/7 = 128,571, HE semanal de 222,857. F9-6, D-4.
-3. CCT, 180 minutos pendentes integralmente noturnos: HE50 e sua parcela noturna de 120 à espera, HE100 e sua parcela noturna de 60. `app/docs/CORTES.md:4993`, D-2.
-
-**O que pode quebrar:** pausa indenizada que ocupa a ponta, extra declarada parcialmente consumida, jornada mista, entrada excluída com parcela noturna, e resíduos inferiores a um segundo. Preservar os controles de `T/test_v3_ajustes_semanais.py:121–125`, `T/test_o280_fechamento.py:175–177` e a régua de `C/pontualidade.py:73`. Prova da proposta nesses casos **[nao verificado]**.
-
-## 6. REDs para a sessão rodar hoje
-
-O primeiro diff de testes cobre as quatro variantes do ponto 1 e os dois casos adicionais de retenção. Usa as fábricas existentes em `T/test_v3_ajustes_semanais.py:19–60,203–206`.
-
-```diff
---- a/app/ponto/tests/test_v3_ajustes_semanais.py
-+++ b/app/ponto/tests/test_v3_ajustes_semanais.py
-@@ -126,1 +126,23 @@
-+    def test_RED_reter_so_minutos_do_trabalho(self):
-+        js = dict.fromkeys(range(5), jornada('17:48',528))
-+        for marcas, bruto, pontas in (('07:00 12:00 13:00 17:48',120,()), ('07:00 12:00 13:00 18:48',180,(('17:48','18:48'),))):
-+            c,n = semana(JAN,js|{0:jornada('17:48',528,marcas,decisao='nao')})
-+            s, = apura(c,n)
-+            self.assertEqual((s.excedente,s.autorizada),(bruto,120))  # L-097, D-4: 5 x 528 - 2520 = 120; a entrada já saiu.
-+            self.assertEqual(n[JAN].semana.tolerados,tuple((instante(a,JAN),instante(z,JAN)) for a,z in pontas))
-+        noite = ('22:00 07:00 02:00 03:00','22:00 +02:00 +03:00 +07:00',480,{})
-+        for saida, bruto, pontas in (('+07:00',282.857142857,(('21:00','22:00'),)),('+08:00',351.428571429,(('21:00','22:00'),('+07:00','+08:00')))):
-+            c,n = semana(JAN,dict.fromkeys(range(5),noite)|{0:(noite[0],f'21:00 +02:00 +03:00 {saida}',480,dict(decisao='nao'))})
-+            s, = apura(c,n)
-+            self.assertAlmostEqual(s.excedente,bruto,6)
-+            self.assertAlmostEqual(s.autorizada,222.857142857,6)  # F9-6, D-4: 5 x 480 x 8/7 - 2520.
-+            self.assertEqual(n[JAN].semana.tolerados,tuple((instante(a,JAN),instante(z,JAN)) for a,z in pontas))
-+        c,n = semana(JAN,js|{0:('08:00 20:00 12:00 16:00','07:00 12:00 16:00 20:00',480,dict(decisao='nao'))})
-+        s, = apura(c,n)
-+        self.assertEqual((s.excedente,s.autorizada),(72,72))  # L-097, D-4: 480 + 4 x 528 - 2520.
-+    def test_RED_horista_entrada_ja_excluida(self):
-+        js = dict.fromkeys(range(5),jornada('17:00',480,ciclo='intermitente'))
-+        js[0] = jorn
-
-[truncado em 20000 de 24061 caracteres]
-
-## 02/01 00:22 · sessao b672695032a4 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
-
-RESUMO: [nao verificado] | fila [nao verificado] | proximo: verificar a cópia e o resultado dos nove testes | onde: app/core/tests/test_contract_template_bem_formado.py:202
-
-A leitura independente da cópia ainda não foi realizada. O material fornecido permite identificar a intenção das correções, mas a aprovação da obra permanece [nao verificado].
-
-_3302 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
