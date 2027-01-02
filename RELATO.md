@@ -1,5 +1,7 @@
 
 
+PAREI: censo-TEXTO-CRU-EM-COMANDO | espera Codex
+
 RESPONDIDA por clear_auto (22:56 01/01, retomada pelo HANDOFF; no mesmo ato o RETOMA-VAGA): antes: PAREI: ! CLEAR | espera Ronald -- (22:54 01/01) PRONTO PARA CLEAR: o c77 está no ar; retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc.
 RESPONDIDA pela sessao (22:34 01/01, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (22:34 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1g, r_sup1f2, foto_0101b e a bateria do c77
 RESPONDIDA por COLHE-AUTO (22:30 01/01, colher, despachar e seguir; o contexto não limpou): antes: PAREI: ! CLEAR | espera Ronald -- (22:23 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1f2, r_sup1d e a bateria do c77
@@ -20309,6 +20311,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**01/01 23:51:42 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8809c26f3b (46 car., na trilha privada)
+
+**01/01 23:51:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8809c26f3b (46 car., na trilha privada)
+
+**01/01 23:51:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8809c26f3b (46 car., na trilha privada)
 
 **01/01 23:47:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8ce8de4269 (689 car., na trilha privada)
 

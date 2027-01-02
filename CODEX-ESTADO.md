@@ -1,9 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:50** · publicado em **01/01/2027 23:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:51** · publicado em **01/01/2027 23:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 01/01 23:50 · sessao 85aac8d42245 · - · - · origem=Ronald (tmux)
+## 01/01 23:51 · sessao 7d420db9a90f · - · - · origem=Ronald (tmux)
+
+Leitura concluída das três linhas da Central, com decisões, referências e sondas encaminhadas ao agente principal. Nenhuma obra independente abre. Os saldos sem dano medido fecham pela ENTRADA-DE-OBRA (CLAUDE.md:255-283). Os cinco campos futuros aguardam palavra do Ronald (app/docs/CORTES.md:2310-2319). O resultado em produção após os pousos permanece [nao verificado].
+
+## 01/01 23:50 · sessao 85aac8d42245 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
 RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/geofence.py:423
 
@@ -1018,48 +1022,4 @@ Consultas e cruzamentos detalhados enviados ao agente principal. Nenhuma gravaç
 
 As quatro sondas de leitura, referências dos modelos, cortes e endereços atualizados foram transmitidos ao agente principal. Nenhuma consulta a produção ou teste executado. [nao verificado]
 
-## 01/01 23:21 · sessao 77e79b589fb8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/chamados/views_cobrar.py:467
-
-Diff entregue na cópia, sem commit. Conferência estática concluída. Certificação dos testes [nao verificado]. [nao verificado]
-
-### Decisões e mutantes
-
-| Decisão | Cura e RED | Defeito a plantar |
-|---|---|---|
-| S-1 | Prévia e envio usam o supervisor da aba, inclusive Todos e valor torto. `views_cobrar.py:467`, `:504`, `test_supervisor_grudado.py:154`. | Trocar a chamada recortada por `f = fila_validar_classificada()`. No envio, retirar `pessoas=corte[1] if corte else None`. |
-| S-2 | A Resolver relê o supervisor do envelope e recusa envelopes antigos. `views_resolver.py:404`, `test_resolver_validacao_lote.py:94`, `:101`. | Retirar o bloco que filtra `selecionados` por `permitidos`. Separadamente, trocar a leitura obrigatória por `consulta.get('supervisor_id', [''])[0]`, retirando a recusa 403. |
-| S-3 | O escritor aplica o recorte na releitura sob trava. `services/validacao.py:1351`, `test_resolver_validacao_lote.py:217`. | Retirar `if pessoas is not None:` e `qs = qs.filter(disputa__colaborador_id__in=pessoas)`. O RED deve acusar a validação da pessoa transferida. |
-| S-4 | Posto atual divergente da lavra aciona a leitura viva. `services/resolver_lavrado.py:142`, `test_supervisor_grudado.py:168`. | Retirar o bloco iniciado por `if entradas.get('supervisor_id') and universo is None:`. |
-| S-5 | `colab` abre a pessoa de B mantendo A na sessão. `views.py:859`, `:866`, `test_supervisor_grudado.py:43`. | Retirar `'colab'` da tupla de links externos. Separadamente, restaurar `f_colab=request.GET.get('colab_id', '')`. |
-| S-6 | Arquivados aplica o recorte da Central. `views_arquivar.py:184`, `test_f9_busca_historico.py:53`. | Trocar `montar_qs_filtrado(f_supervisor=request.GET.get('supervisor_id', ''), leve=True)` por `montar_qs_filtrado(leve=True)`. |
-
-**Mutantes adicionais de S-1**
-
-- Retirar `+ supervisorDaCentral()` do botão, em `templates/chamados/painel_gestao.html:17`.
-- Apagar o campo oculto `supervisor_id`, em `templates/chamados/partials/_lote_preview.html:22`.
-- Retirar `&& !e.detail.elt.closest('[data-lote-previa]')`, em `templates/chamados/painel_gestao.html:309`.
-
-Morte esperada pelos testes em `test_supervisor_grudado.py:154` e `test_fila_validar_lote.py:425` [nao verificado]. [nao verificado]
-
-### Teto
-
-Contagem medida por `git diff --numstat`, primeira coluna, excluindo `app/docs`.
-
-| Base | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `ccaf98ae1a` | 43 | 80 |
-| `fd1b01ccfc` | **150/150** | **260/260** |
-
-A contagem acumulada cabe integralmente no teto devido às reescritas das linhas da peça anterior.
-
-**LEI-AKITA**: origem=app/chamados/views_cobrar.py:467, testemunha=app/colaboradores/services/estrutura.py:260, RED=app/chamados/tests/test_supervisor_grudado.py:154, quem-mais-le=app/core/views_ia.py:200, juizes novos=0, padrao=Single Source of Truth.
-
-**O que não coube:** nenhum dos cinco pontos. Uniformes e fio aberto seguem fora pelo escopo do brief.
-
-**Perguntas de lei:** 0.
-
-RED executado na BASE, morte dos mutantes, suíte e navegador aguardam certificação pela sessão [nao verificado]. [nao verificado]
-
-_3257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
