@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:12** · publicado em **02/01/2027 02:12** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:14** · publicado em **02/01/2027 02:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:14 · sessao 7f76f425013d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED na BASE, oito mutantes, guarda, suite e opus final | onde: app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76
+
+**As três curas estão construídas na cópia**, dentro do teto. HEAD confirmado em `892a77c845a8ad0607a58b50505de76b246caa5e`.
+
+## Decisões entregues
+
+| Decisão | Entrega |
+|---|---|
+| M-1 | Recusa compartilhada, ordem das mensagens e idempotência preservadas. `app/pautas/services.py:321`, `app/pautas/views.py:58` |
+| M-2 | Marcação e recusa consultam o mesmo teto estático. `app/escala/models.py:1236`, `app/escala/services/fase_na_tela.py:28` |
+| M-3 | Régua e contador consultam `cct_vigente`, com a data entregue pela view. `app/core/regua_cct.py:252`, `app/core/services/aplicacao_convencao.py:63`, `app/core/views_config.py:382` |
+| M-4 | Predicado de vigência preservado por extração, sem consulta adicional. `app/core/regua_cct.py:253`, `:285` |
+| M-5 | Vigência incompleta, vencida e futura excluídas do empate, com extremos inclusivos. `app/core/regua_cct.py:253` |
+| M-6 | Os três testes existentes usam relógio fixado em 02/01/2027. `app/core/tests/test_o223_porta_humana_da_aplicacao.py:141`, `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:46` |
+| M-7 | Zero juízes registrados, migrations ou alterações no motor, conforme inventário do diff. |
+
+## RED-CERTO
+
+Quatro testes escritos antes da cura. Motivos esperados do vermelho na BASE. [nao verificado]
+
+| Teste | Falha esperada | [nao verificado]
+|---|---|
+| `app/pautas/tests/test_selo_p2b_render.py:65` | A oferta ignora a recusa simulada. |
+| `app/escala/tests/test_ancora_no_futuro.py:31` | Marcação e recusa ignoram o teto simulado. |
+| `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` | A convenção vencida produz falso empate. |
+| `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` | A tela acusa empate apesar do predicado simulado. |
+
+Execução dos REDs e da suíte [nao verificado]. [nao verificado]
+
+## Oito defeitos a plantar
+
+Cada troca deve ser aplicada isoladamente. [nao verificado]
+
+| Nº | Local | Trecho literal → mutante | Teste que deve pegar | [nao verificado]
+|---|---|---|---|
+| 1 | `app/pautas/views.py:58` | `not sv.recusa_cancelamento(p, user)` → `not p.feito_em` | `test_selo_p2b_render.py:65` |
+| 2 | `app/pautas/services.py:335` | `if recusa := recusa_cancelamento(pauta, user):` → `if recusa := '':` | `test_selo_p2b_render.py:65` |
+| 3 | `app/escala/services/fase_na_tela.py:28` | `EscalaColaborador.teto_da_ancora(hoje, data_inicio)` → `max(hoje, data_inicio) if data_inicio else hoje` | `test_ancora_no_futuro.py:31`, marcação |
+| 4 | `app/escala/models.py:1236` | Mesma troca do nº 3 | `test_ancora_no_futuro.py:31`, recusa |
+| 5 | `app/core/services/aplicacao_convencao.py:63` | `if not linha.ativo or not regua_cct.cct_vigente(linha.sindicato, hoje):` → `if not linha.ativo:` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` |
+| 6 | `app/core/regua_cct.py:254` | `sindicato.cct_vigencia_inicio <= referencia <= sindicato.cct_vigencia_fim` → `sindicato.cct_vigencia_inicio < referencia < sindicato.cct_vigencia_fim` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` |
+| 7 | `app/core/regua_cct.py:285` | `if not cct_vigente(sd, competencia):` → `if not (sd.cct_vigencia_inicio and sd.cct_vigencia_fim and sd.cct_vigencia_inicio <= competencia <= sd.cct_vigencia_fim):` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` |
+| 8 | `app/core/views_config.py:382` | `servico.empates(timezone.localdate())` → `servico.empates(timezone.localdate() - datetime.timedelta(days=1))` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` |
+
+Mordida efetiva dos mutantes [nao verificado].
+
+## Teto e conferência
+
+Contagem efetiva por `git diff --numstat HEAD`, somente linhas que entram.
+
+| Ficha | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| PA10 | 9 | 9 |
+| NE2 | 8 | 10 |
+| NK31 | 13 | 31 |
+| **Total** | **30/30** | **50/50** |
+
+- Os 11 arquivos modificados passaram pela leitura AST e `git diff --check`.
+- As quatro novas funções de teste têm entre 5 e 17 linhas. [nao verificado]
+- A BASE já contém o passivo da pirâmide vazio. `app/core/juizes.py:2125`
+- O encerramento documental de EMPATES-SEM-VIGENCIA fica com a sessão, conforme a proibição de editar `app/docs/`.
+- Impacto em produção [nao verificado]. O aval fornecido registra zero colaboradores afetados na folha, zero minutos e nenhuma competência (`x_2_aval.txt:3`).
+
+**LEI-AKITA:** origem=app/pautas/views.py:58, app/escala/services/fase_na_tela.py:28, app/core/services/aplicacao_convencao.py:63, testemunha=app/pautas/services.py:328, app/escala/models.py:1208, app/core/regua_cct.py:257, RED=app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76, quem-mais-le=app/ponto/calculador/cadastro.py:51 e app/folha/export.py:441, juizes novos=0, padrao=Single Source of Truth.
+
+Diff entregue sem commit. Certificação pendente da sessão e do opus final. [nao verificado]
 
 ## 02/01 02:12 · sessao 053f95b7e571 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1799,70 +1868,4 @@ A medida real deve contar registros invertidos, pessoas distintas, diferença de
 
 A consulta ORM e os casos adicionais fora do lote foram enviados ao agente principal. Nenhum arquivo foi alterado.
 
-## 02/01 01:45 · sessao bfe86245da3d · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED, mutantes e suíte | onde: app/colaboradores/tests/test_editar_no_modelo.py:77
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-### Decisões implementadas
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| E-1 | Nome em `h1`, situação ao lado e Voltar | `editar.html:5-14` |
-| E-2 | Campos com `hx-campo-filtro` e largura integral | `editar.html:43-174` |
-| E-3 | Quadros brancos com a moldura da casa | `hasner-ponto.css:502` |
-| E-4 | Quatro cores dos botões e confirmações preservadas | `editar.html:259,266,291`, `hasner-ponto.css:504` |
-| E-5 | `badge-info` em azul claro | `hasner-ponto.css:599` |
-| E-6 | T1 a T5 implementados | Trechos abaixo |
-| E-7 | Separação dos trechos para os commits da sessão | Trechos abaixo | [nao verificado]
-| E-8 | Escopo de gravação e direitos preservado | `views.py:1585-1626` |
-| E-9 | Grade, campos, atributos e ações conferidos contra a BASE | `editar.html:21-295`. Resultado visual no celular [nao verificado] |
-
-### Tetos
-
-Linhas entrantes, incluindo o arquivo de teste novo medido por `git diff --no-index`. [nao verificado]
-
-| Recorte | Produto | Testes | [nao verificado]
-|---|---:|---:|
-| Aparência | 74/110 | 110/110 |
-| T1–T5 | 20/20 | 30/30 |
-| **Total** | **94/130** | **140/140** |
-
-### Trechos dos defeitos T1–T5
-
-| Defeito | Produto | RED e mutante a plantar |
-|---|---|---|
-| T1 | `editar.html:41,80,97` | `test_bug109_form_nao_descarta.py:84`, `test_editar_no_modelo.py:59`. Retirar a recuperação das datas ou o aviso da foto. |
-| T2 | `editar.html:27`, `views.py:6,1641-1647` | `test_bug109_form_nao_descarta.py:90`. Retirar o campo oculto ou o envelope do redirecionamento. |
-| T3 | `editar.html:219,226` | `test_editar_no_modelo.py:35-37`. Recolocar a confirmação no `onclick`. |
-| T4 | `editar.html:255` | `test_editar_no_modelo.py:38-39`. Restaurar o `span` com `title`. |
-| T5 | `editar.html:25,221,225,244,300-302` | `test_editar_no_modelo.py:40-42`. Retirar a associação dos rótulos ou os nomes acessíveis. |
-
-A seleção dos casos T3–T5 está em `test_editar_no_modelo.py:96`. Nas linhas compartilhadas com a aparência, separar apenas as alterações identificadas acima.
-
-### Dez defeitos a plantar
-
-| Mutante | Teste que deve acusar | [nao verificado]
-|---|---|
-| 1. Restaurar o `span` do título | `test_editar_no_modelo.py:44` |
-| 2. Tirar `hx-campo-filtro` de um campo | `test_editar_no_modelo.py:51` |
-| 3. Aplicar essa classe à foto | `test_editar_no_modelo.py:50` |
-| 4. Retirar Voltar | `test_editar_no_modelo.py:45` |
-| 5. Colorir novamente um quadro | `test_editar_no_modelo.py:47` |
-| 6. Deixar Desligar azul | `test_editar_no_modelo.py:53` |
-| 7. Alterar um nome de envio | `test_editar_no_modelo.py:61,110` |
-| 8. Perder uma data ou a volta | `test_bug109_form_nao_descarta.py:84,90` |
-| 9. Permitir edição do CPF protegido | `test_editar_no_modelo.py:120` |
-| 10. Retirar a regra de `badge-info` | `test_editar_no_modelo.py:28-34` |
-
-### Conferência e saldo
-
-- Sintaxe Python e JavaScript conferida. Campos, atributos, ações, confirmações e grades comparados com a BASE.
-- O selo prevê as duas cascas, 1920×950 e 1366×650, mouse e teclado. Execução do navegador, RED, mutantes e suíte [nao verificado]. `test_editar_no_modelo.py:77-111`. [nao verificado]
-- T1–T5 couberam no teto. O saldo do T2 na Conta bancária e ações laterais continua para a fila, conforme E-7. `editar.html:209-291`.
-- B1–B8, registros do BACKLOG e fotografias ficam com a sessão, conforme o recorte autorizado.
-
-**Perguntas de lei: 0.**
-
-_3352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
