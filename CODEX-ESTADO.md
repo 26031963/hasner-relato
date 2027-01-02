@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:09** · publicado em **02/01/2027 12:09** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:10** · publicado em **02/01/2027 12:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:10 · sessao 59957ae588c3 · O280 · leitura · origem=Code
+
+RESUMO: contrato pronto | perguntas 1 | proximo: topo do RELATO | onde: app/docs/RELATO.md:1
+
+# O280 — Contrato da volta no mesmo dia
+
+A fatia 13 permanece fechada. Até a troca, o v2 continua pagando. A volta exige ensaio próprio verde, conforme o aval x_1, item (3) h. `app/docs/CORTES.md:3926`
+
+## 1. O que a troca muda no banco
+
+- `DiaPago`: rubricas diárias, furos, procedência e ajustes mensais de DSR e banco de horas. Hoje convivem as versões `motor` e `oraculo`. `app/ponto/models.py:329-418`
+- `FechamentoMensal`: rubricas, previsto, realizado, abonos, inconsistências e motivos de retenção. `app/ponto/services/fechamento.py:1424-1458`
+- `RetratoFolha`: quem entra, quem fica retido, motivo, dono e dias da pendência. `app/folha/models.py:389-418`
+- `MetricaSnapshot`: pendências de HE, carimbo da porta de exportação e estado da medição. `app/ponto/services/he_pendente_lavrado.py:238-257`, `app/folha/porta_export.py:948-956`
+- Escopo inicial: 11 e 12/2026 e 01/2027, por empresa, conforme as competências efetivamente abertas e atingidas no dia da troca. Estado atual [nao verificado]. `app/docs/CORTES.md:1524-1525`
+- Competência entregue, trancada, guardada ou com holerite publicado fica fora da escrita da troca e da volta. A 09 está na guarda. `app/docs/CORTES.md:1529`, `app/ponto/services/fechamento.py:39-53`
+
+## 2. O que se fotografa antes
+
+- Todos os campos dos mensais e dos dias pagos, incluindo ambas as versões, ajustes, carimbos e colaboradores ainda sem linha. `bin/snapshot_o263_comp10.py:97-149`
+- Retratos de folha, pendências de HE, decisões vigentes e revogadas, carimbos da porta e registros de exportação. `app/folha/models.py:106-141`, `app/ponto/models.py:1378-1424`, `app/folha/models.py:448-474`
+- Identidade e trilha dos fatos existentes, incluindo batidas, células, ausências, perguntas, decisões e pautas. `app/chamados/services/foto_e4b.py:258-320`
+- Guardar em `logs/O280/volta/`, por tenant, empresa, competência, instante e commit, com arquivo exclusivo e SHA-256. Caminho proposto, baseado em `bin/snapshot_o263_comp10.py:70-73,143-154`.
+- **Tamanho:** usando 577 pessoas do anexo x_1 como hipótese para três competências completas de 30/31/31 dias, aproximadamente 109.630 linhas diárias e de ajuste nas duas versões, mais 1.731 mensais. Quantidade efetiva [nao verificado]. `app/ponto/services/dia_pago.py:359-382`
+- Conferir hash, leitura integral, campos, chaves únicas, universo inclusive sem mensal e contagens por empresa/competência. Ensaiar a restauração antes da troca. `bin/restore_o263_comp10.py:44-119`
+- Guardar também os hashes integrais das competências excluídas e dos TXT entregues. `app/docs/CORTES.md:1530`, `app/folha/models.py:182-188`
+
+## 3. Como se volta
+
+**Escolha: reverter a árvore e recalcular pelo v2 com os fatos vigentes.** A fotografia serve de prova e reserva de recuperação. Restaurá-la cegamente perderia efeitos de atos posteriores. `app/ponto/services/fechamento.py:2322-2336`, `bin/restore_o263_comp10.py:159-169`
+
+| Passo | Dono e execução | Tempo previsto |
+|---|---|---|
+| 1 | Code e DP suspendem emissão de TXT, rescisões e publicação de holerites no recorte. | 5 min [nao verificado] |
+| 2 | Code drena escritores financeiros antigos, confere escopo e fotografa o estado na hora da falha. | 10 min [nao verificado] |
+| 3 | Code executa `git revert` do commit da troca (`-m 1` se merge) e `bin/deploy.sh --sem-migrate`. | 10 min [nao verificado]. `CLAUDE.md:174`, `bin/deploy.sh:31` |
+| 4 | Code regrava cada empresa/competência aberta com o escritor restaurado. | Cerca de 21 min por competência, incluindo medida da porta. `app/docs/CORTES.md:1524` |
+| 5 | Code relavra pendências e retratos, confere fatos intervenientes e mede novamente a porta. | 15 min [nao verificado] |
+| 6 | Code publica a prova de frota e DP libera a emissão. | 10 min [nao verificado] |
+
+- Comando de recálculo: `manage.py tenant_command recalcular_fechamento --schema=<tenant> --mes M --ano A --empresa E --apply`, somente para o escopo conferido. `app/ponto/management/commands/recalcular_fechamento.py:111-115,194-218`
+- A guarda atual permite recálculo de certas exportadas. Conferir novamente a entrega antes de cada escrita é indispensável. `app/ponto/services/fechamento.py:763-800`
+- O deploy recarrega as três cascas por HUP gracioso e prova suas rotas. Os crons em curso sobrevivem ao HUP. `bin/deploy.sh:302-310,330-351,394-397`
+- Batidas de chão continuam entrando. Suspender apenas a publicação financeira durante a reconciliação. A contenção dos escritores e a recuperação das batidas concorrentes precisam ser demonstradas no ensaio [nao verificado]. `CLAUDE.md:124-125`
+- **Orçamento:** até duas horas para três competências, sujeito à cronometragem integral na sombra [nao verificado]. A troca precisa ocorrer com esse intervalo disponível no mesmo dia.
+- Relavrar `lavrar_he_pendente` e `lavrar_retrato_folha` com empresa, mês, ano e `--apply` explícitos. `app/ponto/management/commands/lavrar_he_pendente.py:21-42`, `app/folha/management/commands/lavrar_retrato_folha.py:147-190`
+- O restaurador O263 cobre mensal e diário, recusa alterações administrativas e pode excluir mensais nascidos depois da foto. Seu uso fica condicionado à ausência comprovada de fatos intervenientes. `bin/restore_o263_comp10.py:112-176`
+
+## 4. O que nasceu no meio
+
+- **Decisão humana de HE:** conservar autorização, recusa, autoria e minutos decididos. DP revisa eventual diferença no número apresentado. `app/ponto/models.py:1356-1395`
+- **Recusa automática de HE:** rejulgar pelo v2 e pelas portas de revogar/recusar, mantendo a trilha. `app/ponto/portas/he.py:326-348,387-421,470-497`
+- **Aprovação:** conservar status, autor, data e observação. DP recebe as rubricas alteradas para revisão. `app/ponto/services/fechamento.py:1406-1411,1647-1687`
+- **Ajuste ou batida:** conservar o fato, a justificativa aprovada e sua autoria. Recalcular suas consequências e o ajuste mensal. `app/ponto/models.py:27-78,185-197`, `app/ponto/services/dia_pago.py:367-377`
+- **Exportação feita durante a janela:** retirar a competência da volta automática, preservar TXT, participantes, conteúdo e hash. DP recebe os dois números e verifica o que chegou ao Domínio. `app/folha/models.py:106-141,182-208`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`
+- Eventual retificação segue autorização própria, autoria e motivo registrado. `app/folha/management/commands/regerar_txt_dominio.py:37-62,132-139`
+
+## 5. Ensaio obrigatório da volta
+
+1. Preparar `bin/sombra.sh --refazer` e conferir cobertura das janelas atingidas com `--cobre INI FIM`. `bin/sombra.sh:4-18`
+2. Sob uma única trava da sombra, fotografar e calcular a frota pelo v2, com instante fixo. `bin/sombra.sh:587-596`
+3. Aplicar a candidata da 13 no mesmo banco de ensaio. Gravar os números novos e simular os cinco tipos de ato interveniente acima. Roteiro dedicado [nao verificado].
+4. Executar a volta pelo código e recalcular. Comparar o resultado com uma execução independente do v2 sobre os mesmos fatos finais e instante. `app/docs/CORTES.md:3934`
+5. Conferir todas as rubricas, linhas ausentes e duplicadas, soma dia/mês, retratos, pendências, TXT, rescisão, espelho e hashes das excluídas. `CLAUDE.md:39-45`, `app/docs/CORTES.md:1530`
+6. Repetir a volta para provar idempotência e cronometrar cada passo. `CLAUDE.md:42-43`
+
+**Vermelho:** perda de fato humano, competência protegida alterada, número diferente do v2 sobre os mesmos fatos finais, falha de lavratura, divergência entre leitores, fotografia inválida ou prazo excedido. `CLAUDE.md:166-171`, `app/folha/porta_export.py:1247-1264`
+
+O ensaio dedicado ainda não está comprovado [nao verificado]. Sem seu verde, a 13 continua fechada, conforme x_1, item (3) h. [nao verificado]
+
+## 6. Até quando vale
+
+Por competência, o primeiro ato de entrega, tranca ou publicação de holerite encerra a possibilidade de regravação automática. `app/docs/CORTES.md:1529`
+
+O v2 e o commit de retorno permanecem disponíveis até o encerramento formal da janela global de volta, conforme x_1, item (3) h. [nao verificado]
+
+## 7. Palavra do Ronald
+
+**1.** A janela global termina com o aceite expresso da prova de frota pelo Ronald, antes de liberar a primeira emissão pelo motor novo? Recomendo esse marco. Prazo global escrito [nao verificado].
+
+**Registro:** somente leitura. Nenhum arquivo alterado, nenhum banco consultado, nenhum ensaio executado.
+
+## 02/01 12:10 · sessao e16adcdfda51 · - · - · origem=Ronald (tmux)
+
+**13 decoradores executáveis, 9 do v2 e 4 da releitura v3.** As outras ocorrências são comentários e documentação. A porta antiga usa `get_motor().calcular_mes()` (bateria:145–172,1307–1314). A releitura usa `periodo.reler()` (bateria:3704–3719,4924–4946).
+
+| Teste, linha | Resposta | Novo independente | Destino | [nao verificado]
+|---|---|---|---|
+| F2b, 1421 | 15 indenizados | Depende do default 60 e da marca L-031 | sai na 13 |
+| F10h_INTERVALO, 1749 | 660 trabalhados, intra 0, dobra 660 | Conta o vão da mesma jornada | sai na 13 |
+| F10h_PINADO, 1763 | Noturno 480/548,57; dobra 660, noturna 480 | Janela por jornada | sai na 13 |
+| F7g, 1998 | Trabalho 660; noturno 480/548,57 | Janela por jornada, podendo ter dois blocos | sai na 13 |
+| F7c, 2170 | Trabalho 270, pausa 60, HE 0 | Prova bateria:3722–3744 | sai na 13 |
+| A6, 2374 | Pino antigo 0; regra atual 1020 com aviso | Prova bateria:6576; CORTES:1042 | sai na 13 |
+| C6c, 3423 | 660, um turno fechado | Pareador recebe marcos e dispõe de fechamento posicional; fixture exata [nao verificado] | sai na 13 |
+| v3 F2b, 3765 | 15 indenizados | Faixa implementada; default impede confirmar 15 | do novo |
+| v3 F7e, 3963 | Trabalho 630, gozo 30, intra 30, HE 120 | H14 prova gozo e intra 30; restante [nao verificado] | do novo |
+| v3 I28, 5458 | HE50 0 | Janela ancorada no dia julgado; fixture exata [nao verificado] | do novo |
+| v3 B27, 5559 | 24 ordens, 540 sempre | Ordena e deduplica a entrada | do novo |
+| FN2, 6433 | 530 trabalho, 420 intra, HE100 e noturna 110 | Passada global implementada; fixture 420 [nao verificado] | sai na 13 |
+| FD6, 6462 | 520 trabalho, 420 intra, HE100 100 | Idem | sai na 13 |
+
+Fontes do novo em `app/ponto/calculador/`: `intrajornada.py:25–37,51–57`, `noturno.py:16–38,63–76`, `he_diaria.py:26–34,108–119`, `dia_e_pares.py:22–47`, `pausa_janela.py:105–118`; H14 em `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:121–125`.
+
+Dos quatro novos, F7e está respondido por `app/docs/CORTES.md:3640` e L-031/032; I28 pela L-097 (`LEIS.md:117`); B27 pela propriedade P3 (`bateria:5561–5566`). **Uma questão de lei permanece, F2b**, sobre o default 60. `BACKLOG.md:1775` e `escala/models.py:164–168,300–309,987–990`. A faixa já tem prova de 15 sem cadastro e 60 com cadastro em `test_v3_intrajornada_julgada.py:76–86`.
+
+## 02/01 12:10 · sessao 9da05cdbd503 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: registrar ressalvas e liberar | onde: app/chamados/services/fila_por_causa.py:248
+
+1. **Vínculo e praça.** A condição consulta exatamente `feriado_vira_folga`, usando o vínculo da data do fato e o município do posto desse vínculo. `app/chamados/services/fila_por_causa.py:165–182,248`.
+
+2. **Chave do mapa.** Todo par com dia apurado entra no mapa, inclusive quando o vínculo é inexistente, com valor `None`. Chamados sem dia dispensam a indexação. Solicitações continuam na gaveta própria. `app/escala/alimentacao.py:371–379`; `app/chamados/services/fila_por_causa.py:230–242`.
+
+3. **Consultas.** O carregador já traz `tipo_escala` e `posto__municipio` por `select_related`. O predicado recebe um conjunto de feriados, mesmo quando vazio, evitando a consulta individual. `app/escala/alimentacao.py:158–170`; `app/escala/models.py:1666–1695`.
+
+4. **Casos de fronteira.**
+
+   - 12x36 e intermitente seguem para os degraus inferiores.
+   - 5x2, 6x1 e semanal dependem de `trabalha_em_feriado`, inclusive aos sábados.
+   - Feriado coincidente com folga ordinária ainda pode receber a causa do feriado. É comportamento do predicado autorizado, pois ele desconhece a folga ordinária.
+   
+   `app/escala/models.py:88,1662–1695`.
+
+   As datas de início e término do vínculo são inclusivas. `app/escala/alimentacao.py:231–233,302–306`.
+
+5. **Partição e leitores.** O diff fornecido preserva a precedência, as chaves, os rótulos e uma inserção por chamado. `app/chamados/services/fila_por_causa.py:96–113,224–295`. Quadro e `toques` conservam seus contratos, assim como placar, robô e os produtores de pauta. `app/chamados/services/fila_por_causa.py:298–355,371–433`; `app/core/management/commands/lavrar_badge_navbar.py:64`; `app/api/views_mensageria.py:1606`; `app/folha/management/commands/pre_fechamento.py:46`; `app/escala/services/fase_12x36.py:268`. A periodicidade diária da pauta da supervisão está [nao verificado].
+
+6. **Passivo.** O diff x_4 retira exclusivamente a linha identificada. O contador permanece derivado da lista, com teto preexistente de 15, e a retirada elimina a isenção do arquivo na varredura de violações. `app/core/juizes.py:482,1495`; `app/ponto/tests/test_contract_juiz_feriado.py:106–118`; `app/ponto/tests/test_contract_juiz_celula.py:48–59`. Comparação independente contra a BASE [nao verificado].
+
+7. **Prova.** O teste cobre o plantão, o vínculo histórico, a escala semanal, a ausência de vínculo, a soma e a igualdade de consultas entre uma e quatro pessoas. Os cinco mutantes foram derrubados segundo x_6. Os três controles de abrangência geográfica permanecem. `app/chamados/tests/test_fila_por_causa.py:185–212,313–341`.
+
+8. **Fila de ressalvas.**
+
+   - **F1 — Contagem.** O diff x_4 contém 8 entradas de produto e 38 de teste, dentro dos tetos. A entrega x_5 informa 39 de teste. O `numstat` independente está [nao verificado]. [nao verificado]
+   - **F2 — Imprecisão da mensagem do commit.** A afirmação sobre quem tinha trabalho previsto exige a interpretação do predicado autorizado. O próprio teste cria células com `trabalha=True` que permanecem em `feriado_nao_lido`. Cabe precisar a redação, sem alterar a regra aprovada. `app/chamados/tests/test_fila_por_causa.py:260,329,339`.
+
+Quantidade efetiva de chamados que mudarão de causa em produção [nao verificado].
 
 ## 02/01 12:09 · sessao 9ea8e63479e3 · - · - · origem=Ronald (tmux)
 
@@ -773,98 +912,4 @@ A prova precisa cobrir as quatro decisões, as partes diurnas e noturnas, as dua
 
 **Limites da leitura:** ocorrência e impacto em produção [nao verificado]. Hash Git [nao verificado], pois a cópia não contém `.git`. Nenhum arquivo alterado, nenhum teste executado. Pelo item 2 de x_1, a peça deve permanecer guardada até a decisão do Ronald. [nao verificado]
 
-## 02/01 11:44 · sessao 7dff4df9385a · O-PROJECOES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: estudo somente leitura | onde: CLAUDE.md:255 [nao verificado]
-
-**a) Conferência das regras**
-
-- Registro, reabertura e prioridade conferem com o corte literal do Ronald. CORTES.md:795, CLAUDE.md:212, x_1_aval.txt:16.
-- Etapa 1 respeita o teto, o isolamento da pista e a construção em cópia própria. CLAUDE.md:147, x_1_aval.txt:20.
-- Etapas 2 a 5 preservam o escritor único, a L-121 e a proibição de juiz novo. app/docs/LEIS.md:140, app/docs/LEIS.md:144.
-
-**b) Pontos da volta anterior**
-
-- Os cinco estão fechados no texto apresentado: absorção da CHECK-DESEMPENHO, condição de entrada atualizada, construção após c81, quebra expressa e contador sem limite. x_2_registros.txt:2-5, x_1_aval.txt:14-20.
-
-**c) Observações para a execução**
-
-1. Os registros fornecidos estão corrigidos. Sua publicação e a linha diária no RELATO estão [nao verificado].
-2. O estudo preparatório pode seguir agora. Construção e medição aguardam c81 no ar. Estado atual do c81 [nao verificado].
-3. O `test_` pequeno satisfaz a exigência do selo. Os métodos `ensaio_*` seguem o molde existente. bin/tests/test_selo_nao_nasce_vazio.sh:40, app/chamados/tests/test_resolver_lavrado.py:873.
-4. O local do arquivo determina o rito final. Mão dupla exige verificação final pelo Codex após a inteira. CLAUDE.md:163, .claude/skills/cura-e-selos/SKILL.md:55.
-5. O cartório exige `--empresa`. A medição precisa contabilizar todas as empresas do cenário. app/ponto/management/commands/processar_cartorio.py:26.
-6. O consumidor verifica o minuto **depois** de consumir os eventos. Registrar se efetivamente chamou o retrato. app/chamados/management/commands/consumir_eventos_celula.py:40.
-7. Os tempos de x_3 incluem folga de 1,5. A quebra efetiva e as proporções por pessoa ainda estão [nao verificado].
-8. O AVISO da etapa 2 deve incluir todas as rotinas, custo diário, teto e prova das curadas. O retrato completo ainda consta na grade. x_1_aval.txt:7-9, app/config/crons.py:1796.
-
-**d) Efeitos externos**
-
-- `vigiar_fio_morto` grava JSON em disco antes da saída 2. O caminho temporário previsto está correto e já existe nas configurações de teste. app/chamados/management/commands/vigiar_fio_morto.py:123, app/config/settings/ci.py:33.
-- O cartório pode disparar push. app/ponto/management/commands/detectar_ausencias.py:790.
-- Outros efeitos externos indiretos das sete rotinas [nao verificado].
-
-## 02/01 11:42 · sessao efe09b687d3f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir RED e resolver expectativa anterior | onde: app/chamados/tests/test_central_supervisor.py:73
-
-Cura construída na cópia, sem commit. [nao verificado]
-
-**S-1 a S-4**
-
-- **S-1:** `supervisorDaCentral()` consulta o campo durante a pendência. Cobrar e Validar usam essa função. `app/templates/chamados/painel_gestao.html:72,105,17`
-- **S-2:** erro HTTP ou de conexão restaura o campo, encerra a pendência e avisa. `app/templates/chamados/painel_gestao.html:323-326`
-- **S-3:** confirmação divergente é bloqueada em Cobrar e Validar. `app/templates/chamados/painel_gestao.html:89,312`
-- **S-4:** envelope preservado e alterações restritas à Central. `app/templates/chamados/painel_gestao.html:91`
-
-**Mutantes para o Code**
-
-| Regra | Trecho literal e mutação |
-|---|---|
-| S-1, linha 105 | Trocar `(escolhaSupervisorPendente ? document.getElementById('f-supervisor')?.value : null)` por `null`. |
-| S-2, linha 325 | Suprimir a linha iniciada por `escolhaSupervisorPendente = false;`, dentro do tratamento de erro. |
-| S-3 Cobrar, linha 89 | Suprimir o `if` que contém `hxToast('O supervisor mudou. Abra de novo.', true); return;`. |
-| S-3 Validar, linha 312 | Suprimir o `if` que contém `e.preventDefault(); hxToast('O supervisor mudou. Abra de novo.', true); return;`. |
-
-**Achado:** o teste anterior exige cobrança de A durante a escolha pendente de B, contrariando S-1. Mantive sua expectativa intacta, conforme a restrição do brief. `app/chamados/tests/test_central_supervisor.py:63-73`
-
-**Teto medido**
-
-| | Adicionadas | Total da peça |
-|---|---:|---:|
-| Produto | 10/10 | 168/168 |
-| Teste | 20/20 | 305/305 | [nao verificado]
-
-RED com sete subcasos em `app/chamados/tests/test_supervisor_grudado.py:191-208`. Sintaxe Python conferida. Execução do RED, mutantes e suíte [nao verificado].
-
-## 02/01 11:38 · sessao 214b0a05c104 · O-PROJECOES · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: acertar o registro e preparar a largada | onde: CLAUDE.md:31
-
-**a) Conferência item por item**
-
-- Registro: o CHECK-DESEMPENHO continua aberto separadamente no x_2, contrariando a emenda que o incorpora à obra. Corrigir também a condição antiga de entrada da O-PROJECOES. (BACKLOG.md:830,869; x_1_aval.txt:18)
-- Medida com gente inventada, somente contagens de produção e nenhum juiz novo: conforme. (CLAUDE.md:29,33; LEIS.md:140,144)
-- Teto de 200 linhas de teste, zero de programa e duas voltas: emenda expressamente autorizada. (CLAUDE.md:277; x_1_aval.txt:20) [nao verificado]
-- Rito do teste: conforme, incluindo a volta intermediária canônica antes do verificador. Opus final conforme a classificação da mão. (CLAUDE.md:150,177) [nao verificado]
-- Etapas posteriores: escritor único, tabuleiro e L-121 preservados. (LEIS.md:144; app/core/tests/test_contract_tabuleiro.py:25)
-
-**b) Não.** Pelo escopo literal, construir o cenário já executa parte da etapa 1. A conferência preparatória pode anteceder o c81. Para antecipar a construção, é preciso esclarecer essa condição com Ronald. (CLAUDE.md:31; x_1_aval.txt:16)
-
-**c) Diferenças dos passos 2 e 3**
-
-- Acrescentam a porta `sonda_leitura.sh`, um único arquivo e um `test_` pequeno. São escolhas técnicas compatíveis com o aval. (bin/sonda_leitura.sh:4; bin/tests/test_selo_nao_nasce_vazio.sh:40)
-- Falta explicitar a quebra pelo intervalo da grade, além da interrupção aos 60 minutos. Badge e placar têm intervalo de cinco minutos; consumidor, um minuto. (x_1_aval.txt:15; app/config/crons.py:430,436,454)
-- Preservar o cenário completo, as proporções de produção, a saída 2 do vigia e a entrega parcial quando estourar o teto. (x_1_aval.txt:12-15,20)
-- Usar contador sem limite, por exemplo `execute_wrapper`. O molde emprega `CaptureQueriesContext`. (app/chamados/tests/test_resolver_lavrado.py:574,891)
-
-**d) Efeitos externos**
-
-- **vigiar_fio_morto** grava JSON fora do banco. Isolar `VIGIA_FIO_CARIMBO`; o settings de CI já fornece caminho temporário. (app/chamados/management/commands/vigiar_fio_morto.py:123-156,281-287; app/config/settings/ci.py:33)
-- Chamar diretamente os comandos Django. O envelope da grade grava logs e sinais e os encadeados esperam arquivos anteriores. (bin/cron_run.sh:7-25; bin/encadeado.sh:78-107)
-- O consumidor também refaz o retrato nos minutos múltiplos de cinco. Registrar essa condição na medida. (app/chamados/management/commands/consumir_eventos_celula.py:40-42)
-- Outros efeitos externos indiretos: [nao verificado].
-
-Estado do c81, pista livre, proporções atuais de produção e registro diário no RELATO: [nao verificado].
-
-_3598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3601 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
