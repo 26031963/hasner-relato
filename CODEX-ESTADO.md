@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:15** · publicado em **02/01/2027 10:16** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:21** · publicado em **02/01/2027 10:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:21 · sessao 091e58cf1d68 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: corrigir a apuração de falhas do banco e liberar o robô | onde: x_3_troca.txt:285
+
+**a) Aval contra as regras vivas**
+
+- Banco — autorizado expressamente pelo Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2 — registro do public corrigido conforme o dado fornecido. `scripts/backup_all.sh:7,22`, `scripts/backup_tenant.sh:10`.
+- Pirâmide — a emenda autoriza este conserto específico. `app/docs/CORTES.md:4702,4715`. Corte posterior de 02/01 [nao verificado].
+
+**b) Roteiro do banco**
+
+- (a) Reserva, trava, impedimentos e espera pelo contador previstos. `x_6_lancador.txt:6-17`, `x_3_troca.txt:234-245`.
+- (b) Cópias integrais e conferência de tamanho e tabelas previstas. `x_3_troca.txt:109-124`.
+- (c) Configuração comparada, arquivo guardado e recriação isolada. `x_3_troca.txt:138-141,187-209,255-256`.
+- Contagens `None` corrigidas antes e depois do ato. `x_3_troca.txt:225-230,294`.
+- (d) Prazo de dois minutos, reversão e gravação imediata do vermelho previstos. `x_3_troca.txt:266-284`.
+- **Divergência 1:** se a recriação da volta falhar e o contêiner estiver ausente, `foto()` lança exceção antes de `quedas()`. O roteiro perde a apuração exigida pelo item (1)(e). `x_3_troca.txt:61,285-289`.
+- **Divergência 2:** se a consulta da última batida retornar `None`, a substituição lança exceção antes do vigia e de `quedas()`. O timeout do próprio vigia também interrompe essa apuração. `x_3_troca.txt:310-317`, `x_1_aval.txt:7-8`.
+- A reversão com foto disponível e a troca normal passaram no ensaio fornecido. `x_5_ensaio.txt:1-14`.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão ou recria outro serviço. Janela e marcador exclusivo impedem início tardio e repetição. `x_3_troca.txt:138-141,260-265`, `x_4_alvo.txt:27`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, vínculo do dia, carga em lote, teto, passivo, Pronto e Proibido cobertos. `x_7_pedido_do_robo.md:9,33-45`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:354-378`.
+- Rito previsto compatível com `CLAUDE.md:150-177`.
+- Contagem para o AVISO atribuída à sessão, conforme o aval. `x_1_aval.txt:13`.
+
+Anexos lidos pelo texto fornecido. Originais, cumprimento da reserva pelos lançadores, envio dos AVISOS e estado atual da produção [nao verificado].
 
 ## 02/01 10:15 · sessao 98df94d826ac · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -607,12 +640,4 @@ A biblioteca Django participa diretamente do caminho. Mudanças internas de SQL,
 
 A menor correção proposta é congelar o relógio do método R14, em `app/folha/tests/test_gestao_folha.py:1025`, preservando a igualdade das medidas.
 
-## 02/01 09:24 · sessao 93ef9f82a679 · - · - · origem=Ronald (tmux)
-
-O cache de `badge_pautas` explica exatamente duas consultas adicionais. Tem prazo de 30 segundos, por usuário, em memória do processo. O superusuário sem setores paga um SELECT em `ContadorPauta` e outro em `Setor`, enquanto `remetentes_de` retorna sem SQL. `app/pautas/context_processors.py:13-33`, `app/pautas/services.py:42-47,418-422,499-505`, `app/core/models.py:509-511`.
-
-A confirmação da causa da falha exige o SQL capturado ou o relógio da execução [nao verificado]. O teste só simula `timezone.now`; o runner pode congelar a suíte inteira por `CONGELAR_EM`. `app/folha/tests/test_gestao_folha.py:629-633`, `app/core/runner_quarentena.py:137-144`.
-
-Sugestão local: estabilizar o prazo da cache durante o R14, mantendo seu `assertEqual` integral. `app/folha/tests/test_gestao_folha.py:1025,1061`.
-
-_3555 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3556 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
