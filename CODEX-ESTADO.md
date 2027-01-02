@@ -1,7 +1,262 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:29** · publicado em **02/01/2027 00:29** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:29** · publicado em **02/01/2027 00:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:29 · sessao 5bc87572c22a · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: construtor do lote 2, com RED primeiro | onde: app/templates/ferias/saldo.html:46
+
+Os cinco lugares continuam abertos. Todos podem ser fechados sem tocar em `models.py`. A simulação do DP também precisa acompanhar a correção do FE09. (`app/templates/ferias/saldo.html:46`, `:70`, `app/ferias/services.py:695`, `:889`, `app/ferias/views.py:65`, `app/relatorios/services.py:319`, `app/ferias/management/commands/listar_ferias_dp.py:100`.)
+
+Os anexos foram consultados pelo texto fornecido na pergunta. Seus arquivos não estavam disponíveis na cópia. A identidade do commit não pôde ser confirmada por Git. Nenhum teste foi executado e nenhuma escrita foi realizada. [nao verificado: execução dos testes e identidade do commit] [nao verificado]
+
+## 1. Mapa dos cinco lugares
+
+| Lugar | Conta de hoje | Juiz de destino | Medida fornecida |
+|---|---|---|---|
+| FE05 | `saldo.html:46` | `models.py:235` — `pode_agendar` | Igual por construção |
+| FE08 | `saldo.html:70` | `models.py:342` — `pode_cancelar_em` | 0 diferenças, 3 iguais |
+| FE07 | `services.py:889` | `models.py:247` — `pode_excluir` | 0 diferenças, 561 iguais |
+| FE25 | `views.py:65`, `relatorios/services.py:319` | `models.py:257` — `vencendo` | 0 diferenças, 39 iguais |
+| FE09 | `services.py:695` | `models.py:353` — `pode_corrigir_concluida` | Concorrência não medida |
+
+Caminhos da tabela relativos a `app/ferias/`, exceto os templates em `app/templates/ferias/` e o PDF em `app/relatorios/`. Medidas do anexo `x_2_lista_3112.md:26`, `:31`, `:32`, `:34`, `:46`.
+
+**Lugares já curados:**
+
+- FE05 na seção do colaborador, que consulta `p.pode_agendar`. (`app/templates/ferias/_secao_colab.html:57`)
+- FE08 na mesma seção, que consulta o resultado calculado pela view com o dia recebido. (`app/ferias/views.py:846`, `app/templates/ferias/_secao_colab.html:159`)
+- FE07 na oferta do botão Excluir. (`app/templates/ferias/_secao_colab.html:100`)
+- FE25 no contador principal e no relatório CSV de férias a vencer. (`app/ferias/views.py:37–38`, `app/relatorios/views.py:429–430`)
+- FE06 na proposta de agendamento pela IA. (`app/core/views_ia.py:594–601`)
+
+## 2. FE05 — Agendar e a guarda
+
+Trocar a condição do botão por `{% if p.pode_agendar %}`. A propriedade retorna exatamente a condição atualmente escrita no template. (`app/templates/ferias/saldo.html:46`, `app/ferias/models.py:235–236`)
+
+A lista `PASSIVO_RECALCULO_PIRAMIDE` tem uma única pendência, a FE05. Deve terminar como `()`. (`app/core/juizes.py:2127–2131`)
+
+Os dois testes que precisam de adaptação são: [nao verificado]
+
+- `test_M3_template_volta_ao_predicado_proprio`. Substituir a leitura do template real por uma pequena string contendo o predicado antigo e seu `endif`. Preservar as verificações do template curado, do defeito reintroduzido e da exceção morta. (`app/core/tests/test_piramide_dos_juizes.py:408–422`)
+- `test_M3_catraca_morde_segundo_sitio_e_excecao_morta`. Usar a mesma condição antiga como texto do próprio teste. Continuar exigindo uma ocorrência inicial, uma ocorrência adicional detectada e a detecção da exceção morta. (`app/core/tests/test_piramide_dos_juizes.py:451–466`)
+
+O detector continua reconhecendo o predicado duplicado, inclusive quando o passivo está vazio. (`app/core/management/commands/gerar_diagrama.py:1115–1124`, `:1150–1162`)
+
+## 3. FE08 — Cancelar
+
+Hoje a tela oferece Cancelar para qualquer agendamento com estado `agendado`. O juiz exige também que a data de início seja posterior ao dia recebido. (`app/templates/ferias/saldo.html:70`, `app/ferias/models.py:336–343`)
+
+O caminho mais curto é reutilizar `_contexto_secao_ferias`, passando `_hoje_ferias(request)`, e consumir `p.ags_no_dia` e `ag.cancelavel_no_dia` no template de saldo. (`app/ferias/views.py:16–20`, `:108–129`, `:833–848`)
+
+| Consultas adicionais por agendamento | Hoje | Depois |
+|---|---:|---:|
+| Julgamento do botão Cancelar | 0 | 0 |
+
+Os agendamentos já são carregados com `prefetch_related`, e o juiz consulta somente campos do objeto. O total efetivo de consultas da requisição precisa ser confirmado no teste. (`app/ferias/views.py:119–121`, `:836–846`, `app/ferias/models.py:336–343`)
+
+**Achado de escopo:** o escritor do cancelamento comum já barra concluídos e cancelados sob trava, mas ainda admite agendados cuja data passou e agendamentos em gozo. O aval deste lote pede a cura do botão. Registrar essa diferença separadamente. (`app/ferias/services.py:661–676`, `app/ferias/models.py:307–308`, `x_1_aval.txt:7`)
+
+## 4. FE07 — Excluir ciclo
+
+O escritor conta somente `agendado`, `em_gozo` e `concluido`. O juiz considera impeditivo qualquer agendamento cujo estado seja diferente de `cancelado`, incluindo um estado irregular vazio. (`app/ferias/services.py:889–891`, `app/ferias/models.py:247–248`)
+
+Depois de adquirir `_travar_periodo`, perguntar `vivo.pode_excluir`. Somente na recusa, contar os agendamentos não cancelados para preencher a mensagem existente:
+
+> Periodo tem %d agendamento(s) ativo(s) — cancele antes de excluir.
+
+A contagem serve à mensagem. A decisão pertence à propriedade. (`app/ferias/services.py:887–894`, `app/ferias/models.py:247–248`)
+
+**Travas:**
+
+- Agendamento existente, período aquisitivo, ausência, nessa ordem. (`app/ferias/services.py:636–658`)
+- Criação de agendamento e exclusão de ciclo disputam a mesma trava do período. Se a criação gravar primeiro, a exclusão precisa enxergar o agendamento recém-gravado. (`app/ferias/services.py:575–594`, `:881–894`)
+- Criação e edição de vários ciclos usam primeiro a trava consultiva do colaborador, depois os ciclos em ordem de PK. (`app/ferias/services.py:471–487`)
+- Quando a exclusão é permitida, conservar o `delete()` individual, que limpa a ausência vinculada ao agendamento. (`app/ferias/services.py:892–894`, `app/ferias/models.py:453–456`)
+
+## 5. FE25 — Lista e PDF a vencer
+
+O juiz considera vencendo um período adquirido pela situação calculada, com saldo e limite dentro da janela de 60 dias. Um período com limite anterior a hoje está vencido. (`app/ferias/models.py:99–106`, `:251–263`)
+
+Na lista, aplicar os filtros atuais de empresa e posto, preservar a ordenação e consultar `vencendo` antes do corte de 300. O filtro de estado gravado deve sair. (`app/ferias/views.py:62–76`)
+
+No PDF, aplicar o mesmo juiz antes de formar `periodos` e calcular `total`. O PDF já percorre todos os registros selecionados da empresa e informa esse total. (`app/relatorios/services.py:312–323`, `:339`, `:369–379`)
+
+**Quem está depois das 300?** Um período válido que hoje fica na posição 301 pode entrar na lista quando um dos anteriores for recusado pelo juiz. O contador principal já consulta o juiz sobre o universo inteiro. O PDF de gestão também pode incluir esse período, pois não tem o corte de 300. (`app/ferias/views.py:37–38`, `:76`, `app/relatorios/services.py:322–323`)
+
+O dado fornecido registra 39 iguais. Quantos períodos existem além do limite da tela e quantos mudariam de posição em produção estão [nao verificado].
+
+Existe ainda uma diferença de recorte entre lista e PDF. O botão do PDF encaminha empresa e situação, enquanto a lista também aceita posto. Fica fora do lote. (`app/templates/ferias/lista.html:63–70`, `app/ferias/views.py:74–75`, `:767–776`)
+
+## 6. FE09 — Corrigir férias concluídas
+
+A view faz a pergunta correta antes de chamar o escritor. O escritor relê o agendamento sob trava, porém, quando recebe `permitir_concluido=True`, recusa somente o estado cancelado. (`app/ferias/views.py:439–452`, `app/ferias/services.py:695–696`)
+
+A cura cabe imediatamente depois de `_travar_agendamento` e antes da primeira alteração do saldo:
+
+```python
+if permitir_concluido and not vivo.pode_corrigir_concluida:
+    raise AgendamentoNaoCancelavel(vivo.status)
+```
+
+A exceção existente transporta o estado encontrado sob trava. Isso preserva seu contrato com os outros chamadores. (`app/ferias/services.py:599–612`, `:696–706`)
+
+Frase proposta para a recusa concorrente:
+
+> As férias mudaram e já não estão concluídas. Atualize a tela. Nada foi alterado.
+
+Hoje, a recusa passa por `except AgendamentoNaoCancelavel`, que responde que já estava cancelado. `_resp` devolve a seção atualizada via HTMX ou chama `resposta_acao` para voltar ao saldo. (`app/ferias/views.py:431–435`, `:456–457`)
+
+**Cuidado com a escrita na resposta:** a renderização da seção chama `sincronizar_status` dos períodos, que pode gravar. Para a nova recusa concorrente, o próprio `resposta_acao` pode entregar o toast HTMX com HTTP 204 ou o redirecionamento convencional, evitando essa sincronização dentro do POST recusado. A trilha normal de recusa continua disponível. (`app/ferias/views.py:839–840`, `:872–879`, `app/ferias/services.py:398–402`, `app/core/respostas.py:164–192`)
+
+Outros chamadores de `executar_cancelamento_admin`:
+
+- Cancelamento individual do admin. (`app/ferias/views.py:398`)
+- Cancelamento em massa. (`app/ferias/views.py:618`)
+- Simulação do DP. (`app/ferias/management/commands/listar_ferias_dp.py:100`)
+- Testes de cancelamento, realinhamento, exclusão e integração com ausências. (`app/ferias/test_cancelar_2x.py:121`, `:156`, `app/ferias/test_hj090_um_juiz.py:99`, `:141`, `app/ferias/test_hj090_volta5.py:70`, `app/ponto/tests/test_abono_a4_portas.py:672`)
+
+## 7. Comando `listar_ferias_dp`
+
+A simulação passa `permitir_concluido=True` para todos os históricos futuros não cancelados, inclusive os agendados e em gozo. (`app/ferias/management/commands/listar_ferias_dp.py:62`, `:77–86`, `:100`)
+
+Trocar o argumento para `permitir_concluido=ag.pode_corrigir_concluida`. As demais férias continuam passando pelo cancelamento administrativo comum. (`app/ferias/models.py:346–357`, `app/ferias/management/commands/listar_ferias_dp.py:100–108`)
+
+A simulação continua restrita à sombra, consulta o juiz do agendamento normal e desfaz a transação. (`app/ferias/management/commands/listar_ferias_dp.py:52–53`, `:98–116`)
+
+## 8. Models e rito
+
+**Zero linha em `app/ferias/models.py`.** Os cinco juízes já existem. A recusa do FE09 também pode aproveitar a exceção existente. (`app/ferias/models.py:235`, `:247`, `:257`, `:342`, `:353`, `app/ferias/services.py:609`)
+
+O arquivo está expressamente classificado como mão única de dinheiro. De toda forma, este lote exige opus final pela concorrência e pelo aval específico. (`bin/mao_unica.py:29–31`, `.claude/skills/cura-e-selos/SKILL.md:50–57`, `x_1_aval.txt:17`)
+
+## 9. Quem mais lê
+
+| Consumidor | Conferência |
+|---|---|
+| Aplicativo do colaborador | Lista os agendamentos registrados. POST recusado com 405. (`app/api/views.py:2195–2228`) |
+| Copiloto administrativo | Consulta o juiz do agendamento e usa a porta de escrita. (`app/core/views_ia.py:600`, `:738–750`) |
+| Robô de mensageria | Recebe o número de férias a vencer da API e o repassa. (`app/api/views_mensageria.py:919–922`, `:965–974`, `mensageria/nucleo/ferramentas.py:1095–1113`) |
+| Relatório de férias a vencer | HTML e CSV já perguntam a `vencendo`. (`app/relatorios/views.py:429–444`) |
+| Mapa e ADR | Declaram a autoridade dos modelos e registram a duplicação FE05. (`app/docs/MAPA/ausencia-ferias.md:13–45`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:45–51`) |
+
+**Achado adicional no robô:** `periodos_vencendo` ainda seleciona pelo estado gravado `adquirido`, reproduzindo a divergência do FE25. Tem dois leitores na API de mensageria. Registrar para a fila, pois esse lugar não consta do lote autorizado. (`app/ferias/services.py:256–270`, `app/api/views_mensageria.py:921`, `:1066`, `x_1_aval.txt:7`)
+
+### Testes existentes que exigem atenção [nao verificado]
+
+- Os dois testes M3 falham por dependerem do template antigo após sua cura, por inspeção das asserções. (`app/core/tests/test_piramide_dos_juizes.py:412`, `:461`)
+- O selo 3 exige que a remoção do predicado e a retirada da pendência aconteçam juntas. (`app/core/tests/test_piramide_dos_juizes.py:166–172`)
+- Preservar os testes de exclusão com agendamento vivo e somente cancelado. (`app/ferias/test_hj090_um_juiz.py:381–398`)
+- Preservar a recusa do segundo cancelamento, inclusive pela porta das concluídas. (`app/ferias/test_cancelar_2x.py:144–161`)
+- Preservar a justificativa obrigatória e a trilha de correção bem-sucedida. (`app/ferias/test_corrigir_concluida.py:69–87`)
+- Preservar o selo de relação entre a API, o leitor de férias a vencer e a propriedade. (`app/ferias/test_services_leitura.py:61–65`)
+
+Resultado efetivo da suíte [nao verificado]. [nao verificado]
+
+## 10. Só registrar — Quem vê os botões sem direito
+
+A página de saldo admite qualquer usuário autenticado com `ver_ferias`, além do próprio colaborador cujo saldo está sendo consultado. (`app/ferias/views.py:107–117`)
+
+Por padrão, os setores Supervisão, DP e TI recebem tanto `ver_ferias` quanto `editar_ferias`. Superusuários ativos também têm ambas as ações. As permissões efetivas podem variar por conta e grupo. (`app/colaboradores/mixins.py:348–365`, `:391–433`)
+
+Assim, os usuários afetados são:
+
+- O próprio colaborador sem `editar_ferias`, quando possui períodos ou agendamentos que satisfazem as condições de exibição.
+- Qualquer conta com `ver_ferias` e sem `editar_ferias`.
+
+As duas portas exigem `editar_ferias`, e a de cancelamento também exige POST. (`app/templates/ferias/saldo.html:46–50`, `:70–76`, `app/ferias/views.py:289–291`, `:349–351`)
+
+A sessão deve medir contas distintas nesses dois grupos, considerando os alvos efetivamente exibidos e os acessos à página. Os dashboards do colaborador já têm testes que exigem a ausência do link de saldo, embora a rota continue acessível ao titular. (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37–55`, `app/ferias/urls.py:13`)
+
+Quantidade de contas afetadas e acessos reais [nao verificado].
+
+## 11. Perguntas de lei
+
+Nenhuma pergunta de lei impede o lote.
+
+Conferidos os princípios de juiz único, escritor único, teste pela regra, escopo literal e contador ligado ao universo, além das decisões sobre aparência e botão que oferece ação. (`CLAUDE.md:14–45`, `app/docs/LEIS.md:138`, `app/docs/LEIS-UI.md:12–25`, `:39–41`, `:203–206`)
+
+O caso dos direitos dos botões fica registrado por determinação expressa do aval. A emenda da P4 consta do anexo fornecido. (`x_1_aval.txt:13–14`, `app/docs/CORTES.md:647`)
+
+# BRIEF PARA O CONSTRUTOR
+
+**OBRA PIRAMIDE-DOS-JUIZES — lote 2**
+
+**PAPEL:** construtor. Teto de 40 linhas de produto e 90 de teste, somente linhas que entram. Duas voltas. RED primeiro, oito defeitos plantados, verificador Codex, guarda da pirâmide, suíte do comboio e opus final com APROVA-DIFF. (`x_1_aval.txt:17–20`) [nao verificado]
+
+leitores:
+
+```text
+app/templates/ferias/saldo.html:46 — oferta de Agendar.
+app/templates/ferias/saldo.html:70 — oferta de Cancelar.
+app/ferias/views.py:108 — contexto do saldo.
+app/ferias/views.py:65 — seleção de períodos a vencer.
+app/ferias/views.py:37 — contador de períodos a vencer.
+app/ferias/views.py:439 — oferta e guarda da correção concluída.
+app/ferias/views.py:833 — contexto já servido pelos juízes.
+app/relatorios/services.py:319 — seleção do PDF.
+app/relatorios/views.py:430 — relatório já curado.
+app/ferias/management/commands/listar_ferias_dp.py:100 — simulação.
+app/api/views.py:2195 — registro de férias no aplicativo.
+app/api/views_mensageria.py:921 — número de férias a vencer do robô.
+app/core/tests/test_piramide_dos_juizes.py:166 — selo do recálculo.
+app/core/management/commands/gerar_diagrama.py:1150 — detector.
+app/docs/MAPA/ausencia-ferias.md:13 — autoridade do vencimento.
+```
+
+escritores:
+
+```text
+app/ferias/services.py:563 — cria agendamento.
+app/ferias/services.py:661 — cancelamento comum.
+app/ferias/services.py:679 — cancelamento administrativo.
+app/ferias/services.py:711 — alteração concorrente de datas.
+app/ferias/services.py:881 — exclusão de ciclo.
+app/ferias/services.py:367 — sincronização do estado do período.
+app/ferias/services.py:969 — sincronização do estado do agendamento.
+app/ponto/services/ausencia.py:1756 — rejeição das ausências.
+app/ferias/models.py:453 — remoção de agendamento e ausência.
+app/ferias/views.py:460 — trilha de sucesso da correção.
+```
+
+decisoes:
+
+- **L-1.** Ciclo adquirido com saldo positivo oferece Agendar pela propriedade `pode_agendar`. (`app/ferias/models.py:235`)
+- **L-2.** Agendamento com início amanhã oferece Cancelar e um agendamento iniciado hoje ou antes não oferece, pelo dia entregue à view. (`app/ferias/models.py:336–343`)
+- **L-3.** Ciclo com qualquer agendamento não cancelado, inclusive estado vazio, recusa exclusão sob trava com a mensagem existente. (`app/ferias/models.py:247–248`, `app/ferias/services.py:891`)
+- **L-4.** Ciclo com somente agendamentos cancelados pode ser excluído pela porta existente. (`app/ferias/models.py:247–248`, `app/ferias/services.py:892–894`)
+- **L-5.** Em 31/12, ciclo com saldo e limite em 29/12 fica fora da lista e do PDF de férias a vencer. (`app/ferias/models.py:99–106`, `:257–263`)
+- **L-6.** A posição 301 pode entrar entre as 300 linhas visíveis quando o juiz recusar um predecessor. (`app/ferias/views.py:76`)
+- **L-7.** Férias que estavam concluídas e passaram a agendadas antes da trava recusam a correção com mensagem própria, preservando saldo, datas, estado, ausências e trilha do ato concorrente. (`app/ferias/models.py:353–357`, `app/ferias/services.py:696–706`, `:738–748`)
+- **L-8.** Na simulação, somente férias concluídas usam a autorização especial e todos os resultados continuam sendo desfeitos. (`app/ferias/management/commands/listar_ferias_dp.py:98–116`)
+
+### Testes RED e controles [nao verificado]
+
+1. **T1:** o passivo de recálculo precisa estar vazio e recolocar o predicado antigo produz uma ocorrência proibida. (`app/core/tests/test_piramide_dos_juizes.py:166`, `:408`)
+2. **T2:** o saldo esconde Cancelar no dia de início, mostra no dia anterior e usa a data da view, com zero consulta adicional por agendamento. (`app/ferias/test_hj090_volta7.py:278–307`)
+3. **T3:** ciclo com agendamento de estado vazio permanece integralmente gravado após tentativa de exclusão. (`app/ferias/test_hj090_um_juiz.py:381`)
+4. **T4:** em duas conexões reais, a criação ganha a trava do período e a exclusão posterior preserva o ciclo e o novo agendamento. O caso regular é controle já protegido, e a variante com estado legado vazio faz o RED. (`app/ferias/services.py:575`, `:888`, `app/ponto/tests/test_abono_a4_portas.py:485–519`)
+5. **T5:** a lista rejeita adquirido vencido, aceita adquirido pela regra mesmo com estado gravado atrasado e inclui o válido após 300 candidatos recusados. (`app/ferias/views.py:65–76`)
+6. **T6:** o PDF entrega o total e os registros elegíveis pela regra, inclusive com estado gravado atrasado. (`app/relatorios/test_pdf_ferias.py:20–30`)
+7. **T7:** duas conexões carregam a foto da concluída e uma corrige suas datas para o futuro enquanto a outra tenta cancelar pela porta da concluída. A segunda recebe recusa sem 500 e preserva o estado integral deixado pela primeira. Conferir HTMX e a resposta convencional. (`app/ferias/services.py:696–706`, `:724–750`, `app/ferias/views.py:452–457`)
+8. **T8:** simular concluída, agendada e em gozo pela porta real, conferir o argumento utilizado, os vereditos apresentados e a restauração dos registros. (`app/ferias/management/commands/listar_ferias_dp.py:89–116`)
+
+Os testes concorrentes devem usar `TransactionTestCase`, conexões independentes e espera observável pela trava. Há infraestrutura de ensaio com `pg_blocking_pids` na suíte. (`app/ponto/tests/test_abono_a4_portas.py:357`, `:485–519`)
+
+### Oito defeitos a plantar
+
+| Defeito | Teste que deve pegar | [nao verificado]
+|---|---|
+| 1. Reintroduzir a condição própria de Agendar no template | T1 |
+| 2. Mostrar Cancelar somente pelo estado gravado | T2 |
+| 3. Excluir pela lista fechada dos três estados ativos | T3 |
+| 4. Consultar `pode_excluir` antes da trava | T4 |
+| 5. Restaurar o filtro de estado gravado a vencer na lista e no PDF | T5 e T6 |
+| 6. Aplicar o corte de 300 antes de perguntar ao juiz | T5 |
+| 7. Omiti
+
+[truncado em 20000 de 21328 caracteres]
 
 ## 02/01 00:29 · sessao f577bda244f3 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -1556,16 +1811,4 @@ RED inicial, exigir lista não vazia em `test_guarda_da_lei`, hoje vermelho pela
 
 **7. PERGUNTAS DE LEI: 0.** A L13 e o aval fornecido resolvem o desenho. `app/docs/LEIS-UI.md:216-227`, `CLAUDE.md:197-207`. O anexo `x_1_aval.txt` estava ausente na cópia, por isso usei o texto colado. Hash, RED e suíte [nao verificado].
 
-## 02/01 00:00 · sessao f23ae5733b7c · - · - · origem=Ronald (tmux)
-
-**Leitura concluída**, com referências para o dossiê enviadas ao agente principal.
-
-- O CSS comum sobrepõe as cores dos botões de ação com `!important`. A peça deve restabelecer vermelho, verde, amarelo e azul explicitamente, mantendo o formulário compartilhado da Folha intacto. `app/static/css/hasner-ponto.css:378-395`
-- A transferência confirma antes da validação nativa. Mover a confirmação do `onclick` para o `onsubmit` mantém o diálogo e impede envio sem posto selecionado. `app/templates/colaboradores/editar.html:217-225`, `app/templates/core/_dialogo.html:237-256`
-- O caminho Editar → Conta bancária → Editar perde o contexto de retorno. As ferramentas `next_para` e `voltar` permitem preservá-lo. `app/templates/colaboradores/editar.html:207`, `app/templates/colaboradores/conta_bancaria.html:6`, `app/core/templatetags/nav_extras.py:41-45,86-105`
-- Foram encontrados 14 usos de `badge-info` e 15 templates que realmente aplicam `hx-input`. As listas completas, suas referências e os dois falsos positivos foram encaminhados.
-- Os números de matrícula, datas de admissão e demissão, dados bancários e histórico de vínculos foram comparados com as telas irmãs por suas fontes. `app/colaboradores/models.py:304-307,550-591,828-835`, `app/colaboradores/views.py:379-380,405-406,1930`, `app/folha/services/rescisao.py:14-18,137-159`
-
-Nenhum arquivo foi alterado. Testes e aparência no navegador [nao verificado]. [nao verificado]
-
-_3286 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
