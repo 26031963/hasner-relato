@@ -34223,3 +34223,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:39 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO laco1/r.rc (07:37 rc=0): o laço encerra a obra, a volta única do teto já foi gasta
 - 07:39 DECIDIDO PELA LEI ENTRADA-DE-OBRA item (5): IMPORT-TARDIO-PREMISSA-DO-TOPO encerra e a conferência segue pelo medidor à mão | contestavel; AVISO no topo oferece mais uma volta
 - 07:39 c81 remontado em rodada_e com 19 peças, topo a4eec18c43: saiu a do conferente, a da memória fica com o mesmo conteúdo aprovado
+- 07:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_e/akita/r.rc (07:47 rc=0): selo das mensagens verde na árvore de 19 peças, a4eec18c43; a conferência das peças segue
