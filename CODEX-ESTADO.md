@@ -3,6 +3,71 @@
 > Ultima resposta processada: **01/01/2027 22:56** · publicado em **01/01/2027 22:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
+## 01/01 22:56 · sessao 950ecb741f33 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+TRIAGEM: bloqueia 5 | onde: app/chamados/views_cobrar.py:467
+
+| Ponto | Fato, origem e aval | Dano | Veredito |
+|---|---|---|---|
+| 1. Validar em lote | Confirmado. Já era global ontem. A escolha guardada agrava o desencontro. O aval exige «cada uma [...] gravando e cobrando no seu» (x_2_aval.txt:23). | A prévia mostra pessoas de B e permite validá-las com A escolhido. app/chamados/views_cobrar.py:467-501. | **SEGURA** |
+| 2. Validar várias | Confirmado. O envelope protege referências e identidade da resposta, mas não o dono atual. Defeito desta peça. «Validar varias [...] na previa e no envio» (x_2_aval.txt:10). | Validação fora do recorte após transferência. app/chamados/views_resolver.py:402-408; app/chamados/services/disputa_vista.py:120. | **SEGURA** |
+| 3. Fio aberto | Confirmado. Já ocorria ontem. O nome da pessoa continua visível. O aval anterior retirou expressamente a referência ao botão de cobrança individual (x_3_aval_do_filtro_de_ontem.txt:22). | Cobra a pessoa cujo fio o operador abriu deliberadamente. app/templates/chamados/painel_gestao.html:490; app/chamados/views_cobrar.py:145. | **FILA** |
+| 4. Lista pronta | Confirmado se a transferência não gerar aviso de reconstrução. O posto antigo já existia na fotografia, mas agora determina o recorte. «Vale igual quando a tela le a tabela pronta [...] e quando consulta ao vivo» (x_2_aval.txt:10). | Lista, contagem e gaveta divergem. app/chamados/services/resolver_lavrado.py:79,142-146; app/chamados/views_resolver.py:564. | **SEGURA** |
+| 5. Link externo | Confirmado. Ontem `colab` já era ignorado como filtro. Agora a escolha guardada pode esconder a pessoa. «Link vindo de fora que aponta uma pessoa [...] abre como hoje, sem o supervisor» (x_2_aval.txt:8). | Caso apontado pode desaparecer. app/templates/ponto/partials/painel_justificativa.html:86; app/chamados/views.py:859,866. | **SEGURA** |
+| 6. Arquivados | Confirmado. Ontem a consulta já era global. A peça passa o supervisor, mas a consulta não o aplica. «A tela leva o dela em tudo o que pede» (x_2_aval.txt:8). | Gaveta mostra arquivados de B com A escolhido. app/templates/chamados/painel_gestao.html:372; app/chamados/views_arquivar.py:184-200. | **SEGURA** |
+
+**Trocas propostas**
+
+**1. Validar em lote — 10 linhas de produto, mais 5 compartilhadas com o ponto 2.**
+
+- app/templates/chamados/painel_gestao.html:16 — trocar a URL fixa da prévia por `'{% url "chamados:lote_preview" %}?' + supervisorDaCentral()`.
+- app/chamados/views_cobrar.py:467 — trocar `f = fila_validar_classificada()` por estas cinco linhas.
+  ```python
+  from chamados.models import perguntas_respondidas_a_validar
+  supervisor = request.GET.get('supervisor_id', '')
+  corte = estrutura.recorte_supervisor(supervisor)
+  pessoas = set(corte[1].values_list('pk', flat=True)) if corte else None
+  f = fila_validar_classificada(None if pessoas is None else [p for p in perguntas_respondidas_a_validar() if p.disputa.colaborador_id in pessoas])
+  ```
+- Acrescentar `'supervisor_id': supervisor` ao contexto em app/chamados/views_cobrar.py:469 e o campo oculto correspondente em app/templates/chamados/partials/_lote_preview.html:21.
+- app/templates/chamados/painel_gestao.html:306 — acrescentar `&& !e.detail.elt.closest('[data-lote-previa]')` à condição que sobrescreve o supervisor. Linha da peça, custo zero.
+- app/chamados/views_cobrar.py:501 — trocar a chamada por `corte = estrutura.recorte_supervisor(request.POST.get('supervisor_id', ''))` e `r = validar_lote_tela_com_trilha(request, refs, pessoas=corte[1] if corte else None)`.
+- Teste previsto, +15 linhas. Prévia de A com sessão em B, envio incluindo referência de B e conferência dos carimbos. Deve pegar tanto a prévia global quanto o envio sem recorte. app/chamados/tests/test_fila_validar_lote.py:391-432.
+
+**2. Validar várias — 13 linhas de produto, mais a troca compartilhada.**
+
+- app/chamados/views_resolver.py:8 — acrescentar `parse_qs` e `urlsplit` ao import.
+- Antes de `escolhidas`, em app/chamados/views_resolver.py:402, inserir:
+  ```python
+  pessoas = None
+  if chamado is None:
+      consulta = parse_qs(urlsplit(recorte).query, keep_blank_values=True)
+      if 'supervisor_id' not in consulta:
+          return JsonResponse({'ok': False, 'erros': ['Abra a prévia novamente.']}, status=403)
+      corte = estrutura.recorte_supervisor(consulta['supervisor_id'][0])
+      pessoas = corte[1] if corte else None
+  ```
+- app/chamados/views_resolver.py:404 — após selecionar os itens, restringi-los às referências de `PerguntaDisputa.objects.filter(pk__in=[i[0] for i in selecionados], disputa__colaborador_id__in=pessoas)` quando `pessoas is not None` (4 linhas). Na chamada da linha 408, acrescentar `pessoas=pessoas`.
+- **Troca compartilhada** em app/chamados/services/validacao.py:1269,1351 — acrescentar `pessoas=None` à assinatura e substituir as duas linhas da releitura sob trava por `qs = PerguntaDisputa.objects.filter(pk=perg.pk)`, `if pessoas is not None:`, `    qs = qs.filter(disputa__colaborador_id__in=pessoas)` e `perg = qs.select_related('disputa').prefetch_related('decisoes').first()`. São 5 linhas. Reutiliza o juiz existente e a consulta sob trava.
+- Teste previsto, +18 linhas. Transferência entre oferta e prévia, transferência antes da confirmação e envelope antigo sem supervisor. Verificar ausência de carimbos indevidos. app/chamados/tests/test_resolver_validacao_lote.py:193-207.
+
+**4. Lista pronta — 4 linhas de produto.** Antes de `_adaptar`, em app/chamados/services/resolver_lavrado.py:142, inserir:
+```python
+if entradas.get('supervisor_id') and universo is None:
+    postos_atuais = dict(Colaborador.objects.filter(pk__in={l.colaborador_id for l in linhas}).values_list('pk', 'posto_id'))
+    if any(postos_atuais.get(l.colaborador_id) != l.posto_id for l in linhas):
+        return None, None
+```
+O retorno já aciona a leitura viva. Teste previsto, +10 linhas. Lavrar, transferir sem nova lavra e conferir lista, contagens e gaveta de A e B. app/chamados/views_resolver.py:449-451; app/chamados/tests/test_supervisor_grudado.py:153.
+
+**5. Link externo — 1 linha de produto.** Acrescentar `'colab'` à tupla da linha 859, já introduzida pela peça. Na linha 866, trocar `request.GET.get('colab_id', '')` por `request.GET.get('colab_id', request.GET.get('colab', ''))`. Teste previsto, +1 linha, ampliando o teste existente para conferir também `f_colab` e preservar a sessão em B. app/chamados/tests/test_supervisor_grudado.py:43.
+
+**6. Arquivados — 2 linhas de produto.** Em app/chamados/views_arquivar.py:184, acrescentar `from chamados.services.painel import montar_qs_filtrado` e trocar `ChamadoColaborador.objects.filter(` por `montar_qs_filtrado(f_supervisor=request.GET.get('supervisor_id', ''), leve=True).filter(`. Teste previsto, +8 linhas. Conferir A, B, Todos e valor torto, preservando arquivados antigos no recorte correspondente. app/chamados/tests/test_f9_busca_historico.py:51.
+
+**Teto:** +35 de produto e estimativa de +52 de teste. Total conjunto previsto de **184/150 e 312/260**. Sobram apenas 1 linha de produto e zero de teste antes das trocas. **Não cabe. Volta ao Ronald.** x_2_aval.txt:21. Contagem definitiva dos testes e execução das curas [nao verificado]. [nao verificado]
+
+Ocorrências e impacto em produção [nao verificado]. Os três anexos de leitura e aval estavam disponíveis no texto fornecido, mas ausentes como arquivos locais.
+
 ## 01/01 22:56 · sessao 5bb9188d287b · PILULA-UMA-MEDIDA · verificador · origem=Code
 
 TRIAGEM: bloqueia 1 | onde: app/colaboradores/views.py:3340
@@ -774,14 +839,4 @@ Corte vigente de entrada `app/docs/CORTES.md:1094`, `CLAUDE.md:255-283`. Os cort
 
 Consultas de estoque sobre `CelulaDia`, por competência real de cada empresa em `folha/export.py:51-55`, com `data__range=janela_competencia(e,m,y)`, `colaborador__empresa=e`, contando pares distintos de `(colaborador_id,data)` e colaboradores distintos (`escala/models.py:1979-1998,2077,2133`). Predicados enviados ao agente principal.
 
-## 01/01 21:37 · sessao be7c61cee2ea · - · - · origem=Ronald (tmux)
-
-Leitura concluída. Linhas do anexo 2890, 2891 e 2905 correspondem a `app/docs/BACKLOG.md:2889`, `:2890` e `:2904`.
-
-- **LASTRO:** mãe pousada em 19/12 (`BACKLOG.md:2301`). A perda do rótulo futuro continua em `api/views.py:1598-1630`; exceções genéricas continuam em `semana_do_posto.py:175-189` e `reconciliar_grade.py:115-120`. A recusa `TipoSemFaixa` já sobe pelo cartório (`cartorio.py:1306-1309`). Impactos atuais [nao medido]. A abertura espera caso real medido (`BACKLOG.md:3558`).
-- **Reabrir:** erro ainda presente nas duas telas (`detalhe_local.html:351-375`, `detalhe.html:139-144`, `views.py:329-358`). Exposição medida em 17/12: 29.292 chamados, 977 colaboradores, 26 gestores (`BACKLOG.md:2767`). Cliques [nao verificado]. **ESPERA PALAVRA**, conforme `BACKLOG.md:2890`, `RELATO.md:19554-19560` e `CORTES.md:877`. Literal SMOKES-1211 no CORTES [nao verificado].
-- **TRANCA:** mãe pousada em 12/11 (`RELATO-ARQUIVO.md:55737-55743`), prova anterior ao deploy com residual zero em 15 competências (`:55691`). Resgate pelo colaborador é intencional (`materializacao.py:1446-1452`). Comando já publica o residual, placar ainda o omite (`chamados_em_competencia_trancada.py:27`, `bin/placar_code.sh:287-289`). Sem dano adicional demonstrado.
-
-As sondas somente leitura e suas referências foram encaminhadas ao agente principal. Nenhuma construção independente demonstrada.
-
-_3219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
