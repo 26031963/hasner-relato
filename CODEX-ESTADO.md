@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:04** · publicado em **02/01/2027 00:04** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:05** · publicado em **02/01/2027 00:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:05 · sessao 4f103959e0a6 · TEXTO-CRU-EM-COMANDO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED-CERTO e APROVA-DIFF | onde: app/templates/ponto/fila_justificativas.html:68
+
+**Troca aplicada integralmente.** Os 13 hashes dos arquivos resultantes coincidem com os do anexo `x_1_troca.patch`. HEAD permanece na BASE solicitada. [nao verificado]
+
+### Decisões
+
+- **T-1:** escape na saída com `hxEsc`. Gravadores preservados. `app/templates/core/dashboard2.html:261`, `app/chamados/services/regularizacao_ext.py:71`, `app/colaboradores/views.py:1587`.
+- **T-2:** aplicado `urlencode`. `app/templates/ponto/fila_justificativas.html:68`.
+- **T-3:** guarda ampliada por forma, sem lista de exceções. `app/core/tests/test_contract_template_bem_formado.py:129`.
+- **T-4:** foto abre por `this.src`. `app/templates/core/dashboard2.html:249`.
+- **T-5:** aparência no navegador [nao verificado].
+- **T-6:** TV carrega `hxEsc` antes da montagem inicial. Calendário usa `Number(t.tamanho)` durante a carga. `app/templates/core/painel_tv.html:7`, `app/templates/escala/folga_calendario_editar.html:114`.
+
+Concordo com a troca proposta.
+
+### RED e mutantes
+
+| Teste | Mutante a aplicar | [nao verificado]
+|---|---|
+| Dashboard, `test_smoke_texto_cru.py:39` | Retirar `hxEsc` da observação. |
+| Turnos, `test_smoke_texto_cru.py:44` | Retirar `hxEsc` do nome. |
+| TV, `test_smoke_texto_cru.py:47` | Retirar `hxEsc` de `exib`. |
+| Status, `test_smoke_texto_cru.py:50` | Retirar `urlencode`. |
+| Guarda, `test_contract_template_bem_formado.py:205` | Suprimir a detecção de campos após textos entre aspas. |
+
+Sintaxe Python conferida. Execução dos RED, mutantes e suíte [nao verificado], conforme atribuição à sessão. [nao verificado]
+
+### Teto
+
+| Categoria | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 36 | 45 |
+| Testes | 80 | 90 | [nao verificado]
+
+Contagem conferida por `git diff --numstat HEAD`, somando as 53 linhas do novo `app/core/tests/test_smoke_texto_cru.py:1`.
+
+Diff entregue na cópia, pendente de certificação.
 
 ## 02/01 00:04 · sessao be6f3736e468 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -933,27 +973,4 @@ LEI-AKITA: origem=app/ponto/services/geofence.py:423, testemunha=app/ponto/model
 - **3086 | Escala junto | JA FAZ.** Grava vínculo desde amanhã. `app/colaboradores/views.py:796-849`, `app/colaboradores/services/vinculo.py:1238-1296`, `app/docs/CORTES.md:4452-4469`. Frase antiga ainda diz apenas cadastro, `app/templates/colaboradores/partials/painel_posto.html:90`.
 - **3086 | Por dia/período, desfazer colocação, casos, histórico, mesmas telas móveis | ESPERA PALAVRA.** Corte exige novo desenho/resposta, sem data de liberação. Desfazer atual é do supervisor e celular tem leitura própria. `app/docs/CORTES.md:2082-2095,3613-3627`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:283-295`, `app/core/views_gestao_campo.py:127-156`. Cruza aparência e GESTAO-DE-CAMPO-CELULAR. Autoriza o desenho das operações restantes da gaveta? Sonda de atos existentes, sem aferir demanda reprimida, `HistoricoVinculo.objects.filter(data__range=(d0,d1),motivo='vinculo').values('colaborador_id','data').distinct()`, `app/colaboradores/models.py:550-585`. Escala/vínculo gravados exigem `!` conforme `CLAUDE.md:193-196`.
 
-## 01/01 23:48 · sessao bbadcce755c6 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
-
-Troca aplicada exatamente como no anexo `x_1_troca.patch`. Nenhuma discordância identificada. [nao verificado]
-
-- **R-7:** quebra de linha acrescentada no formulário compartilhado. `app/templates/colaboradores/partials/_form_regularizar.html:12`
-- **R-8:** teste exige as duas quebras no HTML, preservando a linha em branco digitada. `app/chamados/tests/test_regularizacao_criar_view.py:32,102`
-- **R-9:** permissão e gravação preservadas. `app/colaboradores/views.py:3316,3323,3335`
-
-**Mutante:** retirar a quebra acrescentada pelo template. A asserção da linha 102 deverá falhar. RED e mutante executados pela sessão [nao verificado].
-
-**Teto medido contra `f23c9de110`:**
-
-| Categoria | Linhas | Teto |
-|---|---:|---:|
-| Produto | 40 | 40 |
-| Teste | 61 | 70 | [nao verificado]
-
-Diff restrito aos dois arquivos autorizados, sem commit. `git diff --check` passou. [nao verificado]
-
-Perguntas de lei: **0**, conforme o escopo do aval `x_3_aval.txt:3` e `CLAUDE.md:29`.
-
-_3274 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3275 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
