@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 07:18:10.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (82.4 MB). Acoes na janela: **1923**.
+**Medido em 02/01/2027 07:23:25.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (82.5 MB). Acoes na janela: **1925**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:21:37 | Bash | Espera única pelos resultados das obras vivas | `cd /home/ronald/saas-hasner; sleep 20; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date; [ $r = 0 -o $ ...` |
+| 07:21:14 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bkfjy7g9y.output \| tail -5; python3 bin/rc_sem_colher.py; echo "juiz $?"; python3 -I logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/estado.py 10 \| tail -10; for n in 97 98 99; do D=logs/ENTRADA-LOTE$n-0201; [ -s $D/r.md ] && { echo "== $n"; head -1 $D/r.md \| cut -c1-400; grep "^ ...` |
 | 07:16:06 | Bash | Larga três lotes de leitura com as linhas de tela | `cd /home/ronald/saas-hasner; python3 -I - <<'P' from pathlib import Path import time R=Path('/home/ronald/saas-hasner'); L=(R/'app/docs/BACKLOG.md').read_text(encoding='utf-8').split('\n'); h=time.strftime('%H:%M') A=R/'logs/ENTRADA-LOTE89-0201'; fr='São linhas de novembro: lastro e reentrada, a marca de quem é o fio, o remarcar do agendamento, o complemento da comp 08, a guarda da competência 10  ...` |
 | 07:15:50 | Bash |  | `cd /home/ronald/saas-hasner; python3 -I /tmp/claude-1001/s/309287015012/scratchpad/lotes3.py 0 508 190 \| grep -v "TELA-\\|PORT-\\|CODEX\\|TRAVA\\|CUSTO\\|ACORDA\\|WRAPPER\\|PISTA\\|HAIKU\\|ESPERA-\\|CLAUDE\\|PUSH\\|AUDITORIA\\|SELO" \| awk '$1>3147' \| cut -c1-200; date` |
 | 07:15:44 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/s/309287015012/scratchpad/lotes3.py \| head -40; python3 -I /tmp/claude-1001/s/309287015012/scratchpad/lotes3.py 0 508 170 \| grep -v "TELA-\\|PORT-\\|CODEX\\|TRAVA\\|CUSTO\\|ACORDA\\|WRAPPER\\|PISTA\\|HAIKU\\|ESPERA-\\|CLAUDE\\|PUSH\\|AUDITORIA\\|SELO" \| cut -c1-175 \| head -110; date` |
