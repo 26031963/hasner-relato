@@ -34103,3 +34103,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:19 colhido GESTAO-DE-CAMPO-CELULAR r_porta_validar1/r.rc (05:17 rc=0): a trava do posto no Validar provada, os dois defeitos pegos
 - 05:19 DECIDIDO (PARADA 5) FILA-POR-CAUSA-EM-LOTE: o custo da conta da fila abre como obra, separado da gaveta de feriado; lê os leitores em lote que já existem, sem juiz e sem mudar resultado | contestavel
 - 05:19 PUXADA FILA-POR-CAUSA-EM-LOTE -> vaga 2: construtor1
+- 05:21 colhido GESTAO-DE-CAMPO-CELULAR verif_trava1/r.rc (05:19 rc=0): verde, fila 0; segue a leitura final no opus
+- 05:21 colhido SOMBRA-MEMORIA-COMPARTILHADA construtor1/r.rc (05:19 rc=0): 11 de 25 e 6 de 15 linhas; o selo cai na base e pega os três defeitos; leitura verif1 no Codex
