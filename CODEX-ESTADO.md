@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:39** · publicado em **02/01/2027 10:39** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:43** · publicado em **02/01/2027 10:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:43 · sessao a69c11a03ab0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: B, guardar e pedir uma volta restrita ao defeito | onde: app/templates/chamados/painel_gestao.html:88
+
+**1. Fato.** Existe e já ocorria no c81. A medida mostra lista com uma pessoa, prévia com três e envio no recorte de Todos, nas duas versões. `x_5_medida.txt:1` (anexo fornecido).
+
+O código atual conserva o corpo da cobrança até a confirmação. `painel_gestao.html:72-90`.
+
+**2. Mesma classe? SIM.** Estado antigo usado durante a troca assíncrona do recorte.
+
+- Anterior: “Quando a primeira chegar, encontrará o novo `fe` e sobrescreverá Equipe.” `x_2_leitura_anterior.md:5`.
+- Atual: “O envio conserva o recorte de Todos e pode cobrar B.” `x_1_leitura_desta_volta.md:3`.
+- Mesmo arquivo e mesma contagem de bloqueios também disparam o laço. `CLAUDE.md:216-227`.
+
+**3. O aval cobre o gesto? SIM.**
+
+- “O que a lista mostra e o que Cobrar todos, Validar em lote e Arquivar em lote alcancam sao sempre o supervisor que esta no campo”. `x_3_aval.txt:2`.
+- Pronto: “o campo em A, a lista em A e os tres atos em lote so em A”. `x_3_aval.txt:8`.
+
+**4. Cura candidata. Melhora o gesto medido, mas deixa casos abertos.**
+
+- Cobrar passa de três para uma pessoa. Validar pede B. Arquivar levaria A no POST. `x_6_medida_lida.txt:2-7`. Execução integral dos três atos durante a pendência [nao verificado].
+- X: esvazia o campo e dispara a escolha. A cura passa a enviar Todos. `core/_vendo_so.html:5`, `painel_gestao.html:314-316`.
+- Supervisor fora da lista: o servidor acrescenta a opção com o próprio valor. O recorte sem postos fica vazio. `app/core/views_supervisao_campo.py:93-95`, `app/colaboradores/services/estrutura.py:260-269`.
+- Campo ausente durante pendência: a cura acessa `.value` diretamente e pode lançar erro. Ocorrência desse estado [nao verificado]. `x_4_cura_candidata.patch`, `painel_gestao.html:378`.
+- Lista falha: a pendência permanece e o lote pode agir sobre A enquanto a lista ainda mostra Todos. `painel_gestao.html:308-325,378`, `x_4_cura_candidata.patch`.
+- Caixa aberta: escolher B depois de abrir a prévia de A conserva o corpo e as referências de A. `painel_gestao.html:88-90`, `_lote_preview.html:21-23`. Troca por teclado atrás da caixa [nao verificado].
+- Voltar pelo navegador com escolha pendente continua sem prova. `test_supervisor_grudado.py:121-137`.
+- Resolver: a ida retira o supervisor do endereço e depende da sessão. Se a escolha ainda não foi gravada, pode levar o anterior. `painel_gestao.html:610-628`, `app/core/filtro.py:75-82`.
+- Arquivados: abertura e nova busca passam a usar a escolha pendente. `painel_gestao.html:382`, `_busca_arquivados.html:72-75`.
+- As sondas vermelhas terminaram por limitação do teste. Os 17 testes verdes não certificam esses gestos restantes. `x_5_medida.txt:2-17`, `x_6_medida_lida.txt:8`. [nao verificado]
+
+**5. DECIDIDO PELA LEI — B | contestável.**
+
+- Impacto declarado: 0 colabs, 0 min, nenhuma competência. Dano real em produção [nao verificado]. `x_3_aval.txt:6`.
+- A volta foi consumida. Passar de 159 para 160 linhas cabe na metragem, mas uma nova correção após o verificador exige outra volta. `CLAUDE.md:231-233,277-281`, `x_3_aval.txt:2`.
+- A não serve: o PRINCIPIO bloqueia bug provado no caminho da fatia e Pronto descumprido, inclusive defeito preexistente. `CLAUDE.md:166-169`.
+- C não serve: o corte excepcional das telas abrangia as peças enumeradas, já registradas no ar. Extensão à volta atual [nao verificado]. `app/docs/CORTES.md:4932-4942`, `app/docs/BACKLOG.md:3125`.
+- Guardar a peça e pedir ao Ronald uma volta somente para este defeito, partindo das três linhas candidatas e exigindo a prova até a confirmação. `CLAUDE.md:277-281`.
 
 ## 02/01 10:39 · sessao a9c75375e3c1 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -712,29 +752,4 @@ RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila autoriza
 
 Observação 4. Anexos conferidos pelo texto fornecido. Hash independente, árvores posteriores, registros ausentes e execução das provas [nao verificado].
 
-## 02/01 09:44 · sessao c4c95556839c · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: fechar D1 e D2 | onde: x_3_o_que_vai_rodar.txt:26,47
-
-**a) Regra viva**
-
-- O `pgrep` saiu. A trava respeita `bin/sombra_trava.sh:2-7`. As duas divergências restantes ferem a L-004 (`app/docs/LEIS.md:62`).
-
-**b) Cumprimento do aval**
-
-- **D1:** a parada espera conexões abertas, mas a sonda usa várias conexões sucessivas. Pode ser interrompida entre elas. `bin/sonda_leitura.sh:143-193`, `x_3_o_que_vai_rodar.txt:26`.
-- **D2:** a lavra separada confere o retorno, mas `--rodar` repete a lavra e prossegue mesmo se ela falhar. O retorno do contêiner continua mascarado pelo `echo`. `bin/sombra.sh:624-628`.
-
-**c) Proteções**
-
-- Nenhum comando de remoção de volume é executado. `x_3_o_que_vai_rodar.txt:28-29`.
-- O `saas_db` recebe as leituras previstas pelo ensaio obrigatório. `bin/sombra.sh:329-336`.
-- O ensaio depende do marcador verde do vigia, com a ressalva D2. `x_3_o_que_vai_rodar.txt:50-55`. [nao verificado]
-
-**d) Recriação antes do merge**
-
-- Compatível com a main da cópia. O ajuste preserva o ShmSize. `bin/sombra_db.sh:98-99`, `bin/recursos.sh:181-183`.
-
-**[nao verificado]** Anexos físicos, identidade do commit aprovado, estado real do banco, lançador do c78 e publicação do AVISO. Os anexos foram conferidos pelo texto raspado. [nao verificado]
-
-_3562 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3563 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
