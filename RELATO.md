@@ -33877,3 +33877,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:53 colhido PILULA-UMA-MEDIDA construtor_editar1/r.rc (01:45 rc=0): Editar colaborador construído, 94/130 produto, 140/140 teste; confiro e separo em dois commits.
 - 01:53 colhido PIRAMIDE-DOS-JUIZES verif_lote3/r.rc (01:45 rc=0): bloqueia 2, um teste com campo errado, já curado, e a frase do aviso sobre o lembrete, que não pede código; DECIDIDO: o AVISO diz que o reenvio para quem não abriu deixa de incluir quem já baixou, e que o lembrete automático da ciência segue igual.
 - 01:53 superado PIRAMIDE-DOS-JUIZES r_lote3b/r.rc (01:51 rc=1): quatro testes novos esperavam a resposta errada; refeita em r_lote3c.
+- 01:57 Editar colaborador gravado em dois commits (c714281af9 forma 79/110 e 110/110; 4dfadbfc2f cinco defeitos 20/20 e 30/30); calendário também em dois (3132054630 e 5c4f779c3c), com a mesma árvore final em prova.
