@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 08:44** · publicado em **02/01/2027 08:45** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:00** · publicado em **02/01/2027 09:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:00 · sessao 337334de5446 · EVENTO-ADIADO-SEM-FIM · sonda · origem=Code
+
+RESUMO: achado | proximo: lista ao DP e medir guardas no vigia | onde: app/chamados/reconciliador.py:1843
+
+Usei os anexos reproduzidos no pedido. Os arquivos avulsos não estavam na cópia. [nao verificado]
+
+**1. O que adia o evento**
+
+- Órfã com marco aceso, ainda viva e sem resposta, aguardando o fim do turno. O relógio libera. `app/chamados/reconciliador.py:1394-1411`
+- CSF com lavra fora do cartório ou sem código reconhecido. O cartório precisa produzir lavra aplicável, ou o chamado ser resolvido pela porta humana. `app/ponto/supra_juiz.py:685-696`
+- Marco pendente ou prazo ainda em curso. A passagem do tempo e a nova lavra liberam. `app/ponto/supra_juiz.py:698-709`
+- Dia sem encerramento, turno aberto sem prazo ou sem previsto. Depende de batida ou correção do cadastro pelo DP. `app/ponto/turnos.py:2216-2226`
+- Cobrança órfã de regeneração. O emissor deve rejulgar contra a escala corrigida. `app/escala/services/regeneracao.py:21-26`
+- Conversa preservada. Quando é a única guarda, só adia se existe resposta redirecionada de outro dia, fora da origem, sem caráter de conversa. Validação, devolução ou reuso da pergunta podem liberar. `app/chamados/reconciliador.py:1842-1849`
+- A baixa ocorre quando nenhuma guarda devolve adiamento e nenhuma etapa falha. `app/chamados/reconciliador.py:1725-1732`
+- 1039 e 382 podem cair nas guardas de CSF ou no relógio da órfã. O motivo exato não consta da sonda. [nao verificado]
+- 822 e 474 têm respostas antigas sem decisão. Falta verificar o redirecionamento exigido para adiar. O chamado resolvido de 923 está fora das candidatas vivas do CSF. `app/chamados/reconciliador.py:1828-1849`
+
+**2. O que deixa de funcionar**
+
+- Rejunção, retratação, premissa, órfãs, lastro, emissão de perguntas e decisão de HE continuam rodando. `app/chamados/reconciliador.py:1700-1718,1782-1804`
+- O recálculo financeiro tem baixa própria. O retrato da folha só espera pedido financeiro ainda não recalculado ou fecho não derivado. `app/chamados/reconciliador.py:1753-1765`; `app/folha/management/commands/lavrar_retrato_folha.py:58-66`
+- Uma guarda permanente pode impedir indefinidamente o fecho específico. A fábrica só revisita datas do lote. O vigia de reconciliação também exclui pessoas que têm evento pendente. `app/chamados/services/fabrica_da_celula.py:290-304`; `app/chamados/management/commands/reconciliar_chamados.py:69-108`
+- Correção efetiva das perguntas, HE e valores da folha dessas cinco pessoas. [nao verificado]
+
+**3. O DP enxerga?**
+
+- Resolver, lado **Resolver**, verbo **Validar**. Chamados vivos com crédito da resposta entram nessa fila. `app/chamados/services/resolver.py:27-58`; `app/chamados/catalogo/natureza.py:41-64`
+- Na fila por causa, gaveta **Respondido, esperando decisão**, dono DP. `app/chamados/services/fila_por_causa.py:98,243`
+- A resposta de 02/11, referente a agosto, fica fora do período inicial da Resolver se ancorada naquele dia. Existe **Ver todos**. Sua presença efetiva hoje é [nao verificado]. `app/chamados/views_resolver.py:155-170`; `app/templates/chamados/resolver.html:72`
+- Competência trancada tem Pauta própria ao DP. Chamado encerrado pode perder a porta da fila viva. `app/chamados/services/competencia_trancada.py:241-263`; `app/chamados/services/raiox.py:72-89`
+
+**4. Texto do log**
+
+- Correto seria **“colaborador(es) com baixa adiada por guarda”**, discriminando o motivo. O teto de execução de 45 segundos é outra condição. `app/chamados/reconciliador.py:1544,1727-1738`; `app/chamados/management/commands/consumir_eventos_celula.py:37`
+
+**5. Custo**
+
+- Mantido o estoque informado por 24h, são 7.200 passadas por pessoa agrupada e 531.360 visitas a eventos. Tempo de CPU e consultas reais [nao verificado].
+- As 1.448 inserções recusadas informadas podem ser evitadas consultando primeiro `evento_chave`. Na ausência, manter INSERT, restrição única, savepoint e recuperação por `IntegrityError`. Preservar a fusão do contexto. `app/chamados/services/nota.py:102-118`; `app/chamados/models.py:1934-1935`
+
+**6. Entrada de obra**
+
+- Já executa as etapas. A decisão sobre respostas continua sendo do DP. Impacto informado: 5 pessoas, 100 pessoas-dia, 369 eventos e 20 respostas segurando. Dinheiro errado exportado [nao verificado].
+- **Registro na fila**, com lista ao DP e discriminação das guardas no vigia existente. A dependência de juiz em obra ainda não foi demonstrada. `CLAUDE.md:260-285`; `app/chamados/management/commands/reconciliar_chamados.py:129-130`
+
+PERGUNTAS DE LEI: 0
 
 ## 02/01 08:44 · sessao 88acdcfadbe5 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -645,12 +693,4 @@ Permissões: conta com leitura deveria ver zero botões pela L4; hoje vê um con
 
 Corte temporário até 03/01 às 21h registra prova adicional em fila; gaveta ganhou última volta restrita à foto e Supervisores. `app/docs/CORTES.md:4932-4945,5092`. TRES-TELAS liberou uma volta exclusivamente de teste e zero produto. `app/docs/CORTES.md:4973-4978`. Nenhuma abertura independente.
 
-## 02/01 07:16 · sessao 2df0ee66e2b4 · ENTRADA-LOTE97-0201 · leitura · origem=Code
-
-RESUMO: [nao verificado] | proximo: nenhuma confirmada | onde: [nao verificado]
-
-O anexo registra as 11 linhas como fechadas, mas a situação dos respectivos itens no código do HEAD ainda precisa ser comprovada. [nao verificado]
-
-Não concluí a leitura dos arquivos necessária para emitir o parecer, as consultas de produção e o pedido do construtor.
-
-_3533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
