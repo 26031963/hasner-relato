@@ -20358,6 +20358,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 11:36:08 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7513843eb4 (6911 car., na trilha privada)
+
+**02/01 11:32:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:40d220e55c (1347 car., na trilha privada)
+
 **02/01 10:56:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fa9185133a (347 car., na trilha privada)
 
 **02/01 10:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4b940865c4 (922 car., na trilha privada)
@@ -34381,3 +34385,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:27 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:24 rc=1): ensaio do banco que some depois de responder; voltou como era em 7,4 s, como devia
 - 11:27 colhido PIRAMIDE-DOS-JUIZES construtor_feriado_robo/r.rc (11:25 rc=0): feriado no robô construído em 5 minutos; checagens e prova em seguida
 - 11:27 DUAS-LETRAS-0201-1131 recebido 11:24: letra (a) no supervisor escolhido e no motor novo; conferência largada 11:26, os dois construtores armados atrás dela
+- 11:34 AGUENTA-3-MIL-0201-1130 recebido 11:30: a O-PROJECOES reabre com cinco etapas; a etapa 1 mede sete rotinas com gente inventada e larga com o c81 no ar; conferência no Codex em seguida
+- 11:34 superado SOMBRA-MEMORIA-COMPARTILHADA verif_troca/volta2/r.rc (11:29 rc=0): segunda revisão do roteiro vermelha em cinco pontos; quatro corrigidos, um respondido pelo texto do aval; terceira largada 11:35
+- 11:34 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:34 rc=1): oito ensaios como esperado; este último é a rede que não liga, o banco fica e sai o comando pronto
+- 11:35 superado DUAS-LETRAS-0201-1131 volta1/r.rc (11:28 rc=1): uma divergência no pedido do motor, o segundo caso é o sem decisão; acertado
+- 11:35 colhido DUAS-LETRAS-0201-1131 r.rc (11:33 rc=0): conferência verde, recibo gravado; construtores do supervisor e do motor largam sozinhos
+- 11:35 O-PROJECOES, linha do dia 02/01: etapa 1, a medida; conferência do aval largada 11:35; falta o estudo das sete rotinas, o arquivo de teste e medir com o c81 no ar
