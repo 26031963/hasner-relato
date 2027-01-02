@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 12:15:28.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (18.7 MB). Acoes na janela: **476**.
+**Medido em 02/01/2027 12:17:16.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (18.8 MB). Acoes na janela: **478**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:16:58 | Bash | Larga a sétima revisão do roteiro do banco e anota o diário | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import shutil,os O='/home/ronald/saas-hasner/logs/SOMBRA-MEMORIA-COMPARTILHADA/'; P=O+'producao/'; V=O+'verif_troca/'; S='/tmp/claude-1001/s/582179291808/scratchpad/' os.makedirs(V+'volta6') for f in ('q.md','x_3_troca.txt','x_5_ensaio.txt'): shutil.copy(V+f,V+'volta6/') for f in ('r.md','r.md.id','codex.out','r.rc'): if os.path.exists(V+f): shutil.mo ...` |
+| 12:16:45 | Bash | Registra o novo aval e vê o material da conferência e do estudo | `cd /home/ronald/saas-hasner; I=CINCO-A-MAIS-NA-MEDIDA-0201-1220; python3 logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/registra.py $I "2027-01-02 12:16" O-PROJECOES <<'EOF' EM CONFERENCIA (12:18 02/01) complemento do AGUENTA-3-MIL-0201-1130: entram cinco rotinas na medida da etapa 1, de sete para doze; o teto de teste passa a 320 linhas; a hora de cada uma, uma pessoa só na lista da Resolver, e o ...` |
 | 12:15:14 | Bash |  | `cd /home/ronald/saas-hasner; L=logs/CENTRAL-DE-ACAO-LISTA-F5; for v in $L/r_supervisor13/*.v; do cut -c1-170 $v; done; python3 bin/rc_sem_colher.py; tail -n 2 logs/O280/construtor_f11h/codex.out \| cut -c1-200; git -C $(cat logs/O280/construtor_f11h/wt.txt) diff --stat \| tail -6; date +%H:%M:%S` |
 | 12:15:13 | Bash | Repete os ensaios do roteiro do banco com um caso novo | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import json P='/home/ronald/saas-hasner/logs/SOMBRA-MEMORIA-COMPARTILHADA/producao/'; E=P+'trocaensaio/' j=json.load(open(E+'alvo_erro.json')); j['assume']=3; json.dump(j,open(E+'alvo_erro.json','w'),indent=1,ensure_ascii=False) j=json.load(open(E+'alvo_some.json')); print({k:j[k] for k in j if k in('fica','finge_erro','finge_falha','producao')}) q=P+ ...` |
 | 12:15:06 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/SOMBRA-MEMORIA-COMPARTILHADA/producao/ensaia.sh \| cut -c1-1200; date +%H:%M:%S` |

@@ -34435,3 +34435,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:11 colhido PIRAMIDE-DOS-JUIZES verif_feriado_robo/r.rc (12:10 rc=0): feriado no robô liberado, zero bloqueio; mudam de causa 144 dos 147 chamados, de 89 pessoas, e o total 6.273 não muda
 - 12:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor9/r.rc (12:10 rc=1): prova anterior; refeita em r_supervisor13
 - 12:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor12/r.rc (12:10 rc=1): faltava só o texto do erro esperado no navegador; refeita em r_supervisor13
+- 12:16 colhido O280 porta_duvidas/r.rc (12:12 rc=0): das cinco dúvidas, uma tem lei (extra dentro da grade do turno partido pede decisão); quatro sem lei, que sobem numa pergunta só com número
+- 12:16 colhido SOMBRA-MEMORIA-COMPARTILHADA laco3/r.rc (12:13 rc=0): DECIDIDO PELA LEI PARADA 3, reduzir o fecho automático; quatro acertos mínimos, dez ensaios certos, sétima revisão larga
+- 12:16 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (12:16 rc=1): resultado do ensaio de mentira, esperado, voltou como era
+- 12:16 DESPACHO CINCO-A-MAIS-NA-MEDIDA-0201-1220: conferência e estudo das cinco rotinas -> Codex | arquivo de teste -> Codex construtor, com o c81 no ar | medida -> pista
