@@ -1,7 +1,115 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:48** · publicado em **02/01/2027 00:49** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:50** · publicado em **02/01/2027 00:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:50 · sessao 2b43de37015b · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/colaboradores/tests/test_smoke_calendario_periodo.py:111
+
+Cura entregue na cópia, sem commit. HEAD permanece `19fbde40368a19c085a501707eda646cf5a7c11f`.
+
+## Decisões atendidas
+
+| Decisão | Implementação |
+|---|---|
+| C-1 | Destinos e título produzidos pelo serviço. Campos legados preservados. `app/colaboradores/services/calendario.py:1044–1064,1145–1162` |
+| C-2 | Setas avançam conforme o período aceso. `app/colaboradores/services/calendario.py:1053–1064` |
+| C-3 | Quinzena e Semana recebem o dia de entrada adequado. `app/colaboradores/services/calendario.py:1153` |
+| C-4 | Semana conserva o mês da data de referência. `app/colaboradores/services/calendario.py:424–433,1136` |
+| C-5 | Títulos dos intervalos e Março com cedilha. `app/colaboradores/services/calendario.py:1149,1155–1162` |
+| C-6 | Seis links com `href`, medida da casa e modo aceso em azul. `app/templates/colaboradores/calendario_partial.html:41–68` |
+| C-7 | Letra uniforme na legenda, preservadas cores, ordem, palavras e dicas. `app/templates/colaboradores/partials/_calendario_legenda.html:7,26,28` |
+| C-8 | Grade e cálculo dos dias intactos no diff. `app/templates/colaboradores/partials/_calendario_grade.html:75`, `app/colaboradores/services/calendario.py:997,1106` |
+| C-9 e C-10 | T5 a T9 implementados, com trechos discriminados abaixo. |
+
+## T5 a T9 — segundo commit [nao verificado]
+
+| Defeito | Trecho exato de produto | RED e mutante |
+|---|---|---|
+| T5 | `app/colaboradores/services/calendario.py:1164` | Restaurar `GET.get('dia')` para Quinzena. `test_volta_calendario_chamado.py:138` detecta a volta com dia herdado incorreto. |
+| T6 | `app/templates/core/_drawer_generico.html:194,201–204` | Suprimir a verificação de `r.ok`. `test_smoke_calendario_periodo.py:116` cobra aviso em 403 e 500 e nova tentativa. |
+| T7 | `app/templates/colaboradores/partials/painel_colaborador.html:56` | Restaurar `{{ mes_atual }}`. `test_volta_calendario_chamado.py:123` cobra o nome Espelho. |
+| T8 | `app/templates/chamados/partials/_resolver_pessoa.html:229` | Restaurar o título externo dependente do período. `test_calendario_na_gaveta.py:110` cobra Espelho na Resolver. |
+| T9 | `app/colaboradores/services/calendario.py:1163` e `app/templates/colaboradores/calendario_partial.html:76` | Retirar `and tem_lote`. `test_calendario_na_gaveta.py:115` cobra ausência do lote sem dia selecionável. |
+
+## Dez defeitos a plantar
+
+| Mutante | Teste que deve capturá-lo | [nao verificado]
+|---|---|
+| 1. Seta de Quinzena pede Mês. | `test_smoke_calendario_periodo.py:111` |
+| 2. Seta de Semana anda um mês. | `test_smoke_calendario_periodo.py:111` |
+| 3. Semana anda seis dias. | `test_cal_competencia_nucleo.py:88` |
+| 4. Semana guarda o mês da segunda-feira. | `test_smoke_calendario_periodo.py:111` |
+| 5. Quinzena fixa `dia=1`. | `test_smoke_calendario_periodo.py:111` |
+| 6. Semana usa o dia atual em outro mês. | `test_smoke_calendario_periodo.py:111` |
+| 7. Datas livres conservam `modo=custom` nas setas. | `test_cal_competencia_nucleo.py:101` |
+| 8. Competência perde seu modo nas setas. | `test_cal_competencia_nucleo.py:106` |
+| 9. Retirar `href` dos controles. | `test_smoke_calendario_periodo.py:111` |
+| 10. Trocar a palavra Hora extra na legenda. | `test_legenda_calendario.py:14` |
+
+Mutantes descritos para plantio e certificação pelo Code [nao verificado].
+
+## Tetos
+
+Contagem pelo `git diff --numstat HEAD`, incluindo separadamente as 117 linhas do arquivo novo mediante `git diff --no-index`.
+
+| | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Peça principal | 64/100 | 150/150 |
+| T5–T9 | 10/20 | 30/30 |
+| Total | **74/120** | **180/180** |
+
+Composição do teste novo em `app/colaboradores/tests/test_smoke_calendario_periodo.py:1–117`. T6 ocupa as linhas 44–51, 55 e 115–117.
+
+## Verificação pendente
+
+- A matriz de navegador contempla as 16 combinações de casca, resolução, porta e gesto. A segunda casca é exercitada mediante troca do template pai no teste. `app/colaboradores/tests/test_smoke_calendario_periodo.py:95–114`.
+- A guarda dos dias e números compara Mês e Competência com as respectivas janelas em datas livres. `app/colaboradores/tests/test_cal_competencia_nucleo.py:113`.
+- AST dos seis arquivos Python e `git diff --check` conferidos. Sintaxe JavaScript, RED executado, mutantes, Chromium e suíte [nao verificado]. O executável Node não está disponível na cópia. [nao verificado]
+
+**LEI-AKITA:** origem=app/colaboradores/services/calendario.py:1053, testemunha=contexto_calendario, RED=app/colaboradores/tests/test_smoke_calendario_periodo.py:111, quem-mais-le=ficha completa, gaveta, Resolver, Furos e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
+
+Perguntas de lei: 0.
+
+## 02/01 00:50 · sessao b8eb8f2bab98 · PIRAMIDE-DOS-JUIZES · sonda · origem=Code
+
+RESUMO: achado | fila 1 | proximo: ajustar a exibição dos botões ao direito de editar férias | onde: app/templates/ferias/saldo.html:46 e :70
+
+**1. Contas ativas — dado raspado fornecido**
+
+| Grupo | Contas |
+|---|---:|
+| Vê e edita | 26 |
+| Só o próprio saldo | 719 |
+| Não abre | 6 |
+| **Total** | **751** |
+
+Conferência: 26 + 719 + 6 = 751. Soma exata. Banco [nao verificado].
+
+**2. Contas que veriam botões sem direito**
+- Vê qualquer pessoa: **0**. Só o próprio saldo: **263**, sendo 260 com Agendar e 3 com Cancelar. Dado raspado, `app/templates/ferias/saldo.html:46` e `:70`.
+- Dessas 263, **223 já entraram** e 40 nunca entraram. Das 719, 556 já entraram e 163 nunca entraram. Dado raspado, histórico independente [nao verificado].
+
+**3. Caminhos para a tela**
+- Links nos formulários de criação de período e agendamento (`app/templates/ferias/criar_periodo.html:28`, `app/templates/ferias/agendar.html:31`).
+- Link e endereço nas mensagens de ausência derivada de férias (`app/templates/ponto/partials/painel_ausencia.html:175`, `app/ponto/services/ausencia.py:157` e `:163`). O painel exige `ver_ausencias` (`app/ponto/views.py:2108`).
+- Endereço enviado na notificação ao DP quando o colaborador recusa férias (`app/ferias/views.py:1012`). O clique na notificação web abre a aplicação (`app/static/sw.js:102`).
+- Redirecionamentos de criação, agendamento e cancelamento (`app/ferias/views.py:148`, `:242`, `:305`, `:331`, `:365`, `:368`).
+- Correções administrativas e edição de agendamento (`app/ferias/views.py:387`, `:435`, `:498`, `:722`).
+- Edição, exclusão de período, envio para confirmação e venda de dias (`app/ferias/views.py:910`, `:911`, `:933`, `:934`, `:951`, `:960`, `:979`, `:1030`, `:1045`).
+- A lista de férias abre uma gaveta (`app/templates/ferias/lista.html:81`).
+- Colaborador comum, no celular ou computador, não tem link no painel web. Resta o endereço direto, sujeito ao acesso da plataforma (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37` e `:48`, `app/templates/base.html:195`, `app/core/middleware.py:309`). App nativo [nao verificado].
+
+**4. Clique sem direito**
+- **Agendar:** retorna ao painel inicial, sem mensagem de recusa (`app/ferias/views.py:290`).
+- **Cancelar:** pergunta “Cancelar este agendamento?”. Confirmado, retorna à lista de férias, que também recusa e manda ao painel inicial (`app/templates/ferias/saldo.html:72`, `app/ferias/views.py:350` e `:25`).
+- Ambas as portas exigem `editar_ferias` antes de alterar férias. Nenhuma exceção encontrada nessas duas portas (`app/colaboradores/mixins.py:348`, `app/ferias/views.py:290` e `:350`).
+- A própria abertura do saldo pode gravar atualização automática de status e dias de direito (`app/ferias/views.py:124`, `app/ferias/services.py:399`).
+
+**5. Limites da medida**
+- Visitas efetivas ao saldo, cliques, recusas ocorridas, aparelhos utilizados e gravações reais [nao verificado].
+- A medida não contou o botão Novo período, também exibido sem verificar o direito de edição (`app/templates/ferias/saldo.html:10`, `app/ferias/views.py:134`).
 
 ## 02/01 00:48 · sessao 8d2b9e86a864 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -1388,105 +1496,4 @@ RESUMO: bloqueia 1 | fila 2 | proximo: corrigir abertura da gaveta fora do recor
 1. `q=` ou `pedido=` vazio no endereço também suspende a escolha guardada. Ocorrência por navegação normal [nao verificado]. `app/colaboradores/views_uniformes.py:52`.
 2. Caso de origem completo das três telas, por mouse e teclado, e comportamento da futura peça 3 [nao verificado]. A sonda de Uniformes dispara a escolha por JavaScript. `app/colaboradores/tests/test_smoke_uniformes.py:112`.
 
-## 02/01 00:14 · sessao 375d606c0c9f · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 4 | proximo: corrigir as contraprovas e plantar os REDs | onde: app/ponto/calculador/he_diaria.py:165
-
-C = `app/ponto/calculador/`; T = `app/ponto/tests/`; M = `T/test_o280_fechamento.py`.
-
-**BLOQUEIOS — contas pela regra, respostas deduzidas do código**
-
-1. **Retém minutos normais.** CLT, cinco dias de 528 min, carga 2.520. Segunda com entrada às 07h, marco 08h, saída 17h48, pausa 12–13h e HE recusada. A entrada antecipada já saiu do trabalho. Semana deve 5×528−2.520=120. `_retidos` retira mais 60 do trabalho normal. A semana responde 60. `app/docs/LEIS.md:117`, C/pausa_janela.py:122–126, C/he_diaria.py:146–165, C/ajustes_semanais.py:95.
-   - **Noite:** cinco jornadas 22–07, pausa 02–03, segunda entra às 21h, HE recusada. Excedente legal=5×480×8/7+60−2.520=282,857. Retirar 60 diurnos deixa 222,857. O código retém 60 noturnos legais de 68,571 e oferece 214,286. C/he_diaria.py:44–50,67; C/ajustes_semanais.py:27–40.
-   - **Partido:** segunda 07–12/16–20, grade 08–12/16–20, recusa; quatro dias de 528. Excedente=480+2.112−2.520=72. Retém 60 já excluídos da entrada e oferece 12. C/he_diaria.py:129–165.
-   - **Efeito novo no horista:** cinco dias de 480, segunda antecipa 60 sem decisão, janela exclui a entrada. Normais=2.400/6=400. A volta incorpora os retidos indevidos em `legais` e responde 390. C/ajustes_semanais.py:121,159.
-
-2. **Feriado com pausa suprimida.** Grade 08–17, previsto 480, feriado em dobra, intervalo de 60 indenizável, batidas 08–17, consulta falhou. Espera correta da dobra=540−60=480. Código publica 540 em HE100 e seu subconjunto feriado, incluindo os 60 já indenizados. C/he_diaria.py:102–111, C/fechamento.py:63–67; controle autorizado T/test_v3_he_diaria_dos_julgados.py:78–83.
-
-3. **Espera noturna perdida.** CLT, grade 22–06, pausa 02–03, saída 07h sem decisão, prorrogação vigente. Esperam 60 de HE50, todos noturnos. HE50 recebe espera 60; HE50 noturna recebe espera zero. A subdivisão é conhecida. C/noturno.py:117–118, C/fechamento.py:59–67.
-
-4. **Consulta vira dúvida.** Grade CLT 08–14, intervalo indenizável, saída 14h30, consulta indisponível. Autorização muda o piso de intervalo de 15 para 60. A intrajornada devolve causa de consulta; semana incorpora a causa numa representação textual com data. O reflexo sai `duvida`, pois `_rubrica` procura a causa literal. `app/escala/models.py:10–24`, C/intrajornada.py:30–47, C/ajustes_semanais.py:82–92,141–149, C/fechamento.py:39,93.
-
-**D-1 A D-11 — casos do brief**
-
-- D-1. Cumpre. Fevereiro de 2027, 20×504+3×120=10.440, 120 pagos, 120 pendentes, reflexo conhecido 20. C/fechamento.py:123, M:71–79.
-- D-2. Cumpre. 480+4×528−2.520=72; retenção negativa vazia. C/he_diaria.py:64, T/test_v3_ajustes_semanais.py:118–120.
-- D-3. Cumpre o caso original. 420×8/7+60+4×525−2.520=120. Pausa e espera distintas; extra semanal zero. C/he_diaria.py:162–165, T/test_v3_ajustes_semanais.py:121–126. Ressalva do bloqueio 1.
-- D-4. Cumpre o caso original. 180−120=60 à espera em HE100. C/he_diaria.py:150–165, M:175–177. Bloqueios 2–3.
-- D-5. Cumpre. 5×528−2.520=120 por semana, sem atribuição a nenhuma das quatro classes. C/fechamento.py:94–95, M:178–184.
-- D-6. Cumpre o caso original: 120 pendentes semanais e reflexo 120/6=20, ambos `consulta`. C/noturno.py:116, C/ajustes_semanais.py:107,141–142. Bloqueio 4.
-- D-7. Cumpre. Saída órfã, zero conhecido, trabalho indeterminado. C/fechamento.py:54–57, M:128–130.
-- D-8. Cumpre. 10.080+240=10.320 trabalhados pelo isento. C/fechamento.py:68–75, M:155–156.
-- D-9. Cumpre. Três semanas conhecidas, 3×2.520/6=1.260, quarta em dúvida. C/ajustes_semanais.py:149, C/fechamento.py:96–97, M:188–192.
-- D-10. Cumpre. Plantão aberto, HE indeterminada, reflexo não respondido. C/fechamento.py:84–85, M:161–162.
-- D-11. Cumpre. `AnnAssign` recolhe `a` e identifica `a()`. Os ramos autorizados são verificados e retirados da busca externa. T/test_s5b_porta_unica.py:72–94,104–105,708–711.
-
-As contas acima derivam dos casos do brief. Execução independente [nao verificado].
-
-**PONTOS DA LEITURA ANTERIOR**
-
-- Fechados: 1, 3, 9, 10, 11, 12 e 13, conforme D-1, D-2 e D-7 a D-11 acima.
-- Reservados: 2, 8 e 14, conforme triagem fornecida. C/dia_e_pares.py:112, C/fechamento.py:104,31.
-- Ainda abertos: 4, 5 e 7, pelas contraprovas 1–4. C/he_diaria.py:102,165, C/fechamento.py:63–67,93.
-- Ponto 6 fechado. C/fechamento.py:94–95.
-
-**CONTROLES ADICIONAIS**
-
-- Pausa no meio: jornada 22–08 sem pausa, sem prorrogação, previsto 360. Indeniza 05–06 e retém 04–05 mais 06–08: 60+180 relógio, distintos. C/he_diaria.py:26–34,162–165.
-- Degrau parcialmente consumido: 60 declarados e 90 pendentes resultam em espera 60 a 50% e 30 a 100%. Folga pendente de 240 fica na rubrica própria. C/he_diaria.py:150–165, C/fechamento.py:63–67.
-- Janela corte 1: fevereiro 01–28, abril 01–30, março 01–31. Cortes 2 a 28 conservam a fórmula anterior. Padrão continua 2 para os leitores existentes, inclusive `app/folha/export.py:55` e `app/ponto/views.py:1024`. `app/ponto/janelas.py:23–79`.
-- Partes somam conhecido e espera por construção. Repetição com ordem invertida coberta pelo teste mensal. C/fechamento.py:43–46,114, M:193–197.
-- Teto pelo anexo x_1: produto 16+1+150+21+3+9+15+5=**220**; testes 197+19+2+10=**228**, selo excluído. Numstat independente e hash [nao verificado]. [nao verificado]
-- Placar fornecido: 2.572 testes, 12 defeitos plantados pegos. Anexo x_8:1–15. [nao verificado]
-
-**FAMILIA / FILA**
-
-1. Comparação direta de dobra com zero. C/lavratura_dia.py:90.
-2. Espera HE100 inferior a um segundo pode ser subtraída de HE50 sem chegar à HE100. C/fechamento.py:65–67.
-3. Ordem e isolamento entre várias pessoas ainda sem prova mensal. M:193–197.
-4. RED mensal específico de SDF e órfão exatamente na virada ainda [nao verificado]. M:123–130,157–162.
-
-Ocorrência das contraprovas em produção [nao verificado]. Leitura somente.
-
-## 02/01 00:13 · sessao a32f5a7c691b · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: conferir e escrever o lote 1 | onde: CLAUDE.md:214 [nao verificado]
-
-**a) Conferência por lote**
-
-1. **Inteligência — verde.** Caso de origem confirmado: status `aprovado` inexistente nas férias. IN06 também confirmado. `app/inteligencia/views.py:111,255` e `app/ferias/models.py:298`.
-2. **Férias — verde.** Juízes existentes. A conferência após a trava reforça a proteção do saldo. `app/ferias/models.py:235,247,342,353` e `app/ferias/services.py:695`.
-3. **Holerites — verde.** A emenda expressa da L3 permite a mudança pretendida. A ciência continua sendo ato do titular. `app/docs/LEIS-UI.md:31` e `app/holerite/views.py:1485`.
-4. **Robô e aplicativo — verde.** A consulta do lote é somente leitura. A validação das opções já tem autoridade definida. `app/chamados/services/validacao.py:1583` e `app/chamados/services/disputa_emissao.py:1616`.
-5. **Miúdos — verde.** As três mudanças reaproveitam regras existentes. `app/pautas/services.py:322`, `app/escala/models.py:1235` e `app/core/regua_cct.py:279`.
-6. **Ponto e folha — verde.** Adesão, DNA e descrição de rubricas têm fontes existentes. `app/ponto/services/adesao.py:32`, `app/escala/models.py:378` e `app/folha/rubricas.py:11`.
-7. **Crons — verde.** A travessia da produção pode servir ao ensaio. Construtor opus correto. `app/config/crons.py:1984,2106` e `.claude/skills/codex-e-agentes/SKILL.md:24`.
-8. **SO REGISTRAR — verde.** Observação 1: o defeito atual contraria a L4, mas seu destino foi expressamente determinado pelo aval. As portas recusam quem não tem direito. `app/docs/LEIS-UI.md:39` e `app/ferias/views.py:290,350`.
-
-**b) Dinheiro, gravado, migration e registro**
-
-Nenhum lote prevê alterar valor pago, gravar fechamento exportado, criar migration ou declarar juiz novo. FE09 acrescenta uma recusa antes das escritas existentes. `CLAUDE.md:193`, `app/ferias/services.py:695` e `app/core/juizes.py:2127`. Resultado futuro na sombra [nao verificado].
-
-**c) Holerites**
-
-A emenda é compatível com a matriz, que conta pessoas com pelo menos um recibo sem assinatura. A seleção para envio já utiliza o recibo da linha. `app/holerite/matriz.py:154` e `app/holerite/views.py:584`.
-O primeiro visto pelo titular é compatível com a regra de entrega e com o comportamento atual do aplicativo. `app/api/views.py:1273` e `app/holerite/views.py:1463`.
-Observação 2: o caso de PDF indisponível merece prova, pois a entrega pode devolver 404. `app/holerite/views.py:1368`.
-Observação 3: o AVISO sobre lembrete precisa de precisão. O reenvio manual considera o visto, mas o cron continua lembrando quem não assinou. `app/holerite/servicos.py:103` e `app/holerite/management/commands/lembrar_holerites.py:76`.
-
-**d) Extra declarada**
-
-Só troca a fonte da leitura da célula nova. O método de `TipoEscala` devolve os mesmos dois valores. Não exige `!` nesse escopo. `app/escala/models.py:378,392,1480`, `app/ponto/management/commands/gerar_celulas.py:128` e `CLAUDE.md:193`.
-
-**e) Mão única**
-
-Executei `bin/mao_unica.py` sobre os caminhos previstos. Mão única: **3, 5 e 6**. O **2** também será se tocar `ferias/models.py`. Seus demais caminhos previstos deram mão dupla. **1, 4 e 7** deram mão dupla. A classificação definitiva depende do diff. `bin/mao_unica.py:26,31,254`. A leitura final dos cinco lotes expressamente exigidos permanece obrigatória.
-
-**f) Vez, alternância e teto**
-
-Corretos. Lote impedido cede a vaga ao seguinte. Respeitam-se a alternância, os tetos individuais, as duas voltas e o comboio montado. `CLAUDE.md:214,277` e `.claude/skills/raias-e-pouso/SKILL.md:42`.
-
-Observação 4: preservar os consumidores atuais da propriedade `custo_mensal` ao permitir dias úteis previamente calculados. `app/colaboradores/views.py:2487`.
-Observação 5: anexos locais ausentes. Conferência feita pelos textos fornecidos. Estado efetivo da produção, construtores abertos e registro dos avais recentes [nao verificado].
-
-_3296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3298 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
