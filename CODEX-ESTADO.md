@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:28** · publicado em **02/01/2027 15:28** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:31** · publicado em **02/01/2027 15:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:31 · sessao 442e04911a7d · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e os dois mutantes | onde: app/ponto/tests/test_o280_fechamento.py:320
+
+Diff aplicado na cópia, sem commit. [nao verificado]
+
+### Decisões atendidas
+
+- **R-1:** espera semanal inteira filtrada por `sobra`. `app/ponto/calculador/ajustes_semanais.py:107`
+- **R-2:** espera noturna condicionada a `s.pendente`. `_rubrica` preservada. `app/ponto/calculador/fechamento.py:94`
+- **R-3:** `sobra` intacta. `app/ponto/calculador/pontualidade.py:73`
+- **R-4:** RED exige 541 minutos autorizados e reflexo respondido. `app/ponto/tests/test_o280_fechamento.py:337`
+- **R-5:** asserções anteriores preservadas, incluindo os casos fracionários. `app/ponto/tests/test_o280_fechamento.py:218`
+
+### Teto
+
+| Arquivo | Entradas |
+|---|---:|
+| `ajustes_semanais.py:107` | 1 |
+| `fechamento.py:94` | 1 |
+| `test_o280_fechamento.py:6` | 28 |
+| **Produto** | **2/6** |
+| **Teste** | **28/30** | [nao verificado]
+
+Novos `except` e `fallback`: **0 e 0**.
+
+### Mutantes para o Code
+
+**M1 — retirar o filtro semanal** (`ajustes_semanais.py:107`).
+
+Trecho literal:
+
+```python
+pendente = sobra(sum(t.minutos for t in trechos if t.decisao not in ('autorizado','nao')))
+```
+
+Troca:
+
+```python
+pendente = sum(t.minutos for t in trechos if t.decisao not in ('autorizado','nao'))
+```
+
+**M2 — retirar a condição da espera noturna** (`fechamento.py:94`).
+
+Trecho literal:
+
+```python
+espera=noite[1] if s.pendente else 0
+```
+
+Troca:
+
+```python
+espera=noite[1]
+```
+
+Ambos devem derrubar `test_RED_espera_da_semana_menor_que_um_segundo_vale_zero`, respectivamente nas asserções das linhas 336 e 341 de `app/ponto/tests/test_o280_fechamento.py`.
+
+O RED cobre 0,5, 1 e 1,125 segundo pela porta do mês. Sintaxe validada. Suíte, RED na base e execução dos mutantes ficam para certificação pelo Code. [nao verificado] [nao verificado]
 
 ## 02/01 15:28 · sessao 60bea4f6a6bc · AEJ-GERADOR · leitura · origem=Code
 
@@ -1212,25 +1272,4 @@ Proposta em `app/chamados/tests/test_projecoes_telas.py`, reutilizando o plantad
 - Puxa todos os vínculos do recorte, inclusive ocultos. Picker exibe até 30 sugestões locais. Pedidos automáticos próprios zero; fetch dispara após Aplicar. `app/templates/escala/plano_folgas.html:68–87,194–201,238–250,322–333`.
 - Selecionar maior empresa fictícia após plantio, registrando contagem por tamanho [nao verificado]. Distribuição pelos sete cadastros e proporção da maior empresa real [nao verificado].
 
-## 02/01 13:49 · sessao a31e87d6d607 · - · - · origem=Ronald (tmux)
-
-**Moldura comum**
-
-- Chamados: badge e idade no HTML inicial, uma leitura de `PlacarNavbar`. Ausência da lavra provoca contagem viva. `lavrar_badge_navbar --apply`, a cada cinco minutos. `app/core/context_processors.py:65-119`, `:139-157`, `app/config/crons.py:436`.
-- Pautas: badge no HTML, contador lavrado nas escritas e por `lavrar_pautas --apply`, a cada cinco minutos. Cache de 30 segundos, ausência devolve zero. `/pautas/aba/<aba>/` somente ao clicar. `app/pautas/context_processors.py:16-35`, `app/pautas/services.py:404-423`, `app/config/crons.py:442`, `app/templates/core/_copiloto.html:340-368`.
-- IA: estado no HTML, cache de 60 segundos. Cache frio consulta serviço remoto `/api/status/`. Neutralizar com dublê da porta de rede. `app/core/context_processors_ia.py:22-34`, `app/core/views_ia.py:39-64`.
-- `/hora/` uma consulta por abertura. `/sw.js` registro e atualização inicial, depois a cada 15 minutos, foco ou retorno da conexão. Independentes do total de pessoas. Quantidade HTTP efetiva do navegador [nao verificado]. `app/static/pwa.js:11-27`, `:83-95`, `:359-365`, `app/core/urls.py:35-36`.
-- Estáticos da moldura, manifest, logo, CDN HTMX e quatro estáticos adicionais na instalação do SW. Pedidos dependem do cache do navegador, independentes da população. `app/templates/base.html:8-20`, `:83-88`, `:118`, `:416`, `app/static/sw.js:3-14`.
-- Sincronização de batidas, inscrição push e ping geográfico só para perfil colaborador. `app/static/pwa.js:146-150`, `:365-378`, `:455-459`.
-
-**Desenho proposto [nao verificado]**
-
-- Arquivo próprio `test_projecoes_telas.py`, reutilizando plantador de `test_projecoes_escala.py`, ausente nesta cópia. `TransactionTestCase`, método `ensaio_telas`, tamanho e tela pelo ambiente, label explícito e processo isolado. Molde `app/chamados/tests/test_resolver_lavrado.py:127`, `:873-899`.
-- `test_telas_com_gente`, com cinco subtests, exige HTTP 200 e testemunha de pessoa ou caso efetivamente presente. Preparação fora do relógio. JSON com todos os campos solicitados. Cortar primeiro repetições, percentis e parser genérico.
-- Medir relógio monotônico, `len(response.content)` e inteiro incrementado por `connection.execute_wrapper`. `app/chamados/tests/e4b_c4_medir_queries.py:49-68`. Limite efetivo de `CaptureQueriesContext` [nao verificado].
-- CI declara DEBUG=True e produção False. Usar `override_settings(DEBUG=False)`, cursor sem debug. `app/config/settings/ci.py:3`, `app/config/settings/prod.py:4`.
-- Padronizar cache, aquecer conexão e template fora do relógio, limpar caches de dados conforme protocolo e registrar condição [nao verificado].
-- Neutralizar preferências persistidas por usuário antes de medir e localStorage em simulação de navegador. `app/colaboradores/models.py:199-222`, `app/colaboradores/views.py:2937-2942`, `app/folha/views_retrato.py:165-167`, `app/static/js/hasner-table.js:45-70`.
-- Ensaio fora da suite, dados inventados e pista própria seguem precedente `app/docs/CORTES.md:2635`. Papel de leitura confirmado em `.claude/skills/codex-e-agentes/SKILL.md:16-23`. L14 ainda ausente nesta cópia [nao verificado], pois `app/docs/LEIS-UI.md:222-233` termina em L13.
-
-_3643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
