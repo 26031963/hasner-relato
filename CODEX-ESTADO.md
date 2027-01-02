@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:41** · publicado em **02/01/2027 02:41** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:42** · publicado em **02/01/2027 02:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:42 · sessao 20a9278497dd · PORTA-SEM-LOGIN · construtor · origem=Code
+
+RESUMO: achado | proximo: revisar as recusas e a cobertura de autenticação | onde: app/ferias/views.py:366
+
+Nenhum arquivo alterado ou teste executado. Os achados permanecem [não verificado] na cópia local. [nao verificado]
+
+## 02/01 02:42 · sessao c8a4bb8ce13c · PORTA-SEM-LOGIN · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão das recusas e cobertura de autenticação | onde: app/ferias/views.py:421
+
+Nenhum arquivo alterado. Os achados constam no censo fornecido, mas permanecem [nao verificado] na cópia de trabalho.
 
 ## 02/01 02:41 · sessao 41347f0d89db · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
 
@@ -824,97 +836,4 @@ Legenda: G = aceita a gravação, R = recusa. Antes → depois, sem corrida e sa
 
 A mensagem sobre as duas portas sob trava confere no escritor. A promessa de que nada é alterado precisa da correção do bloqueio acima. `app/ferias/services.py:696-700,892-895`, `app/ferias/views.py:871`.
 
-## 02/01 02:07 · sessao d30c42b81be3 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e opus conferir | onde: app/templates/core/_drawer_generico.html:114
-
-### Decisões
-
-- **F-1.** O foco acompanha o posto pela marca `data-posto`, inclusive após redesenhos posteriores ao fechamento. Ficha e ausência conservam sua regra. `app/templates/core/_drawer_generico.html:18,114-137`.
-- **F-2.** Os avisos têm rolagem própria e altura limitada a 40% da janela no computador. O teste cobra metade da gaveta disponível para o painel. A rolagem externa do celular permanece. `app/static/css/hasner-ponto.css:482-493`, `app/core/tests/test_smoke_gaveta_do_posto.py:64-65`.
-- **F-3.** Contratos, textos e gravações preservados. `app/colaboradores/views.py:737-741,853`.
-
-### Tetos
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 109 | 110 |
-| Testes | 140 | 140 | [nao verificado]
-
-Contagem pelo `git diff --numstat` contra `4c8034c50d54daa982c3244e82ba6e58350415f7`.
-
-Os testes anteriores foram consolidados preservando suas conferências. A cena compartilhada passou a usar 02/01/2027, e o teste geométrico usa 30 avisos produzidos pelo POST com o texto da escala controlado por mock. `app/core/tests/test_smoke_gaveta_do_posto.py:92,121-135`.
-
-### Quatro mutantes a plantar
-
-| Local | Trecho literal | Troca | Teste que deve falhar | [nao verificado]
-|---|---|---|---|
-| `_drawer_generico.html:117` | `var botao = document.querySelector(seletor);` | `var botao = origem;` | `test_moldura_nas_duas_portas_e_cascas`, Gestão de campo, linha 69 |
-| `_drawer_generico.html:134` | `vigia.observe(document.body, {childList:true, subtree:true});` | `vigia.disconnect();` | Mesmo teste, Postos, linha 69 | [nao verificado]
-| `hasner-ponto.css:483` | `max-height: 40vh;` | `max-height: none;` | `test_trinta_avisos_deixam_metade_da_gaveta_para_o_posto`, linha 64 |
-| `hasner-ponto.css:483` | `overflow-y: auto;` | `overflow-y: hidden;` | Mesmo teste, linha 65 | [nao verificado]
-
-Diff entregue sem commit. Sintaxe Python e JavaScript conferida, e `git diff --check` sem ocorrências. [nao verificado]
-
-Execução do RED, mutantes, navegador e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-**LEI-AKITA:** origem=`_drawer_generico.html:114` e `hasner-ponto.css:482`, testemunha=`data-posto`, RED=`test_smoke_gaveta_do_posto.py:64,69`, quem-mais-le=Postos e Gestão de campo, juízes novos=0, padrão=Single Source of Truth.
-
-## 02/01 02:02 · sessao 077273a711d7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: fechar CPF no motivo e corrigir os quatro testes restantes | onde: app/colaboradores/views.py:1439
-
-## 1. Registro da recusa
-
-- **VERDE** — O bloqueio original do campo `usuario` fechou. O registrador usa somente `user.pk`. A recusa da regularização leva motivo fixo, identificador numérico do colaborador e identificadores da rota. (`app/core/recusa_critica.py:77-85`, `app/colaboradores/views.py:3323-3325`, `app/colaboradores/urls.py:97`)
-- **BLOQUEIA 1 — Dados pessoais em outros campos.**
-  - Na admissão, uma recusa contém explicitamente o CPF integral no `motivo`. O envelope encaminha essa mensagem ao registrador. (`app/colaboradores/views.py:1438-1439`, `app/core/respostas.py:200-201`)
-  - Na gaveta do posto, o `motivo` contém o nome do colaborador. O próprio teste exige sua presença. (`app/colaboradores/views.py:787-795`, `app/colaboradores/tests/test_gaveta_do_posto.py:278-280`)
-  - Em chamados, `colab` recebe diretamente o valor do POST antes da validação numérica. Pode carregar CPF ou login. (`app/chamados/views.py:110-116`)
-  - Na porta do export, o ator é gravado pelo PK, mas o motivo admite texto de exceções sem saneamento. (`app/folha/porta_export.py:1089-1094`, `1114-1116`, `1312-1319`)
-  - `porta` e `objeto` admitem caminho e argumentos da rota sem saneamento de dados pessoais. Exposição efetiva por esses campos [nao verificado]. (`app/core/recusa_critica.py:58-67`)
-
-## 2. Leitores
-
-- **VERDE** — `ler_linha` aceita tanto `usuario=7:x` quanto `usuario=7` e `usuario=-`. Conta sem PK sai como `-`. (`app/core/recusa_critica.py:47-55`, `77-91`)
-- **VERDE** — `contar`, `resolver_dia_recusado` e `porta_export_falhou_hoje` conservam a contagem total e o filtro por porta. (`app/core/recusa_critica.py:108-139`)
-- **VERDE** — Os consumidores continuam utilizando o leitor central. (`bin/recusa_estado.py:44-54`, `69-77`, `bin/gerar_estado.py:245-254`, `app/api/views_mensageria.py:1886-1889`)
-- **FILA 1 — Histórico.** A mesma conta aparecerá em dois agrupamentos quando coexistirem `7:x` e `7`. O login antigo também continua sendo publicado pelo ESTADO e pela API do Resolver dia. A documentação da API ainda descreve `id:username`. (`app/core/recusa_critica.py:122-123`, `bin/recusa_estado.py:52-54`, `app/api/views_mensageria.py:1875-1889`)
-
-## 3. Testes e selos [nao verificado]
-
-**BLOQUEIA 2 — Quatro testes ainda exigem `pk:username`.** São incompatíveis com o novo escritor. [nao verificado]
-
-| Arquivo | Linha |
-|---|---:|
-| `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py` | 1558 |
-| `app/ponto/tests/test_aviso_abono_portas_f2.py` | 162 |
-| `app/folha/tests/test_porta_sem_beco.py` | 117 |
-| `app/folha/tests/test_he_retem_so_o_colab.py` | 327 |
-
-- **VERDE** — Os dois testes indicados em x_2 foram corrigidos. (`app/core/tests/test_contrato_recusa_critica.py:222`, `app/colaboradores/tests/test_gaveta_do_posto.py:278`)
-- **VERDE** — O selo estrutural continua exigindo o registrador único. As linhas antigas sintéticas do teste shell continuam legíveis. (`app/core/tests/test_contrato_recusa_critica.py:121-139`, `bin/tests/test_recusa_estado.sh:100-115`, `228-232`)
-- **FILA 2** — Acrescentar cobertura do formato novo ao teste shell e cobrar explicitamente o registro sem CPF no teste de regularização negada. (`bin/tests/test_recusa_estado.sh:100-115`, `app/chamados/tests/test_regularizacao_criar_view.py:51-57`)
-
-## 4. Mensagem x_3, frase a frase
-
-| Afirmação | Veredito |
-|---|---|
-| Abre na página da casa | **VERDE** — `app/templates/colaboradores/regularizar.html:1-8` |
-| Volta à origem com filtros | **VERDE** — `app/core/respostas.py:80-116`, `app/chamados/tests/test_regularizacao_criar_view.py:65-79` |
-| Exibe nome e dias registrados | **VERDE** — `app/colaboradores/views.py:3350-3352` |
-| Sem origem, volta ao Início | **VERDE** — `app/colaboradores/views.py:3351`, `app/core/urls.py:21` |
-| Preserva a observação, inclusive a linha em branco inicial | **VERDE** — `app/colaboradores/views.py:3348-3349`, `app/templates/colaboradores/partials/_form_regularizar.html:12-13` |
-| Dia ou hora inválida recebe mensagem de recusa | **VERDE** — `app/colaboradores/views.py:3334-3344` |
-| Endereço, permissão e gravação | **VERDE** quanto ao funcionamento atual. Identidade com a versão anterior [nao verificado]. `app/colaboradores/urls.py:97`, `app/colaboradores/views.py:3323-3346` |
-| Sem permissão, continua barrado e deixa registro | **VERDE** — `app/colaboradores/views.py:3323-3325` |
-| Registro único guarda somente o número da conta | **VERDE** para `usuario`. A ausência de CPF nos demais campos permanece no bloqueio 1. `app/core/recusa_critica.py:78-85` |
-
-- **FILA 3** — As recusas de validação continuam saindo por `render` direto, sem registro crítico. (`app/colaboradores/views.py:3334-3349`)
-- **FILA 4** — A expressão «tudo que digitou» é absoluta demais. Os campos de dia e hora passam por `strip()`, e a categoria inválida não possui opção correspondente no formulário. (`app/colaboradores/views.py:3330-3333`, `app/templates/colaboradores/partials/_form_regularizar.html:7-9`)
-
-Os dois serviços publicam o endereço esperado, e a gaveta reutiliza o formulário. (`app/escala/services/cadastro_realidade.py:22`, `app/ponto/services/diagnostico_escala.py:43`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:24`)
-
-**Produção e execução da suíte após a cura:** [nao verificado]. Verificação exclusivamente por leitura. Nenhum arquivo alterado. [nao verificado]
-
-_3367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
