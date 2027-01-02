@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:38** · publicado em **02/01/2027 00:38** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:39** · publicado em **02/01/2027 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:39 · sessao 3c9a0a79c605 · PIRAMIDE-DOS-JUIZES · sonda · origem=Code
+
+RESUMO: achado | fila M | proximo: medir decisões dos leitores | onde: app/chamados/rejuncao.py:83
+
+**1. Os números** — dado raspado fornecido, arquivo da sonda [nao verificado].
+
+| Grupo | Inteiro | Fortes |
+|---|---:|---:|
+| Vivos | 7.684 | 7.684 |
+| Iguais | 6.700 | 6.700 |
+| Dia diferente | 0 | 0 |
+| Só a lista responde | 0 | 0 |
+| Só `dia_do_fato` responde | 657 | 61 |
+| Nenhuma responde | 327 | 923 |
+| Soma conferida | 7.684 | 7.684 |
+
+**2. As causas** — a lista lê a chave declarada. O juiz começa pela célula e desce até os carimbos (app/chamados/catalogo/modulos.py:241; app/chamados/juizes.py:92).
+
+- **6.700 iguais:** 6.667 pela célula e 33 pela chave do catálogo. Distribuição por módulo [nao verificado].
+- `disputa_supervisao`: 296 pela menor data das perguntas, 47 pela célula e 15 por carimbo fraco. `disputa_supervisao_manual`: 33 pelas perguntas, 9 pela célula e 1 por `data_turno`. Ambas têm chave de catálogo nula (app/chamados/catalogo/modulos.py:142; app/chamados/juizes.py:61; app/chamados/juizes.py:124).
+- `gps_fora_geofence` (241) e `gps_ausente` (11): dia da batida identificada. O catálogo deixa a chave nula de propósito (app/ponto/services/geofence.py:344; app/chamados/catalogo/modulos.py:49; app/chamados/juizes.py:53).
+- `justificativa_colab` (4): dia da célula, embora o módulo declare chave nula (app/chamados/catalogo/modulos.py:190; app/chamados/juizes.py:105).
+- Dos 327 sem resposta, **18 são cadastro**: 12 `sem_previsao_escala`, com início vazio, e 6 `geofence`, revisão de vínculo sem dia próprio. O início do período representa o defeito cadastral (app/chamados/catalogo/modulos.py:126; app/chamados/catalogo/modulos.py:164; app/ponto/management/commands/detectar_ausencias.py:231).
+- Outros 16 têm `data_turno` vazio: 14 `batida_fora_escala_leve` e 2 `turno_aberto_24h` (app/chamados/catalogo/modulos.py:109; app/chamados/catalogo/modulos.py:168).
+- Os 293 restantes têm chave nula e nenhum degrau encontrado: `chamados` 281, `ping_geo_fora` 4, `gps_fora_geofence` 3, `agenda_dia` 2, `beneficio`, `gps_ausente` e `acesso_bloqueado` 1 cada (app/chamados/catalogo/modulos.py:147; app/chamados/catalogo/modulos.py:187; app/chamados/catalogo/modulos.py:195).
+
+**3. Quem lê a lista**
+
+- Rejunção e vigia descartam 597 vivos sem célula cujo juiz inteiro encontra dia. Existência da célula a ligar [nao verificado]. (app/chamados/rejuncao.py:83).
+- Validação da resolvedora permite a passagem por falta de data declarada. Até 653 vivos de escopo DIA entram nessa diferença. Costuras erradas [nao verificado]. (app/chamados/juizes.py:2614).
+- Cobrança exclui por falta de data. Os 252 GPS já ficam fora da cobrança em massa por natureza. Impacto nos outros 405 [nao verificado]. (app/chamados/services/cobranca_folha.py:65; app/chamados/catalogo/natureza.py:18; app/chamados/views_cobrar.py:177).
+- Repasse pode deixar passar dia reservado à lista do admin por desconhecer a data. Ocorrências efetivas [nao verificado]. (app/chamados/services/disputa_emissao.py:1044).
+- Cobrança de marcos e leitura da ata restringem-se a `batida_ausente`. Nenhum dos 657 pertence ao módulo (app/chamados/services/disputa_emissao.py:833; app/chamados/services/disputa_emissao.py:1344).
+- Diagnóstico de pergunta no app restringe-se aos módulos de cobrança isentável. Nenhum dos 657 pertence a eles (app/chamados/services/pergunta_no_app.py:241; app/chamados/catalogo/modulos.py:257).
+- Cobertura passada já reconhece os 60 pela célula. Perde os outros 597 na seleção por dia. Fechamentos afetados [nao verificado]. (app/ponto/services/cobertura.py:235).
+- Mapa de divergência omite datas sem chave da sua métrica. Não decide chamados (app/ponto/management/commands/mapa_divergencia.py:293).
+- Detector de ausências usa a data na referência da nota. O próprio `dia_do_fato` também lê o catálogo (app/ponto/management/commands/detectar_ausencias.py:573; app/chamados/juizes.py:120).
+
+**4. As duas saídas** (contagens do dado raspado, fonte app/chamados/juizes.py:92).
+
+- **(a)** Só `dia_do_fato`: 657 ganham data no modo inteiro, ou 61 no forte. Zero trocam de data.
+- **(b)** Duas perguntas explícitas — «Qual data foi declarada?» e «De qual dia trata o fato?». Preserva as respostas atuais e explicita a diferença nos mesmos 657 vivos, dos quais 596 dependem dos degraus inferiores.
+
+**5. Limites:** correção real das datas, quantidade de dias dentro de cada disputa, decisões efetivamente alteradas, chamados encerrados e distribuição por módulo dos iguais [nao verificado]. O `git grep` não funcionou porque a cópia não contém repositório Git. Conferi os leitores com `rg`, incluindo importações com apelidos.
+
+## 02/01 00:39 · sessao b15f2950eef7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: respeitar o recorte autorizado na abertura | onde: app/colaboradores/views_uniformes.py:117
+
+**1. A volta**
+
+- Pedir repetido está curado. Separar, Entregar e Recusar continuam abrindo a gaveta quando o pedido pertence ao supervisor escolhido, inclusive após encerramento. `app/colaboradores/views_uniformes.py:117`, `:140`, `:146`.
+- Cancelar não é um ato de Uniformes. Fechar a gaveta continua disponível. `app/colaboradores/views_uniformes.py:156`, `app/templates/core/_drawer_generico.html:100`.
+- Lista e Histórico usam a mesma regra. `app/colaboradores/urls.py:10`, `:12`.
+
+**2. Aviso e casos extremos**
+
+- Aviso sem supervisor explícito ignora a escolha guardada e abre a gaveta normalmente. `app/core/filtro.py:79`.
+- Pedido inexistente, com supervisor escolhido, não abre. Sem escolha, tenta abrir e recebe 404. `app/colaboradores/views_uniformes.py:117`, `app/colaboradores/services/uniformes.py:235`.
+- Pedido sem posto ou sem dono abre com `sem` ou escolha vazia. Com supervisor nominal, fica fechado. `app/colaboradores/views_uniformes.py:56`.
+
+**3. Regressão encontrada**
+
+- A consulta nova ignora o recorte autorizado. A presença do comando de abertura revela a existência e pertinência de um pedido fora da visibilidade da conta. A gaveta propriamente dita continua protegida. `app/colaboradores/views_uniformes.py:117`, `:133`.
+- Uma consulta adicional somente quando há pedido no endereço e supervisor escolhido. Foto e PDF conservam suas regras. `app/colaboradores/views_uniformes.py:50`, `:71`, `:117`, `:253`.
+
+**4. Testes e teto** [nao verificado]
+
+- Nenhuma conferência anterior desapareceu. As igualdades foram reunidas e os três caminhos novos foram acrescentados. `app/colaboradores/tests/test_uniformes.py:56`, `:87`, `:319`.
+- Contagem manual de x_1 fornecido: produto **40/40**, teste **70/70**. Numstat independente [nao verificado]. [nao verificado]
+- Resultado da prova x_5 [nao verificado].
+
+**Fila anterior**
+
+- `q=` ou `pedido=` vazio suspende a escolha guardada. `app/colaboradores/views_uniformes.py:52`.
+- Navegação completa por mouse e teclado e futura peça 3 [nao verificado].
 
 ## 02/01 00:38 · sessao 2f49eb32e2f1 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1454,295 +1531,4 @@ Contagem conferida por `git diff --numstat HEAD`, somando as 53 linhas do novo `
 
 Diff entregue na cópia, pendente de certificação.
 
-## 02/01 00:04 · sessao be6f3736e468 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: achado | defeitos T=6 B=2 | proximo: RED e construção em dois commits | onde: app/templates/colaboradores/partials/painel_posto.html:90
-
-## A — A caça
-
-O arquivo `x_1_aval.txt` não estava na cópia. Usei o aval transcrito no pedido. A confirmação do hash e os resultados em produção ficam [nao verificado].
-
-Nas referências abaixo, `painel_posto.html`, `_posto_semana.html` e `_gaveta_posto_script.html` são os arquivos de `app/templates/colaboradores/partials/`.
-
-### Inventário da gaveta
-
-| Elemento na tela | Promessa e funcionamento comprovado |
-|---|---|
-| Nome do posto em Postos | Abre por clique ou Enter no botão da linha. `_postos_tabela.html:14-17` → `abrirPainelPosto`, `_gaveta_posto_script.html:26-33`. |
-| Nome do posto em Gestão de campo | Abre a mesma gaveta quando possui os dois direitos de leitura. `app/templates/core/partials/_supervisores_moldes_postos.html:4`, `app/core/views_painel_campo.py:130`. |
-| Fechar × | Fecha a gaveta e dispara `drawer:fechou`. Escape também fecha. `app/templates/core/_drawer_generico.html:8,100-120`. |
-| Nome, empresa, praça, supervisor | Cadastro do posto e dono consultado por `donos_dos_postos`. `painel_posto.html:14-16`, `app/colaboradores/views.py:729-733`. |
-| Aguardando revisão do DP | Depende de `posto.revisar`. `painel_posto.html:25-27`. |
-| Trocar | Abre a lista de supervisores somente no clique. `_gaveta_posto_script.html:182-203`. |
-| Escolher | Mesmo mecanismo quando o posto está sem supervisor. `painel_posto.html:18`. |
-| Campo Supervisor | Lista os habilitados e a opção sem supervisor. Preserva o titular impedido de receber novos postos. `_gaveta_posto_script.html:182-197`. |
-| Gravar supervisor | POST de `supervisor` e `visto`, pela porta da supervisão. `_gaveta_posto_script.html:205-211`, `app/core/views_supervisao_campo.py:154-164`. |
-| Sem supervisor | POST para retirar o supervisor atual. `_gaveta_posto_script.html:210`, `app/core/views_supervisao_campo.py:161`. |
-| Desfazer | Envia o identificador do ato à porta `supervisao_campo_desfazer`. `_gaveta_posto_script.html:275-276`, `app/core/views_supervisao_campo.py:167-169`. |
-| Equipe (N) | Mostra os colaboradores ativos vinculados no cadastro. `painel_posto.html:34`, `app/colaboradores/services/gaveta_posto.py:28-42`. |
-| Matrícula | `c.matricula_hasner`. A ficha completa mostra o mesmo campo. `painel_posto.html:57`, `app/templates/colaboradores/detalhe.html:12`. |
-| Escala de hoje | Tipo do vínculo vigente no dia e eventual divergência de posto. `painel_posto.html:58`, `app/colaboradores/services/gaveta_posto.py:39-50`. |
-| Entrada | Horário da entrada do turno aberto, com data quando anterior a hoje. `painel_posto.html:59`. |
-| Marca verde | Existe se houver turno aberto. `painel_posto.html:56,70`, `app/colaboradores/services/gaveta_posto.py:31-35`. |
-| Abrir | Abre a ficha da pessoa no drawer genérico. `painel_posto.html:61`, `app/templates/core/_drawer_generico.html:129-151`. |
-| Tirar do posto | Confirma e envia `colab_id`. `_gaveta_posto_script.html:174-178`, `app/colaboradores/views.py:857-884`. |
-| Adicionar colaborador | Abre a aba e solicita a lista de candidatos. `painel_posto.html:36-37`, `_gaveta_posto_script.html:35-40`. |
-| Sem posto | Restringe a ativos sem posto cadastrado. `app/colaboradores/views.py:758-761`. |
-| Mesma praça | Restringe aos postos da praça, excluindo o destino. `app/colaboradores/views.py:759-763`. |
-| Todos | Ativos de fora do posto atual. `app/colaboradores/views.py:758-764`. |
-| Buscar por nome ou CPF | Consulta cumulativa a partir de dois caracteres. Uma letra mantém o universo do recorte. `app/colaboradores/views.py:755-763`, `test_gaveta_do_posto.py:406-413`. |
-| Caixa de seleção de pessoa | Guarda pessoa e posto observado, inclusive entre filtros diferentes. `_gaveta_posto_script.html:92-125`. |
-| Desmarcar × | Retira a seleção local e desmarca a caixa correspondente. `_gaveta_posto_script.html:122-126`. |
-| Pôr N pessoas no posto | N vem das marcações locais. Envia `colab_id` e `posto_de_<id>`. `_gaveta_posto_script.html:128-132,291-299`. |
-| Semana | Busca `?semana=` somente quando a aba é aberta. `_gaveta_posto_script.html:39,43-53`, `app/colaboradores/views.py:725-727`. |
-| ← Semana anterior | Solicita a segunda-feira anterior. `_posto_semana.html:13`, `app/colaboradores/services/gaveta_posto.py:63`. |
-| Período da semana | Segunda a domingo, incluindo ano. `_posto_semana.html:14`, `app/escala/services/semana_do_posto.py:51`. |
-| → Semana seguinte | Solicita a segunda-feira seguinte. `_posto_semana.html:15`. |
-| Sete datas e estados diários | Vêm de `grade_do_posto` e `CelulaDia`. `_posto_semana.html:23-29`, `app/colaboradores/services/gaveta_posto.py:53-69`. |
-| Oito estados da legenda | Vêm de `SITUACOES`, na ordem definida pelo serviço. `_posto_semana.html:38-39`, `app/colaboradores/services/gaveta_posto.py:16-25`. |
-| Dados do posto | Exibe praça, cidade, endereço, número e estado. `painel_posto.html:98-107`. |
-| Latitude, longitude e raio | Campos do cadastro, coordenadas exibidas com cinco casas. `painel_posto.html:110-116`, `app/templates/colaboradores/posto_form.html:89-97`. |
-| Mapa | Carrega Google Maps ao abrir Dados, com marcador, zoom 16 e círculo do raio. `_gaveta_posto_script.html:55-69`. |
-| Abrir no Google Maps | Link externo com as coordenadas cadastradas. `painel_posto.html:118-119`. |
-| Editar posto | GET `postos/<pid>/editar/`, função `form_posto`. `painel_posto.html:128-130`, `app/colaboradores/urls.py:49`. |
-| Desativar posto | Confirma e envia POST. Recusa enquanto houver colaboradores ativos. `painel_posto.html:131-135`, `app/colaboradores/views.py:1085-1098`. |
-| Reativar posto | Mesma porta, grava `ativo=True`. `app/colaboradores/views.py:1099-1103`. |
-| Avisos e recusas | Busca, semana e mapa exibem falhas. POST 409 informa motivo e atualiza a seleção ou gaveta. `_gaveta_posto_script.html:43-88,137-172`. |
-
-### Números comparados
-
-- **Equipe:** bate com Colab. de Postos (`app/colaboradores/models.py:281`) e com Gestão de campo (`app/core/views_supervisao_campo.py:44-53`). O teste `test_a_tabela_e_a_gaveta_contam_a_mesma_gente` cobra quatro pessoas e um turno aberto (`app/core/tests/test_painel_campo_postos.py:95-102`).
-- **Durante a gravação:** a lista de fundo permanece temporariamente antiga. O teste exige 1 antes, 1 com a gaveta aberta e 3 depois de fechar. É comportamento existente que deve ser preservado (`app/core/tests/test_smoke_gaveta_do_posto.py:231-254`).
-- **Semana:** compartilha `grade_do_posto` com a apuração semanal. Cadastro e escala podem divergir legitimamente. `test_e_a_grade_do_posto_com_hoje_e_futuro_em_previsto` compara célula por célula (`test_gaveta_do_posto.py:472-485`).
-- **Pessoas marcadas:** o número do botão corresponde aos campos enviados. O escritor elimina IDs duplicados (`_gaveta_posto_script.html:103-132`, `app/colaboradores/views.py:811-814`).
-- **Raio:** a origem é `posto.raio_metros` nas duas telas. A condição de existência do GPS diverge, conforme T3 abaixo.
-- **Escala da ficha:** a gaveta do posto usa vínculo vigente hoje. A gaveta individual usa `escala_ativa`. Igualdade em todas as transições de vínculo [nao verificado] (`app/colaboradores/services/gaveta_posto.py:43-49`, `painel_colaborador.html:96-98`).
-
-### Defeitos encontrados
-
-| Classe | Defeito, caso e troca proposta |
-|---|---|
-| T1 | **Texto falso.** `painel_posto.html:90` promete que a escala fica como está. Dora transferida do Sul para Norte ganha novo vínculo no destino, preservando empresa (`test_gaveta_do_posto.py:212-223`). Trocar por `O posto do cadastro muda na hora. O vínculo de escala, quando aplicável, muda a partir de amanhã. A empresa fica como está.` |
-| T2 | **Setas sem efeito no limite de um ano.** `gaveta_posto.py:63,72-79`, `_posto_semana.html:13,15`. Caso: ampliar `test_a_semana_pedida_e_o_pedido_ilegivel` com as duas datas extremas. Entregar `anterior` somente se `segunda > hoje - timedelta(days=365)` e `seguinte` somente se `domingo < hoje + timedelta(days=365)`. Envolver cada botão em `{% if anterior %}` ou `{% if seguinte %}`. |
-| T3 | **GPS contraditório.** A lista aceita latitude sozinha, enquanto Dados exige latitude e longitude. Caso já montado com longitude nula em `test_gaveta_do_posto.py:183-194`. Trocar as duas condições `if p.latitude` por `if p.latitude and p.longitude` em `_postos_tabela.html:24-25`. |
-| T4 | **Editar e Desativar/Reativar perdem a origem e os filtros.** Caso: Norte aberto por Gestão de campo com praça selecionada, ou Postos com empresa filtrada. `painel_posto.html:128-131`, `app/colaboradores/views.py:1077,1091-1103`, `app/templates/colaboradores/posto_form.html:8,134`. Usar `{% next_para 'colaboradores:editar_posto' posto.pk da_pagina_pai=True %}` e o equivalente para `toggle_posto`. Resolver a volta por `destino_volta`, propagar `voltar_url` aos renders do formulário e usar esse destino em Voltar, Cancelar e nas respostas. O juiz já existe em `app/core/respostas.py:80-120`. |
-| T5 | **Motivo da recusa pode desaparecer se a releitura falhar.** `_gaveta_posto_script.html:164-172`. Caso: Caio mudou de posto antes de Tirar e o GET seguinte falha (`test_gaveta_do_posto.py:342`). Acrescentar `dizer(raiz, recusa.erro);` antes de solicitar a releitura. |
-| T6 | **Semana pode receber resposta antiga.** `_gaveta_posto_script.html:39,43-53`. Caso: pedir semana anterior, abrir Equipe, retornar à Semana antes da resposta. Acrescentar `lugar.dataset.carregando = '1'`, limpar no `finally` e impedir nova leitura enquanto existir essa marca. Caso de navegador ainda [nao verificado]. |
-| B1 | BACKLOG — Postos oferece abertura da gaveta à conta com `ver_postos` sem `ver_cadastro`, que recebe 404. A porta de Gestão de campo já exige ambos. Caso: conta equivalente à de `test_painel_campo_postos.py:194-202`, aberta em Postos. `app/colaboradores/views.py:719-723,888-890`, `_postos_tabela.html:14-17`. |
-| B2 | BACKLOG — A porta Pôr aceita destino inativo, enquanto Desativar recusa posto com ativos. Caso proposto: desativar Norte vazio e pôr Dora sem escala. `app/colaboradores/views.py:809-845,1093-1098`, `painel_posto.html:36-37`. |
-
-- **Filtros:** os três recortes da busca têm prova. Uma letra sem refinamento é comportamento explicitamente testado (`test_gaveta_do_posto.py:399-413`).
-- **Vazio:** Equipe vazia, semana sem escala e dia sem escala definida possuem mensagens distintas (`painel_posto.html:72`, `_posto_semana.html:17,36`, `test_gaveta_do_posto.py:468`).
-- **Teclado:** os controles internos são botões, campos e links. Falta à abertura do posto receber o foco da moldura, previsto em 4a (`app/templates/core/_drawer_generico.html:40,108`).
-- **Texto cru:** nomes usam interpolação escapada, `textContent`, `new Option` e `format_html`. Não achei caminho de nome do banco chegando cru neste painel (`_gaveta_posto_script.html:97-99,189-193`, `app/colaboradores/views.py:740`). A segurança geral do drawer genérico permanece [nao verificado].
-
-## B — Dossiê da peça
-
-### 1. Trocas do aval
-
-- **4a, moldura:** acrescentar `[data-gaveta-posto]` aos seletores `:is([data-aus-painel],[data-colab-painel])` em `app/static/css/hasner-ponto.css:440-446,454`. Preservar o raio `12px 0 0 12px`.
-- **4a, abrirDrawer:** em `app/templates/core/_drawer_generico.html:16`, acrescentar à expressão existente `|| /^\/colaboradores\/postos\/\d+\/painel\/(?:[?#]|$)/.test(url || '')`. Acrescentar o marcador aos seletores de foco das linhas 40 e 108. O título permanece Posto, pois a substituição por Colaborador depende exclusivamente de `ficha`, linha 22.
-- **4a, rolagem:** aplicar ao painel do posto `height:100%;overflow-y:auto;min-height:0;box-sizing:border-box` e espaço interno. Na regra móvel existente, acrescentar o posto aos três seletores. O aval cita corretamente o início do bloco em `hasner-ponto.css:485`, com regras em 486-488.
-- **4a, após gravar:** preservar a devolução de foco mesmo quando o nó do painel for substituído e conservar o aviso que precede a raiz no POST. `_gaveta_posto_script.html:142,169,224`, `app/colaboradores/views.py:737-741`.
-- **4b, cabeçalho:** nome e identificação já estão em `painel_posto.html:14-24`. Usar um cabeçalho flexível e mover o link das linhas 128-130 para lá, com `Editar` dentro do mesmo `{% if pode_editar %}`.
-- **4b, Dados:** conservar integralmente o formulário de Desativar/Reativar das linhas 131-135.
-- **4c, Equipe:** trocar a tabela da linha 48 por `<table class="hx-table-modelo">`, retirar estilos concorrentes de cabeçalho, borda e padding. Preservar `data-equipe`, `data-em-turno`, conteúdo e botões.
-- **4c, Semana:** mesma troca em `_posto_semana.html:20-29`, mantendo realce de hoje, todas as etiquetas e dicas.
-- **4c, Dados:** aproveitar `class="colab-dados"` e `class="colab-linha"` do modelo existente (`hasner-ponto.css:465-469`), com rótulo e valor em duas células. Manter endereço condicional e estado (`painel_posto.html:98-107`).
-- **4c, mapa:** conservar o bloco 109-125 e `desenharMapa`, `_gaveta_posto_script.html:55-69`.
-- **5:** manter IDs das abas, atributos `data-*`, payloads, permissões e métodos HTTP. As rotas estão enumeradas em `app/colaboradores/urls.py:49-54` e `app/core/urls.py:63-70`.
-
-### 2. Leitores e escritores
-
-- As duas cascas carregam o mesmo CSS e drawer genérico (`app/templates/base.html:17,406`, `app/templates/base_app.html:17,154`). Postos estende `base.html`, linha 1. Gestão de campo estende `base_tpl` (`painel_campo.html:1`).
-- `painel_posto.html` é renderizado por `painel_posto` no GET e após Pôr/Tirar (`app/colaboradores/views.py:718-741,853,884`). `_posto_semana.html` é o fragmento do GET com `semana`, linhas 725-727.
-- O controlador comum é incluído por `app/templates/colaboradores/postos.html:57` e `app/templates/core/painel_campo.html:23`. Espera os marcadores e IDs existentes.
-- GPS depende da opção de abertura com moldura para invalidar resposta atrasada (`app/static/js/geo-colab-map.js:35`). O acréscimo deve ser específico para a rota do posto.
-- Pôr grava cadastro, histórico e eventual vínculo de escala por `colaborador.gravar`, `registrar_evento_de_vinculo` e `levar_vinculo_para_posto` (`app/colaboradores/views.py:832-850`).
-- Tirar grava posto nulo e histórico (`app/colaboradores/views.py:869-884`). Supervisor e Desfazer escrevem por `estrutura.por_postos_supervisor`, `tirar_posto_supervisor`, `desfazer_supervisao` (`app/core/views_supervisao_campo.py:154-169`).
-- Editar usa `estrutura.atualizar_posto`, Desativar/Reativar usa `estrutura.gravar_posto_ativo` (`app/colaboradores/views.py:1069-1077,1102-1103`). Nenhum escritor precisa mudar sua gravação.
-
-### 3. Testes leitores [nao verificado]
-
-Em `app/colaboradores/tests/test_gaveta_do_posto.py`:
-
-- **EquipeTest, 90-178:** `test_o_topo_diz_posto_empresa_praca_e_supervisor`, `test_o_supervisor_do_posto_so_se_troca_com_gerir_usuarios_e_em_posto_ativo`, `test_a_lista_de_supervisores_so_vem_no_clique_e_so_com_quem_esta_ativo`, `test_a_equipe_diz_quem_esta_em_turno_a_entrada_e_a_escala_de_hoje`, `test_entrada_de_ontem_mostra_o_dia`, `test_quem_foi_desligado_nao_aparece`, `test_as_consultas_nao_crescem_por_pessoa`, `test_abrir_a_gaveta_nao_calcula_a_semana`.
-- **Cai e pode mudar:** `test_o_mapa_e_as_acoes_moram_em_dados_do_posto`, linha 183. Retirar Editar do conjunto exigido dentro de Dados e exigir a rota no cabeçalho. Manter mapa, endereço e toggle.
-- **PorVariasPessoasTest, 198-323:** `test_tres_pessoas_entram_com_tres_linhas_de_historico`, `test_o_posto_e_a_escala_mudam_sem_trocar_empresa`, `test_o_aviso_da_escala_diz_o_nome_de_cada_pessoa`, `test_uma_recusa_no_meio_nao_grava_nenhuma`, `test_quem_saiu_do_posto_que_a_tela_mostrava_tambem_recusa`, `test_a_recusa_deixa_no_log_quem_pediu_e_por_que`, `test_pessoa_que_saiu_do_cadastro_recusa_o_pedido_inteiro`, `test_a_mudanca_que_chega_antes_da_trava_tambem_recusa`, `test_falha_no_meio_da_gravacao_desfaz_as_anteriores`, `test_a_mesma_pessoa_duas_vezes_grava_uma_linha_so`, `test_pedido_sem_ninguem_ou_ilegivel_nao_grava`.
-- **TirarDoPostoTest, 334-342:** `test_tirar_grava_uma_linha_e_devolve_a_gaveta`, `test_quem_ja_saiu_do_posto_nao_perde_o_lugar_novo`.
-- **PermissaoTest, 362-378:** `test_sem_editar_postos_nada_de_por_tirar_editar_ou_desativar`, `test_quem_nao_abre_a_gaveta_tambem_nao_grava_por_ela`.
-- **BuscaTest, 399-430:** `test_os_tres_filtros`, `test_acha_por_nome_sem_acento_e_por_cpf`, `test_uma_letra_ainda_nao_busca`, `test_cada_pessoa_diz_o_posto_atual_e_o_cpf_nao_sai`, `test_trinta_por_vez_e_diz_que_ha_mais`, `test_so_ativos`.
-- **SemanaTest, 462-512:** `test_cada_dia_tem_o_seu_nome_e_de_hoje_em_diante_e_previsto`, `test_semana_que_a_escala_ainda_nao_alcancou_nao_diz_que_ninguem_trabalha`, `test_e_a_grade_do_posto_com_hoje_e_futuro_em_previsto`, `test_quando_o_juiz_recusa_o_dia_fica_a_conferir`, `test_a_tela_tem_legenda_setas_e_diz_que_segue_a_escala`, `test_a_semana_pedida_e_o_pedido_ilegivel`, `test_quem_foi_posto_so_no_cadastro_nao_aparece`, `test_a_semana_pede_as_mesmas_permissoes_da_gaveta`.
-- **Cai e pode mudar:** `app/colaboradores/tests/test_gaveta_da_ficha.py:82-84`, `test_gaveta_nas_portas_e_cascas`, linha 131. O caso Posto está em `outras`, linha 143. Exigir padding zero e cantos arredondados, mantendo título Posto e a prova de resposta atrasada.
-
-Outros leitores localizados:
-
-- `app/core/tests/test_smoke_gaveta_do_posto.py:231-361`: `test_o_caso_de_origem_nas_duas_cascas`, `test_a_pagina_de_postos_abre_a_mesma_gaveta_com_mapa_semana_e_tirar`, `test_a_recusa_aparece_na_gaveta_e_quem_mudou_sai_da_marcacao`, `test_a_pressa_nao_troca_a_lista_nem_a_gaveta_e_grava_uma_vez`, `test_fechar_o_posto_cancela_a_busca_antes_de_abrir_o_historico`, `test_trocar_posto_por_pessoa_cancela_busca_pendente_nas_duas_cascas`, `test_o_censo_ve_o_clique_e_o_registro_solta_a_porta`.
-- `app/core/tests/test_smoke_supervisao_campo.py:731,918,1236,1426,1574`: `test_o_caso_de_origem_arrastando`, `test_historico_e_dia_a_dia_releem_a_gravacao_da_gaveta_do_posto`, `test_permissao_da_gaveta_entra_e_sai_pela_releitura`, `test_a_gaveta_do_posto_muda_a_equipe_e_o_supervisor_sem_perder_a_escolha`, `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo`.
-- `app/core/tests/test_painel_campo_postos.py:79,95,104,194,237`: `test_empresa_equipe_e_em_turno_agora`, `test_a_tabela_e_a_gaveta_contam_a_mesma_gente`, `test_uma_equipe_alimenta_os_postos_as_pracas_e_a_carga_do_supervisor`, `test_a_linha_abre_so_com_as_duas_permissoes_da_gaveta`, `test_as_paginas_que_abrem_a_gaveta_usam_o_mesmo_script`.
-- `app/colaboradores/tests/test_postos_no_modelo.py:70` — `test_postos_no_modelo`. `app/core/tests/test_selo_performance.py:432` — `test_postos_painel`. `app/colaboradores/tests/test_contas_setores_catalogo.py:324` — `test_r8_as_duas_flags_de_campo`.
-- Guardas compartilhadas: `test_smoke_gaveta_ausencia.py:186-191`, `test_drawer_ausencia_no_molde.py:98`, `test_retrato_no_drawer.py:273`, `test_volta_calendario_drawer.py:21`, `test_hx_nao_se_captura_no_load.py:67`, `test_pilula_uma_medida.py:39`.
-- Previsão: as duas provas explicitamente identificadas acima caem pela aparência antiga. As demais devem ser preservadas. Resultado da suíte e censo exaustivo dos leitores indiretos [nao verificado]. [nao verificado]
-
-### 4. RED e dez defeitos para plantar
-
-| RED proposto | Motivo atual ou guarda de regressão |
-|---|---|
-| `test_posto_tem_moldura_nas_duas_portas_e_cascas` | Hoje os seletores excluem `data-gaveta-posto`. CSS:440-446. Exercitar 1920×950 e 1366×650, mouse e teclado. |
-| `test_editar_no_alto_e_toggle_em_dados` | Editar ainda fica em Dados (`painel_posto.html:128`). |
-| `test_equipe_semana_e_dados_no_modelo` | As tabelas ainda têm estilo próprio (`painel_posto.html:48`, `_posto_semana.html:20`). |
-| `test_posto_roda_ate_o_fim_no_celular` | Guarda da extensão da regra móvel de CSS:485-488. |
-| `test_posto_por_tirar_semana_supervisor_desfazer` | Guarda funcional da aparência nova, reutilizando o smoke existente. Não há RED funcional demonstrado hoje. |
-| `test_post
-
-[truncado em 20000 de 22947 caracteres]
-
-## 02/01 00:03 · sessao 63b73f13abff · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: achado | defeitos T=22 B=8 | proximo: RED da peça 1 | onde: app/templates/colaboradores/calendario_partial.html:43
-
-O aval veio pelo anexo raspado. O arquivo `x_1_aval.txt` está ausente da cópia. Das 22 ocorrências T, 4 pertencem ao item (3), 5 são correções adicionais propostas e 13 ficam na fila por restrição do aval. Casos descritos para dados de teste, execução [nao verificado]. [nao verificado]
-
-## A. CAÇA — AS PORTAS
-
-- **Espelho na gaveta da ficha** — carrega o calendário por GET, ao selecionar a aba. `app/templates/colaboradores/partials/painel_colaborador.html:54,177`, `app/templates/core/_drawer_generico.html:185`.
-- **Calendário de Ponto na ficha completa** — carrega automaticamente o mesmo GET. `app/templates/colaboradores/detalhe.html:170–186`.
-- **Resolver** — HE abre semana, demais casos abrem competência. Exige direito de cadastro. `app/chamados/views_resolver.py:594–608`.
-- **Cadastro x realidade** — ação C5 abre ficha completa, sem período explícito. `app/escala/services/cadastro_realidade.py:829–831`, `app/templates/escala/cadastro_x_realidade.html:31`.
-- **Furos** — inclui diretamente legenda e grade, em datas livres. `app/templates/relatorios/furos.html:36–50`, `app/relatorios/furos.py:184–188`.
-- **Voltar do chamado** — pílula leva envelope com período, pessoa e origem. O Voltar o consome e a gaveta reabre. `app/templates/colaboradores/calendario_partial.html:2–3`, `app/templates/chamados/detalhe_local.html:12–13`, `app/templates/core/_drawer_generico.html:128–200`.
-
-### Controles do calendário
-
-Todos os seis controles de período chegam à rota `colaboradores:calendario_ponto`, `app/colaboradores/urls.py:34`, função `app/colaboradores/views.py:2257`.
-
-- **←** — promete período anterior, envia mês anterior e perde Quinzena/Semana. `app/templates/colaboradores/calendario_partial.html:46–48`.
-- **→** — mesmo defeito no sentido seguinte. `app/templates/colaboradores/calendario_partial.html:50–52`.
-- **Mês** — mês civil correspondente ao par mês/ano recebido. `app/templates/colaboradores/calendario_partial.html:56`, `app/colaboradores/services/calendario.py:459`.
-- **Quinzena** — envia invariavelmente `dia=1`. `app/templates/colaboradores/calendario_partial.html:59`.
-- **Semana** — omite dia, serviço usa o dia de hoje mesmo em outro mês. `app/templates/colaboradores/calendario_partial.html:62`, `app/colaboradores/services/calendario.py:429–437`.
-- **Competência** — usa corte da empresa. Correto pelo código. `app/templates/colaboradores/calendario_partial.html:65`, `app/colaboradores/services/calendario.py:424–428`.
-- **ADMIN** — aparece quando descrição da escala acende, abre Resolver filtrada pela pessoa. `app/colaboradores/views.py:2294–2296`, `app/chamados/views_resolver.py:77–85`.
-- **Ponto de presença geo** — abre detalhes da entrada principal. `app/templates/colaboradores/partials/_calendario_grade.html:85–90`, `app/ponto/views.py:3517`.
-- **× do detalhe geo** — fecha modal. `app/templates/colaboradores/partials/_geo_modal.html:6`.
-- **Trocar plantão** — abre gaveta de troca. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/ponto/urls.py:60–63`.
-- **Tornar dia de trabalho** — alteração de feriado pela porta existente. `app/templates/colaboradores/partials/_calendario_grade.html:98–100`, `app/ponto/views.py:3744`.
-- **Chip de ausência** — abre registro em Ausências. Na Resolver é informativo. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/ponto/views.py:2219–2247`.
-- **#Chamado** — abre chamado local ou seleciona caso da Resolver. `app/templates/colaboradores/partials/_calendario_grade.html:121`, `app/chamados/views.py:410`.
-- **Horário** — abre opções de decisão da marcação para quem regulariza. `app/templates/colaboradores/partials/_calendario_grade.html:142`.
-- **Inverter tipo** — POST de inversão. `app/ponto/views.py:3531–3542`.
-- **Motivo da retratação** — catálogo ativo, obrigatório. `app/templates/colaboradores/partials/_calendario_grade.html:142`, `app/colaboradores/views.py:2278–2284`.
-- **Observação** — complemento opcional da retratação. `app/templates/colaboradores/partials/_calendario_grade.html:142`.
-- **Não foi trabalho (retratar)** — POST de retratação. `app/ponto/views.py:3548–3557`.
-- **Desfazer retratação** — POST sujeito ao prazo existente. `app/templates/colaboradores/partials/_calendario_grade.html:146`, `app/ponto/views.py:3560–3568`.
-- **Ver ausência/Desfazer** — abre registro, não executa o desfazer diretamente. `app/templates/colaboradores/partials/_calendario_grade.html:156`.
-- **Checkbox do dia** — seleciona data para lote. `app/templates/colaboradores/partials/_calendario_grade.html:162`.
-- **Resolver dia** — abre decisões disponíveis. `app/templates/ponto/partials/_veredito_dia.html:7–81`.
-- **Confirmar horário implausível** — confirmação obrigatória quando oferecida. `app/templates/ponto/partials/_veredito_dia.html:24`.
-- **Motivo implausível** — texto obrigatório, máximo 300 caracteres. `app/templates/ponto/partials/_veredito_dia.html:29`.
-- **Validar horário** — POST F1a. `app/templates/ponto/partials/_veredito_dia.html:32`, `app/ponto/views.py:3648–3655`.
-- **Motivo** — texto enviado junto ao veredito. `app/templates/ponto/partials/_veredito_dia.html:53`.
-- **Trabalhou no horário da escala** — POST `trabalhou`. `app/templates/ponto/partials/_veredito_dia.html:58`.
-- **Não trabalhou (falta)** — POST `faltou`. `app/templates/ponto/partials/_veredito_dia.html:61,71`.
-- **Tipo de ausência** — escolha do catálogo. `app/templates/ponto/partials/_veredito_dia.html:62`.
-- **Justificado** — POST com o tipo escolhido. `app/templates/ponto/partials/_veredito_dia.html:62`.
-- **Cobrar este dia** — aciona pergunta no aplicativo. `app/templates/ponto/partials/_veredito_dia.html:64`, `app/chamados/views_cobrar.py:419–441`.
-- **Motivo do abono** — campo obrigatório. `app/templates/ponto/partials/_veredito_dia.html:79`.
-- **Botões de abono** — rótulos e códigos do catálogo. `app/templates/ponto/partials/_veredito_dia.html:80`.
-- **DP** — abre pauta ancorada na pessoa e no dia. `app/templates/colaboradores/partials/_calendario_grade.html:167`.
-- **Motivo em lote** — texto compartilhado pelas datas selecionadas. `app/templates/ponto/partials/_veredito_lote_barra.html:8`.
-- **Trabalharam no horário da escala** — veredito coletivo. `app/templates/ponto/partials/_veredito_lote_barra.html:10`.
-- **Faltas** — veredito coletivo. `app/templates/ponto/partials/_veredito_lote_barra.html:11`.
-- **Tipo de ausência em lote** — catálogo. `app/templates/ponto/partials/_veredito_lote_barra.html:12`.
-- **Justificados** — veredito coletivo. Os três POST chegam a `app/ponto/views.py:3618–3703`.
-
-### Números e telas irmãs
-
-O rodapé conta os próprios dias produzidos pelo calendário. Furos inclui a mesma grade e chama o mesmo serviço. Para janelas iguais, a fonte é comum. `app/colaboradores/services/calendario.py:1090–1107`, `app/relatorios/furos.py:184–188`.
-
-- **Título e números das setas** — datas de navegação, com defeitos descritos abaixo. `app/colaboradores/services/calendario.py:1041–1048,1133`.
-- **Dia do mês** — data da linha, mesma data do espelho. `app/templates/colaboradores/partials/_calendario_grade.html:83`, `app/templates/ponto/espelho.html:154`.
-- **Horários** — batidas vivas e retratadas, compartilhadas com espelho. `app/colaboradores/services/calendario.py:876–889`, `app/templates/ponto/espelho.html:160–163`.
-- **Fim da ausência** — data do próprio registro. `app/colaboradores/services/calendario.py:935–944`.
-- **Número do chamado** — ID do chamado vivo indexado pelo dia. `app/colaboradores/services/calendario.py:690–707`.
-- **Extra 50%/100%** — rubricas lavradas. Espelho usa mesma origem, com diferença de apresentação e tolerância. `app/colaboradores/services/calendario.py:949–958,994–1011`, `app/templates/ponto/espelho.html:301–314`.
-- **Atraso** — minutos da rubrica, espelho apresenta horas. Mesma origem. `app/colaboradores/services/calendario.py:949–958`, `app/templates/ponto/espelho.html:301–314`.
-- **Antecipada** — idem, rubrica própria. `app/colaboradores/services/calendario.py:949–958`.
-- **Ok** — `resumo.ok`, status D4. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:189`.
-- **Falta decidida** — `resumo.faltas`, status falta. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:193`.
-- **Com HE** — dias com selo HE. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:197`.
-- **Trab. folga** — conta `folga_trabalhada`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:201`.
-- **Irreg.** — conta `irregular`, coincide com `nfuro` de Furos para a mesma janela. `app/templates/colaboradores/partials/_calendario_grade.html:205`, `app/relatorios/furos.py:146–169`.
-- **Escala?** — conta `escala_suspeita`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:209`.
-- **Folgas** — conta `folga`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:213`.
-- **Abertos** — conta `aberto`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:217`.
-- **Sem certidão** — conta `sem_certidao`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:221`.
-- **Sem dados** — conta `sem_dados`. Furos compartilha. `app/templates/colaboradores/partials/_calendario_grade.html:225`.
-- **Detalhe geo** — amostras, dentro, fora, mock, distância máxima e medidas individuais. Fonte `app/ponto/services/presenca.py:108–139`. Tela irmã [nao verificado].
-- **Furos: Empresa**, **De**, **Até**, **Gerar** e **PDF** filtram o conjunto por empresa/janela. `app/templates/relatorios/furos.html:8–17`, `app/relatorios/views.py:1598–1633`.
-- **Universo**, **Com pendência**, **Limpos** — pessoas, sendo limpos a diferença entre universo e pendentes. **Mostrar** acrescenta `todos=1`. `app/relatorios/views.py:1611–1615`, `app/templates/relatorios/furos.html:18`.
-- **LIMBO** — quantidade de escalas do diagnóstico. **+N** — quantidade de descrições de furos além das primeiras 12. `app/templates/relatorios/furos.html:22,47`.
-
-### Defeitos T que entram
-
-- **T1. Setas perdem modo.** Caso de origem, 20/01/2027. Troca no dossiê abaixo. `app/templates/colaboradores/calendario_partial.html:43–52`.
-- **T2. Dia inicial errado.** Quinzena de 20/01 abre 01–15, Semana de dezembro usa dia 20. Entregar `dia_modo` pelo serviço. `app/templates/colaboradores/calendario_partial.html:59–63`.
-- **T3. Título errado.** Quinzena/Semana exibem mês, Março sem cedilha. Entregar intervalo pronto. `app/colaboradores/services/calendario.py:1133`.
-- **T4. Teclado.** Seis âncoras sem `href`, não entram na navegação normal por Tab. Acrescentar `href` igual a `hx-get`. `app/templates/colaboradores/calendario_partial.html:46–67`.
-- **T5. Volta da Quinzena.** GET sem dia, envelope antigo `dia=20`, chamado em 05/01. Volta pode abrir segunda metade. Trocar argumento por `data_ini.day if modo == 'quinzena' else GET.get('dia')`. `app/colaboradores/services/calendario.py:1135`.
-- **T6. Falha silenciosa da gaveta.** Simular GET 403/500. Trocar por `.then(function(r){ if(!r.ok) throw Error('Falha no calendário'); return r.text(); })` e acrescentar `.catch(function(){ cont.textContent='Calendário indisponível. Reabra a aba para tentar novamente.'; });`. `app/templates/core/_drawer_generico.html:193–200`.
-- **T7. Nome fixo da aba.** Janeiro aberto, navegar dezembro, aba continua janeiro. Trocar `Espelho {{ mes_atual }}` por `Espelho`. `app/templates/colaboradores/partials/painel_colaborador.html:56`.
-- **T8. Título externo da Resolver.** Abrir HE, selecionar Mês, cabeçalho continua semana. Trocar título externo por `Espelho`, mantendo título dinâmico interno. `app/templates/chamados/partials/_resolver_pessoa.html:229`.
-- **T9. Lote sem alvo.** Pessoa somente com folgas/dias futuros. Formulário aparece sem checkbox. Produzir `tem_lote = any(d['resolver_dia_oferecido'] and not d.get('resolver_f1a_impedimento') for d in dias)` e exigir `pode_veredito and tem_lote` no include. `app/templates/colaboradores/calendario_partial.html:75`, `app/templates/colaboradores/partials/_calendario_grade.html:161–162`, `app/ponto/views.py:3635`.
-
-### T na fila — a grade, as dicas e o relatório estão congelados neste aval
-
-- **T10. Ausências e previstos sem total.** Atestado em 01/07/2026 prova o primeiro. Exibir os dois campos já produzidos. `app/colaboradores/tests/test_calendario_conta_ausencia.py:22–44`, `app/colaboradores/services/calendario.py:1102–1104`.
-- **T11. HE zero sem apuração.** Caso sem DiaPago. Mostrar indisponibilidade como no espelho. `app/colaboradores/tests/test_calendario_le_dia_pago.py:224–237`, `app/templates/ponto/espelho.html:291–294`.
-- **T12. Geo só por mouse.** Trocar `span` por `button type="button"` com nome acessível. `app/templates/colaboradores/partials/_calendario_grade.html:85–90`.
-- **T13. Geo de outro turno.** Dois turnos, primeiro verde e segundo vermelho. A cor é a pior, o clique abre a primeira entrada. `app/colaboradores/services/calendario.py:961–963`.
-- **T14. Distância máxima zero escondida.** Caso todas amostras a 0m. Mostrar valor quando presente. `app/templates/ponto/partials/geo_detalhe_turno.html:12`.
-- **T15. Dica Ok exige batida.** Isento pode ser Ok sem batidas. Corrigir dica nas duas representações da legenda. `app/templates/colaboradores/partials/_calendario_legenda.html:4`, `app/ponto/status_dia.py:150–154`.
-- **T16. Dica Extra 100% restringe a domingo/feriado.** Terça com três horas extras tem contraexemplo. `app/templates/colaboradores/partials/_calendario_legenda.html:19`, `app/ponto/tests/test_he50_isolada.py:48–54`.
-- **T17. Dica Tipo corrigido diz decisão humana.** Fixture correção automática. Incluir texto sobre sistema. `app/templates/colaboradores/partials/_calendario_legenda.html:26`, `app/templates/colaboradores/partials/_calendario_grade.html:142`.
-- **T18. Volta da ausência perde período HTMX.** Navegar mês anterior, abrir ausência, voltar. Usar envelope do período exibido. `app/templates/colaboradores/partials/_calendario_grade.html:110,156`.
-- **T19. Volta dos POST de marcação.** Envelope sai como texto solto, sem input. Acrescentar `<input type="hidden" name="contexto_volta" value="{% envelope_volta volta_url %}">`. `app/templates/colaboradores/partials/_calendario_grade.html:142,146`, `app/ponto/views.py:3541,3556,3567`.
-- **T20. Chamado GLPI aponta para detalhe local.** Caso chamado vivo externo. Usar `url_detalhe_chamado`, que distingue as portas. `app/colaboradores/services/calendario.py:690–707`, `app/chamados/utils.py:4`, `app/chamados/views.py:419`.
-- **T21. Limpos inclui pessoas sem certidão.** Trocar rótulo por “sem dias irregulares”. `app/relatorios/views.py:1615`, `app/relatorios/tests/test_e4_8_furos_le_a_lavra.py:136–145`.
-- **T22. PDF perde Mostrar todos.** Uma pessoa irregular e uma limpa, Mostrar, PDF. Incluir `{% if todos %}<input type="hidden" name="todos" value="1">{% endif %}` no formulário. `app/templates/relatorios/furos.html:8–18`.
-
-### B — linhas propostas para o BACKLOG
-
-- **B1. Cadastro x realidade oferece ficha a quem tem apenas ver_escala.** `app/escala/views.py:947–955`, `app/colaboradores/views.py:564`.
-- **B2. Geo oferecido sem ver_painel_situacional.** Fixture com apenas ver_cadastro e entrada geo. `app/templates/colaboradores/partials/_calendario_grade.html:85`, `app/ponto/views.py:3521`.
-- **B3. Trocar plantão oferecido a supervisor recortado por posto.** Permissão nativa diverge de `tem_acao`. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/colaboradores/mixins.py:360–361`.
-- **B4. Cobrar exibido fora da Resolver para área recusada.** Fixture regularizador fora da supervisão. `app/templates/ponto/partials/_veredito_dia.html:64`, `app/chamados/views_cobrar.py:427–433`.
-- **B5. Validar F1a sem direito específico na ficha.** Fixture regularizador sem avaliar justificativas. `app/colaboradores/views.py:2297–2315`, `app/ponto/views.py:3648–3655`.
-- **B6. Chip de ausência oferecido sem ver_ausencias.** Fixture apenas ver_cadastro com atestado. `app/templates/colaboradores/partials/_calendario_grade.html:110,156`, `app/ponto/views.py:2222`.
-- **B7. Chamado oferecido a leitor de cadastro sem acesso ao chamado alheio.** Fixture não gestor com permissão de cadastro. `app/chamados/views.py:55,414–419`.
-- **B8. Falha de leitura da célula/chamado desaparece da tela.** Simular exceção na indexação. Há warning no servidor, mas a tela segue sem sinal. `app/colaboradores/services/calendario.py:659–711`.
-- **Texto cru:** nos três partials examinados não encontrei `safe` ou `autoescape off`. Há outro candidato na ficha, `pontos_mapa_json|safe`, em `app/templates/colaboradores/detalhe.html:195`. Materialização de defeito com dado admissível [nao verificado].
-
-## B. DOSSIÊ DA PEÇA
-
-**Troca proposta, literal por sítio:**
-
-- **(3a)** Preservar `mes_ant/ano_ant/mes_prox/ano_prox` em `app/colaboradores/services/calendario.py:1041–1048`, inclusive a âncora textual de `app/core/juizes.py:897`. Acrescentar `modo_seta = modo if modo in ('quinzena', 'semana', 'competencia') else 'mes'`. Para Quinzena, destinos `data_ini - datetime.timedelta(days=1)` e `data_fim + datetime.timedelta(days=1)`. Para Semana, `data_ref ± datetime.timedelta(days=7)`. Entregar `seta_ant`, `seta_prox` com mês, ano, dia e rótulo.
-- **(3b)** Acrescentar `dia_modo = hoje.day if (mes, ano) == (hoje.month, hoje.year) else 1`. Na Quinzena e Semana substituir o dia fixo/omitido por `dia=dia_modo`. `app/colaboradores/services/calendario.py:411–445`, `app/templates/colaboradores/calendario_partial.html:59–63`.
-- **(3c)** Entregar `periodo_rotulo` como `f'{data_ini:%d} a {data_fim:%d/%m/%Y}'` para Quinzena, `f'{data_ini:%d/%m/%Y} a {data_fim:%d/%m/%Y}'` para Semana. Trocar `Marco` por `Março`. Preservar título atual de Competência, Mês e custom. `app/colaboradores/services/calendario.py:1127–1135`.
-- **(3d)** Nas seis âncoras usar `class="hx-btn{% if modo == 'mes' %} hx-btn-primary{% endif %}"`, com o modo correspondente em cada botão. Repetir destino em `href` e `hx-get`. Nas setas, acrescentar dia somente quando presente: `{% if seta_ant.dia %}&amp;dia={{ seta_ant.dia }}{% endif %}`. Grupo com `flex-wrap:wrap`. `app/templates/colaboradores/calendario_partial.html:46–67`, `app/static/css/hasner-ponto.css:352–395`.
-- **Legenda:** substituir `font-size:8px` do HE e `font-size:12px` das duas marcas de decisão por `font-size:inherit`. Preservar palavras, ordem, cores e dicas. `app/templates/colaboradores/partials/_calendario_legenda.html:7,26,28`.
-- **(3e), (5)** A grade fica intocada. A função de status, rubricas e POST existentes também. `app/colaboradores/services/calendario.py:864–929,1090–1107`.
-- **Linhas do aval:** linha 44 é comentário do filtro, a imposição do modo está na 43 e sua aplicação na 46/50. Linha 59 continua exatamente o botão Quinzena. `app/templates/colaboradores/calendario_partial.html:43–59`.
-
-**Leitores e escritores.** Além das cinco portas, o serviço é lido por Gestão de campo (`app/core/views_gestao_campo.py:243–248`), diagnóstico (`app/colaboradores/services/drawer.py:142`), oferta da Resolver (`app/colaboradores/services/calendario.py:369`), feriado e veredito (`app/ponto/views.py:3772`, `app/ponto/services/veredito_celula.py:549`). A legenda tem contrato com a ponte do copiloto (`app/colaboradores/legenda_calendario.py:43`). Escritores existentes estão nas rotas inventariadas. Navegação da peça é GET.
-
-**Cascas.** Ambas carregam CSS, HTMX e gaveta (`app/templates/base.html:17,19,406`, `app/templates/base_app.html:17,19,154`). Ficha completa estende `base.html` fixamente (`app/templates/colaboradores/detalhe.html:1`). O parcial pode ser ensaiado nas duas cascas por hospedeiro de teste. Ficha completa publicada em `base_app.html` [nao verificado].
-
-### Testes existentes — previsão de impacto [nao verificado]
-
-- **Caem e podem mudar:**
-
-[truncado em 20000 de 25306 caracteres]
-
-_3292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
