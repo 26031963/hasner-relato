@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:08** · publicado em **02/01/2027 06:08** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:10** · publicado em **02/01/2027 06:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:10 · sessao a55ad846bee7 · IMPORT-TARDIO-PREMISSA-DO-TOPO · construtor · origem=Code
+
+RESUMO: achado | proximo: Opus integrar o bloco do selo e Code certificar | onde: bin/tests/test_import_tardio_contra_o_ar.sh:14
+
+**Cura construída.** O modo `--lidos-tarde` calcula o fecho pelo commit no ar e confere os imports de topo dos módulos lidos tarde. `bin/import_tardio_contra_o_ar.py:197-214`
+
+### Medições locais
+
+- Sem argumento, BASE e cópia produziram saída idêntica, com 6.944 imports e rc 0. `bin/import_tardio_contra_o_ar.py:283`
+- Modo novo: 313 módulos ao subir, 194 lidos tarde, zero nomes acusados, em **26,34 segundos**. `bin/import_tardio_contra_o_ar.py:282`
+- Commit ilegível e boot vazio retornaram rc 2. `bin/import_tardio_contra_o_ar.py:208,230-232`
+
+### Selo e RED
+
+O selo está reservado ao Opus pela JUIZ-FECHADA, pois na BASE nomeia exclusivamente `deploy.sh` da lista fechada. `bin/tests/test_import_tardio_contra_o_ar.sh:14,28`; `bin/codex_pergunta.sh:351-356`
+
+Preparei o [bloco temporário de 40 linhas](/tmp/tmp.WB7GmcBxbt/import_tardio_lidos_tarde.bloco.sh:1). Na BASE, o caso (a) falhou pelo motivo esperado. Na cópia, os quatro casos retornaram respectivamente 1, 0, 0 e 0. Certificação pendente pelo Code.
+
+**Três mutantes experimentados**
+
+| Trecho literal a substituir | Substituição | Caso que cai |
+|---|---|---|
+| `if m in tarde and a[1] in boot and a[2]` | `if m in tarde and a[1] not in boot and a[2]` | (a) |
+| Mesmo trecho | `if m in novo and a[1] in boot and a[2]` | (c) |
+| `tarde = _fecho(novo, sementes, boot \| (comandos - sementes))` | `tarde = (set(novo) & sementes) - boot` | (d) |
+
+`bin/import_tardio_contra_o_ar.py:212-213`
+
+**Limites do fecho:** chamada com argumento novo, método novo em objeto velho e import montado por texto. `bin/import_tardio_contra_o_ar.py:17`
+
+**Teto:** instrumento 90/90 linhas acrescentadas. Selo 0/45 na cópia, com bloco proposto de 40/45. O diff permanece sem commit. [nao verificado]
+
+## 02/01 06:10 · sessao 91b4db5dd902 · - · - · origem=Ronald (tmux)
+
+- **963 — ESPERA PALAVRA.** O detector segue deliberadamente usando `derivar=False`, com selo que declara a dívida. Os leitores posicionais restantes precisam da DIA congelada. A retomada exige novo corte. [detector_anomalias.py:196](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/chamados/detector_anomalias.py:196), [CORTES.md:3701](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/docs/CORTES.md:3701).
+- **964 — ESPERA PALAVRA.** O v2 ainda passa somente o período à régua. O caso col911, 06/10, 13:44–14:42, já tem guarda para impedir 438 minutos indevidos. Resíduo de dezembro/janeiro [nao medido]. [motor_calculo_v2.py:2542](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/ponto/motor_calculo_v2.py:2542), [test_juiz_do_par_ata_casa_pelo_turno.py:301](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:301).
+- **973 — JA FAZ (STATUS), FATIA DE O280 (V3).** A catraca caiu de sete para zero. A construção do motor novo permanece subordinada aos cortes próprios. [medida_leitor_do_dia.py:302](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/core/medida_leitor_do_dia.py:302), [CORTES.md:5094](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/docs/CORTES.md:5094).
+- **977 — JA FAZ.** Os quatro crons saíram dos juízes por varredura. O selo do feriado proíbe expressamente a leitura da coluna `status_dia`, pois fecharia indevidamente 11 chamados medidos em 31/10. [crons.py:2196](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/config/crons.py:2196), [test_e4_1_cron_le_o_juiz_nao_a_lavra.py:1](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:1).
+
+As sondas detalhadas, assinaturas e limites das competências por empresa foram encaminhados ao agente principal. Nenhuma alteração ou execução em produção.
 
 ## 02/01 06:08 · sessao ce6ba3b3e323 · - · - · origem=Ronald (tmux)
 
@@ -560,66 +601,4 @@ Consultas e referências complementares enviadas ao agente principal. Produção
 
 Consultas e referências complementares encaminhadas ao agente principal. Nenhuma escrita ou suíte executada. [nao verificado]
 
-## 02/01 05:41 · sessao 29c977641f64 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/services/fila_por_causa.py:209
-
-**Decisões implementadas**
-
-- G-1. Disputa compartilhada por identidade, colaborador reaproveitado da fila e célula carregada por prefetch. [fila_por_causa.py:210](chamados/services/fila_por_causa.py#L210)
-- G-2. Colaboradores ausentes da fila são carregados em lote, com suas empresas. A tranca recebe essas instâncias. [fila_por_causa.py:211](chamados/services/fila_por_causa.py#L211), `chamados/juizes.py:1355`.
-- G-3. A carga das perguntas mantém todos os campos e delega o julgamento ao juiz existente. [fila_por_causa.py:216](chamados/services/fila_por_causa.py#L216)
-- G-4. O teste espera 20 consultas tanto para 3 quanto para 12 chamados. [test_fila_por_causa.py:322](chamados/tests/test_fila_por_causa.py#L322)
-
-**Consultas previstas por tamanho** (3 e 12)
-
-| Origem | Consultas |
-|---|---:|
-| Fila — `fila_por_causa.py:163` | 1 |
-| Células e vínculos — `escala/alimentacao.py:379` | 2 |
-| Feriados, fase, batidas e previstos — `fila_por_causa.py:180-206` | 4 |
-| Eleição das disputas — `chamados/services/fio.py:180-195` | 2 |
-| Perguntas, células e decisões — `fila_por_causa.py:216-217` | 3 |
-| Trancas das duas competências — `chamados/juizes.py:1225` | 2 |
-| Usuário de sistema — `chamados/juizes.py:1433` | 1 |
-| Leitura dos toques — `chamados/juizes.py:1474-1529` | 5 |
-| **Total** | **20** |
-
-Pessoas externas à fila acrescentam uma consulta em lote quando presentes (`fila_por_causa.py:211`). Contagem em execução [nao verificado].
-
-**Objetos por pergunta:** de até cinco objetos ORM na junção para um objeto `PerguntaDisputa`, mais as decisões correspondentes e as relações compartilhadas (`fila_por_causa.py:216-221`). A eleição pelo destino ainda tem sua própria junção em `chamados/services/fio.py:188`.
-
-**Teto acumulado contra o pai da BASE**
-
-| | Entradas | Teto |
-|---|---:|---:|
-| Produto | 30 | 45 |
-| Teste | 90 | 90 | [nao verificado]
-
-Somente os dois arquivos autorizados foram editados. Sintaxe e `git diff --check` passaram.
-
-**RED-CERTO e defeitos a plantar**
-
-Ambos devem morrer em `test_fila_por_causa.py:314`, no teste `test_consultas_independem_do_tamanho`. [nao verificado]
-
-1. Em `fila_por_causa.py:217`, trocar `.prefetch_related('celula', 'decisoes')` por `.select_related('disputa__colaborador__empresa', 'celula').prefetch_related('decisoes')`. Restaura as montagens repetidas e as 19 consultas.
-2. Em `fila_por_causa.py:220`, apagar `pergunta.disputa = disputas_por_id[pergunta.disputa_id]`. Reintroduz consultas individuais durante a leitura da tranca.
-
-RED na BASE, mutantes, suíte e desempenho da fila inteira [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
-
-## 02/01 05:41 · sessao 5d68f00315bc · SOMBRA-MEMORIA-COMPARTILHADA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED e mutante | onde: bin/tests/test_recursos_sourced.sh:104
-
-- **K-1.** O selo carrega `recursos.sh` e exige pelo menos 192 MiB. Valor menor ou vazio acusa `recursos.sh/shm-valor`. `bin/tests/test_recursos_sourced.sh:104-105`
-- **K-2.** A mensagem restringe a cura destrutiva à senha trocada e manda preservar o volume na cura de memória. Comando e rc preservados. `bin/sombra_db.sh:83-84`
-
-**Mutante:** substituir `268435456` por `67108864` em `bin/recursos.sh:83`. Resultado esperado: `VERMELHO 5`, rc 1. Execução [nao verificado].
-
-**Teto contra o pai da BASE:** 12/25 linhas de produto e 7/15 de teste, conforme `git diff --numstat HEAD^`. [nao verificado]
-
-Sintaxe dos dois scripts e `git diff --check` passaram. Diff entregue na cópia, sem commit. [nao verificado]
-
-LEI-AKITA: origem=bin/sombra_db.sh:83, testemunha=bin/recursos.sh:83, RED=bin/tests/test_recursos_sourced.sh:104, quem-mais-le=bin/sombra.sh:115, bin/sonda_leitura.sh:104, bin/simular_folha.sh:68, juizes novos=0, padrao=n/a (instrumento)
-
-_3441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

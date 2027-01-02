@@ -34145,3 +34145,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:01 colhido PIRAMIDE-DOS-JUIZES r_juiz3d/r.rc (05:59 rc=0): o lote do dia útil, com os onze defeitos pegos
 - 06:03 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/suite/r.rc (06:02 rc=0): a inteira do comboio c80 verde, 23.958 testes; falta a conferência dos elos, em curso, e a bateria depois das 09:20
 - 06:03 DESPACHO ENTRADA-LOTE81-0201 e ENTRADA-LOTE82-0201: 30 linhas da fila antiga -> Codex leitura
+- 06:08 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c81 montado, rodada c, 17 peças, sobre o topo do c80; a inteira -> pista 3; o selo da mensagem -> VM
+- 06:09 colhido PIRAMIDE-DOS-JUIZES laudo_juiz4: APROVADO, bloqueia 0, fila 2; o lote 4 do cada-juiz segue no c81, já montado
