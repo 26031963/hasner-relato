@@ -34391,3 +34391,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:35 superado DUAS-LETRAS-0201-1131 volta1/r.rc (11:28 rc=1): uma divergência no pedido do motor, o segundo caso é o sem decisão; acertado
 - 11:35 colhido DUAS-LETRAS-0201-1131 r.rc (11:33 rc=0): conferência verde, recibo gravado; construtores do supervisor e do motor largam sozinhos
 - 11:35 O-PROJECOES, linha do dia 02/01: etapa 1, a medida; conferência do aval largada 11:35; falta o estudo das sete rotinas, o arquivo de teste e medir com o c81 no ar
+- 11:40 colhido O280 construtor_f11g/r.rc (11:38 rc=0): 2 e 4 linhas entregues; a leitura dele acusa um ponto da mesma família, o descanso do horista desconta os 60 retidos e não os 20 à espera; medindo na pista antes de concluir
+- 11:41 colhido O280 ensaio_f11g/r.rc (11:39 rc=0): a espera noturna ficou certa, 20 testes verdes; confirmado o ponto novo: descanso do horista 393,33 onde a regra dá 400. Pelo DUAS-LETRAS-0201-1131 a peça fica guardada em refs/rescaldo/f11g, a tabela de cada minuto por cada decisão foi pedida ao Codex e as duas partes seguintes esperam
+- 11:41 colhido PIRAMIDE-DOS-JUIZES r_feriado1/r.rc (11:39 rc=1): três testes do próprio pedido vermelhos, um por cadastro de teste sem descrição, dois a medir; sem defeito na conta
+- 11:41 colhido AGUENTA-3-MIL-0201-1130 volta1/r.rc (11:38 rc=1): dois pontos, registro e a hora de construir; acertados e relargada 11:41
