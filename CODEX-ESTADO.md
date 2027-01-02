@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:36** · publicado em **02/01/2027 00:35** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:38** · publicado em **02/01/2027 00:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:38 · sessao 2f49eb32e2f1 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: conferir as duas curas e os treze defeitos plantados | onde: app/core/tests/test_gestao_campo_uniformes.py:65
+
+**As doze decisões**
+
+- S-1 — Cumpre. Modo campo separado, direitos antigos preservados. `app/colaboradores/services/uniformes.py:39`
+- S-2 — Cumpre. Recorte pelo posto do pedido, inclusive foto e endereço direto. `app/colaboradores/services/uniformes.py:76,284`
+- S-3 — Cumpre. Campos completos, separados primeiro, ordenação por antiguidade e leitura em lote. `app/colaboradores/services/uniformes.py:283-307`
+- S-4 — Cumpre. Meu dia conta separados pelo mesmo recorte. `app/core/views_gestao_campo.py:77`
+- S-5 — Cumpre. Entrega única, repetição inofensiva e recusa antes da separação. `app/colaboradores/services/uniformes.py:194-219`
+- S-6 — Cumpre. Pessoa ativa, ficha e vínculo conferidos novamente sob trava. Duplicidade em outro posto recebe mensagem genérica. `app/colaboradores/services/uniformes.py:80-130`
+- S-7 — Cumpre. Posto travado antes da pessoa, dono relido antes da gravação. `app/colaboradores/services/uniformes.py:102,187-193`
+- S-8 — Cumpre. Separar, recusar e cadastrar peças exigem os direitos da central. `app/colaboradores/services/uniformes.py:227-248`
+- S-9 — Cumpre. Nome da pessoa ligada ao login, com leitura em lote. `app/colaboradores/services/uniformes.py:274-286`
+- S-10 — Cumpre. Endereços novos, POST para gravar, direito e carimbo conferidos. `app/core/views_campo_uniformes.py:12-52`
+- S-11 — Cumpre no desenho. Três colunas iguais e controles de 44 px. Execução a 375 [nao verificado]. `app/templates/core/gestao_campo.html:6`
+- S-12 — Cumpre pelo patch fornecido. Alterações compartilhadas limitadas à navegação, contagem e rotas. `app/core/urls.py:34-38`
+
+**Demais conferências**
+
+- Central — Lista, PDF e histórico preservam filtros e ordenação. Gaveta e pílula conservam o recorte antigo. `app/colaboradores/views_uniformes.py:47-75,129-133`, `app/colaboradores/services/uniformes.py:307-316`
+- Pessoa — Meus uniformes, Recebi e foto própria preservam mensagens, sequência das operações, recusas e redirecionamento. `app/colaboradores/views_uniformes.py:222-269`
+- Travas — Campo usa posto → pessoa → pedido. Troca de supervisor trava o mesmo posto. Transferência usa empresa → pessoa → escala. Central separa e entrega travando o pedido. Nenhuma espera circular identificada nesses caminhos. `app/colaboradores/services/estrutura.py:317`, `app/colaboradores/views.py:777`, `app/colaboradores/services/vinculo.py:1242`, `app/colaboradores/services/uniformes.py:193`
+- Transferência durante Pedir — Relê ficha e vínculo. Mudança para posto fora do recorte ou do conjunto travado resulta em 404. `app/colaboradores/services/uniformes.py:104-119`
+- Transferência durante Entreguei — Continua permitido ao dono do posto original do pedido. `app/colaboradores/services/uniformes.py:185-193`
+- Aviso — Um disparo após commit, inclusive pelo supervisor. Recebimento efetivo no aparelho [nao verificado]. `app/colaboradores/services/uniformes.py:215-219`
+- Autoria — Gaveta mostra todos os autores. PDF e histórico mostram quem pediu. Central sem pessoa conserva nome completo ou usuário. Desligamento conserva a ligação do login pessoal. `app/colaboradores/services/uniformes.py:274-286`, `app/core/credenciais.py:192-200`
+- Foto — Titular, central autorizada e dono atual do posto pelas respectivas portas. `@never_cache`, sem armazenamento novo pelo service worker. Antigo dono recebe 404 na próxima consulta. `app/colaboradores/views_uniformes.py:255-279`, `app/static/sw.js:78-82`
+- Casos especiais — Posto inativo e pedido sem posto somem do campo. Peça desativada e pessoa afastada permanecem nos pedidos existentes, mas saem das opções de Pedir. `app/colaboradores/services/estrutura.py:249,462`, `app/core/views_campo_uniformes.py:21`, `app/colaboradores/services/uniformes.py:284`
+- Consultas — Crescimento previsto de 0 entre poucas e 100 pessoas. Meu dia ganha uma consulta com postos e zero sem postos. Medição executada [nao verificado]. `app/core/tests/test_gestao_campo_uniformes.py:180-189`, `app/core/views_gestao_campo.py:57,77`
+
+**Fila da obra**
+
+1. Histórico da Gestão de campo ainda não recolhe os atos de Uniformes. `app/core/atos_de_gestao.py:580-592`
+2. Formulários funcionam sem JavaScript, mas o aviso fica oculto. A sonda de 375 não percorre uma recusa. `app/templates/core/_gestao_campo_uniformes.html:19-29`, `app/templates/base_app.html:92`, `app/templates/base.html:328`
+3. Cobertura adicional da transferência durante a trava e de dois toques realmente simultâneos no campo. Os testes novos simulam a troca do supervisor e fazem toques sequenciais. `app/core/tests/test_gestao_campo_uniformes.py:117-159`
+
+**Prova e teto**
+
+- Os treze defeitos têm conferências correspondentes no código dos testes. Queda efetiva pelo motivo correto [nao verificado]. `app/core/tests/test_gestao_campo_uniformes.py:65-213`
+- Nenhuma conferência antiga retirada no patch fornecido. `app/colaboradores/tests/test_uniformes_pessoa.py:52-79`
+- Teto pelo patch anexado, **200/200 de produto e 220/220 de teste**. Confirmação por `git diff --numstat HEAD` [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+- Os três anexos solicitados foram lidos pelo conteúdo fornecido na mensagem. A existência local deles [nao verificado].
+
+Verde nesta leitura. Aprovação da sessão condicionada à prova que ainda roda. [nao verificado]
+
+## 02/01 00:38 · sessao 9bb6d18d1c3b · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: corrigir leitura concorrente e conferir os defeitos plantados | onde: app/core/views_gestao_campo.py:137
+
+**Decisões**
+- V-1. Cumpre. Uma função em lote, usada nas três portas. app/ponto/services/geofence.py:105
+- V-2. Cumpre os filtros pedidos, dependendo da integridade do histórico. app/ponto/services/geofence.py:109
+- V-3. Cumpre mediana, arredondamento, quantidade, dias e concentração. app/ponto/services/geofence.py:128
+- V-4. Cumpre os quatro casos. app/ponto/services/geofence.py:138
+- V-5. Cumpre quadro, textos, mapa e destaque de pessoa única. app/templates/core/gestao_campo.html:22
+- V-6. Cumpre marca curta e leitura em lote. app/templates/core/gestao_campo.html:67
+- V-7. Cumpre POST, confirmação, trava, releitura e comparação em metros inteiros. app/core/views_gestao_campo.py:172
+- V-8. Cumpre gravação exclusiva das coordenadas e trilha atômica. app/core/views_gestao_campo.py:189
+- V-9. Cumpre dois toques com a mesma amostra. app/core/tests/test_gestao_campo.py:343
+- V-10. **Bloqueio 1.** Na leitura, o dono pode mudar entre o recorte e `postos_e_donos`, que já carrega o novo dono, mas as telas ignoram essa informação. app/core/views_gestao_campo.py:137,157; app/core/views_supervisao_campo.py:30
+- V-11. Cumpre portas somente de leitura e aumento de um no teto. app/core/tests/test_gestao_campo.py:249,263
+- V-12. Cumpre. Grava a mediana refeita pelo servidor. app/core/views_gestao_campo.py:190
+
+**Conferências**
+- Sem ficha ou desligada, entra somente com posto efetivo. Admitida recentemente entra se ativa e elegível. Ordem de substituição sem posto efetivo fica fora. app/ponto/services/geofence.py:115
+- Histórico ausente pode atribuir batidas antigas ao posto atual. Inclusive há uma porta que omite histórico quando os textos dos dois postos coincidem. app/colaboradores/views.py:450; app/colaboradores/services/historico_vinculo.py:10
+- O histórico guarda data informada e data de registro separadamente. Transferências normais usam hoje. Data retroativa anterior ao intervalo ou futura escapa do filtro. app/colaboradores/models.py:579,586; app/colaboradores/views.py:1697
+- Os 30 dias são uma janela móvel de 720 horas. Dias distintos e datas do histórico usam o fuso de São Paulo. app/ponto/services/geofence.py:108,126; app/config/settings/base.py:95
+- Ato relê dono e posto ativo sob trava. Comprovante vazio, adulterado ou de outro posto é recusado. Posto sem pino pode ser validado. app/core/views_gestao_campo.py:179; app/ponto/services/geofence.py:138
+- A trilha estrita participa da transação. A revisão GPS acontece após o commit. Há também o sinal síncrono de revalidação de disputas enquanto a trava está presa. app/core/observ.py:110,136; app/ponto/signals.py:348; app/colaboradores/signals.py:49
+- A cura usa o posto de cada ocorrência e preserva chamado que ainda acusa. app/ponto/services/geofence.py:486,511
+- Consultas adicionais: uma na lista com 100 postos e uma no detalhe. Existe índice de timestamp. Plano efetivamente escolhido [nao verificado]. app/ponto/models.py:113; app/ponto/tests/test_lugar_da_equipe.py:30
+- Botão funciona com o mapa indisponível ou `L` ausente, desde que o JS próprio carregue. app/static/js/gestao-campo-lugar.js:2
+- Ambas as cascas recebem o JS. O SW não grava essas páginas no cache e os estáticos de produção têm hash. Aplicativo instalado [nao verificado]. app/templates/base.html:392; app/templates/base_app.html:142; app/static/sw.js:45; app/config/settings/saas.py:111
+- Coordenadas ficam na trilha exigida. O sinal registra ID e eventual exceção. Conteúdo dos logs reais [nao verificado]. app/core/views_gestao_campo.py:191; app/ponto/signals.py:339
+
+**Prova e teto**
+- **Bloqueio 2.** O teste de mudança de dono cria o vínculo dentro da transação que o próprio 404 desfaz. A leitura seguinte espera 404 com a transferência já revertida. app/core/tests/test_gestao_campo.py:313; app/core/views_gestao_campo.py:178
+- **Bloqueio 3.** Falta teste de comprovante inválido em posto próprio para demonstrar que a assinatura é indispensável. Resultado do defeito plantado v14 e dos demais [nao verificado]. app/core/tests/test_gestao_campo.py:301,343
+- Nenhuma conferência anterior aparece removida no patch fornecido. Teto de consultas passou de 14/15 para 15/16. app/core/tests/test_gestao_campo.py:249
+- Pelo patch fornecido, produto **157/190** e teste **210/210**. Conferência por `git diff --numstat HEAD` [nao verificado]. [nao verificado]
+
+**Fila da obra**
+1. Histórico incompleto ou com data fora da janela. app/ponto/services/geofence.py:109
+2. Distância inteira permite deslocamento físico entre 50 e 51 metros. app/ponto/services/geofence.py:102
+3. Formulário antigo da central pode regravar o pino anterior. app/colaboradores/views.py:1051,1071
+
+**Medida antes da subida**
+- Usar `lugares_da_equipe(postos, agora)` para contar a/b/c/d e cronometrar `gestao_campo_postos`. app/ponto/services/geofence.py:105; app/core/views_gestao_campo.py:133
+- `reavaliar_chamados_geofence(..., aplicar=False)` conta perda de premissa, mas ainda relê os pinos do banco. Falta permitir o pino proposto em memória para a medida exigida. app/ponto/services/geofence.py:473,488,517
+- Quantidades, tempos e resultados da pista [nao verificado].
 
 ## 02/01 00:36 · sessao e178d086c69f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1651,178 +1745,4 @@ O rodapé conta os próprios dias produzidos pelo calendário. Furos inclui a me
 
 [truncado em 20000 de 25306 caracteres]
 
-## 02/01 00:03 · sessao 14e036619479 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: achado | defeitos T=5 B=8 | proximo: RED da peça 3, separar caça da aparência | onde: app/templates/colaboradores/editar.html:25
-
-Leitura da cópia indicada. O arquivo `x_1_aval.txt` não existe nela. Usei o aval anexado ao pedido. Hash, ocorrência dos defeitos em produção e execução dos casos [nao verificado].
-
-## A. CAÇA
-
-Nas referências abaixo, `editar.html` é `app/templates/colaboradores/editar.html`, e `views.py` é `app/colaboradores/views.py`. As rotas estão em `app/colaboradores/urls.py:60-75`.
-
-### Inventário da tela
-
-- Nome — identifica a pessoa pelo cadastro. `editar.html:8`, `views.py:1516`.
-- Situação — Ativo, Afastado, Férias ou Desligado, pelo juiz compartilhado com a lista. `editar.html:10-13`, `app/colaboradores/models.py:446-460`.
-- Voltar — retorna à origem pelo envelope de navegação, com fallback para Colaboradores. `editar.html:14`, `app/core/templatetags/nav_extras.py:42`.
-- Foto — envia arquivo multipart e substitui a foto quando recebido. `editar.html:32-39`, `views.py:1618`.
-- Nome completo — grava `nome`, sujeito ao juiz de cadastro. `editar.html:44`, `views.py:1543-1590`.
-- CPF (login do app) — grava CPF validado e sincroniza o usuário vinculado. `editar.html:49`, `views.py:1573-1589`, `app/colaboradores/services/colaborador.py:156-180`.
-- CPF mostrado — campo oculto que distingue alteração intencional de formulário antigo. `editar.html:48`, `views.py:1620-1642`.
-- Matrícula — somente leitura, `matricula_hasner`, sem envio. Mesma fonte da lista e ficha completa. `editar.html:54`, `partials/_lista_tabela.html:18`, `detalhe.html:12`, `app/colaboradores/models.py:440`.
-- PIS/PASEP — grava `pis`. Outra tela exibindo o mesmo número [nao verificado]. `editar.html:58`, `views.py:1590-1618`.
-- Código folha — `codigo_folha` grava `codigo_dominio`, exige número. Vazio mantém anterior. Folha diagnostica sua validade. `editar.html:64`, `views.py:1543-1546,1614`, `app/templates/folha/_gestao_colunas.html:31`.
-- Matrícula folha — `matricula_folha` grava `matricula_nexti` quando preenchida. Número equivalente em outra tela [nao verificado]. `editar.html:68`, `views.py:1614-1618`.
-- Cargo — grava `cargo`. `editar.html:74`, `views.py:1591`.
-- Data admissão — grava data quando preenchida. Lista e gaveta leem o mesmo atributo. `editar.html:78`, `views.py:1590-1618`, `partials/_lista_tabela.html:46`, `partials/painel_colaborador.html:106`.
-- Empresa — grava FK escolhida entre empresas apresentadas. Há defeito B3 abaixo. `editar.html:82-84`, `views.py:1517,1592`.
-- Nascimento — grava data quando preenchida. `editar.html:95`, `views.py:1590-1618`.
-- Gênero — grava `genero`. `editar.html:99-104`, `views.py:1590-1618`.
-- Estado civil — grava `estado_civil`. `editar.html:108-115`, `views.py:1590-1618`.
-- RG — grava `rg`. `editar.html:121`, `views.py:1590-1618`.
-- Emissor — grava `rg_emissor`. `editar.html:125`, `views.py:1590-1618`.
-- Telefone — grava `telefone`. `editar.html:129`, `views.py:1590-1618`.
-- Telefone 2 — grava `telefone2`. `editar.html:133`, `views.py:1590-1618`.
-- E-mail — grava `email_pessoal`. `editar.html:137`, `views.py:1590-1618`.
-- Logradouro — grava `end_rua`. `editar.html:148`, `views.py:1590-1618`.
-- Número — grava `end_numero`. Outra tela com o número residencial [nao verificado]. `editar.html:152`, `views.py:1590-1618`.
-- Complemento — grava `end_complemento`. `editar.html:156`, `views.py:1590-1618`.
-- Bairro — grava `end_bairro`. `editar.html:160`, `views.py:1590-1618`.
-- Cidade — grava `end_cidade`. `editar.html:164`, `views.py:1590-1618`.
-- UF — grava `end_uf` em maiúsculas. `editar.html:168`, `views.py:1590-1618`.
-- CEP — valida e normaliza `end_cep`. Outra tela irmã com o mesmo CEP [nao verificado]. `editar.html:172`, `views.py:1543-1618`.
-- Salvar dados — POST `/editar/`, `editar_colaborador`, gravação transacional por `salvar_inteiro`. `editar.html:177`, `views.py:1513,1620-1657`, `app/colaboradores/services/colaborador.py:156-180`.
-- Histórico de vínculos — Data, Motivo, Posto e Observação, relação `historico_vinculos`. Vincular mostra seis recentes e o total da mesma relação. As fontes batem. `editar.html:181-194`, `views.py:379-380,405-406`, `app/templates/colaboradores/painel_vinculo.html:53-58`.
-- Banco e conta — relação `conta_bancaria`. Mesma fonte da tela bancária. `editar.html:205`, `views.py:1930`, `app/templates/colaboradores/conta_bancaria.html:20-23`.
-- Editar/Cadastrar conta — GET `/conta-bancaria/`, `conta_bancaria`. POST grava pela porta bancária e registra histórico. `editar.html:207-208`, `views.py:1923-1963`, `app/colaboradores/services/conta_bancaria.py:8-43`.
-- Posto atual — mostra vínculo atual, também exibido na ficha e gaveta. `editar.html:216`, `detalhe.html:13`, `partials/painel_colaborador.html:82`.
-- Selecione posto — envia `posto_id` da lista de postos ativos. `editar.html:219-221`, `views.py:1518,1675`.
-- Motivo da transferência — envia `obs` ao histórico. `editar.html:223`, `views.py:1664-1709`.
-- Transferir — POST `/transferir/`, leva vínculo ao destino a partir de amanhã, incluindo empresa e histórico. `editar.html:224`, `views.py:1664-1709`.
-- Resetar para CPF — POST `/resetar-senha/`, redefine senha e exige troca. `editar.html:236`, `views.py:1787-1800`, `app/core/credenciais.py:124-143`.
-- Senha temporária — `nova_senha`, mínimo seis caracteres, também conferido no servidor. `editar.html:242`, `views.py:1889-1897`.
-- Definir senha manual — POST `/definir-senha-manual/`, grava senha temporária. `editar.html:244`, `views.py:1879-1902`, `app/core/credenciais.py:146-161`.
-- Informação do reset — dica fixa sobre os efeitos do onboarding. `editar.html:247-248`.
-- Resetar onboarding — POST `/resetar-onboarding/`, apaga foto, token e pareamentos. Defeito B5 abaixo. `editar.html:258`, `views.py:1804-1821`, `app/core/credenciais.py:240-268`.
-- Disparar onboarding — POST `/disparar-onboarding/`, sinaliza etapas pendentes. Defeito B6. `editar.html:265`, `views.py:1827-1844`.
-- Data de desligamento — `data_demissao`, pode ficar vazia para desligamento imediato. `app/templates/colaboradores/_desligar_form.html:9`, `app/colaboradores/services/desligamento_tela.py:9-25`.
-- Motivo de desligamento — `motivo_desligamento`, obrigatório, máximo 200. `app/templates/colaboradores/_desligar_form.html:10`.
-- Desligar — POST `/desligar/`, com assinatura oculta `confirmado`; efetiva ou agenda. `app/templates/colaboradores/_desligar_form.html:8-11`, `views.py:1739-1750`.
-- Em/Motivo — data e motivo de quem está desligado. A data coincide com a fonte usada pela rescisão. `editar.html:281-282`, `app/templates/folha/_rescisao_posicao.html:10-11`, `app/folha/services/rescisao.py:14-18`.
-- Reativar — POST `/reativar/`, limpa desligamento, reativa conta e registra histórico. `editar.html:290`, `views.py:1718-1734`, `app/colaboradores/services/desligamento.py:340-362`.
-
-Sem filtros, abas ou contadores agregados próprios. Histórico vazio fica oculto; banco e posto ausentes têm texto explícito. Igualdade dos números efetivamente existentes em produção [nao verificado]. `editar.html:181-216`.
-
-Recusa principal devolve HTTP 200 com mensagem e dados sobrepostos em memória. Datas e foto têm ressalvas T1. Transferência recusada perde a observação; senha recusada não é reapresentada; a conta bancária apresenta os dados anteriores. `views.py:1520-1541,1673-1711,1893-1897,1944-1947`, `app/core/reexibir.py:21-46`.
-
-Sem `editar_cadastro`, a abertura redireciona ao painel. Alvo superusuário protegido deixa CPF somente leitura e esconde ações de conta para operador comum. `views.py:1514-1515,1655`, `editar.html:49,228-277,284-293`.
-
-### Defeitos T — casos de teste propostos, execução [nao verificado] [nao verificado]
-
-- **T1 — Recusa perde datas e seleção de foto.** CEP inválido, datas válidas novas e foto selecionada. `app/core/reexibir.py:21-46` entrega datas textuais ao filtro `date`. Em `editar.html:78,95`, usar `{% if request.method == 'POST' %}{{ request.POST.data_admissao }}{% else %}{{ colaborador.data_admissao|date:'Y-m-d'|default:'' }}{% endif %}`, análogo para nascimento. Após foto: `{% if request.FILES.foto %}<small>Selecione a foto novamente.</small>{% endif %}`.
-- **T2 — Perda da volta.** Entrar pela ficha com período/filtro, recusar ou salvar: perde origem. Após CSRF em `editar.html:26`, inserir `{% tem_contexto_volta as tem_volta %}{% if tem_volta %}<input type="hidden" name="contexto_volta" value="{% envelope_volta herdar=True %}" data-volta-repassar>{% endif %}`. Em `views.py:1648-1650`, preservar a URL da própria edição acrescentando `urlencode({'contexto_volta': contexto_volta(request)})` quando houver envelope. Import no topo. `app/core/respostas.py:38-49,185-193`.
-- **T2, saldo da mesma causa —** Conta bancária e demais formulários laterais também perdem volta. Para a ida bancária, `{% next_para 'colaboradores:conta_bancaria' colaborador.pk %}` em `editar.html:207`; na irmã, `{% voltar fallback=voltar_url_tmp rotulo='Colaborador' %}`. Propagar envelope no POST e redirect. Cura integral ultrapassa o teto desta caça; registrar saldo. `conta_bancaria.html:6`, `views.py:1957`.
-- **T3 — Transferir confirma antes de validar.** Posto vazio abre confirmação e tenta POST; servidor recusa. Mover `onclick="return hxConfirmSubmit(this, 'Confirma transferência?')"` do botão para `onsubmit` do form. `editar.html:217-224`, `app/templates/core/_dialogo.html:237-256`.
-- **T4 — Ajuda do reset dependente do mouse.** Teclado não alcança o `span` com `title`. Trocar por `<details><summary>Detalhes do reset</summary><span>…texto integral do title atual…</span></details>`. Testar Tab/Enter. `editar.html:247-248`.
-- **T5 — Rótulos sem associação.** Clicar Nome ou Foto não direciona foco. Acrescentar `id="dados-colaborador"` ao form e, no script existente, associar cada `label` ao primeiro `input:not([type=hidden]),select` do seu pai, usando `el.id=el.id||'editar-'+(el.name||'matricula'); lab.htmlFor=el.id;`. Acrescentar `aria-label` a posto, observação e senha temporária. `editar.html:25,38-173,219-223,242,298-300`.
-
-### Defeitos B — linhas propostas para o BACKLOG, sem cura nesta peça
-
-- **B1 TRANSFERIR-SEM-DIREITO** — DP com `editar_cadastro` sem `editar_postos` vê Transferir e recebe recusa. `editar.html:213-224`, `views.py:1666`, `app/colaboradores/mixins.py:401-410`.
-- **B2 CREDENCIAIS-SEM-DIREITO** — editor de cadastro sem `gerir_credenciais_app` vê senha/onboarding para alvo comum. Mesmo operador autorizado vê reset de senha para pessoa sem usuário. `views.py:1655,1788-1794,1811,1831,1889-1897`.
-- **B3 EMPRESA-SOME-DA-EDICAO** — pessoa de empresa inativa ou excluída da lista: opção atual desaparece; salvar telefone pode mandar outra empresa selecionada pelo navegador. `app/colaboradores/queries.py:83-92`, `editar.html:82-84`, `views.py:1592`.
-- **B4 EDICAO-EXIGE-CADASTRO-COMPLETO** — pessoa com RG vazio não consegue corrigir telefone no navegador, embora o juiz aceite cadastro com pendências. Afeta admissibilidade da gravação. `editar.html:299-300`, `app/colaboradores/services/cadastro.py:63-76`, `app/colaboradores/tests/test_bug109b_pendencia_de_cadastro.py:111`.
-- **B5 RESET-ONBOARDING-INCOMPLETO** — pessoa com câmera e GPS concedidos pode continuar com `onboarding_completo=True` depois do reset. O `save` recalcula o flag. `app/core/credenciais.py:253-259`, `app/colaboradores/models.py:408-427`.
-- **B6 DISPARAR-SEM-ETAPAS** — pessoa com todas as etapas satisfeitas recebe promessa de modal; o `save` desarma o pendente e o modal exige etapas faltantes. A confirmação ainda cita notificações, ausentes do catálogo. `editar.html:263`, `app/colaboradores/models.py:408-427`, `app/core/views.py:180-184`.
-- **B7 RECUSA-DE-CONTA-PROTEGIDA-PERDE-DIGITADO** — alvo promovido enquanto formulário está aberto: proteção redireciona e perde os campos. Exige preservar o contrato de proteção. `views.py:1500-1507`.
-- **B8 CONTA-BANCARIA-DIREITO-DIVERGENTE** — operador com permissão de cadastro e sem `is_staff` pode ter a edição escondida; inverso pode ver formulário recusado. `app/templates/colaboradores/conta_bancaria.html:17-39`, `views.py:1930-1941`.
-
-Sem texto universal “Sem login” nesta tela. Confirmações com nome usam `escapejs`; diálogo usa `textContent`. Não encontrei entrada de texto cru do banco nesse caminho. `editar.html:234,256,263,288`, `app/templates/core/_dialogo.html:190,228-235`.
-
-### Alcance de badge-info e hx-input
-
-**badge-info:** 14 ocorrências, todas receberão fundo `#dbeafe`, texto `#1e40af` nas cascas comuns, pela regra proposta abaixo.
-
-- Editar, Férias e motivo de vínculo (`editar.html:12,189`); lista Colaboradores (`partials/_lista_tabela.html:42`).
-- Férias na gaveta (`app/templates/ferias/_secao_colab.html:42,120`); Saldo (`saldo.html:20,63`); Lista (`_tabela_ferias.html:29,42`).
-- Configurações, Sindicatos e Feriados (`app/templates/core/config/sindicatos.html:27`, `feriados.html:43`).
-- Ficha do usuário, ficha do setor e usuários AD (`app/templates/core/config/_ficha_usuario.html:42`, `_ficha_setor.html:5`, `usuarios_ad.html:54`).
-
-**SO REGISTRAR hx-input:** 15 templates com aplicação real e sem regra geral carregada pelas cascas comuns.
-
-- Colaboradores: `admitir.html:33`; Uniformes `uniformes/_pedir.html:5`, `_pecas.html:8`, `_gaveta.html:23`.
-- Folha, rescisão: `app/templates/folha/_rescisao_drawer.html:8`, `_rescisao_previa.html:48`.
-- Ponto: `app/templates/ponto/partials/painel_tipo_ausencia.html:13`, `_veredito_dia.html:79`, `app/templates/ponto/gestao_he.html:29`; Relatórios `furos.html:9`; Chamados `disputa_admin.html:34`.
-- Configuração Contas e Setores: `app/templates/core/config/_contas_setores_contas.html:32`, `_contas_setores_conta.html:15`, `_contas_setores_atividades.html:10`; filtro universal `app/templates/core/_filtro_campos.html:105`.
-- Dois resultados adicionais do grep: variável CSS em `app/templates/core/_dialogo.html:127` e regra local parcial em `app/templates/core/config/contas_setores.html:28`.
-
-## B. DOSSIÊ DA PEÇA
-
-### 1. Aval → troca proposta
-
-- **(2)** Caça acima. T em commit separado. B registrado para apreciação. `app/docs/LEIS-UI.md:34-44`, `CLAUDE.md:162-184`.
-- **(4d) Cabeçalho:** `editar.html:5,8` → raiz `id="editar-colaborador"` e `<h1 style="margin:0">{{ colaborador.nome }}</h1>`. Manter situação e Voltar.
-- **(4d) Campos:** `editar.html:43-173,219-223,242` → `class="hx-campo-filtro" style="width:100%"`, preservando margens necessárias, atributos e nomes. Retirar `class="hx-label"`. Foto, ocultos e partial compartilhado ficam conforme seu contrato.
-- **(4d) Quadros:** substituir molduras inline de `editar.html:29-285` por `class="hx-card"`, conservar espaçamentos. Uma regra de quadro: `#editar-colaborador .hx-card { background:#fff; padding:12px; }`. Modelo em `app/static/css/hasner-ponto.css:492-499`. Grade de duas colunas em `editar.html:21`.
-- **(4e)** Títulos laterais neutros `color:#64748b`; fundos brancos. `editar.html:247-290`. Manter cores existentes dos botões com `!important` em background, color e border-color: amarelo `#fbbf24/#78350f/#f59e0b`, azul `#2563eb/#fff/#1d4ed8`, verde `#16a34a/#fff/#16a34a`. [nao verificado]
-- **Atenção:** hoje a regra global força todos os submits ao azul. Desligar deve receber `#editar-colaborador #btn-desligar:not(:disabled) {background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}`. Neutralizar bordas dos campos do desligamento por CSS local se necessário. Partial intacto. `app/static/css/hasner-ponto.css:378-395`, `app/templates/colaboradores/_desligar_form.html:9-11`.
-- **(4f)** Acrescentar `.badge-info { background:var(--hx-primary-bg); color:var(--hx-primary-text); }`. `app/static/css/hasner-ponto.css:9,590-595`.
-- **Linhas do aval:** CSS 590 confirma falta de `badge-info`. BACKLOG 3602 e 3604 conferem. `hasner-ui.css:1384` aponta `.hx-label--xs`; regra `hx-label` está em 1383 e `hx-input` em 1391. Apenas `app/templates/login.html:8` carrega esse CSS.
-- **(5)** Manter nomes, ordem, ações, direitos, valores e ruas publicadas. Nenhuma mudança na gravação proposta. `editar.html:25-300`, `views.py:1513-1963`. [nao verificado]
-- **SO REGISTRAR:** encerrar COLABORADORES-FERIAS-SEM-COR; registrar hx-input e segundo bloco Gestão de HE, Cartões em lote e Relatórios. Destinos: Cartões redesenhados; Absenteísmo/Atestados/Afastados juntos; Horas/Inconsistências/Extrato parcial na Folha; Auditoria na Resolver; Benefícios a decidir. Acesso baixo não condena tela, aguardar destino no ar, conforme anexo [nao verificado]. `app/docs/BACKLOG.md:3045,3046,3141,3602,3604`.
-
-### 2. Leitores e escritores
-
-- Editar estende literalmente `base.html:1` (`editar.html:1`). Ambas as cascas carregam `hasner-ponto.css` na linha 17 e `_dialogo.html` em `app/templates/base.html:395`, `base_app.html:145`. `base_tpl` existe para templates optantes. `app/core/context_processors.py:201-216`.
-- Chamadores de Editar: ficha completa `detalhe.html:19`; gaveta `partials/painel_colaborador.html:15`; Conta `conta_bancaria.html:6`; Linhas transporte `linhas_transporte.html:10`; Contas/Setores `app/templates/core/config/_contas_setores_conta.html:50`. Esperam a rota atual.
-- Partial de desligamento tem dois leitores, `editar.html:275` e `app/templates/folha/_rescisao_posicao.html:104`. Espera colaborador e URL, usando modo gaveta na Folha. `app/templates/colaboradores/_desligar_form.html:1-13`.
-- Escritores: cadastro `services/colaborador.py:156-180`, transferência `views.py:1664-1709` e `services/vinculo.py:1238`, histórico `services/historico_vinculo.py:7-27`, desligamento/reativação `services/desligamento.py:217-289,340-362`, credenciais `app/core/credenciais.py:124-161,240-268`, banco `services/conta_bancaria.py:8-43`, todos sob `app/colaboradores/` salvo o arquivo de credenciais.
-
-### 3. Testes existentes [nao verificado]
-
-Nos arquivos seguintes, as referências identificam os testes pertinentes. Nenhuma queda constatada por execução [nao verificado]. [nao verificado]
-
-- `app/colaboradores/tests/test_bug109_form_nao_descarta.py:69-91`: `test_MORDE_post_invalido_devolve_200_e_nao_302`, `test_MORDE_os_valores_digitados_voltam_no_html`, `test_nada_foi_salvo`, `test_o_erro_chega_junto`, `test_sucesso_continua_redirecionando`.
-- `test_bug109b_pendencia_de_cadastro.py:111,123`: `test_MORDE_editar_so_com_nome_agora_GRAVA`, `test_MORDE_sem_nome_recusa_e_devolve_o_HTML_com_o_digitado`.
-- `test_codigo_dominio_numerico.py:108-118`: `test_GUARDA_edicao_com_codigo_numerico_grava`, `test_GUARDA_edicao_com_campo_vazio_mantem_o_anterior`, `test_RED_edicao_recusa_codigo_com_letras_e_nada_grava`.
-- `test_editar_cpf.py:35-49`: `test_cpf_novo_atualiza_e_sincroniza_username`, `test_cpf_duplicado_rejeita`, `test_cpf_invalido_rejeita`; `test_obrigatorios_cadastro.py:94`, `test_contas_setores_escritor.py:168`.
-- `test_gaveta_da_ficha.py:97` (`test_RED_nome_com_apostrofo_nao_derruba_a_confirmacao`); `test_selo_situacao_e_lampada.py:132` (`test_MORDE_a_tela_de_editar_mostra_a_palavra_do_juiz`); `test_detalhe_caracterizacao.py:144`, `test_ficha_no_modelo.py:50`, `test_lista_no_modelo.py:87`.
-- `test_troca_de_posto_leva_a_escala.py:97-278` e `test_troca_de_posto_avisa_o_vinculo.py:194-249`; `test_gate_postos.py:31`; `test_colab_views_s109.py:151-261`; `test_lote3_c5_recusa_e_trava.py:56-108`.
-- `test_desligar_guards.py:37,58`, `test_reativar_colaborador.py:41,51`, `test_guarda_views_smoke.py:46,51`, `test_tamanho_campos.py:45,76`, `test_contas_setores_catalogo.py:249`. Até aqui, todos sob `app/colaboradores/tests/`.
-- `app/core/tests/test_chave_contas.py:392-491,680-735,757-833,872-886`: proteção de conta, CPF mostrado, senha, onboarding, desligamento e reativação. Preservar `name="cpf_mostrado" value="..."` e `name="nome" value="..."` contíguos.
-- `app/core/tests/test_bug116_credencial_deixa_trilha.py:65-108`, `test_contract_form_nao_descarta.py:83-118`, `test_contas_setores_tela.py:243-255`, `test_painel_campo.py:196`.
-- `app/folha/tests/test_rescisao_ato_unico.py:87-216`, inclusive `test_R6_navegador_confirmacao_cancelar_e_falh
-
-[truncado em 20000 de 24161 caracteres]
-
-## 02/01 00:03 · sessao 5a1e07b4b3a8 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: reforçar a regressão | onde: app/core/tests/test_smoke_chromium_interceptacao.py:242
-
-**1. Causa compatível.** Tanto o gesto quanto o aviso passam pela mesma cadeia de promessas. O driver rejeita a promessa com a mensagem recebida do CDP, e o antigo `.catch(falha)` encerrava a medição. `app/core/tests/test_smoke_supervisao_campo.py:151-153`, `app/core/tests/smoke_feriado_chromium.js:202`
-
-Qual dos dois comandos provocou a queda de 01/01 permanece [nao verificado].
-
-**2. As proteções continuam funcionando.**
-
-- Chromium morre: o evento `exit` chama `falha`. `app/core/tests/smoke_feriado_chromium.js:188-191`
-- Aba fecha ou página nova nunca responde: sem veredito válido, o prazo externo de 120 segundos derruba o teste. `app/core/tests/smoke_processo.py:13`, `app/core/tests/smoke_processo.py:74-78`
-- O veredito é relido no contexto atual, e o chamador rejeita medições com motivo de falha. `app/core/tests/smoke_feriado_chromium.js:83-100`, `app/core/tests/test_smoke_chromium.py:183`
-
-**3. FILA — aviso pode soltar o gesto da página nova.** A avaliação usa a sessão sem indicar o contexto de origem. Se a página nova já instalou seu próprio `campoEntradaFeita`, o aviso anterior pode resolver a promessa dela. Essa possibilidade já existia antes da alteração. `app/core/tests/test_smoke_supervisao_campo.py:151-153`, `app/colaboradores/tests/test_ficha_no_modelo.py:18-22`
-
-**4. FILA — ordem do navegador falso limitada.** Ele entrega erro, troca de contexto e veredito novo juntos, sempre nessa ordem. Faltam entregas separadas e em ordem invertida. A ordem do Chromium real permanece [nao verificado]. `app/core/tests/test_smoke_chromium_interceptacao.py:236-244`
-
-Por leitura do código, os testes discriminam as duas mutações corretamente. [nao verificado]
-
-- Sem a cura, RED falha pelo motivo recebido e MORDE passa.
-- Engolindo qualquer erro, RED passa e MORDE falha pela ausência de `Internal error`.
-
-`app/core/tests/test_smoke_chromium_interceptacao.py:262-270`, `app/core/tests/smoke_feriado_chromium.js:79-81`
-
-**5. NODE_OPTIONS.** `patch.dict` restaura o ambiente ao sair do bloco, inclusive em caso de exceção. `app/core/tests/test_smoke_chromium_interceptacao.py:256-258`
-
-Execução dos testes e comportamento em produção [nao verificado]. [nao verificado]
-
-_3290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
