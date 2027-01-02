@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:21** · publicado em **02/01/2027 12:21** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:22** · publicado em **02/01/2027 12:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:22 · sessao 39a02fa03a02 · O-PROJECOES · leitura · origem=Code
+
+RESUMO: achado 4 | proximo: construtor do arquivo de teste | onde: app/chamados/services/lista_resolver_lavrada.py:138
+
+**Achados**
+
+1. `--pessoa` reconstrói o alcance individual, mas lê a fila e o retrato de HE da frota inteira. O teste existente confirma essa leitura global. `app/chamados/tests/test_resolver_lavrado.py:810`.
+2. Cada uma das três vigias consulta os chamados vivos de hoje e ontem de todas as empresas. `app/ponto/services/vigia_de_hora.py:159`.
+3. O teto de 500 impede a relavra de uma pergunta por pessoa numa única rodada dos três tamanhos. `app/chamados/management/commands/lavrar_perguntas_stale.py:63`.
+4. As ausências e a vigia precisam de entrada faltante, enquanto o alerta crítico precisa de entrada existente e saída faltante. O plantio precisa de variantes independentes. `app/ponto/management/commands/detectar_ausencias.py:398`, `app/ponto/management/commands/processar_alertas_turno.py:94`.
+
+O aval é compatível com o papel de leitura e o padrão da obra. `.claude/skills/codex-e-agentes/SKILL.md:16`, `CLAUDE.md:325`, `app/docs/PLANO-PADROES.md:11`. Registro dos dois avais de 02/01 no CORTES.md da cópia [nao verificado].
+
+## 1. reconstruir_lista_resolver — 600 s
+
+- **Leitura:** ChamadoColaborador vivo de qualquer idade, DisputaSupervisao, PerguntaDisputa, DecisaoPergunta, Colaborador, Empresa, Posto, Praca. Particiona toda a fila antes do recorte. `app/chamados/services/resolver.py:42`, `:65`, `:151`, `:242`, `app/chamados/services/raiox.py:72`.
+- Lê MetricaSnapshot de HE da competência corrente e anterior ainda aberta, DecisaoHE vigente, exportações e competências pagas. `app/ponto/services/gestao_he.py:69`, `:412`, `:502`, `app/ponto/services/he_pendente_lavrado.py:261`, `:330`, `app/folha/services/competencia_paga.py:30`.
+- Para os casos selecionados, lê batidas históricas, perguntas, decisões, ausências, células, vínculos, testemunhas do marco e PerguntaNoAparelho. Carga de perguntas por mês do fato, com margem e histórico de turnos. `app/chamados/juizes.py:181`, `:2657`, `:2825`, `app/chamados/services/carga_pergunta_viva.py:67`, `app/chamados/services/resolver_caso.py:521`, `app/chamados/services/pergunta_no_aparelho.py:59`.
+- **Grava:** CasoResolverLavrado em lotes de 50 pessoas, exclui excedentes, publica AvisoResolver de controle, confirma avisos pendentes/falhos e purga confirmados há sete dias. `app/chamados/services/lista_resolver_lavrada.py:32`, `:248`, `:273`, `:407`, `:474`.
+- **Custo:** proporcional aos casos, perguntas e dias de HE. Ordenações crescem acima de uma passada linear. A seleção de testemunhas em memória pode cruzar perguntas × batidas do lote. Trava e controle têm custo fixo. `app/chamados/services/lista_resolver_lavrada.py:138`, `:205`, `app/chamados/services/carga_pergunta_viva.py:20`, `:185`.
+- **Mínimo adicional:** retrato HE já publicado para todos, com dia acima do limite e sem decisão vigente. Perguntas datadas, respostas e testemunhas reais. Plantar fotografia anterior, avisos e divergências para exercitar atualização, exclusão e confirmação. `app/ponto/services/gestao_he.py:412`, `app/chamados/services/lista_resolver_lavrada.py:205`, `:453`.
+- Guardas: trava ocupada retorna OCUPADO, transação externa ou competência inválida levanta erro, ausência de retrato elimina HE, fonte vazia elimina lotes, chaves duplicadas impedem publicação. `app/chamados/services/lista_resolver_lavrada.py:46`, `:430`, `:471`, `app/chamados/services/resolver.py:73`.
+- **Chamada:** `call_command('reconstruir_lista_resolver','--apply')` e `call_command('reconstruir_lista_resolver','--apply',pessoa=pk)`. Advisory lock por schema, transação própria REPEATABLE READ, stdout JSON e filtro de logging. Envio direto ou processo filho [nao verificado]. `app/config/crons.py:434`, `app/chamados/management/commands/reconstruir_lista_resolver.py:16`, `:53`, `app/chamados/services/lista_resolver_lavrada.py:442`.
+
+**Individual:** `_alcances` fecha transitivamente ChamadoColaborador, PerguntaDisputa e CasoResolverLavrado. Pode incluir outras pessoas vinculadas. A partição de chamados e a leitura de HE continuam globais. O filtro por pessoa vem depois. Medir a mesma pessoa, com o mesmo acervo próprio, nos três tamanhos e registrar esse crescimento no AVISO. `app/chamados/services/lista_resolver_lavrada.py:93`, `:138`, `:448`, `app/chamados/services/resolver.py:42`, `:159`.
+
+## 2. lavrar_perguntas_stale — 300 s
+
+- **Leitura:** perguntas apontadas a chamados vivos, de qualquer idade. Cinco consultas agregam os maiores marcos históricos de Batida, CelulaDia e PerguntaDisputa dos respectivos colaboradores, limitados ao instante medido. `app/chamados/management/commands/lavrar_perguntas_stale.py:56`, `app/chamados/veredito_lavrado.py:151`, `:177`, `:191`, `:202`.
+- Por pergunta escolhida, o juiz lê DecisaoPergunta, escala/vínculo, célula, batidas vinculadas ou no slot ±20 minutos, turno do dia do fato e LogAuditoria de retratação. O pareamento pode alcançar todo o histórico. `app/chamados/juizes.py:270`, `:323`, `:396`, `:466`, `:780`, `app/ponto/turnos.py:3261`.
+- **Grava:** veredito_lavrado, julgado_em e janela_expira_em. O `post_save` ainda chama o fechamento de beco após commit, relendo disputa e suas perguntas/decisões e eventualmente fechando-a. Os três campos da lavra não acordam diretamente o outbox. `app/chamados/veredito_lavrado.py:263`, `app/chamados/signals.py:254`, `:282`, `app/chamados/models.py:4038`, `app/chamados/services/becos.py:25`, `:80`.
+- **Custo:** varredura integral proporcional ao acervo vivo, cinco agregações de marcos e até 500 julgamentos por rodada. Relavras sucessivas de perguntas da mesma disputa podem repetir a leitura de suas irmãs. `app/chamados/services/raiox.py:36`, `app/chamados/management/commands/lavrar_perguntas_stale.py:85`, `app/chamados/services/becos.py:30`.
+- **Mínimo adicional:** pelo menos uma pergunta stale por pessoa, destinada a chamado vivo, de hora respondida com slot derivável e sem batida correspondente. Carimbo vazio ou antigo garante candidatura. Pergunta de escolha pode terminar pelo carimbo sem alcançar o caminho caro. `app/chamados/services/raiox.py:42`, `app/chamados/juizes.py:821`, `:903`.
+- **Teto:** 500 por padrão, escolha crescente de PK pela ordenação do modelo, `stale[:teto]`. Sobra informada antes das escritas: `max(S−500,0)`. `app/chamados/models.py:4459`, `app/chamados/management/commands/lavrar_perguntas_stale.py:36`, `:63`.
+- Para S stale, mínimo de `ceil(S/500)` rodadas sem fatos novos. Com uma por pessoa, são 2, 4 e 10 rodadas para 600, 1.800 e 5.000. Recontar após cada rodada, pois o sinal de beco pode alterar o universo. `app/chamados/services/raiox.py:36`, `app/chamados/signals.py:254`.
+- Congelar relógio e drenar até a varredura devolver zero, mantendo chamados vivos. Medir então a rodada vazia, que ainda paga a varredura e contagens. Guardas são universo vazio, alvo vazio e ausência de `--apply`. `app/chamados/management/commands/lavrar_perguntas_stale.py:68`, `:78`.
+- **Chamada:** `call_command('lavrar_perguntas_stale','--apply')`. Manter sinais e commits reais. Stdout e logging, atomic por save. Trava geral, envio direto ou processo filho [nao verificado]. `app/config/crons.py:450`, `app/chamados/models.py:4365`.
+
+## 3. detectar_ausencias — 300 s
+
+- **Leitura:** Colaborador ativo, Empresa ativa/em rollout, User com login numérico de 11 dígitos, vínculo vigente. Hoje e ontem: CelulaDia, EscalaColaborador, TipoEscala, FolgaDia, feriados, Ausencia, OrdemSubstituicao, chamado do dia. `app/colaboradores/queries.py:20`, `:55`, `app/ponto/management/commands/detectar_ausencias.py:100`, `:137`, `:339`, `:368`.
+- Pareamento lê Batida apurável histórica inteira, células e vínculos na extensão histórica. O repasse lê chamados de cobrança da pessoa sem limite de idade e perguntas/disputas relacionadas. `app/ponto/turnos.py:3261`, `app/ponto/management/commands/detectar_ausencias.py:808`, `app/chamados/services/disputa_emissao.py:1070`.
+- **Grava:** chamados, trilhas, EventoCelula, DisputaSupervisao e PerguntaDisputa. Pode fechar chamados, ocorrências e pautas. `app/chamados/models.py:1065`, `app/chamados/services/disputa_emissao.py:1183`, `:1404`, `app/ponto/management/commands/detectar_ausencias.py:845`.
+- **Custo:** linear em pessoas com histórico fixo. Segmentos de vínculo × batidas e procura em turnos acumulados podem crescer acima de linear no histórico. Repasse transitivo limitado a 128 passadas. `app/ponto/turnos.py:1298`, `:1314`, `:2072`, `app/chamados/services/disputa_emissao.py:1068`.
+- **Mínimo adicional:** turno válido, histórico de adesão, dia trabalhado, ata com lâmpada de entrada apagada, sem batida nem chamado batida_ausente daquele dia. Sem isenção, cobertura, substituição, feriado impeditivo, régua degenerada ou competência entregue. `app/ponto/management/commands/detectar_ausencias.py:100`, `:308`, `:349`, `:368`, `:429`, `:607`, `:750`, `app/chamados/services/disputa_emissao.py:1009`.
+- **Hora:** entrada inventada 07:05, medir 07:37 (+32 min), calma 06:57, véspera encerrada. Todos precisam de entrada prevista já vencida e turno ainda aberto. O teto é inclusivo aos 30 min. `app/ponto/services/cartorio.py:934`, `app/ponto/management/commands/detectar_ausencias.py:465`.
+- Guardas adicionais: escala/horário ausente, limbo, dia sem trabalho, entrada presente, chamado preexistente em qualquer estado e dry-run. Ata sem lâmpada pode impedir a fabricação da pergunta. `app/ponto/management/commands/detectar_ausencias.py:179`, `:308`, `:398`, `:429`, `app/chamados/services/disputa_emissao.py:1009`.
+- **Chamada:** `call_command('detectar_ausencias')`. Push supervisão e colaborador, trava transacional por pessoa e repasse. Cobertura: IDs avaliados, abertos e perguntas nascidas. `app/config/crons.py:420`, `app/ponto/management/commands/detectar_ausencias.py:460`, `:790`, `:808`, `app/chamados/models.py:1001`.
+
+## 4. processar_alertas_turno — 300 s
+
+- **Leitura:** ativos com empresa ativa, usuário numérico e onboarding completo. Batida desde agora−36h. Recomposição TurnoMaterializado de D−2 a D+1 lê histórico apurável inteiro, células, DNA e vínculos. `app/colaboradores/queries.py:20`, `:37`, `app/ponto/management/commands/processar_alertas_turno.py:49`, `:59`, `app/ponto/turnos.py:3261`.
+- Depois lê TurnoMaterializado desde a data de agora−36h, Ausencia, escala, AlertaTurno, chamados do turno e cobrança histórica da pessoa no repasse. `app/ponto/management/commands/processar_alertas_turno.py:75`, `:96`, `:153`, `:304`, `:371`.
+- **Grava:** TurnoMaterializado por delete/bulk_create, EventoCelula no fechamento, ChamadoColaborador, AlertaTurno, Justificativa, disputa, perguntas e trilhas. `app/ponto/nucleo.py:60`, `:89`, `app/ponto/management/commands/processar_alertas_turno.py:304`, `:324`, `:392`.
+- **Custo:** linear em pessoas e turnos com histórico fixo, multiplicado por segmentos × batidas, reprocessamento dos chamados órfãos e destinatários das notificações. `app/ponto/turnos.py:2073`, `app/chamados/services/disputa_emissao.py:1186`, `app/chamados/push_utils.py:89`.
+- **Mínimo adicional:** onboarding, entrada e intervalos completos quando previstos, saída final ausente; escala rígida com `permite_hora_extra=False`, ausência de alerta pos_20 e chamado crítico do dia. Sem isenção, ausência, célula absolutória ou competência entregue. `app/ponto/management/commands/processar_alertas_turno.py:81`, `:96`, `:106`, `:134`, `:304`, `app/chamados/models.py:1065`.
+- **Hora:** saída prevista 19:05, medir 19:25 (+20), calma 19:35 (+30). O juiz aceita pos_20 ±240 s. Às 19:35 ainda recompõe e percorre turnos, sem lembrete. `app/ponto/turnos.py:3677`, `app/ponto/management/commands/processar_alertas_turno.py:121`.
+- Guardas: turno fechado vai ao reconciliador, entrada ausente, fim indefinido, janela vazia, HE permitida, alerta duplicado, porta recusada, repasse vazio e justificativa existente. `app/ponto/management/commands/processar_alertas_turno.py:83`, `:94`, `:106`, `:121`, `:304`, `:371`, `:392`.
+- **Chamada:** `call_command('processar_alertas_turno')`. Cobertura de N IDs em recompute, pos_20, chamado e justificativa. Webpush direto importa `pywebpush.webpush` dentro do método; este é o dublê adicional obrigatório. `app/config/crons.py:418`, `app/ponto/management/commands/processar_alertas_turno.py:247`, `:286`, `app/ponto/tests/test_alertas_turno.py:192`.
+
+## 5. vigia_de_hora — 600 s por empresa
+
+- **Leitura:** ChamadoColaborador batida_ausente vivo de hoje/ontem global, CelulaDia trabalhando de hoje/ontem da empresa. O cartório lê cadastro, vínculos, batidas D−1 a D+2 e adesão/pareamento histórico, ausências, chamados, perguntas e decisões. `app/ponto/services/vigia_de_hora.py:23`, `:159`, `app/ponto/services/cartorio.py:133`, `:1380`, `:1440`, `:1610`, `app/ponto/turnos.py:3261`.
+- **Grava:** célula, ata, veredito, carimbos, chamados, perguntas, reconciliações e eventos. Custo linear por pessoa com histórico fixo, cruzamentos de chamados do dia e histórico de batidas. Trava por empresa tem custo fixo. `app/ponto/services/cartorio.py:1158`, `:1847`, `:1996`, `:2209`, `app/ponto/services/vigia_de_hora.py:144`.
+- **Mínimo e hora:** 07:38 (+33 min da entrada 07:05), calma 06:58. Célula de hoje com DNA, sem carimbo atual, histórico anterior apurável e nenhuma batida apurável desde 04:05 até o corte. Chamado vivo do dia também força passagem mesmo com batidas suficientes. `app/ponto/services/vigia_de_hora.py:70`, `:165`, `:176`, `app/ponto/services/cartorio.py:1440`.
+- Guardas: `em_curso`, desligado/isento, ontem fora da janela de encerramento+60 min, nenhum marco vencido, batidas suficientes, impressão igual, sem grade, competência entregue, adiamento pela ordem de travas. `app/ponto/services/vigia_de_hora.py:54`, `:146`, `:167`, `:176`, `app/ponto/services/cartorio.py:1673`, `:1680`, `:2440`.
+- Ramo adicional de prazo: todos marcos vencidos, lê EventoCelula e DecisaoHE. Exige limite HE positivo, ativo, célula julgada, competência aberta, turno encerrado, sem decisão nem evento válido após encerramento. Exercitável com pares completos no fim+33 min. `app/ponto/services/vigia_de_hora.py:88`, `:106`, `:174`, `app/ponto/services/ponta_pequena.py:39`.
+- **Chamada:** `call_command('vigia_de_hora','--apply',empresa=emp.pk)`. A grade expande três empresas com passo zero. `app/config/crons.py:17`, `:423`, `:2041`.
+- `TransactionTestCase`, plantio confirmado em autocommit, três fios em `ThreadPoolExecutor(3)`, `Barrier(3)`, conexão própria por fio, fechamento em `finally`, patches e relógio comuns instalados antes da largada. Medir cada empresa e o tempo até todas terminarem. `app/chamados/tests/test_resolver_lavrado.py:119`, `:127`, `app/ponto/services/vigia_de_hora.py:144`, `:189`. Execução concorrente do novo ensaio [nao verificado].
+
+## 6. Dublês e desenho do arquivo
+
+- Para as três rotinas de relógio, usar `chamados.fcm_utils.push_fcm` com retorno de sucesso e `pywebpush.webpush`, preservando leitura de subscriptions, grupos e setores. O dublê do x_3 em `chamados.push_utils._enviar_push_usuario` também funciona, mas suprime essa leitura. Plantar token fictício, subscription ativa e destinatário de supervisão por empresa. `app/chamados/fcm_utils.py:49`, `:108`, `app/chamados/push_utils.py:12`, `:89`.
+- FCM real lê arquivo de credencial e usa rede. Webpush usa rede. Os comandos escrevem stdout; a grade redireciona para arquivos de log. Processo filho interno [nao verificado]. `app/chamados/fcm_utils.py:10`, `:88`, `app/chamados/push_utils.py:40`, `app/config/crons.py:2047`.
+- As cinco entradas da grade são diárias, sem restrição semanal. Para as três temporais, o dia precisa ser trabalhado segundo o vínculo/célula. Teto global de envio não identificado nos laços diretos; existem deduplicação por alerta, ausência de canal e silêncio de push. `app/config/crons.py:418`, `:420`, `:423`, `:434`, `:450`, `app/ponto/management/commands/processar_alertas_turno.py:304`, `app/chamados/services/disputa_emissao.py:2065`.
+- Horários e composição da maior turma real [nao verificado]. Sincronizar o horário das turmas inventadas para alcançar todos. Plantios independentes, inclusive entre pico e calma, com batidas e carimbos temporais até o instante congelado. `app/ponto/services/cartorio.py:954`, `app/ponto/turnos.py:3677`.
+
+**Ampliação do x_3, item 9 — orçamento estimado [nao verificado]:**
+
+| Método | Acréscimo de linhas |
+|---|---:|
+| `plantar_cadastro` — onboarding e canais fictícios | 8 |
+| `preparar_hoje(rotina, instante)` — variantes de células, batidas e atas | 27 |
+| `preparar` — retrato HE, stale e fotografia anterior | 12 |
+| `medir` — intervalos por comando, relógio, argumentos e dublês | 15 |
+| `drenar_stale` — sobra, rodadas e rodada vazia | 15 |
+| `medir_vigias` — largada simultânea, consultas por conexão | 23 |
+| `test_cenario_e_cobertura` — testemunhas das cinco e individual | 19 |
+| **Acréscimo / total estimado** | **119 / 314** |
+
+Manter os três tamanhos e métodos `ensaio_`, com relógio monotônico real, plantio fora da medida e contador SQL por conexão. `app/chamados/tests/test_resolver_lavrado.py:873`, `app/chamados/tests/e4b_c4_medir_queries.py:49`. Se ultrapassar 320 linhas, retirar primeiro o ensaio adicional do ramo de prazo pós-saída da vigia. Preservar as doze medidas, pico/cal­ma, individual e drenagem exigidos pelo aval. Programa: zero linhas. Cabimento efetivo e faixas de quebra [nao verificado].
 
 ## 02/01 12:21 · sessao ff593e7e880f · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -627,82 +719,4 @@ Fonte dos gabaritos propostos: app/docs/LEIS.md:79-80; C/intrajornada.py:49-60,9
 
 **Estimativa total de d) e e):** 28–45 linhas de produto e 65–90 de teste [nao verificado]. Cabe propor a fatia pequena, usando o leitor atual, sem alterar `app/escala/utils.py`. Os horários reais de col221 e o impacto em produção permanecem [nao verificado].
 
-## 02/01 12:05 · sessao e0dccdc72d89 · O280 · leitura · origem=Code
-
-RESUMO: contrato pronto | perguntas 1 | proximo: topo do RELATO | onde: app/docs/RELATO.md:5
-
-# O280 — Contrato da volta no mesmo dia
-
-**Premissa:** a fatia 13 continua fechada. Até a troca autorizada pelo Ronald, quem paga é o v2. (`app/docs/CORTES.md:4985,5011`, anexo x_1)
-
-## 1. O que a troca muda no banco
-
-- **DiaPago:** dinheiro diário, ajuste mensal, rubricas, furos e procedência da versão que paga. (`app/ponto/models.py:319-418`)
-- **FechamentoMensal:** valores mensais, previsto, realizado, DSR, banco de horas e motivos de retenção. (`app/ponto/services/fechamento.py:1424-1454`)
-- **RetratoFolha:** fotografia das pessoas aptas ou retidas e respectivas causas. (`app/folha/models.py:389-450`)
-- **Pendências:** projeções de HE, Cadastro × Realidade, furos e lista Resolver. (`app/ponto/services/he_pendente_lavrado.py:238-265`, `app/ponto/services/cxr_na_lista.py:142-155`, `app/escala/models.py:2183-2196`, `app/chamados/models.py:5652-5718`)
-- Escopo: todas as competências abertas atingidas, incluindo 11 e 12/2026 e 01/2027, por empresa. A situação efetiva de cada uma está [nao verificado].
-- Ficam intactas as entregues, guardadas, trancadas e com pagamento ou holerite publicado, inclusive os recortes já entregues por rescisão. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30-45`, `app/folha/services/rescisao_veredito.py:168-225`)
-- A guarda genérica é insuficiente para cumprir esse contrato. A L-113 permite recálculo de exportadas fora da guarda específica. A troca tem de delimitar expressamente as abertas. (`app/ponto/services/fechamento.py:755-800`)
-
-## 2. O que se fotografa antes
-
-- Todas as linhas de DiaPago, nas duas versões, FechamentoMensal, retratos e pendências derivadas, incluindo identidades, carimbos e registros ausentes. (`app/ponto/models.py:319-418,424-505`, `bin/snapshot_o263_comp10.py:97-154`)
-- Inventário de decisões, aprovações, batidas, ajustes, eventos pendentes e exportações, para identificar atos posteriores à foto. (`app/ponto/models.py:1348-1424`, `app/escala/models.py:2149-2179`, `app/folha/models.py:106-141`)
-- Foto em `logs/O280/volta/`, com tenant, empresa, competência, instante, commit, contagem e SHA-256. Segunda cópia durável proposta [nao verificado]. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-22`, `bin/snapshot_o263_comp10.py:196-202`)
-- Tamanho indicativo: os 14.819 dias com batida fornecidos equivaleriam a 29.638 linhas em duas versões. Acrescentando ajustes e mensais das 577 pessoas em ambos os meses, aproximadamente 33.100 linhas. (`app/ponto/models.py:319-330`, anexo x_1)
-- Incluindo todos os dias civis de novembro a janeiro, sob a mesma hipótese de população, aproximadamente 111 mil linhas, antes das projeções. Contagem real e tamanho em bytes [nao verificado].
-- A foto presta se puder ser relida, se as contagens e hashes conferirem, se todas as chaves resolverem e se o ensaio de restauração reproduzir o conteúdo fotografado. (`bin/restore_o263_comp10.py:112-176`)
-- O instrumento O263 cobre mensal e diário. Sua extensão aos demais dados da O280 precisa ser provada antes da troca. (`bin/snapshot_o263_comp10.py:97-154`)
-
-## 3. Como se volta
-
-**Escolha: recalcular pelo v2 com os fatos vigentes.** O escritor preserva os atos administrativos e recompõe mensal e diário. A foto integral fica como recurso de emergência, condicionado à ausência de atos posteriores que seriam perdidos. (`app/ponto/services/fechamento.py:1405-1515`, `bin/restore_o263_comp10.py:112-176`)
-
-| Passo | Responsável | Tempo estimado |
-|---|---|---|
-| Suspender emissões, delimitar abertas, fotografar estado do incidente e drenar escritores em curso | Sessão e DP | 5–10 min [nao verificado] |
-| `git revert <commit-da-troca>` e `bin/deploy.sh --sem-migrate` | Sessão | 5–10 min [nao verificado] |
-| Regravar competências abertas pelo v2 | Sessão | 21 min/competência nas quatro empresas |
-| Relavrar projeções, conferir hashes e liberar a folha | Sessão e DP | 10–15 min [nao verificado] |
-
-Fontes dos passos: `CLAUDE.md:174-176`, `bin/deploy.sh:30-42,302-396`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-35`.
-
-- **Orçamento:** aproximadamente duas horas para três competências. Duração efetiva da volta [nao verificado].
-- O commit da troca deve ser reversível isoladamente. O código do v2 permanece na árvore durante toda a garantia. (`CLAUDE.md:174`, anexo x_1, item 3h) [nao verificado]
-- Executar `recalcular_fechamento --empresa E --mes M --ano A --apply` para cada recorte autorizado, pelo tenant correspondente. (`app/ponto/management/commands/recalcular_fechamento.py:112-130,194-218`)
-- Reconferir entrega antes da escrita. A ausência de `--motivo-exportada` não constitui proteção suficiente. (`app/ponto/services/fechamento.py:755-800`)
-- Relavrar retrato e Resolver pelos comandos escopados. HE pendente e CxR exigem prova adicional de escopo e efeitos sobre decisões automáticas. (`app/folha/management/commands/lavrar_retrato_folha.py:147-190`, `app/chamados/management/commands/reconstruir_lista_resolver.py:50-80`, `app/ponto/services/he_pendente_lavrado.py:186-215`)
-- Durante a volta, ficam indisponíveis emissão mensal, rescisão e confirmação de números afetados. A recepção de batidas continua. (`CLAUDE.md:124-125`, `app/ponto/registro_batida.py:241-286`)
-- O mecanismo de suspensão dos escritores financeiros sem interromper batidas ainda precisa ser demonstrado [nao verificado]. O HUP não interrompe comandos em execução. (`bin/deploy.sh:38-42`)
-
-## 4. O que nasceu no meio
-
-- **Decisão de HE:** conservar decisão, autoria e minutos apresentados. Diferença entre a decisão e a conta v2 vai para revisão do DP. (`app/ponto/portas/he.py:187-199,224-259`)
-- **Aprovação:** conservar status, autor, data e observação. Apresentar ao DP os números alterados. (`app/ponto/services/fechamento.py:1405-1454`)
-- **Ajuste e justificativa:** conservar o ato aprovado e recalcular suas consequências. (`app/ponto/services/justificativa.py:357-411`)
-- **Batida:** conservar todas as marcas recebidas e reconciliar os eventos pendentes antes de liberar a folha. (`app/ponto/registro_batida.py:241-286`, `app/escala/models.py:2149-2179`)
-- **TXT ou rescisão já emitidos:** preservar conteúdo, hash e trilha. Excluir o recorte entregue da regravação e apresentar ao DP o exportado e o devido pelo v2. (`app/folha/models.py:182-201`, `app/folha/services/rescisao_emissao.py:94-116`, `app/docs/LEIS.md:127`)
-
-## 5. Ensaio obrigatório na sombra
-
-1. Preparar `bin/sombra.sh --refazer`, com cobertura das competências e semanas de fronteira. (`CLAUDE.md:159`, `bin/sombra.sh:4-29`)
-2. Fotografar o estado v2, os recortes protegidos e os resultados dos leitores reais. (`app/ponto/management/commands/recalcular_fechamento.py:64-92`)
-3. Exercitar a candidata da troca. Simular uma rodada sem atos novos e outra com HE, aprovação, ajuste, batida e tentativa de exportação. (`CLAUDE.md:22-23`, anexo x_3)
-4. Reverter a candidata e recalcular pelo v2 **no mesmo banco**, com o mesmo instante de referência, sem restaurar o banco entre as etapas. (`bin/sombra.sh:587-628`)
-5. Comparar cada rubrica, dia, ajuste, mensal, retenção e papel com a resposta v2 para os mesmos fatos. Conferir também a segunda execução, pela idempotência. (`CLAUDE.md:14-16,39-45`)
-6. Exigir hashes idênticos dos protegidos, conservação dos atos novos, prova da frota inteira, medida da porta e duração dentro da janela. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:20-35`)
-7. **VERMELHO:** qualquer dinheiro divergente, ato perdido, escrita em entregue, emissão concorrente indevida, lavratura incompleta, leitor divergente ou tempo excedido. (`CLAUDE.md:166-176`)
-8. O ensaio certifica a reversão. A certificação do v3 continua pela bateria da regra. Sem ensaio de volta verde, a 13 não abre. (`CLAUDE.md:39-60`, anexo x_1, item 3h) [nao verificado]
-
-## 6. Até quando vale
-
-Proposta: a garantia integral termina na primeira entrega de números do v3, após aceite do Ronald. A partir desse fato, a reversão financeira fica limitada às abertas e as diferenças das entregues seguem ao DP. Marco de encerramento específico [nao verificado]. (`app/folha/export.py:726-764`, `app/docs/LEIS.md:127`)
-
-## 7. Palavra do Ronald
-
-**1.** Confirma que a janela de volta termina com a primeira entrega do v3, reservando duas horas no dia da troca e mantendo as emissões suspensas até seu aceite? Prazo e condição de encerramento [nao verificado].
-
-**Estado:** contrato em papel. Nenhum arquivo alterado. Execução da reversão, tempos reais e ensaio verde [nao verificado]. [nao verificado]
-
-_3612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
