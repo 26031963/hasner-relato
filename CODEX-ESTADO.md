@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:44** · publicado em **02/01/2027 10:44** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:48** · publicado em **02/01/2027 10:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:48 · sessao a84e6031af7b · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da medição e liberar o robô | onde: x_3_troca.txt:291-320
+
+**a) Regras vivas**
+
+- Banco: ato expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
+- ESMERIL-V2: registro da situação da cópia permitido. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
+- Pirâmide: emenda expressa suficiente para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+
+**b) Roteiro do banco**
+
+- (a) Impedimentos, reserva e espera pelo contador contemplados. `x_3_troca.txt:258-293`, `x_6_lancador.txt:8-17`.
+- (b) Duas cópias integrais, com tamanho, hora e conferência. `x_3_troca.txt:112-127`.
+- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
+- (d) Reversão, serviços e batida contemplados. `x_3_troca.txt:291-329`.
+- (e) **O defeito da nona conferência foi corrigido.** Os 100 segundos saudáveis ficam fora da soma e da seleção das rotinas caídas. `x_3_troca.txt:147-167,304-315`, `x_5_ensaio.txt:7-11`.
+- **Divergência restante:** após `responde()` confirmar a recuperação, `para.set()` pode encerrar a sonda antes de ela registrar a resposta. A última quebra fica sem o instante de recuperação, subestimando os segundos parados e o intervalo das rotinas caídas. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:291-320`.
+- A reserva pode ser criada alguns segundos depois das 20:30, pela espera de cinco segundos. O cumprimento efetivo pela sessão está [nao verificado]. `x_6_lancador.txt:8-15`.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão, para outro serviço ou permite segunda troca. Início limitado até 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
+- Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
+
+Originais dos anexos, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:44 · sessao f20c6a306249 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -724,29 +756,4 @@ RESUMO: vermelho | divergencias 1 | proximo: fechar D1 | onde: x_3_o_que_vai_rod
 
 [nao verificado] Anexos físicos, estado dos contêineres, prazo real da porta no kernel, lançador do c78, composição do c81 e publicação do AVISO.
 
-## 02/01 09:48 · sessao 0e576d91de61 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: fechar D1 e D2 | onde: x_3_o_que_vai_rodar.txt:41-46,65-70
-
-**a) Regra viva**
-
-O aval cobre a recriação. As duas divergências restantes ferem o cumprimento literal do aval (app/docs/LEIS.md:62).
-
-**b) Cumprimento do aval**
-
-- D1: uma sonda pode entrar após a segunda contagem, perder uma conexão durante a parada e sair antes da terceira contagem. A proteção ainda permite interrompê-la (x_3:32-44, bin/sonda_leitura.sh:30,191-193).
-- D2: a conferência da lavra melhorou. Porém, se `rm -f` falhar, um marcador verde anterior pode ser aceito, pois a remoção não tem retorno conferido (x_6:9-20, x_3:65-70). [nao verificado]
-
-**c) Proteções**
-
-- Volume preservado, inclusive na falha de login (x_3:46-47, x_5:82-88).
-- O `saas_db` recebe somente as leituras exigidas pelo ensaio (bin/sombra.sh:335-336).
-- O ensaio inteiro depende do marcador verde, com a ressalva D2 (x_3:70-74). [nao verificado]
-
-**d) Recriação antes do merge**
-
-Compatível com a main da cópia. Os ajustes existentes preservam o tamanho da memória compartilhada (bin/sombra_db.sh:98-99, bin/recursos.sh:181-183).
-
-[nao verificado] Anexos físicos, estado do banco, crontab instalado, lançador do c78, publicação do AVISO e composição do c81. Anexos conferidos pelo texto raspado.
-
-_3564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
