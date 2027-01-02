@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:13** · publicado em **02/01/2027 05:13** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:14** · publicado em **02/01/2027 05:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:14 · sessao 6b2482e79a72 · - · - · origem=Ronald (tmux)
+
+- A: FERI-01 continua livre, mas está declarada como desvio do juiz F2 (`app/docs/BACKLOG.md:3403`, `app/core/juizes.py:323,501`). Destino proposto FATIA DE PIRAMIDE-DOS-JUIZES, com ESPERA PALAVRA para construir. A P4 segue fechada, e cada conserto necessita de palavra específica (`app/docs/CORTES.md:4693,4701,4708,4714`).
+- AEJ, Central e Gestão de Campo não apresentam cruzamento direto comprovado com FERI-01. Seus contratos tratam de outros leitores e autoridades (`app/docs/CORTES.md:4950,4965,4801-4819,3617-3625,3154-3165`).
+- B: OBRA de instrumento. O corte FIM-DAS-FERRAMENTAS-0412-1830 permite instrumento novo por bug provado travando fila (`app/docs/PROMPTS.md:3502`). A moratória anterior foi suspensa (`app/docs/CORTES.md:986`). A recriação exclusivamente do contêiner de ensaio, preservando o volume, não consta nas hipóteses de `!` (`CLAUDE.md:193-196`). Pouso próprio, L-105 (`app/docs/LEIS.md:133`).
+- Item (6) exige rever (1), (3) e (5) na próxima colheita de verificador de obra de produto com passo nas últimas 24 horas, ou quando ganhar vaga (`CLAUDE.md:284-289`).
+- Leis aplicáveis L-001, L-002, L-005 e L-105 (`app/docs/LEIS.md:59-60,63,133`). Nenhuma pergunta de lei nova identificada.
 
 ## 02/01 05:13 · sessao 8c8feee50e38 · - · - · origem=Ronald (tmux)
 
@@ -800,64 +808,4 @@ Consultas ORM e limites de mensuração encaminhados ao agente principal. Nenhum
 
 Sondas, exemplos, medidas históricas e ressalvas encaminhados ao agente principal. Nenhuma obra independente abre dentre os quatro itens.
 
-## 02/01 03:58 · sessao ecc7ea5c33e0 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir RED-CERTO, registrar o corte no CORTES, regenerar mapas e rodar suite | onde: bin/tests/test_juiz_novo_tem_corte.sh:81
-
-Diff entregue na cópia indicada, sobre a BASE `a20a3662fe02237d7083bebb14428b6603d19d7e`.
-
-**As sete decisões foram atendidas no código. O censo estático terminou sem divergências.**
-
-## Decisões
-
-- **L-1.** Retiradas as cinco autoridades do registro, das camadas e das ligações pertinentes. Os dois prazos continuam no cadastro próprio. `app/core/juizes.py:191,748,1333,1517`; `app/config/crons.py:2186`.
-- **L-2.** Registrado `motivo_que_barra_ato_humano`, camada 2, com o comentário do corte e cinco composições efetivas. Corpo preservado. `app/core/juizes.py:361,1605,2072`; `app/ponto/services/fechamento.py:2047`.
-- **L-3.** `competencia_trancada` passou a devolver `tranca_viva(empresa_id, mes, ano).exists()`. `app/ponto/services/fechamento.py:1862`.
-- **L-4.** As duas perguntas estão explícitas. `dia_do_fato` permanece fora do registro. `app/core/juizes.py:111`; `app/chamados/juizes.py:92`.
-- **L-5.** Reconciliação concluída pelo censo estático. Nenhum limite novo ou ampliado. `app/core/juizes.py:2108,2180`.
-- **L-6.** Acertados os dois selos que repetiam a lista e retirada a linha histórica de `resumo_atestados`. O selo dos prazos permanece, pois consulta o cadastro próprio para decidir. `app/core/tests/test_piramide_dos_juizes.py:152`; `app/escala/tests/test_contract_juiz_escala.py:164`; `bin/tests/juizes_antes_da_trava.txt:43`; `bin/tests/test_papel_prazo_nao_deriva.sh:260`.
-- **L-7. Achado.** A busca pelo literal `corte Ronald: juiz motivo_que_barra_ato_humano nasce` não encontrou correspondência no `CORTES.md` nem no `CORTES.json` da BASE. A sessão precisa conferir esse registro e regenerar os mapas. `bin/tests/test_juiz_novo_tem_corte.sh:81`; `bin/tests/test_mapa_juizes.sh:53`; `app/core/tests/test_selo_diagrama_do_codigo.py:44`.
-
-## Censo estático
-
-| Medida | BASE | Diff |
-|---|---:|---:|
-| Perguntas | 108 | 104 |
-| Autoridades distintas | 95 | 91 |
-| Composições | 221 | 216 |
-| Limites | 33 | 32 |
-| Arestas efetivas | 254 | 248 |
-| Ciclos | 0 | 0 |
-| Pendentes | 236 | 236 |
-
-Fonte da medição em memória: `app/core/management/commands/gerar_diagrama.py:836,1004,1048,1089`; `app/core/juizes.py:1510`.
-
-Saíram 12 arestas e entraram seis. O limite sobrevivente de `tarefa_do_dia → competencia_fechada` diminuiu de 22 para 11 sítios, com multiplicidade de 27 para 14 chamadas. Nenhuma declaração órfã, limite morto ou incerteza nova. `app/core/juizes.py:2180`; `app/core/management/commands/gerar_diagrama.py:1048`.
-
-## Teto
-
-| Linhas que entram | Medido | Teto |
-|---|---:|---:|
-| Produto | 31 | 60 |
-| Teste | 60 | 60 | [nao verificado]
-
-Medição por `git diff --numstat HEAD`. `git diff --check HEAD` sem apontamentos.
-
-## Oito defeitos a plantar
-
-| Nº | Trecho literal e mutação | Teste que deve pegar | [nao verificado]
-|---:|---|---|
-| 1 | Trocar `return tranca_viva(empresa_id, mes, ano).exists()` pela consulta direta anterior a `PeriodoFechado.objects.filter(...).exists()`. | `app/ponto/tests/test_marco_da_competencia.py:54` |
-| 2 | Trocar `reaberto_em__isnull=True` por `ativo=True`. Variantes independentes: retirar o retorno antecipado sem empresa ou executar `.exists()` duas vezes. | `app/ponto/tests/test_marco_da_competencia.py:64,78` |
-| 3 | Trocar `if entrega_no_ato:` por `if 'exportacao' in f:`. | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1460` |
-| 4 | Apagar a declaração de `um ato humano pode mexer neste dia?`, mudar sua camada de `2` para `1`, restaurar individualmente cada um dos cinco juízes retirados ou apagar uma composição do veto. | `app/core/tests/test_piramide_dos_juizes.py:52,58,77` |
-| 5 | Inserir outra chamada `data_turno_do_chamado(chamado)` em `cobranca_orfa` ou duplicar `r = periodos_do_dia(cel, None, com_intervalo=False, vinculos_por_id=vinculos_por_id)`. | `app/core/tests/test_piramide_dos_juizes.py:90,347` |
-| 6 | Inserir `classificar_export(None, mes, ano)` em K9 e `competencia_fechada_para_celula(None, mes, ano)` em `classificar_export`. | `app/core/tests/test_piramide_dos_juizes.py:182,417` |
-| 7 | Condicionar a prioridade da célula à ausência de `data_turno` no contexto. Variante documental: restaurar o texto anterior de `dia_do_fato`. | `app/chamados/tests/test_c5_regeneracao.py:32`; `app/core/tests/test_piramide_dos_juizes.py:70` |
-| 8 | Trocar `.get(m['chave_data'])` por `.get('data_hora')`. Variante documental: restaurar `_C5 = 'qual o dia do chamado?'`. | `app/chamados/tests/test_f4_catalogo.py:51`; `app/core/tests/test_piramide_dos_juizes.py:66` |
-
-RED, mutantes e suíte aguardam certificação pela sessão e pelo verificador **[nao verificado]**. [nao verificado]
-
-**AVISO AO RONALD:** impacto esperado de zero colaboradores, zero minutos e nenhuma competência com valor alterado. `app/ponto/services/fechamento.py:1849,1868,2047`. Impacto efetivo em produção [nao verificado].
-
-_3414 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3415 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
