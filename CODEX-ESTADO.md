@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:52** · publicado em **02/01/2027 10:52** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:56** · publicado em **02/01/2027 10:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:56 · sessao eb26d3ca7d59 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir a saída por tempo da sonda e liberar o robô | onde: x_3_troca.txt:301-319
+
+**a) Regras vivas — verde nos três itens** [nao verificado]
+
+- Banco: autorização expressa suficiente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
+- ESMERIL-V2: somente registro, conforme autorizado. `app/docs/CORTES.md:3768`, `x_1_aval.txt:8`.
+- Pirâmide: emenda expressa para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+
+**b) Roteiro do banco**
+
+- (a) Reserva, trava, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:258-284`.
+- (b) Duas cópias integrais, conferidas por lista e quantidade de tabelas, com hora e tamanho. `x_3_troca.txt:112-127`.
+- (c) Configuração guardada, comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
+- (d) Limite de dois minutos, reversão, serviços e batida contemplados. `x_3_troca.txt:291-366`.
+- (e) A falha da conferência anterior foi corrigida nos três casos ensaiados. A amostra precisa começar depois de `recuperou`, e o `join` precede a soma. `x_3_troca.txt:301-319`, `x_5_ensaio.txt:13-15`.
+- **Divergência restante:** o teto de dez segundos permite encerrar a sonda sem essa amostra boa. Se o banco responder, cair novamente e recuperar depois do teto, as verificações seguintes podem passar e o AVISO subestimar os segundos fora. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:303-319,329-366`.
+- (f) A inclusão do public depende da lista de schemas, conforme o código. `scripts/backup_all.sh:7-22`, `scripts/backup_tenant.sh:10`. A medição das 12 tabelas em produção está [nao verificado].
+
+**c) Proibidos**
+
+- Nenhum comando encontrado apaga volume, baixa versão ou recria outro serviço. Marca exclusiva e início limitado às 21:35. `x_3_troca.txt:141-144,285-300`, `x_4_alvo.txt:25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- FERI-01, predicado canônico, carregamento em lote, teto, passivo, controles e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `app/ponto/precedencia.py:439-445`, `x_7_pedido_do_robo.md:9-44`.
+- Observação: o passivo está na linha 501 desta cópia. `app/core/juizes.py:501`.
+
+Anexos originais ausentes da cópia, conferidos pelo texto fornecido. Topo efetivo do c81, reserva nas portas de lançamento e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:52 · sessao 323507782830 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -630,140 +661,4 @@ RESUMO: vermelho | divergencias 1 | proximo: fechar D1 | onde: x_3_o_que_vai_rod
 
 [nao verificado] Anexos físicos, estado vivo, prazo real do kernel, lançador do c78, composição do c81 e publicação do AVISO. A conferência usou os anexos fornecidos no texto.
 
-## 02/01 09:53 · sessao c6c4e4deec36 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite; opus final | onde: app/ponto/calculador/he_diaria.py:172
-
-**O280 — cura entregue na cópia, sem commit.** O produto reproduz as seis linhas ensaiadas em x_4. O teste foi reforçado para conferir também o trabalhado, o excedente bruto e a pendência semanal. [nao verificado]
-
-## R-1 a R-6
-
-| Regra | Resultado pela conta | Referência |
-|---|---|---|
-| R-1 | A ponta física recusada ou indecisa estabelece o mínimo da retenção semanal. | `he_diaria.py:172–174` |
-| R-2 | Dia comum: 32, 62 e 32 min. | `test_v3_ajustes_semanais.py:145–151` |
-| R-3 | Feriado com recusa expressa: 32, 62 e 32 min. | `he_diaria.py:102–105` |
-| R-4 | Entrada diurna: 32 min. Entrada noturna: 177,142857 min. | `test_v3_ajustes_semanais.py:146–157` |
-| R-5 | Vizinhos conferidos pelas contas abaixo. | `he_diaria.py:102–105`, `:170–174` |
-| R-6 | Comparação final por `sobra`, expectativas anteriores preservadas no diff. | `he_diaria.py:105`, `:174` |
-
-### Contas da regra
-
-Carga semanal de 2.520 minutos e quatro jornadas de 528 minutos.
-
-| Batidas da segunda | Conta | HE semanal |
-|---|---|---:|
-| 07:00 / 12:00 / 16:40 / 20:20 | 460 + 2.112 − 2.520 − 20 | 32 |
-| 07:00 / 12:00 / 16:10 / 21:00 | 530 + 2.112 − 2.520 − 60 | 62 |
-| 08:00 / 12:00 / 16:40 / 21:00 | 500 + 2.112 − 2.520 − 60 | 32 |
-| 07:00 / 12:00 / 16:40 / 20:00 | 440 + 2.112 − 2.520 | 32 |
-| 07:00 / 12:00 / 16:45 / 20:30 | 465 + 2.112 − 2.520 − 30 | 27 |
-| 07:00 / 12:00 / 17:10 / 20:20 | 430 + 2.112 − 2.520 − 20 | 2 |
-
-As seis linhas são exercitadas tanto em dia comum quanto em feriado expressamente recusado. `app/ponto/tests/test_v3_ajustes_semanais.py:145–151`.
-
-Na jornada noturna, a entrada de 60 minutos permanece no trabalhado e é integralmente retida. `(440 + 4 × 480) × 8/7 + 60 − 2.520 − 60 = 177,142857`. `app/ponto/tests/test_v3_ajustes_semanais.py:152–157`.
-
-## R-5 — vizinhos
-
-| Caso | Conta pela leitura | Referência |
-|---|---|---|
-| Folga recusada | 240 trabalhados − 240 retidos = 0 extras. | `app/ponto/calculador/he_diaria.py:102–105` |
-| Duas jornadas | Normal recusada de 630, abaixo dos 660 previstos, mais folga autorizada de 420 = 1.050 trabalhados e 420 de folga. | `app/ponto/calculador/noturno.py:96–107`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:129–137` |
-| 12x36 | 14 × 660 = 9.240 trabalhados. Dobra cadastrada de 660. | `app/ponto/tests/test_o280_fechamento.py:86–92`, `app/ponto/calculador/ajustes_semanais.py:19–23` |
-| Hora reduzida CCT | Entrada diurna excluída de 60. Saída noturna retida de 60 × 8/7 = 68,571 legais. Semana: 540 + 60/7 + 2.112 − 2.520 − 68,571 = 72. | `app/ponto/calculador/he_diaria.py:138–145`, `:173` |
-| Pausa suprimida e saída tardia recusada | 600 trabalhados, 60 indenizados e 60 retidos. Semana: 600 + 2.112 − 2.520 − 60 − 60 = 72. | `app/ponto/calculador/he_diaria.py:143`, `:170–174`, `app/ponto/calculador/ajustes_semanais.py:35–41` |
-| Extra declarada antes da entrada | 70 minutos antecipados, 60 declarados e 10 retidos. | `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:12–25`, `app/ponto/calculador/he_diaria.py:170–174` |
-| Extra declarada depois da saída | 67 minutos tardios, 60 declarados e 7 retidos. | `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:12–25`, `app/ponto/calculador/he_diaria.py:170–174` |
-
-Execução desses vizinhos na cópia [nao verificado].
-
-## RED-CERTO
-
-Teste único de 15 linhas em `app/ponto/tests/test_v3_ajustes_semanais.py:143–157`.
-
-Na BASE, a primeira asserção deve receber `(460, 52, 52, 0)` em lugar de `(460, 52, 32, 0)`. A retenção antiga resulta em `max(0, 40 − 60) = 0`. `app/ponto/calculador/he_diaria.py:173–174`, comparado à BASE.
-
-### Mutantes a plantar
-
-**R-2 — apagar o mínimo físico da retenção.** Em `app/ponto/calculador/he_diaria.py:172–173`, trocar:
-
-```python
-pontas = _dentro(livres,ponta) if not autorizada else ()
-retido = max(medida(pontas),sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
-```
-
-por:
-
-```python
-retido = max(0,sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
-pontas = _retidos(_dentro(livres,ponta),janela,retido,fator)
-```
-
-RED previsto: 52 em lugar de 32.
-
-**R-3 — apagar a ponta do feriado.** Em `app/ponto/calculador/he_diaria.py:102`, trocar:
-
-```python
-pontas = _fora(trabalho,base)
-```
-
-por:
-
-```python
-pontas = ()
-```
-
-RED previsto: 52 em lugar de 32.
-
-**R-4 comum — reter novamente a entrada excluída quando não há ponta.** Em `app/ponto/calculador/he_diaria.py:173`, trocar:
-
-```python
-retido = max(medida(pontas),sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
-```
-
-por:
-
-```python
-retido = max(medida(pontas),sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida and pontas))
-```
-
-RED previsto: 12 em lugar de 32.
-
-**R-4 noite — descartar a entrada física da retenção.** Em `app/ponto/calculador/he_diaria.py:172`, trocar:
-
-```python
-pontas = _dentro(livres,ponta) if not autorizada else ()
-```
-
-por:
-
-```python
-pontas = _dentro(livres,tuple((a,z) for a,z in ponta if a >= e)) if not autorizada else ()
-```
-
-RED previsto: 214,285714 em lugar de 177,142857.
-
-Execução dos quatro mutantes e do RED na BASE [nao verificado].
-
-## Teto e verificações realizadas
-
-| Arquivo | Linhas que entram | Teto |
-|---|---:|---:|
-| `app/ponto/calculador/he_diaria.py:102` | 6 | 8 |
-| `app/ponto/tests/test_v3_ajustes_semanais.py:143` | 15 | 15 |
-
-- `git diff --numstat` conferido.
-- Sintaxe Python e `git diff --check` passaram nos dois arquivos.
-- Novos `except` = **0**. Novos `fallback` = **0**.
-- Suíte da entrega e certificação pelo Code [nao verificado]. [nao verificado]
-
-## AVISO remanescente
-
-No terceiro caso de R-2, a espera diária continua sendo `60 − 40 = 20`, embora a retenção física semanal seja de 60 minutos. É a classe de defeito já apontada em x_3, fora da cura autorizada nesta volta. `app/ponto/calculador/he_diaria.py:154–155`, `:172–180`.
-
-O feriado misto possui ainda um retorno próprio anterior a `he_diaria`, sujeito à limitação registrada em `app/ponto/calculador/noturno.py:79–91`.
-
-**LEI-AKITA:** origem=app/ponto/calculador/he_diaria.py:102,172, testemunha=os trechos do trabalho fora da grade já julgados no dia, RED=test_v3_ajustes_semanais.py:143, quem-mais-le=a semana, o mês fechado e diff_calculador, juizes novos=0, padrao=Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
-
-_3566 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3567 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
