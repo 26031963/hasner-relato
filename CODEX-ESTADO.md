@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:04** · publicado em **02/01/2027 10:05** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:07** · publicado em **02/01/2027 10:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:07 · sessao aafba489482f · IMPORT-TARDIO-PREMISSA-DO-TOPO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: encerrar conforme aval | onde: x_5_mensagem.txt:5
+
+**1. BLOQUEIA 1 — fechado.**
+
+- O caso `l` depende exclusivamente do corpo velho de `nucleo/views.py`. Sem a união da linha 208, nenhuma tela é alcançada e o retorno passa de 1 para 0, exatamente como demonstra x_6_provas.txt:5-9. bin/import_tardio_contra_o_ar.py:207-218.
+- `k` e `h` começam com `ar`, que restaura todos os arquivos alterados por `l`. O resultado deles permanece igual. bin/tests/test_import_tardio_contra_o_ar.sh:50-55,78-81.
+
+**2. BLOQUEIA 2 — fechado.**
+
+- A premissa das rotas já lidas está explícita. As limitações declaradas correspondem ao alcance do grafo. Nenhuma promessa nova excede o código. bin/import_tardio_contra_o_ar.py:15-17,154-218.
+
+**3. BLOQUEIA 3 — ainda aberto.**
+
+- A janela entre disco novo e memória velha e a explicação do import de topo estão corretas. bin/import_tardio_contra_o_ar.py:15-17,67-84,207-218.
+- Os oito verdes estão corretos segundo x_3_laudo_que_reprovou.md:8.
+- **A frase “acha no commit do ar o que cada servidor lê ao subir” continua imprecisa.** O grafo inclui rotas que só são lidas no primeiro pedido, conforme a própria docstring corrigida. x_5_mensagem.txt:5, bin/import_tardio_contra_o_ar.py:15-17,206-207.
+- O caso de origem e a acusação da peça 2 conferem com x_3_laudo_que_reprovou.md:10 e app/docs/RELATO.md:30828.
+- A declaração LEI-AKITA confere com os anexos e bin/volta_intermediaria.sh:71.
+
+**4. Teto — verde.** Contados pelos patches fornecidos, 90 linhas entram no instrumento e 38 no selo. A última volta acrescenta duas linhas de teste e substitui três linhas de texto. Zero alteração de código no instrumento nessa volta. bin/tests/test_import_tardio_contra_o_ar.sh:78-79, bin/import_tardio_contra_o_ar.py:15-17.
+
+**5. Sem argumento — verde.** Percurso e saída preservados pela leitura do código e pelas provas fornecidas. bin/import_tardio_contra_o_ar.py:231-246,284-300, x_6_provas.txt:1-3.
+
+Comparação independente pelo Git e nova execução do selo [nao verificado].
 
 ## 02/01 10:04 · sessao 4aa092127c72 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -572,38 +599,4 @@ Usei os anexos reproduzidos no pedido. Os arquivos avulsos não estavam na cópi
 
 PERGUNTAS DE LEI: 0
 
-## 02/01 08:44 · sessao 88acdcfadbe5 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: colher a prova na pista | onde: app/colaboradores/views.py:405
-
-**1. Os Status APP concordam nos sete casos.**
-
-| Caso | Gaveta e Vincular | Prova |
-|---|---|---|
-| Sem conta | Sem login, vermelho | painel_colaborador.html:137, painel_vinculo.html:98 |
-| Conta ligada | Nome, verde | painel_colaborador.html:130-133, painel_vinculo.html:93-94 | [nao verificado]
-| Conta bloqueada | Bloqueado + nome, vermelho | painel_colaborador.html:134-135, painel_vinculo.html:95-96 |
-| Celular com token válido, sem navegador | Instalado | canal.py:22-23, painel_vinculo.html:111-112 |
-| Navegador ativo, sem aparelho | desde dd/mm/aaaa | views.py:340,405 |
-| Inscrição desligada, sem token | Não instalado | views.py:340,405 |
-| Token só com espaços, sem navegador ativo | Não instalado | canal.py:22-25 |
-
-**2.** Zero consultas adicionais. A inscrição já foi lida e o juiz recebe sempre um conjunto ou uma tupla. `views.py:333-340,405`, `core/canal.py:22-30`.
-
-**3.** Os dois leitores de produção encontrados passam o contexto correto. `views.py:393-405,1233-1235`.
-- O teste sintético da fase omite `tem_app` e `colab_user`. Exibe Sem login e Não instalado. `test_fase_12x36_tela.py:897-898`. [nao verificado]
-- **Fila 1.** O teste de situação cria contas reais, mas omite esses campos e exibe Sem login. Isso já ocorria na BASE. `test_selo_situacao_e_lampada.py:63-66,119-130`. [nao verificado]
-- A renderização sintética da ficha foi corrigida com `is_active=True`. Sem esse atributo, exibiria Bloqueado. `test_gaveta_da_ficha.py:167`, `painel_colaborador.html:130-137`.
-
-**4.** Onboarding, instalação e último acesso podem coexistir com a conta bloqueada. O desligamento bloqueia a conta e preserva esses registros. `desligamento.py:250-253`, `credenciais.py:192-208`.
-- **Fila 2.** A aba Mensagens ainda pode dizer “No app dele agora” por mensagens não lidas, mesmo com acesso bloqueado. Condição anterior à peça. `painel_colaborador.html:188-189`, `pergunta_no_app.py:143-166`. Ocorrência entre os 310 desligados [nao verificado].
-
-**5.** O teste novo exige texto e marcação vermelha para Bloqueado nas duas respostas. `test_gaveta_da_ficha.py:134-143`, `hasner-ponto.css:475`. [nao verificado]
-- Na BASE, o caso do celular falha em `painel_vinculo.html:109-112`; os dois bloqueados falham em `painel_colaborador.html:130-133` e `painel_vinculo.html:93-94`. Os outros dois casos já passariam.
-- **Fila 3.** O `replace('✓ ', '')` esconde sinais de certo indevidos. A comparação textual também aceita cores erradas nos casos comuns. `test_gaveta_da_ficha.py:131-132`.
-
-**6.** A mensagem do commit confere com o diff fornecido. A mudança de produto é de leitura e apresentação. `views.py:405`, `painel_colaborador.html:130-137`, `painel_vinculo.html:93-115`. [nao verificado]
-
-Hash e execução dos testes [nao verificado]. [nao verificado]
-
-_3552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
