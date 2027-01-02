@@ -33511,3 +33511,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:22 colhido PILULA-UMA-MEDIDA dossie_gaveta_verdade/r.rc (21:21 rc=0): dossiê da gaveta e da página solta pronto, zero pergunta; o registro dos juízes cita a linha que sai e foi reancorado
 - 21:22 DESPACHO PILULA-UMA-MEDIDA: construtor do item (10), a gaveta da ficha diz a verdade (construtor_verdade) -> Codex, prova r_verdade2 na pista
 - 21:23 colhido ENTRADA-LOTE67-0101 r.rc (21:22 rc=0): 15 linhas lidas, nenhuma vira obra; destinos no BACKLOG; esperam palavra FAIXA-NO-CADASTRO (pede migration), a cura dos becos do BACKFILL-UNICO e duas limpezas do ESMERIL
+- 21:24 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: construtor do supervisor escolhido, parte 1, Central e Resolver (construtor_sup1) -> Codex; a parte 2, Uniformes, abre em cima dela e sobem juntas
