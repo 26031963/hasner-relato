@@ -33992,3 +33992,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:01 superado PIRAMIDE-DOS-JUIZES r_juiz3/r.rc (03:00 rc=9): parada por mim depois dos 11 defeitos pegos; vale r_juiz3c.
 - 03:01 DECIDIDO PELA LEI TRAVA JUIZ-NOVO: no lote 5, a pergunta do dia_do_fato fica escrita junto da função e não vira juiz da lista, porque a frase de nascimento do aval só vale para dia_util e motivo_que_barra_ato_humano | contestável
 - 03:01 superado PIRAMIDE-DOS-JUIZES r_juiz3b/r.rc (03:00 rc=9): parada por mim, o teste mudou; vale r_juiz3c.
+- 03:05 DESPACHO PIRAMIDE-DOS-JUIZES: leitura final do lote do dia útil (final/q_juiz3.md) -> opus
+- 03:05 DESPACHO PILULA-UMA-MEDIDA: leitura final do calendário da pessoa (final/q_cal.md) -> opus
+- 03:05 A prova r_juiz2 pegou os 11 defeitos e achou 8 testes com dublê que quebravam pelo import dentro da função; import levado ao topo, regravado em 00c8b3634f, prova r_juiz2b em curso.
+- 03:05 superado PIRAMIDE-DOS-JUIZES r_juiz2/r.rc (03:04 rc=9): parada por mim; os 11 defeitos foram pegos, vale r_juiz2b.
