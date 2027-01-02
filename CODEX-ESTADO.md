@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:11** · publicado em **02/01/2027 06:12** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:17** · publicado em **02/01/2027 06:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:17 · sessao f11de92f2e07 · - · - · origem=Ronald (tmux)
+
+- **1255 — FATIA DE O280**, BATIDA para LISTA AO DP. Em 22/10, 109 dias/26 pessoas de estrutura e 13 dias/10 pessoas de batida. O gate do atraso permanece em `app/ponto/motor_calculo_v2.py:2547-2569`; `app/ponto/calculador/pontualidade.py:144-146` declara causa e teto indisponível. Col79, 29/09, 0 contra 4,25h na leitura histórica da regra. Horário e resultado atual [nao verificado]. L-084, L-093, L-099, L-110 (`app/docs/LEIS.md:118,113,124,138`). Sem teto independente.
+- **1286 — JA FAZ.** Fechado 28/09, 205 pessoas, três contadores zerados (`app/docs/BACKLOG.md:1286`). A porta confere o carimbo e recusa o TXT (`app/folha/views.py:208-223`). E6 deixou de ser critério (`app/docs/LEIS.md:159`). Resultado de dezembro/janeiro [nao medido].
+- **1305 — FATIA DE O280.** A lavratura lateral `oraculo` e `motor` já existe (`app/ponto/services/fechamento.py:1516-1556`), leitores usam DiaPago (`app/ponto/services/espelho.py:477-479`). O novo motor tem porta própria, paga somente após fatia 12 e troca com `!` (`app/docs/CORTES.md:3926-3942,4985-5008`; `app/docs/BACKLOG.md:1785`). Impacto atual da construção 0, segundo corte; exemplo de teste 04–10/01, 120min HE, reflexo atual 48min, correto 20min. Três voltas por fatia 8–10, prorrogadas por cortes posteriores.
+- **1335 — FECHAR critério antigo**, cadastro/batida confirmados à lista DP, casos estruturais à bateria O280. Os 14 eram 19 em 02/10 (`app/docs/BACKLOG.md:1349`); critério E6 aposentado em 11/12 (`app/docs/BACKLOG.md:2980-2981`). A remoção do instrumento espera palavra (`app/docs/CORTES.md:3750`). Hoje [nao medido].
+- **1349 — FECHAR.** Entregáveis fechados em 02/10, 89,2%/87,4%, distância 695/296 dias, 242 pessoas, 8/22 contratos (`app/docs/BACKLOG.md:1349`). Placar existente (`app/core/espelho_verdade.py:169-225`), R1 somente termômetro pela L-114. Medida atual [nao medido].
+
+**Sondas propostas, sem execução**
+
+Para cada competência, 12/2026 e 01/2027, sem `--csv`:
+
+- 1255/1305: `diff_calculador --mes M --ano A --contra-gravado` (`app/ponto/management/commands/diff_calculador.py:35-67,603-631`). Mede impacto por rubrica, pessoas e dias, sem certificar.
+- 1335/1349: `e6_oraculo --mes M --ano A`, acrescentar `--so-txt` para 1335 (`app/ponto/management/commands/e6_oraculo.py:294-347,423-457`).
+- 1286: `R=[medir(e,M,A) for e in Empresa.objects.filter(ativa=True)]; P={(x['colab'],x['dia']) for r in R for x in r['espelho_x_dia_pago']}; print(len({c for c,d in P}),len(P))`. `medir` em `app/folha/porta_export.py:378,725-789`; chaves em `:26-129`. Campos reais em `app/colaboradores/models.py:40-44`, `app/ponto/models.py:341-375,424-453`. Cartão × TXT mensal conta colabs, não dias divergentes.
+
+Nenhuma obra independente abre neste conjunto (`CLAUDE.md:255-283`).
 
 ## 02/01 06:11 · sessao 61104b7b1f35 · ENTRADA-LOTE81-0201 · leitura · origem=Code
 
@@ -747,12 +765,4 @@ Para todas, repetir `(m,a)=(12,2026),(1,2027)` por `Empresa.objects.all()`, usan
 
 **Pedido do construtor:** nenhuma entrada passou pelas condições de abertura independente. O148 permanece registrado conjuntamente, aguardando palavra. CLAUDE.md:259-283; app/docs/CORTES.md:982.
 
-## 02/01 05:43 · sessao 368c4bc91cca · - · - · origem=Ronald (tmux)
-
-- **809 — ESPERA PALAVRA e !.** O motor v2 mantém 10 min por marcação; o corte vigente determina tolerância pelo Sindicato, com padrão 5/10. A correção do motor antigo está congelada. O motor novo já aplica a régua diária. [motor_calculo_v2.py:2431] [CORTES.md:3695] [CORTES.md:4640] [calculador/pontualidade.py:148]
-- **811 — FECHAR sem dano medido, ou ESPERA PALAVRA se a sonda provar caso.** A divergência estrutural permanece. `classificar_export` pode retornar `entra` para mensal exportado, enquanto a montagem o exclui. O juiz K2 cruza a Pirâmide, cujo corte exige outra palavra para os consertos. [folha/export.py:862] [folha/export.py:911] [folha/export.py:980] [core/juizes.py:341] [CORTES.md:4702]
-- **820 — FECHAR.** A regra ainda consulta o flag corrente e o DNA não o congela. A decisão de 13/12 registra 0 de 31 colab-comp afetados. Dezembro/janeiro [nao medido]. [BACKLOG.md:820] [calculador/regras.py:448] [escala/models.py:1662] [gerar_celulas.py:107]
-
-Sondas com campos e assinaturas conferidos foram encaminhadas ao agente principal. Nenhuma consulta produtiva ou suíte executada. [nao verificado]
-
-_3445 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
