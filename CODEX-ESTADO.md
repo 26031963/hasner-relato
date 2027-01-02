@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:15** · publicado em **02/01/2027 11:15** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:19** · publicado em **02/01/2027 11:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:19 · sessao c96767e019aa · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: seguir com os dois itens, condicionando o banco à segunda revisão verde | onde: CLAUDE.md:31 [nao verificado]
+
+**a) Aval contra as regras vivas**
+
+- BANCO — verde. A intervenção possui autorização expressa, limitada ao `saas_db`, preservando os demais parâmetros e serviços. x_1_aval.txt:2-7; .claude/skills/infra-operacional/SKILL.md:14.
+- ESMERIL-V2 — verde. Registrar a dívida da cópia respeita a autorização anterior de somente desenhar o conserto. app/docs/CORTES.md:3769,3786.
+- ROBÔ — verde. A emenda autoriza expressamente esta correção apesar do fechamento da P4. x_1_aval.txt:9-10; app/docs/CORTES.md:4701,4714.
+- Reutilizar o predicado existente respeita a autoridade única e a proibição de criar outro juiz. app/docs/LEIS.md:59-60; app/escala/models.py:1668.
+
+**b) Plano e lançador**
+
+- O lançador exige as duas conferências verdes e compara os arquivos revisados com os que serão executados. x_6_lancador.txt:6-9.
+- A reserva da VM e a trava da sombra atendem ao isolamento pretendido. x_6_lancador.txt:10-20; bin/sombra_trava.sh:28.
+- O rito do robô atende ao RED, construção em cópia, volta do meio, verificação, suíte e deploy. CLAUDE.md:22,33,150,175-177. [nao verificado]
+
+**c) Pedido ao construtor**
+
+- P-1 a P-5 correspondem ao aval. O carregador existente inclui `tipo_escala` e município, permitindo reutilizar o predicado sem consulta adicional por pessoa. x_7_pedido_do_robo.md:31-35; app/escala/alimentacao.py:158,354-376.
+- Pronto e Proibido estão contemplados nos testes e restrições. x_7_pedido_do_robo.md:37-41; x_1_aval.txt:12-13. [nao verificado]
+- A retirada da dívida corresponde ao defeito registrado. app/core/juizes.py:501.
+
+**Observações**
+
+1. Os anexos foram lidos pelo texto fornecido. Os arquivos locais e o corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 ficaram [nao verificado].
+2. A cópia antecede o código em lote anexado. A identificação FERI-01 e a numeração definitiva no c81 ficaram [nao verificado].
+3. A revisão separada deve confirmar ensaio prévio, impedimentos, janela após aquisição das travas, hora e tamanho das cópias no RELATO, verificações dos serviços e retorno em dois minutos. x_1_aval.txt:3-7; x_6_lancador.txt:19-20. Execução [nao verificado].
+4. A correção factual sobre `public` é compatível com o código de backup. scripts/backup_all.sh:7-23; scripts/backup_tenant.sh:10. A medição e o registro do tamanho do conserto ficam [nao verificado].
+5. O x_7 deixa o AVISO quantitativo da subida e a escolha do topo do c81 a cargo da sessão, conforme o plano. x_7_pedido_do_robo.md:9,47; x_1_aval.txt:9,13. Nenhuma divergência por essa divisão.
 
 ## 02/01 11:15 · sessao fc51181ed885 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -655,38 +686,4 @@ RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liber
 
 Os anexos foram conferidos pelo texto raspado. Os arquivos correspondentes e o topo efetivo do c81 estão [nao verificado].
 
-## 02/01 09:58 · sessao 3522f79d1da3 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liberar o robô separadamente | onde: x_3_troca.txt:126
-
-**a) Conferência do aval**
-
-- (1) O aval autoriza expressamente a intervenção de infraestrutura. Compatível com `.claude/skills/infra-operacional/SKILL.md:14`.
-- (1)(f) A correção sobre o schema public é compatível com `scripts/backup_all.sh:7,22` e `scripts/backup_tenant.sh:10`. A cópia efetiva das 12 tabelas consta do dado fornecido.
-- (2) A emenda da Pirâmide é suficiente para este conserto. `app/docs/CORTES.md:4702,4715`.
-- O corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 está [nao verificado].
-
-**b) Divergências do roteiro do banco**
-
-1. A reserva pode começar depois das 20:30. A busca de impedimentos também não garante ausência de comboio em curso. `x_6_lancador.txt:5-11`, `x_3_troca.txt:64-92`.
-2. A conferência da configuração ocorre antes da espera e da cópia, sem repetição imediatamente antes da troca. Uma alteração intermediária pode passar despercebida. `x_3_troca.txt:154-203`.
-3. O dia é conferido somente na entrada do lançador. O roteiro recalcula a janela pela data corrente, permitindo execução em outro dia após espera prolongada. `x_6_lancador.txt:5-7`, `x_3_troca.txt:149-151`.
-4. O comando de recriação pode esperar 170 segundos antes de iniciar a recuperação. Contraria os dois minutos do aval. `x_3_troca.txt:126,217-227`.
-5. Falhas nos serviços ou diferenças na contagem de tabelas são apenas registradas. O roteiro ainda pode terminar verde. `x_3_troca.txt:141-146,237-258`. [nao verificado]
-6. A batida usada como prova pode ter sido gravada entre a leitura do maior ID e a interrupção do banco. `x_3_troca.txt:197,246`.
-7. A identificação de rotinas caídas inclui as iniciadas até 60 segundos depois do retorno do banco. Pode atribuir quedas alheias à troca. `x_3_troca.txt:255`.
-
-**c) Demais conferências**
-
-- As duas cópias completas são exigidas e conferidas. Hora e tamanho ficam em passos.txt. Registro no RELATO e emissão imediata do AVISO pela sessão [nao verificado]. `x_3_troca.txt:22-24,95-110`.
-- Nenhum comando explícito apaga volume, baixa imagem ou para outro serviço. A repetição é barrada pelo arquivo exclusivo ato_feito. `x_3_troca.txt:124-129,199-201`.
-- O vigia entra pela porta correta, inclusive com o tratamento do RC 2. `x_3_troca.txt:250,258`, `bin/cron_run.sh:19-25`.
-- A cura real da sombra com 256 MB e o vigia completo ainda são condição pendente no dado fornecido. `x_5_ensaio.txt:3`.
-
-**d) Robô — verde** [nao verificado]
-
-- O pedido cobre o predicado, o vínculo do dia, o carregamento em lote, os controles, o teto, o passivo e o Proibido. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`, `app/escala/alimentacao.py:354-379`.
-- O AVISO com a quantidade de causas alteradas fica a cargo da sessão, conforme o plano informado. Sua execução está [nao verificado].
-- Os anexos foram conferidos pelo texto raspado, pois os respectivos arquivos não existem na cópia. O topo efetivo do c81 está [nao verificado].
-
-_3570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3571 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
