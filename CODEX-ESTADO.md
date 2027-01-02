@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:48** · publicado em **02/01/2027 11:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:50** · publicado em **02/01/2027 11:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:50 · sessao 6c1bf0f002cc · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 6 | proximo: corrigir e repetir o ensaio | onde: x_3_troca.txt:44-492
+
+**LAÇO: mesma classe? SIM.** As três rodadas repetem problemas de recuperação do banco e medição da indisponibilidade. x_10_conferencia_anterior.md:6-12,32-36,57-61.
+
+**DECIDIDO PELA LEI — PARADA 3: redesenhar somente a vigia**, mantendo uma única pergunta ao banco e um prazo comum, inclusive durante as demais conferências. Impacto declarado de 0 colabs e 0 minutos de folha. CLAUDE.md:222-235,263-279; x_1_aval.txt:11.
+
+**Divergências que seguram hoje**
+
+1. **(a)** Os impedimentos são conferidos antes do ato, sem exclusão mútua com apply direto de folha ou deploy. Um comando pode começar nesse intervalo. x_3_troca.txt:93-128,328-339; x_6_lancador.txt:18-20. [nao verificado]
+2. **(c)** A volta também pode deixar a rede desligada. O próprio ensaio terminou com `errado: ['redes']`. x_3_troca.txt:351-378; x_5_ensaio.txt:78-88.
+3. **(d)** Com a porta aberta e a consulta muda, `segura` começa os 120 segundos na próxima chamada. As conferências intermediárias podem consumir dezenas de segundos antes disso. x_3_troca.txt:397-399,455-463.
+4. **(d)** A última pergunta de `encerra_sonda` continua sendo pela porta. Uma consulta que cale nesse instante pode passar. Depois, `quedas` ainda pode esperar 15 minutos com a sonda desligada. x_3_troca.txt:184-186,416-428,487-491.
+5. **(e)** Uma indisponibilidade SQL entre duas chamadas de `segura` pode ficar inteiramente fora da contagem. O AVISO pode omitir segundos e rotinas caídas. x_3_troca.txt:196-203,287-290,381-399.
+6. **(c/d/e)** `caiu` pode manter os 512 MB somente porque o banco responde, mesmo antes da reconexão da rede e das demais conferências obrigatórias. Também concede cinco segundos adicionais após o prazo vencido. x_3_troca.txt:44-55,443-450.
+
+**Demais pontos**
+
+- (b) As duas cópias integrais, conferências, horas e tamanhos estão contemplados. x_3_troca.txt:131-148.
+- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. A janela inicial e a marca exclusiva impedem repetir o ato pelo roteiro. x_3_troca.txt:168-171,316-343; x_4_alvo.txt:24-26.
+- A consulta da próxima batida e a execução do vigia pela porta dos crons estão contempladas. x_4_alvo.txt:56-58; x_3_troca.txt:473-486; bin/cron_run.sh:22-25.
+
+**Observações**
+
+- Às 11:44 ainda havia três impedimentos, inclusive `reavaliar_ausencias_feriado`. x_5_ensaio.txt:96-98.
+- Ensaio efetivo a 256 MB com vigia completo, reserva às 20:30 e publicação do AVISO no RELATO [nao verificado].
+- Anexos examinados pelo dado raspado fornecido. Os arquivos `x_*` não estavam disponíveis na raiz da cópia.
+
+**A revisão vermelha impede a largada.** x_6_lancador.txt:8-9.
 
 ## 02/01 11:48 · sessao 451c2f18db8d · O280 · leitura · origem=Code
 
@@ -774,44 +805,4 @@ RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e lib
 
 Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:43 · sessao a69c11a03ab0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: B, guardar e pedir uma volta restrita ao defeito | onde: app/templates/chamados/painel_gestao.html:88
-
-**1. Fato.** Existe e já ocorria no c81. A medida mostra lista com uma pessoa, prévia com três e envio no recorte de Todos, nas duas versões. `x_5_medida.txt:1` (anexo fornecido).
-
-O código atual conserva o corpo da cobrança até a confirmação. `painel_gestao.html:72-90`.
-
-**2. Mesma classe? SIM.** Estado antigo usado durante a troca assíncrona do recorte.
-
-- Anterior: “Quando a primeira chegar, encontrará o novo `fe` e sobrescreverá Equipe.” `x_2_leitura_anterior.md:5`.
-- Atual: “O envio conserva o recorte de Todos e pode cobrar B.” `x_1_leitura_desta_volta.md:3`.
-- Mesmo arquivo e mesma contagem de bloqueios também disparam o laço. `CLAUDE.md:216-227`.
-
-**3. O aval cobre o gesto? SIM.**
-
-- “O que a lista mostra e o que Cobrar todos, Validar em lote e Arquivar em lote alcancam sao sempre o supervisor que esta no campo”. `x_3_aval.txt:2`.
-- Pronto: “o campo em A, a lista em A e os tres atos em lote so em A”. `x_3_aval.txt:8`.
-
-**4. Cura candidata. Melhora o gesto medido, mas deixa casos abertos.**
-
-- Cobrar passa de três para uma pessoa. Validar pede B. Arquivar levaria A no POST. `x_6_medida_lida.txt:2-7`. Execução integral dos três atos durante a pendência [nao verificado].
-- X: esvazia o campo e dispara a escolha. A cura passa a enviar Todos. `core/_vendo_so.html:5`, `painel_gestao.html:314-316`.
-- Supervisor fora da lista: o servidor acrescenta a opção com o próprio valor. O recorte sem postos fica vazio. `app/core/views_supervisao_campo.py:93-95`, `app/colaboradores/services/estrutura.py:260-269`.
-- Campo ausente durante pendência: a cura acessa `.value` diretamente e pode lançar erro. Ocorrência desse estado [nao verificado]. `x_4_cura_candidata.patch`, `painel_gestao.html:378`.
-- Lista falha: a pendência permanece e o lote pode agir sobre A enquanto a lista ainda mostra Todos. `painel_gestao.html:308-325,378`, `x_4_cura_candidata.patch`.
-- Caixa aberta: escolher B depois de abrir a prévia de A conserva o corpo e as referências de A. `painel_gestao.html:88-90`, `_lote_preview.html:21-23`. Troca por teclado atrás da caixa [nao verificado].
-- Voltar pelo navegador com escolha pendente continua sem prova. `test_supervisor_grudado.py:121-137`.
-- Resolver: a ida retira o supervisor do endereço e depende da sessão. Se a escolha ainda não foi gravada, pode levar o anterior. `painel_gestao.html:610-628`, `app/core/filtro.py:75-82`.
-- Arquivados: abertura e nova busca passam a usar a escolha pendente. `painel_gestao.html:382`, `_busca_arquivados.html:72-75`.
-- As sondas vermelhas terminaram por limitação do teste. Os 17 testes verdes não certificam esses gestos restantes. `x_5_medida.txt:2-17`, `x_6_medida_lida.txt:8`. [nao verificado]
-
-**5. DECIDIDO PELA LEI — B | contestável.**
-
-- Impacto declarado: 0 colabs, 0 min, nenhuma competência. Dano real em produção [nao verificado]. `x_3_aval.txt:6`.
-- A volta foi consumida. Passar de 159 para 160 linhas cabe na metragem, mas uma nova correção após o verificador exige outra volta. `CLAUDE.md:231-233,277-281`, `x_3_aval.txt:2`.
-- A não serve: o PRINCIPIO bloqueia bug provado no caminho da fatia e Pronto descumprido, inclusive defeito preexistente. `CLAUDE.md:166-169`.
-- C não serve: o corte excepcional das telas abrangia as peças enumeradas, já registradas no ar. Extensão à volta atual [nao verificado]. `app/docs/CORTES.md:4932-4942`, `app/docs/BACKLOG.md:3125`.
-- Guardar a peça e pedir ao Ronald uma volta somente para este defeito, partindo das três linhas candidatas e exigindo a prova até a confirmação. `CLAUDE.md:277-281`.
-
-_3582 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
