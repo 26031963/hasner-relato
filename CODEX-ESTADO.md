@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:28** · publicado em **02/01/2027 02:28** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:30** · publicado em **02/01/2027 02:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:30 · sessao 905d8ba4c36f · REGISTRO-DE-RECUSA-SEM-CPF · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutante e suíte | onde: app/core/recusa_critica.py:86
+
+Alterações entregues na cópia.
+
+- **V-1 e V-2:** expressão única com separadores opcionais e comentário atualizado. `app/core/recusa_critica.py:85-86`.
+- **V-3:** onze dígitos isolados continuam mascarados. `app/core/recusa_critica.py:86`.
+- **V-4:** formatos novos e identificadores intactos incluídos na tabela. `app/core/tests/test_contrato_recusa_critica.py:270-277`.
+
+**RED e mutante:** restaurar a expressão da BASE na linha 86. Os dois subcasos novos deverão falhar na comparação integral do registro, pela exposição dos CPFs. `app/core/tests/test_contrato_recusa_critica.py:275-284`. Execução [nao verificado].
+
+**Teto conferido por numstat:**
+
+- Produto: **2/2**.
+- Testes: **4/8**. [nao verificado]
+
+Diff restrito aos dois arquivos autorizados. `git diff --check HEAD` passou. [nao verificado]
 
 ## 02/01 02:28 · sessao 0ad258795812 · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
 
@@ -2039,17 +2058,4 @@ Se a sombra mostrar mudança em direito, cobrança, folha ou valor, o aval forne
 
 [truncado em 20000 de 20054 caracteres]
 
-## 02/01 01:49 · sessao 985ea41c896e · - · - · origem=Ronald (tmux)
-
-As cinco funções podem sair do registro mantendo seus leitores e resultados. A guarda exige limpar cinco camadas, dez composições e o limite de `tarefa_do_dia` para `abono_oferecido_no_dia`. `app/core/juizes.py:1556-1557,1575,1643,1645,1701-1704,2089-2112,2690-2702`.
-
-- A lista histórica perde apenas `resumo_atestados`. `bin/tests/juizes_antes_da_trava.txt:43`.
-- Os dois prazos preservam seus cadastros e o selo que verifica delegação dos crons. `app/config/crons.py:2182-2183,2308-2311`; `bin/tests/test_papel_prazo_nao_deriva.sh:260-266,335-341`.
-- O teste de composição e os espelhos fixos precisam acompanhar a retirada. `app/core/tests/test_piramide_dos_juizes.py:52-61,127-135`; `app/escala/tests/test_contract_juiz_escala.py:164-169`.
-- A declaração de `dia_do_fato` também exige adaptar o teste de três limites de `cobranca_orfa` e o teste de divisão intermediária. `app/core/tests/test_piramide_dos_juizes.py:65-91`.
-- Os selos de mapa e arquitetura exigem regeneração documental. `app/core/tests/test_selo_diagrama_do_codigo.py:44-47`; `bin/tests/test_mapa_juizes.sh:53`.
-- Medida estrutural atual feita em memória: 108 perguntas, 95 autoridades, 106 classificações, 220 composições, 33 limites e 237 pendentes. A retirada de cinco funções e declaração de duas produz 105 perguntas e 92 autoridades. `app/core/juizes.py:191,1538,1658,2139`.
-
-Nenhum arquivo foi alterado. Os testes de execução não foram rodados, pois Django não está disponível na cópia. [nao verificado]
-
-_3359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
