@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 13:51** · publicado em **02/01/2027 13:52** (UTC-3)
+> Ultima resposta processada: **02/01/2027 14:00** · publicado em **02/01/2027 14:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 14:00 · sessao cae9788ba47f · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: conservar a espera noturna semanal no fechamento mensal | onde: app/ponto/calculador/fechamento.py:94
+
+**Bloqueador — R-6: o mês perde parte da espera semanal.**
+
+- Caso fora do sorteio. Carga semanal de 2.520 minutos, cinco dias de 480 minutos mais um segundo na segunda-feira, sábado das 20h às 22h00min00,5s, sem decisão.
+- A semana apura `5 × 480 + 120 + (1 + 0,5 × 8/7)/60 − 2520 = 0,026190476` minuto excedente, dos quais `0,009523810` noturnos, todos à espera. Confirmei em Python puro. `app/ponto/calculador/ajustes_semanais.py:96`
+- O fechamento publica a espera de HE50, mas publica a parte noturna como `(0,0,0,'respondida')`. O filtro individual elimina os 0,571429 segundos noturnos, embora o excedente semanal inteiro supere um segundo. Também desaparece a pendência dessa rubrica. `app/ponto/calculador/fechamento.py:37,94,113`
+- A porta de produção aceita batidas com segundos fracionários e carga semanal independente da grade diária. `app/ponto/models.py:28`, `app/ponto/calculador/cadastro.py:53`, `app/ponto/calculador/dia_e_pares.py:132`, `app/ponto/calculador/fechamento.py:138,146`. Incidência real [nao verificado].
+
+**Conferência dos oito pontos**
+
+1. **R-1 — Fonte única.** A entrada publicada vem do mesmo `_medir(e,be,...)` que determina `fe`. O teto sinaliza o excesso sem truncá-lo. Exemplo, 05h30–08h = 150 minutos excluídos para teto de 120. `app/ponto/janela_he.py:136`, `app/ponto/calculador/pausa_janela.py:114,122,133`.
+   - Cada bloco publica seus próprios trechos. Turno que cruza meia-noite mantém a entrada no trabalho. O desconto por duração da entrada é aplicado uma vez, separadamente do trabalho. `app/ponto/calculador/pausa_janela.py:124,151`, `app/ponto/calculador/noturno.py:53,60`.
+   - Construtores posicionais encontrados no produto e no teste. Os defaults preservam a chamada antiga. A comparação integral confronta duas publicações do mesmo construtor. `app/ponto/calculador/pausa_janela.py:20,131`, `app/ponto/tests/test_v3_intrajornada_julgada.py:29`, `app/ponto/tests/test_o280_bateria_da_lei.py:6642`.
+
+2. **R-2 — Indeterminado.** A semana exclui a peça dos candidatos e suspende a resposta quando a quantidade diária é desconhecida. O descanso herda a dúvida semanal. `app/ponto/calculador/ajustes_semanais.py:31,83,86,144`.
+   - O mês e a lavratura leem as rubricas e causas publicadas. O comando `diff_calculador` imprime a lavratura, semanas e descansos. Nenhum outro leitor de `q.destino` do produto encontrado. `app/ponto/calculador/fechamento.py:60`, `app/ponto/calculador/lavratura_dia.py:88,107`, `app/ponto/management/commands/diff_calculador.py:74`.
+
+3. **R-3 — Decisão própria.** `_decisao` dá prioridade à consulta indisponível, exige unanimidade dos blocos e devolve `None` na divergência. O ramo de recusa coletiva exige todas as jornadas recusadas. Os demais ramos usam a decisão da própria jornada. `app/ponto/calculador/he_diaria.py:121`, `app/ponto/calculador/noturno.py:102,120,129`.
+   - A alimentação atual da produção fornece uma decisão por dia. Divergência real entre blocos [nao verificado]. `app/ponto/calculador/dia_e_pares.py:102`, `app/ponto/calculador/pausa_janela.py:59`.
+
+4. **R-4 — Espera parcial.** Os 240 minutos conhecidos de folga entram na rubrica mesmo com outra jornada sem quantidade. O total considera HE50 + HE100 + folga. As rubricas noturnas e de feriado permanecem subtotais. `app/ponto/calculador/fechamento.py:63,114`.
+   - A pendência é escrita por rubrica. O teste dos 240 minutos injeta a classificação por jornada, que a porta atual do mês ainda não fornece. Incidência real [nao verificado]. `app/ponto/tests/test_o280_fechamento.py:254,261,265`, `app/ponto/calculador/fechamento.py:138`.
+
+5. **R-5 — Partido.** B09 conserva `540 × 8/7 − 480 = 137,142857`. Autorização paga, ausência de decisão e consulta indisponível aguardam, recusa zera. `app/ponto/calculador/he_diaria.py:212,214,225`.
+   - Conferi também o partido com saída às 11h e 60 minutos declarados depois das 10h. Pago/espera em minutos legais: autorizado 205,714286/0, ausente 68,571429/137,142857, recusado 68,571429/0, consulta indisponível 68,571429/137,142857. `app/ponto/calculador/he_diaria.py:207,230,244`.
+
+6. **R-6 — Classe semanal.** `2700 − 2520 = 180`, todos a 50%, nos dois regimes. 12x36, SDF e PR000573 continuam com seus impedimentos. A ressalva é o bloqueador da espera noturna acima. `app/ponto/calculador/ajustes_semanais.py:17,66,98`.
+
+7. **R-9 — Respostas alteradas.** As expectativas substituídas em x_1 correspondem a R-5 e R-6, mais o acerto expressamente autorizado da decisão mista. A duração de fábrica continua em 60 minutos. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:64,140`, `app/ponto/tests/test_o280_fechamento.py:187`, `app/escala/models.py:168`.
+
+8. **Teto.** Contagem manual das adições de x_1, 35/104 linhas de produto e 218/222 de testes. Zero `except` e zero `fallback` novos. Conferência por `git diff --numstat` [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+
+**Fila 9**
+
+- Quatro questões D2–D5 já encaminhadas, conforme x_5. `app/ponto/calculador/ajustes_semanais.py:107,121,161`.
+- Duas confirmações jurídicas de x_6, classe semanal e folga fora do reflexo. `app/ponto/calculador/ajustes_semanais.py:98,118`.
+- Três ressalvas herdadas, resíduos inferiores a um microssegundo, sobreposição de cotas fornecidas a `_classifica` e cota positiva sem trecho físico. Porta de produção dos casos extremos [nao verificado]. `app/ponto/calculador/he_diaria.py:31,86,111`.
+
+Nenhum arquivo criado, editado ou apagado. Banco e logs [nao verificado].
 
 ## 02/01 13:51 · sessao 29b77bbd96dd · O-PROJECOES · leitura · origem=Code
 
@@ -891,12 +934,4 @@ RESUMO: verde | divergencias 0 | observacoes 8 | proximo: estudo das cinco rotin
 
 As cinco têm `depende=()` e dispensam arquivo de sinal. Chamar diretamente os comandos com os argumentos da grade evita as escritas do envelope de produção em arquivos de marcação e placar (app/config/crons.py:418–451; bin/cron_run.sh:6–25). Outros efeitos externos indiretos [nao verificado].
 
-## 02/01 12:20 · sessao 623eb814ff34 · - · - · origem=Ronald (tmux)
-
-- Bloqueios da 11a, 11b, fatia pequena, 12, quatro pinos novos e ensaio de retorno conferidos por leitura e enviados ao agente principal.
-- Col349 deve preservar 357 minutos comprovados com dia aberto. Col577 deve preservar 438 minutos, incluindo o caso noturno correspondente. (app/docs/PROMPTS.md:1358)
-- Os quatro pinos do calculador novo continuam presentes. (app/ponto/tests/test_o280_bateria_da_lei.py:3764,3962,5457,5558)
-- A justificativa aprovada com turno aberto continua deixando o abono indeterminado. (app/ponto/tests/test_v3_lavratura_dia.py:71)
-- Os resultados dos testes continuam [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum arquivo foi alterado. [nao verificado]
-
-_3627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
