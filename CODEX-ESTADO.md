@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:43** · publicado em **02/01/2027 10:43** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:44** · publicado em **02/01/2027 10:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:44 · sessao f20c6a306249 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e liberar o robô | onde: x_3_troca.txt:147-167,291-305
+
+**a) Regras vivas**
+
+- Banco autorizado expressamente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
+- ESMERIL-V2: registrar a situação da cópia por schema está dentro do aval. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
+- Pirâmide: emenda expressa para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+
+**b) Roteiro do banco**
+
+- (a) Preparo, impedimentos, reserva e trava contemplados. `x_3_troca.txt:258-293`, `x_6_lancador.txt:8-17`.
+- (b) As duas cópias integrais são conferidas. `x_3_troca.txt:112-127`.
+- (c) Configuração comparada, arquivo guardado e recriação isolada. `x_3_troca.txt:141-144,190-214`.
+- (d) Reversão, serviços e próxima batida contemplados. `x_3_troca.txt:291-329`.
+- (e) O achado anterior foi corrigido. `ruins` exclui amostras anteriores a `t0`. Os dois novos ensaios confirmam essa correção. `x_3_troca.txt:304-305`, `x_5_ensaio.txt:7-9`.
+- **Divergência restante:** se a porta voltar a responder, mas a conferência SQL falhar e provocar a reversão, pode haver duas interrupções separadas. `parado` conta todo o intervalo entre elas, inclusive os segundos com resposta. `quedas()` também inclui rotinas que caíram nesse intervalo saudável. O aval exige os segundos efetivamente parados e as rotinas daquele instante. `x_3_troca.txt:147-175,291-305`, `x_1_aval.txt:7`.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou permite segunda troca. Início limitado até 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
+- Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
+
+Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:43 · sessao a69c11a03ab0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -718,38 +749,4 @@ Compatível com a main da cópia. Os ajustes existentes preservam o tamanho da m
 
 [nao verificado] Anexos físicos, estado do banco, crontab instalado, lançador do c78, publicação do AVISO e composição do c81. Anexos conferidos pelo texto raspado.
 
-## 02/01 09:46 · sessao 3848370a84eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila autorizada | onde: CLAUDE.md:277 [nao verificado]
-
-**a) Conferência item por item**
-
-- Supervisor: volta e teto autorizados. Sobram 8 linhas de produto e 22 de teste. x_1_aval.txt:2, x_4_pedido_do_supervisor.md:39. [nao verificado]
-- Motor novo: volta compatível com a L-097, preservando o motor que paga. x_1_aval.txt:3, CLAUDE.md:123.
-- Import: três curas autorizadas, último da fila, em pouso próprio. x_1_aval.txt:4, app/docs/LEIS.md:133.
-- Rito compatível com RED, verificação, suíte inteira e pouso. CLAUDE.md:150-178,352-358. [nao verificado]
-
-**b) Pedido do supervisor**
-
-- V-2 corrigido: retransmite somente escolha explícita pendente. x_4_pedido_do_supervisor.md:31.
-- V-3 e RED corrigidos: cobrem os três atos, na prévia e no envio. x_4_pedido_do_supervisor.md:32,35.
-- Pronto e Proibido preservados, inclusive a exceção restrita ao teste da folha. x_4_pedido_do_supervisor.md:35-39, x_1_aval.txt:5-8. [nao verificado]
-- Observação 1. A expressão «a única» merece ajuste editorial, pois o X também grava a escolha. x_4_pedido_do_supervisor.md:26,31.
-- Observação 2. Incluir expressamente no RED o supervisor fora da lista, já exigido em V-3. x_4_pedido_do_supervisor.md:32,35.
-
-**c) Motor novo — contas pela L-097**
-
-- 07:00/12:00/16:40/20:20 → 460 + 2.112 − 2.520 − 20 = **32 min**. app/docs/LEIS.md:117.
-- 07:00/12:00/16:10/21:00 → 530 + 2.112 − 2.520 − 60 = **62 min**. app/docs/LEIS.md:117.
-- 08:00/12:00/16:40/21:00 → 500 + 2.112 − 2.520 − 60 = **32 min**. app/docs/LEIS.md:117.
-- Feriado com recusa expressa: mesmas contas. A dobra automática permanece para o feriado elegível. app/ponto/calculador/pausa_janela.py:72-74.
-- Observação 3. Os exemplos de 27 e 2 minutos do estudo são adicionais. O RED deve provar os casos literais e a entrada antecipada recusada, inclusive noturna. x_6_estudo_do_motor.md:9-11, x_1_aval.txt:3,8.
-
-**d) Conferente de import**
-
-- A ferramenta está fora da lista fechada. Seu selo pertence ao residual por nomear exclusivamente `bin/deploy.sh`. bin/codex_pergunta.sh:345-356, bin/tests/test_import_tardio_contra_o_ar.sh:14,28.
-- **Opus constrói a peça**, com leitura final e APROVA-DIFF. CLAUDE.md:296-298,348-353.
-
-Observação 4. Anexos conferidos pelo texto fornecido. Hash independente, árvores posteriores, registros ausentes e execução das provas [nao verificado].
-
-_3563 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
