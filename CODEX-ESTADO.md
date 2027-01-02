@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:25** · publicado em **02/01/2027 11:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:29** · publicado em **02/01/2027 11:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:29 · sessao cc8245127dd8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 5 | proximo: corrigir e repetir o ensaio | onde: x_3_troca.txt:333-459
+
+**Divergências**
+
+1. **(c)** Se a reconexão da rede falhar, o roteiro acusa a diferença, mas mantém o banco alterado e sem a rede anterior. `x_3_troca.txt:333-335,377-384,431-432`
+2. **(d)** Entre a última chamada de `segura()` e a última sondagem, o banco pode desaparecer. O roteiro termina com erro sem iniciar a volta. O ensaio prevê essa queda. `x_3_troca.txt:391-409,453-459; x_5_ensaio.txt:17`
+3. **(e)** Na volta, `fixos` transforma todo o intervalo desde o ato em indisponibilidade, inclusive segundos em que o banco respondia. Pode inflar os segundos e a lista de rotinas caídas. `x_3_troca.txt:348-367,417`
+4. **(c/d)** Uma exceção ao iniciar o Compose depois de trocar o arquivo deixa a configuração nova instalada. Uma recriação posterior poderá aplicar a troca fora da janela. `x_3_troca.txt:35-46,149-158`
+5. **(d)** A consulta aceita qualquer novo ID de batida, inclusive uma marcação retroativa plantada por disputa, como prova da próxima batida de verdade. `x_4_alvo.txt:56-57; app/ponto/models.py:17-24`
+
+**Demais pontos**
+
+- (a) Impedimentos, espera pelo contador e exigência do ensaio contemplados. `x_3_troca.txt:84-115,298-314`
+- (b) Cópia integral dos dois bancos, conferência e registro de tamanho contemplados. `x_3_troca.txt:118-135`
+- (d/e) Serviços, vigia pela porta dos crons e tratamento do rc 2 contemplados. `x_3_troca.txt:421-459; bin/cron_run.sh:22-25`
+- Nenhum comando explícito apaga volume, baixa versão ou para outro serviço. A janela inicial e a marca exclusiva impedem repetição. `x_3_troca.txt:155-158,318-323`
+
+**O que segura hoje**
+
+- Esta revisão vermelha impede a largada. `x_6_lancador.txt:8-9`
+- Às 11:24 havia `sombra.sh` e um contêiner excedente. `x_5_ensaio.txt:61-64`
+- Ensaio efetivo a 256 MB com vigia completo, reserva às 20:30, exclusão de todo apply de folha e publicação imediata do AVISO no RELATO [nao verificado].
+- Os anexos foram analisados pelo dado raspado. Sua presença física na cópia [nao verificado].
+
+## 02/01 11:28 · sessao 7cffb20bd37c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir R-4 do motor; supervisor segue | onde: x_4_pedido_do_motor.md:34
+
+**1. Supervisor — verde** [nao verificado]
+
+- S-1, S-2 e S-3 cumprem o aval e as leis de recorte único, contador e ação. LEIS-UI.md:12,23,68.
+- Teto correto: 158 + 10 = 168 de produto; 285 + 20 = 305 de teste. x_3_pedido_do_supervisor.md:39. [nao verificado]
+- Caso de origem, RED, Pronto e Proibido contemplados. x_3_pedido_do_supervisor.md:11,37,43.
+- Ordem do comboio compatível com CORTES.md:3240-3246. Posição efetiva do c81 [nao verificado].
+- Explicitar no RED a chegada tardia da prévia e o retorno do campo após falha, já previstos em S-3. x_3_pedido_do_supervisor.md:34,37.
+
+**2. Motor novo — uma divergência no pedido**
+
+- R-4 exclui a pausa indenizada com saída tardia **recusada**. O defeito conhecido ocorre **sem decisão**: 45 minutos pendentes e parcela noturna indeterminada. Corrigir essa linha. x_4_pedido_do_motor.md:34; x_6_ensaio_do_motor.txt:5.
+- Acrescentar em R-4 o destino do segundo caso e a parada com tabela de minutos diante de outro defeito da família. A sessão já contempla essa ordem. x_1_aval.txt:3.
+- Teto, caso de origem, RED e proteção do motor vigente conferem. x_4_pedido_do_motor.md:9,13,36,40.
+- O CONTEXTO e R-3 devem apontar para os anexos x_5 e x_6. x_4_pedido_do_motor.md:7,33.
+
+**3. Conta pela regra**
+
+- Previsto 480; trabalhado 240 + 260 = 500; excedente pendente 20. Confere com a L-097 emendada e o teto diário da L-093. app/docs/LEIS.md:113,117.
+- Os 20 são noturnos pela prorrogação da jornada CLT comum, com trabalho na madrugada. app/docs/LEIS.md:85; app/ponto/calculador/noturno.py:15.
+- Recusa deixa zero à espera, preservando o trabalhado e o noturno real. app/docs/LEIS.md:117.
+
+**4. Rito e limites da conferência**
+
+- RED, cópia própria, volta intermediária, verificador, inteira, selos e opus na mão única conferem. CLAUDE.md:22,33,150,162-178.
+- Preservar a prova de dinheiro antes do pouso. app/docs/CORTES.md:3934.
+- Os anexos existem no dado fornecido, mas a cópia não contém os arquivos x_1 a x_7 nem a versão ensaiada do motor. Tetos reais, registro dos avais recentes e lista da bateria [nao verificado].
 
 ## 02/01 11:25 · sessao b65d244d6475 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -619,76 +676,4 @@ RESUMO: vermelho | divergencias 2 | proximo: corrigir a apuração de falhas do 
 
 Anexos lidos pelo texto fornecido. Originais, cumprimento da reserva pelos lançadores, envio dos AVISOS e estado atual da produção [nao verificado].
 
-## 02/01 10:15 · sessao 98df94d826ac · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_3_troca.txt:257
-
-**a) Aval contra as regras vivas**
-
-- Banco — autorizado expressamente pelo Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
-- ESMERIL-V2 — registro do public corrigido conforme o dado fornecido e `scripts/backup_all.sh:7,22`, `scripts/backup_tenant.sh:10`.
-- Pirâmide — a emenda permite este conserto específico. `app/docs/CORTES.md:4702,4715`. O corte de 02/01 está [nao verificado].
-
-**b) Os seis pontos da quarta conferência**
-
-1. Verde — espera limitada às 20:30, com rc=3. `x_6_lancador.txt:4-7`. [nao verificado]
-2. Verde — ulimits e privilégio comparados com o compose. `x_3_troca.txt:177-178`. [nao verificado]
-3. Verde — cópia, checkpoint e sonda antecedem a conferência final das 21:35. `x_3_troca.txt:231-243`, `x_4_alvo.txt:27`. [nao verificado]
-4. Verde — orçamento recalculado por consulta e resposta tardia rejeitada. `x_3_troca.txt:144-149`. [nao verificado]
-6. Vermelho — filtro `relkind in ('r','p')` corrigido nos dois bancos. Entretanto, duas consultas malsucedidas retornam `None` e podem passar como contagens iguais. `x_3_troca.txt:56-58,203-204,263`.
-7. Verde — queda no mesmo segundo entra na comparação. `x_3_troca.txt:287-291`, `bin/cron_run.sh:7,13`.
-
-**Demais condições**
-
-- Vermelho — na reversão, o roteiro encerra antes de apurar as rotinas que caíram, informação exigida pelo aval. Também afirma que voltou como era sem conferir a configuração restaurada. `x_3_troca.txt:248-258`, `x_1_aval.txt:6-7`.
-- Cópias integrais, tamanho, horário e conferência presentes. `x_3_troca.txt:109-124`.
-- Serviços, batida e vigia previstos no caminho de sucesso. `x_3_troca.txt:264-293`.
-- Ensaio de reversão e troca bem-sucedido no dado fornecido. `x_5_ensaio.txt:1-14`.
-
-**c) Proibidos**
-
-- Nenhum comando explícito apaga volume, baixa versão ou para outro serviço. Marcador exclusivo impede repetir a troca. Janela de início corrigida. `x_3_troca.txt:138-141,236-243`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, vínculo do dia, carregamento em lote, teto, passivo, Pronto e Proibido cobertos. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`.
-- Passivo na linha 501 desta cópia. Linha 483 no c81 [nao verificado].
-- Contagem para o AVISO atribuída à sessão, conforme `x_1_aval.txt:13`. Execução [nao verificado].
-
-Anexos conferidos pelo texto raspado. Originais ausentes da cópia, cumprimento da reserva pelos lançadores e envio dos AVISOS [nao verificado].
-
-## 02/01 10:11 · sessao d7e1844626c8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 6 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_3_troca.txt:165
-
-**a) Conferência do aval**
-
-- Banco: intervenção autorizada expressamente pela palavra do Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
-- ESMERIL-V2: correção sobre a cópia do public procede pelo dado fornecido e pelo código. `scripts/backup_all.sh:7,22`, `scripts/backup_tenant.sh:10`.
-- Pirâmide: a emenda libera este conserto específico. `app/docs/CORTES.md:4702,4715`. O corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 está [nao verificado].
-
-**b) Os sete ajustes**
-
-1. **Vermelho — reserva.** A criação exclusiva foi corrigida e o comboio considera todo o repositório, descontando documentação. Entretanto, a espera pelo recibo pode continuar indefinidamente após 20:30, sem encerrar com aviso. `x_6_lancador.txt:6-14`, `x_3_troca.txt:85-87`.
-2. **Vermelho — configuração.** Compara o privilégio e os ulimits atuais com valores padrão, mas falta comparar os valores efetivos previstos no compose. Uma configuração divergente pode passar antes da recriação. `x_3_troca.txt:175-186`, `x_1_aval.txt:5`.
-3. **Vermelho — janela.** Após o checkpoint, usa 21:40 como limite, embora o início deva ocorrer até 21:35. Ainda há cópia do arquivo e espera de meio segundo entre a conferência e a recriação. `x_3_troca.txt:223-242`, `x_4_alvo.txt:27,60`.
-4. **Vermelho — dois minutos.** O prazo é único, mas o tempo restante é calculado antes de `aceita()` e reutilizado nas duas consultas. A última tentativa pode ultrapassar os 120 segundos. `x_3_troca.txt:127-149,241-250`, `x_1_aval.txt:6`.
-5. **Verde — serviços.** Consultas paralelas, teto de 20 segundos, tratamento de timeout e vermelho antes da batida e do vigia. Na volta por falha, o recibo sai após a recuperação. O AVISO imediato pela sessão está [nao verificado]. `x_3_troca.txt:35-49,152-157,247-274`. [nao verificado]
-6. **Vermelho — tabelas.** Ambos os bancos são comparados, mas `count(*) from pg_class` conta também índices e outras relações. A contagem específica de tabelas existe somente na conferência da cópia. `x_3_troca.txt:119-124,203,262`.
-7. **Vermelho — rotinas.** Uma rotina que caiu durante uma indisponibilidade iniciada e terminada no mesmo segundo pode ser omitida. O fim registrado em segundos inteiros fica anterior ao início fracionário da queda. A mudança do rótulo não corrige essa omissão. `bin/cron_run.sh:7,13`, `x_3_troca.txt:285-291`.
-
-**c) Demais condições**
-
-- Cópia integral dos dois bancos, hora, tamanho e conferência presentes. `x_3_troca.txt:109-124`.
-- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. Marcador exclusivo impede repetir o ato. Permanece o defeito da janela. `x_3_troca.txt:138-141,224-229`.
-- Batida posterior e vigia pela porta dos crons presentes. `x_3_troca.txt:277-284`, `bin/cron_run.sh:19-25`.
-
-**d) Robô — verde** [nao verificado]
-
-- Pedido cobre predicado, vínculo do dia, carga em lote, teto, passivo, Pronto e Proibido. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`, `app/escala/alimentacao.py:158,354-379`.
-- Passivo em `app/core/juizes.py:501` nesta cópia. Linha 483 no c81 [nao verificado].
-- Rito compatível com `CLAUDE.md:150-177`. Contagem para o AVISO pela sessão [nao verificado].
-
-Anexos conferidos pelo texto raspado. Arquivos originais, respeito à reserva pelos lançadores e execução futura em produção [nao verificado].
-
-_3573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
