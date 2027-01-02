@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:02** · publicado em **02/01/2027 12:02** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:03** · publicado em **02/01/2027 12:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:03 · sessao 9ff14dd3599c · O280 · sonda · origem=Code
+
+RESUMO: zero | proximo: a 11a segue | onde: app/ponto/calculador/ajustes_semanais.py:161
+
+1. **Horista:** `tipo_ciclo` ou `tipo_base` igual a `intermitente`. `app/ponto/calculador/regras.py:386`
+   - Exclui semanas com qualquer ciclo 12x36, 24x48 ou SDF. `app/ponto/calculador/ajustes_semanais.py:19`, `app/escala/models.py:461`
+   - A fórmula exige descanso conservado, dois repousos e todos os vínculos da semana horistas. `app/ponto/calculador/ajustes_semanais.py:152–162`
+
+2. **Sonda:** zero pessoas, zero vínculos e zero dias no recorte solicitado. Universo de 895 vínculos, 578 pessoas com batida e 54.772 batidas.
+   - Dos 9 vínculos horistas, todos são intermitentes e 8 pessoas têm batida. Fonte: dado raspado. [nao verificado]
+
+3. **Os critérios divergem.** O motor admite o ciclo intermitente no filtro semanal. `app/escala/models.py:461`
+   - A sonda aponta uma pessoa com vínculo de outro tipo e batida. Identidade e data da troca [nao verificado].
+   - O motor resolve o vínculo pela célula geradora de cada dia. `app/escala/alimentacao.py:289–306`
+   - Semana com vínculos horista e não horista impede a fórmula. `app/ponto/calculador/ajustes_semanais.py:148–162`
+
+O zero vale para o recorte do aval. Quantas das oito pessoas efetivamente alcançam a fórmula semanal do motor e em quantos dias [nao verificado].
 
 ## 02/01 12:02 · sessao b8ee97cc653f · O280 · verificador · origem=Code
 
@@ -875,35 +893,4 @@ RESUMO: vermelho | divergencias 1 | proximo: conferir a resposta do banco ao enc
 - Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
 - Topo efetivo do c81, respeito à reserva pelos lançadores e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:56 · sessao eb26d3ca7d59 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir a saída por tempo da sonda e liberar o robô | onde: x_3_troca.txt:301-319
-
-**a) Regras vivas — verde nos três itens** [nao verificado]
-
-- Banco: autorização expressa suficiente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2: somente registro, conforme autorizado. `app/docs/CORTES.md:3768`, `x_1_aval.txt:8`.
-- Pirâmide: emenda expressa para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
-
-**b) Roteiro do banco**
-
-- (a) Reserva, trava, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:258-284`.
-- (b) Duas cópias integrais, conferidas por lista e quantidade de tabelas, com hora e tamanho. `x_3_troca.txt:112-127`.
-- (c) Configuração guardada, comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
-- (d) Limite de dois minutos, reversão, serviços e batida contemplados. `x_3_troca.txt:291-366`.
-- (e) A falha da conferência anterior foi corrigida nos três casos ensaiados. A amostra precisa começar depois de `recuperou`, e o `join` precede a soma. `x_3_troca.txt:301-319`, `x_5_ensaio.txt:13-15`.
-- **Divergência restante:** o teto de dez segundos permite encerrar a sonda sem essa amostra boa. Se o banco responder, cair novamente e recuperar depois do teto, as verificações seguintes podem passar e o AVISO subestimar os segundos fora. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:303-319,329-366`.
-- (f) A inclusão do public depende da lista de schemas, conforme o código. `scripts/backup_all.sh:7-22`, `scripts/backup_tenant.sh:10`. A medição das 12 tabelas em produção está [nao verificado].
-
-**c) Proibidos**
-
-- Nenhum comando encontrado apaga volume, baixa versão ou recria outro serviço. Marca exclusiva e início limitado às 21:35. `x_3_troca.txt:141-144,285-300`, `x_4_alvo.txt:25-27`.
-
-**d) Robô — verde** [nao verificado]
-
-- FERI-01, predicado canônico, carregamento em lote, teto, passivo, controles e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `app/ponto/precedencia.py:439-445`, `x_7_pedido_do_robo.md:9-44`.
-- Observação: o passivo está na linha 501 desta cópia. `app/core/juizes.py:501`.
-
-Anexos originais ausentes da cópia, conferidos pelo texto fornecido. Topo efetivo do c81, reserva nas portas de lançamento e emissão dos AVISOS [nao verificado].
-
-_3586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3587 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
