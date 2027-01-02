@@ -34439,3 +34439,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:16 colhido SOMBRA-MEMORIA-COMPARTILHADA laco3/r.rc (12:13 rc=0): DECIDIDO PELA LEI PARADA 3, reduzir o fecho automático; quatro acertos mínimos, dez ensaios certos, sétima revisão larga
 - 12:16 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (12:16 rc=1): resultado do ensaio de mentira, esperado, voltou como era
 - 12:16 DESPACHO CINCO-A-MAIS-NA-MEDIDA-0201-1220: conferência e estudo das cinco rotinas -> Codex | arquivo de teste -> Codex construtor, com o c81 no ar | medida -> pista
+- 12:19 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor13/r.rc (12:19 rc=0): prova do supervisor verde; os sete defeitos pegos; verificador largado em verif_sup5
+- 12:21 colhido O280 medida_leis/r.rc (12:21 rc=0): 609 pessoas, 11 e 12/2026, só leitura: horista com pausa paga, feriado em dobra ou carga passada zero; extra só da semana na convenção 21 e 19 pessoas; folga trabalhada à espera em semana com reflexo 8 e 51 pessoas; os 60 de fábrica mudam o pagamento de 6 pessoas em 11 dias
