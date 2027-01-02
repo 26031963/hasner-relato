@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:22** · publicado em **01/01/2027 21:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:25** · publicado em **01/01/2027 21:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:25 · sessao c02fcfc671da · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão certificar RED, mutantes e suíte | onde: app/colaboradores/views.py:1174
+
+Troca aplicada integralmente, com os seis hashes de destino iguais aos do anexo. Concordo com todas as linhas. [nao verificado]
+
+- **V-1:** gaveta e ficha consultam `batidas_apuraveis` sem janela. `views.py:1174`, `services/detalhe.py:50`.
+- **V-2:** login carregado junto com o colaborador. `views.py:1169,1238`.
+- **V-3:** aplicativo julgado por `canal_de_push`, preservando a data da PWA. `views.py:1173,1239`, `painel_colaborador.html:150-152`.
+- **V-4:** pendente mensal preservado. `app/core/juizes.py:910-911`.
+- **V-5:** censo reduzido de 142 para 141 legítimos. `bin/esmeril_batida_censo_de_hoje.txt:4,66`.
+
+**Teto conferido pelo `git diff --numstat HEAD`.**
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto, incluindo registro e censo | 15 | 15 |
+| Teste | 24 | 35 | [nao verificado]
+
+**RED e mutantes.** O teste em `app/colaboradores/tests/test_gaveta_da_ficha.py:94-112` cobra login real, aplicativo nativo, PWA ativa, rejeição de assinatura inativa e token vazio, data e total de batidas. Os mutantes correspondentes retiram esses dados ou restauram a contagem crua.
+
+Limite da prova por leitura: restaurar isoladamente a janela 2000–2100 não derrubaria esse caso, cujas batidas são de 2026. `test_gaveta_da_ficha.py:101-114`.
+
+Vincular continua considerando somente PWA (`views.py:120-122`). Quantidade de pessoas afetadas: [nao verificado].
+
+Sintaxe Python e `git diff --check` conferidos. RED, mutantes executados, suíte e prova visual: [nao verificado]. A certificação cabe à sessão. [nao verificado]
+
+Nenhum commit realizado. [nao verificado]
 
 ## 01/01 21:22 · sessao 33e86997306c · ENTRADA-LOTE67-0101 · leitura · origem=Code
 
@@ -857,32 +886,4 @@ RESUMO: verde | onde: app/ponto/models.py:120 e bin/deploy.sh:295
 
 Suíte completa, selos executados e banco de produção [nao verificado]. [nao verificado]
 
-## 01/01 21:09 · sessao 20efb72dbd62 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: corrigir retorno do foco durante carregamento da ficha | onde: app/templates/core/_drawer_generico.html:29
-
-**Bloqueio**
-
-- Abra o posto, abra a ficha e feche pelo X antes de ela carregar. A abertura do posto vale N e o fechamento da ficha vale N+2. O ouvinte do posto não devolve o foco e o genérico ainda não tem painel para devolvê-lo. O mesmo acontece se a ficha falhar ao carregar. `app/templates/colaboradores/partials/_gaveta_posto_script.html:289`, `app/templates/core/_drawer_generico.html:29,62,101,109`.
-
-**Conferência**
-
-- A condição do contador funciona no fechamento direto do posto e na troca entre postos. Uma abertura posterior invalida o contador anterior. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-36,289`.
-- Esc, fundo e X chamam `fecharDrawer()`. Os retornos explícitos usam `preventScroll`. Rolagem efetiva [nao verificado]. `app/templates/core/_drawer_generico.html:3,7,110,120`.
-- A cor chega ao calendário do perfil, ficha, diagnóstico, relatório de furos e Espelho. `app/colaboradores/services/calendario.py:997`, `app/colaboradores/services/drawer.py:142`, `app/relatorios/furos.py:184`, `app/ponto/services/espelho.py:336`.
-- Todas as cores não vazias do juiz têm seis dígitos hexadecimais. Os sufixos `66` e `1a` são válidos. O fallback laranja existe e o roxo das demais ausências foi preservado. `app/ponto/services/dia_decidido.py:46-59`, `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206`.
-- `refazerTabela` preserva o botão, atualiza seu nome e substitui o selo sem duplicá-lo. Células sem botão seguem pela substituição integral. A linha vazia não tem `data-posto`. `app/templates/colaboradores/partials/_gaveta_posto_script.html:266-275`, `app/templates/colaboradores/partials/_postos_tabela.html:37`.
-- Na varredura, não encontrei outro nome, razão social ou título cru em comandos examinados. `escapejs` e `textContent` preservam o apóstrofo. Cobertura universal [nao verificado]. `app/templates/colaboradores/editar.html:234`, `app/templates/core/_dialogo.html:190,248`.
-- Conferências antigas preservadas pelo patch. Nenhuma alteração de gravação ou consulta ao banco identificada. `x_1_peca.patch` (anexo), `app/colaboradores/tests/test_gaveta_da_ficha.py:91-100`.
-- Os oito grupos de cura passaram, com uma prova pulada. Todos os 13 defeitos plantados foram pegos. `x_5_placar.txt:1-21` (anexo).
-- Teto cumprido pelo dado fornecido, 25/25 de produto e 39/100 de testes. `x_7_construtor.md:17-18` (anexo). Numstat independente [nao verificado]. [nao verificado]
-
-**Fila**
-
-1. Gestão de campo abre sem linha e perde o retorno direto do foco. Fica na fila conforme o recorte dado. `app/templates/core/partials/_supervisores_script.html:469`.
-2. Contraste insuficiente para texto pequeno. Cinza 2,56:1 e amarelo 2,94:1 sobre branco. O vermelho do Espelho fica em 4,12:1 sobre seu fundo. `app/ponto/services/dia_decidido.py:48-58`, `app/templates/ponto/espelho.html:206`.
-3. O teste usa `aguardando`, estado que não existe nas escolhas atuais. Falta conferir a pendência real, cujo juiz pode dar amarelo no Espelho. `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:223`, `app/ponto/models.py:711-714`, `app/ponto/services/dia_decidido.py:475-481`.
-4. Se o nome mudar durante a atualização, busca e ordenação podem conservar os atributos antigos. Defeito anterior à troca. `app/templates/colaboradores/partials/_gaveta_posto_script.html:269-275`, `app/static/js/hasner-table.js:194,238`.
-5. Ampliar a conferência de apóstrofos para razão social, títulos e scripts. A expressão atual cobre um subconjunto dos comandos. `app/colaboradores/tests/test_gaveta_da_ficha.py:115`.
-
-_3194 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
