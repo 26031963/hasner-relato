@@ -34117,3 +34117,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:38 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/akita/r.rc (05:34 rc=0): o selo da mensagem passa nos treze elos
 - 05:38 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1: construtor_juiz3b | PUXADA FILA-POR-CAUSA-EM-LOTE -> vaga 2: construtor2 | SOMBRA-MEMORIA-COMPARTILHADA espera a próxima
 - 05:39 DESPACHO ENTRADA-LOTE79-0201: 15 linhas da fila antiga -> Codex leitura
+- 05:42 colhido PIRAMIDE-DOS-JUIZES construtor_juiz3b/r.rc (05:39 rc=0): a função entrou na lista; 24 de 35 e 70 de 70 linhas; o contrato passa, 43 testes
+- 05:42 DESPACHO PIRAMIDE-DOS-JUIZES: provas r_juiz3d e r_juiz4b -> pistas; leitura verif_juiz4b -> Codex; releitura do lote 3 -> opus
