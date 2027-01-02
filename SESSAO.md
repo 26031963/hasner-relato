@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 11:14:37.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (11.3 MB). Acoes na janela: **325**.
+**Medido em 02/01/2027 11:16:21.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (11.4 MB). Acoes na janela: **328**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:16:00 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/avais/BANCO-E-ROBO-0201-1000; cat $A/q.md; echo; echo "== lanca"; cat $A/lanca.sh; ls $A; echo "== robo"; ls logs/PIRAMIDE-DOS-JUIZES/construtor_feriado_robo; cat logs/PIRAMIDE-DOS-JUIZES/construtor_feriado_robo/lanca.sh \| cut -c1-240; date +%H:%M:%S` |
+| 11:15:58 | Bash | Fecha os três pontos do roteiro do banco e refaz os ensaios | `cd /home/ronald/saas-hasner; P=$PWD/logs/SOMBRA-MEMORIA-COMPARTILHADA/producao; S=/tmp/claude-1001/s/582179291808/scratchpad; python3 - <<'EOF' P='/home/ronald/saas-hasner/logs/SOMBRA-MEMORIA-COMPARTILHADA/producao/' s=open(P+'troca.py').read() def t(a,b): global s assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b) t("volumes=sorted((m.get('Name'), m['Destination']) for m in d['Mounts'])","volu ...` |
+| 11:15:26 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-1000 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/brfeemrdv.output; date +%H:%M:%S` |
 | 11:12:27 | Bash | Anota o achado do chamado que se repete na lista da ESMERIL-V2 | `cd /home/ronald/saas-hasner; echo "- 02/01 11:12: o chamado 18545 tenta fechar de novo a cada minuto e repete a mesma nota de \"Chamado mantido aberto\"; o banco recusa a repetida 1.448 vezes por dia (\`app/chamados/models.py:784\`, \`app/chamados/services/nota.py:110\`). Ninguém vê efeito: nota não duplica e o chamado fica aberto, como deve. Custo: linhas de erro no registro do banco. Medido lend ...` |
 | 11:12:22 | Bash |  | `cd /home/ronald/saas-hasner; tail -4 logs/ESMERIL-V2/LISTA-PENDENCIAS.md \| cut -c1-400; echo; tail -3 logs/ESMERIL-V2/LISTA.md \| cut -c1-400; date +%H:%M:%S` |
 | 11:12:13 | Bash |  | `cd /home/ronald/saas-hasner; docker logs --since 6m saas_db 2>&1 \| grep -A4 '7262f9b96dfd' \| grep -oE 'VALUES .{260,620}' \| head -1 \| cut -c255-620; grep -rn 'Chamado mantido aberto: o colaborador respondeu' app --include=*.py \| grep -v test \| cut -c1-160; ls logs/ESMERIL-V2/*.md \| head; grep -n 'copia do banco\\|cópia do banco' logs/ESMERIL-V2/*.md app/docs/BACKLOG.md \| head -4 \| cut -c1 ...` |
