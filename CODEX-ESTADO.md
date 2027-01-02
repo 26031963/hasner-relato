@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:04** · publicado em **01/01/2027 21:04** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:04** · publicado em **01/01/2027 21:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:04 · sessao 6ae1ceca2196 · O280 · verificador · origem=Code
+
+TRIAGEM: bloqueia 1 | onde: app/ponto/calculador/cadastro.py:69
+
+**1. Fato.** Os dois casos são possíveis pelas portas existentes. A folga deliberada perde 24 minutos de reflexo. A restauração do feriado deve continuar fora dos repousos. `app/ponto/portas/celula.py:799-808,1465-1469`, `app/ponto/calculador/ajustes_semanais.py:151-154`.
+
+A célula guarda a mesma origem nos dois casos. A trilha de auditoria guarda motivo, estado anterior e identificador da permuta, permitindo investigar a distinção. `app/ponto/portas/celula.py:816-819,1387,1470-1474`.
+
+**2. Tamanho.** A contagem responde à incidência atual: zero folgas editadas, com controle positivo de 25 células editadas, todas de trabalho. `x_5_contagem.txt:3-24`. Execução independente da sonda [nao verificado].
+
+**3. Lei.** O resultado desta fatia é calculado em memória e publicado pelo comando de comparação, sem gravação de pagamento ou alteração de competência. `app/ponto/calculador/ajustes_semanais.py:160-161`, `app/ponto/management/commands/diff_calculador.py:116-117`.
+
+MENOS-E-MAIS e LACO-MEDE-IMPACTO sustentam a redução de escopo, respeitados os bloqueios vigentes. `CLAUDE.md:179-184,250-253`.
+
+O PRINCIPIO também manda segurar bug provado no caminho da fatia e entrega obrigatória descumprida. D-4 permanece parcialmente descumprido, com produtor pelas portas existentes. `CLAUDE.md:166-171`, `app/ponto/calculador/cadastro.py:69`.
+
+O x_9 registra corretamente os dois casos. Dispensa expressa do cumprimento de D-4 [nao verificado].
+
+**4. Fila.** Os seis primeiros pontos podem permanecer na fila. `app/ponto/tests/test_v3_ajustes_semanais.py:50-54,195-213`, `app/ponto/tests/test_s5b_porta_unica.py:703-706`, `app/ponto/calculador/ajustes_semanais.py:24,137`.
+
+O sétimo envolve D-12. O x_7 fornecido retira as comparações apontadas e encaminha os minutos retidos à exclusão semanal. `app/ponto/calculador/ajustes_semanais.py:31-40,94-105,119,141,144`. Aplicação conjunta e execução dos testes [nao verificado].
 
 ## 01/01 21:04 · sessao 4c5e343e507d · ENTRADA-LOTE65-0101 · leitura · origem=Code
 
@@ -688,33 +710,4 @@ O anexo está no texto recebido. Na cópia, as 12 entradas do BACKLOG estão uma
 
 Sondas e respectivas referências encaminhadas ao coordenador. Nenhuma execução contra produção.
 
-## 01/01 20:42 · sessao 7935beb3126f · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar REDs e mutantes | onde: app/templates/colaboradores/editar.html:263
-
-**Troca aplicada integralmente.** Os 11 hashes dos arquivos resultantes coincidem com os do anexo. HEAD permanece na BASE. [nao verificado]
-
-| Decisão | Implementação |
-|---|---|
-| T-1 | Cor do juiz no calendário e no Espelho. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206` |
-| T-2 | Foco no nome do posto antes da abertura. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31` |
-| T-3 | Preservação do botão durante a atualização. Mesmo arquivo, linhas 269–275. |
-| T-4 | Dez aplicações de `escapejs`. Varredura dos templates encontrou 10 ocorrências cruas na BASE e zero na cópia, conforme o padrão de `app/colaboradores/tests/test_gaveta_da_ficha.py:115`. |
-| T-5 | Retorno do foco também sem ficha aberta. `app/templates/core/_drawer_generico.html:108` |
-
-**Teto conferido pelo numstat:** produto **25/25**, testes **39/100**. [nao verificado]
-
-**Ressalvas**
-
-- `app/templates/colaboradores/editar.html:263` passou de 238 para 247 colunas. Preservei a troca exata solicitada.
-- Na Gestão de campo, a releitura ainda pode desconectar o elemento de origem. `app/templates/core/partials/_supervisores_script.html:279`. Comportamento no navegador [nao verificado].
-
-**REDs e mutantes propostos**
-
-- Cor — restaurar o laranja fixo, separadamente no calendário e no Espelho. Selo em `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:222`.
-- Apóstrofo — retirar individualmente cada um dos dez `escapejs`. Selo em `app/colaboradores/tests/test_gaveta_da_ficha.py:105`.
-- Foco — retirar a chamada de foco, restaurar a substituição integral da célula e retirar o fallback da gaveta, individualmente. Conferências no mesmo teste, linhas 94, 100 e 96, respectivamente. [nao verificado]
-
-`git diff --check HEAD` passou. REDs, mutantes e suíte ficam para certificação pela sessão [nao verificado]. [nao verificado]
-
-_3172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3173 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
