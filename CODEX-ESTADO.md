@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:23** · publicado em **02/01/2027 05:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:28** · publicado em **02/01/2027 05:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:28 · sessao 7c3735eca094 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/tests/test_fila_por_causa.py:314
+
+Diff entregue na cópia, sem commit. Sintaxe Python e `git diff --check` conferidos. Execução dos testes [nao verificado]. [nao verificado]
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| F-1 | Uma chamada ao leitor de disputas em lote. `app/chamados/services/fila_por_causa.py:208` |
+| F-2 | Perguntas e decisões carregadas previamente, entregues ao juiz existente. `app/chamados/services/fila_por_causa.py:209-235` |
+| F-3 | Mapa de colaboradores e `tranca_da_consulta` existentes. `app/chamados/services/fila_por_causa.py:211-218` |
+| F-4 | Célula carregada junto ao chamado. `app/chamados/services/fila_por_causa.py:163` |
+| F-5 | `toques` reaproveita `p['dias']`. `app/chamados/services/fila_por_causa.py:328` |
+| F-6 | Preservada a condição de feriado, inclusive FERI-01. `app/chamados/services/fila_por_causa.py:237` |
+| F-7 | Erro na busca em lote propaga e interrompe a partição inteira. `app/chamados/services/fila_por_causa.py:208` |
+| F-8 | Casos por gaveta e custo com 3 e 12 pessoas distintas. `app/chamados/tests/test_fila_por_causa.py:282-327` |
+
+### Teto
+
+| Arquivo | Linhas adicionadas | Teto |
+|---|---:|---:|
+| `app/chamados/services/fila_por_causa.py` | 24 | 45 |
+| `app/chamados/tests/test_fila_por_causa.py` | 90 | 90 |
+
+15 testes novos, sendo o maior de 14 linhas. `app/chamados/tests/test_fila_por_causa.py:282-327`
+
+### Consultas esperadas
+
+**19 consultas tanto para 3 quanto para 12 chamados**, pela composição estática abaixo. Medição efetiva [nao verificado].
+
+| Origem | Consultas |
+|---|---:|
+| Fila, colaborador, empresa e célula (`fila_por_causa.py:163`) | 1 |
+| Vínculos (`escala/alimentacao.py:354`) | 2 |
+| Feriados (`fila_por_causa.py:179`) | 1 |
+| Fase (`fila_por_causa.py:186`) | 1 |
+| Batidas e dias previstos (`fila_por_causa.py:192-204`) | 2 |
+| Disputas diretas e por destino (`chamados/services/fio.py:167`) | 2 |
+| Perguntas e decisões (`fila_por_causa.py:209-210`) | 2 |
+| Trancas das duas competências (`chamados/juizes.py:1225`) | 2 |
+| Usuário sistema e trilhas de toque do dia trancado (`chamados/juizes.py:1426-1532`) | 6 |
+| **Total** | **19** |
+
+A leitura da tranca depende das combinações distintas de empresa e competência. `app/chamados/juizes.py:1225-1230`
+
+### RED e cinco defeitos a plantar
+
+O teste de custo deve cair na BASE pelas consultas individuais de disputa, célula, perguntas e tranca. `app/chamados/tests/test_fila_por_causa.py:314` — RED efetivo [nao verificado].
+
+| Defeito | Trecho literal → troca | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| Busca individual | `disputas_do_chamado_em_lote([ch.pk for ch in fila])` → `{pk: d for ch in fila for pk, d in disputas_do_chamado_em_lote([ch.pk]).items()}` | `test_consultas_independem_do_tamanho` |
+| Abandono do juiz | `if disp.respostas_sem_veredito(perguntas=perguntas):` → `if perguntas:` | `test_resposta_validada`, `test_resposta_materializada`, `test_resposta_trancada` |
+| Tranca individual | `with tranca_da_consulta(perguntas):` → `with tranca_da_consulta([]):` | `test_consultas_independem_do_tamanho` |
+| Célula sob demanda | `.select_related('colaborador__empresa', 'celula')` → `.select_related('colaborador__empresa')` | `test_consultas_independem_do_tamanho` |
+| Recálculo dos dias | `dias = p.get('dias')` → `dias = None` em `toques` | `test_consultas_independem_do_tamanho` |
+
+Locais dos mutantes em `app/chamados/services/fila_por_causa.py:208`, `:235`, `:218`, `:163` e `:328`. Certificação dos cinco [nao verificado].
+
+Os casos por regra têm resultado esperado declarado diretamente, incluindo as cinco situações de disputa e as demais gavetas. Seus selos devem passar também na BASE. `app/chamados/tests/test_fila_por_causa.py:282-312`
+
+Redução do tempo em produção [nao verificado].
 
 ## 02/01 05:23 · sessao 11a9b5a347ec · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -863,53 +928,4 @@ A cópia não contém o histórico Git acessível. A recontagem independente con
 
 Uma janela de leitura do vigia excedeu o limite da dieta, abrangendo as linhas 75 a 233. Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
 
-## 02/01 04:53 · sessao d4bf24bad630 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: sessão registrar o corte e conferir a trava | onde: bin/tests/test_juiz_novo_tem_corte.sh:81
-
-1. **Decisões do x_1.** L-1 a L-6 cumpridas. L-7 está pendente. O corte foi autorizado no x_2 e consta no código, mas a busca literal no CORTES.md e no CORTES.json não o encontrou. A trava exige esse registro para permitir o pouso. Cabe à sessão completar a documentação. `app/core/juizes.py:361`, `bin/tests/test_juiz_novo_tem_corte.sh:47`, `bin/tests/test_juiz_novo_tem_corte.sh:81`.
-
-2. **As cinco retiradas.** Três participam de decisões operacionais relevantes.
-
-   - `abono_oferecido_no_dia` condiciona a autorização de gravar uma ausência aprovada. `app/ponto/services/veredito_celula.py:552`, `app/ponto/services/veredito_celula.py:654`.
-   - `lembrete_fim_turno` condiciona a abertura de chamado e justificativa no marco crítico. `app/ponto/management/commands/processar_alertas_turno.py:118`, `app/ponto/management/commands/processar_alertas_turno.py:316`.
-   - `turno_aberto_ha` alimenta a decisão de escalada e nascimento de chamado. `app/ponto/management/commands/processar_alertas_avancados.py:63`, `app/ponto/management/commands/processar_alertas_avancados.py:129`.
-
-   As retiradas foram expressamente autorizadas. Pelo diff do x_3, os leitores operacionais permanecem intactos. Os consumidores da lista geral encontrados são estruturais. A classificação de mão única depende das famílias de fechamento, célula, exportação e holerite, e nenhum dos cinco pertencia a elas. `bin/mao_unica.py:27`, `bin/mao_unica.py:145`, `app/core/mapa/contrato.py:158`.
-
-3. **Veto humano.** Corpo preservado pelo diff do x_3. As cinco ligações existem.
-
-   | Ligação | Prova |
-   |---|---|
-   | K9 | `app/ponto/services/fechamento.py:2078` |
-   | K10 | `app/ponto/services/fechamento.py:2094`, `app/ponto/services/fechamento.py:1905`, `app/ponto/services/fechamento.py:1925` |
-   | F6 | `app/ponto/services/fechamento.py:2111` |
-   | Janela da competência | `app/ponto/services/fechamento.py:2021`, `app/ponto/services/dia_pago.py:800` |
-   | Tranca | `app/ponto/services/fechamento.py:2085` |
-
-   Nenhuma ligação faltante identificada. O selo confere declarações contra as arestas efetivas. `app/core/juizes.py:2072`, `app/core/tests/test_piramide_dos_juizes.py:77`.
-
-4. **Tranca.** Resposta equivalente em todos os estados examinados.
-
-   | Estado | Resposta | Consultas por função |
-   |---|---|---:|
-   | Sem empresa | Aberta | 0 |
-   | Trancada | Trancada | 1 |
-   | Reaberta | Aberta | 1 |
-   | Trancada novamente | Trancada | 1 |
-
-   A nova tranca limpa `reaberto_em`, exatamente o campo consultado pela autoridade comum. `app/ponto/services/fechamento.py:1797`, `app/ponto/services/fechamento.py:1825`, `app/ponto/services/fechamento.py:1849`. Execução específica da segunda tranca no x_5 [nao verificado].
-
-5. **Limites.** Nenhum ampliado. O limite de F6 caiu de 22 para 11 sítios, de 27 para 14 chamadas. O texto novo corresponde ao ramo que consulta F6 diretamente. Os demais caminhos atravessam o veto agora declarado. `app/core/juizes.py:1911`, `app/core/juizes.py:2078`, `app/core/juizes.py:2178`, `app/chamados/services/materializacao.py:960`. O censo fornecido no x_4 registra 221 → 216 composições, 33 → 32 limites, 254 → 248 arestas e zero ciclos.
-
-6. **Datas.** As perguntas estão corretas. A data declarada vem da chave do catálogo. O dia do fato prioriza a célula e admite outros degraus. Nenhum leitor foi alterado no diff fornecido. `app/core/juizes.py:111`, `app/chamados/catalogo/modulos.py:241`, `app/chamados/juizes.py:92`.
-
-7. **Testes.** O x_5 comprova quedas pelos motivos esperados para consulta duplicada, carimbo errado, camada, retorno dos dois juízes plantados, composição e perguntas antigas. Os controles de `cobranca_orfa` e divisão de auxiliar estão preservados. `app/ponto/tests/test_marco_da_competencia.py:54`, `app/core/tests/test_piramide_dos_juizes.py:52`, `app/core/tests/test_piramide_dos_juizes.py:90`, `app/core/tests/test_piramide_dos_juizes.py:347`. RED efetivamente executado contra a BASE [nao verificado].
-
-8. **Fila 1 — mensagem do commit.** É falsa a generalização de que as cinco funções respondem apenas para uma tela ou aviso. Particularmente, a oferta de abono condiciona a gravação no servidor. Corrigir a descrição, preservando a retirada autorizada. `app/ponto/services/veredito_celula.py:548`.
-
-9. **Tetos.** Pelo numstat do x_3, produto **31/60**, teste **60/60**, excluídos os mapas gerados. Conferência independente do numstat [nao verificado]. [nao verificado]
-
-Impacto efetivo em produção [nao verificado].
-
-_3419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
