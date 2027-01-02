@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:59** · publicado em **02/01/2027 01:59** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:02** · publicado em **02/01/2027 02:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:02 · sessao 077273a711d7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: fechar CPF no motivo e corrigir os quatro testes restantes | onde: app/colaboradores/views.py:1439
+
+## 1. Registro da recusa
+
+- **VERDE** — O bloqueio original do campo `usuario` fechou. O registrador usa somente `user.pk`. A recusa da regularização leva motivo fixo, identificador numérico do colaborador e identificadores da rota. (`app/core/recusa_critica.py:77-85`, `app/colaboradores/views.py:3323-3325`, `app/colaboradores/urls.py:97`)
+- **BLOQUEIA 1 — Dados pessoais em outros campos.**
+  - Na admissão, uma recusa contém explicitamente o CPF integral no `motivo`. O envelope encaminha essa mensagem ao registrador. (`app/colaboradores/views.py:1438-1439`, `app/core/respostas.py:200-201`)
+  - Na gaveta do posto, o `motivo` contém o nome do colaborador. O próprio teste exige sua presença. (`app/colaboradores/views.py:787-795`, `app/colaboradores/tests/test_gaveta_do_posto.py:278-280`)
+  - Em chamados, `colab` recebe diretamente o valor do POST antes da validação numérica. Pode carregar CPF ou login. (`app/chamados/views.py:110-116`)
+  - Na porta do export, o ator é gravado pelo PK, mas o motivo admite texto de exceções sem saneamento. (`app/folha/porta_export.py:1089-1094`, `1114-1116`, `1312-1319`)
+  - `porta` e `objeto` admitem caminho e argumentos da rota sem saneamento de dados pessoais. Exposição efetiva por esses campos [nao verificado]. (`app/core/recusa_critica.py:58-67`)
+
+## 2. Leitores
+
+- **VERDE** — `ler_linha` aceita tanto `usuario=7:x` quanto `usuario=7` e `usuario=-`. Conta sem PK sai como `-`. (`app/core/recusa_critica.py:47-55`, `77-91`)
+- **VERDE** — `contar`, `resolver_dia_recusado` e `porta_export_falhou_hoje` conservam a contagem total e o filtro por porta. (`app/core/recusa_critica.py:108-139`)
+- **VERDE** — Os consumidores continuam utilizando o leitor central. (`bin/recusa_estado.py:44-54`, `69-77`, `bin/gerar_estado.py:245-254`, `app/api/views_mensageria.py:1886-1889`)
+- **FILA 1 — Histórico.** A mesma conta aparecerá em dois agrupamentos quando coexistirem `7:x` e `7`. O login antigo também continua sendo publicado pelo ESTADO e pela API do Resolver dia. A documentação da API ainda descreve `id:username`. (`app/core/recusa_critica.py:122-123`, `bin/recusa_estado.py:52-54`, `app/api/views_mensageria.py:1875-1889`)
+
+## 3. Testes e selos [nao verificado]
+
+**BLOQUEIA 2 — Quatro testes ainda exigem `pk:username`.** São incompatíveis com o novo escritor. [nao verificado]
+
+| Arquivo | Linha |
+|---|---:|
+| `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py` | 1558 |
+| `app/ponto/tests/test_aviso_abono_portas_f2.py` | 162 |
+| `app/folha/tests/test_porta_sem_beco.py` | 117 |
+| `app/folha/tests/test_he_retem_so_o_colab.py` | 327 |
+
+- **VERDE** — Os dois testes indicados em x_2 foram corrigidos. (`app/core/tests/test_contrato_recusa_critica.py:222`, `app/colaboradores/tests/test_gaveta_do_posto.py:278`)
+- **VERDE** — O selo estrutural continua exigindo o registrador único. As linhas antigas sintéticas do teste shell continuam legíveis. (`app/core/tests/test_contrato_recusa_critica.py:121-139`, `bin/tests/test_recusa_estado.sh:100-115`, `228-232`)
+- **FILA 2** — Acrescentar cobertura do formato novo ao teste shell e cobrar explicitamente o registro sem CPF no teste de regularização negada. (`bin/tests/test_recusa_estado.sh:100-115`, `app/chamados/tests/test_regularizacao_criar_view.py:51-57`)
+
+## 4. Mensagem x_3, frase a frase
+
+| Afirmação | Veredito |
+|---|---|
+| Abre na página da casa | **VERDE** — `app/templates/colaboradores/regularizar.html:1-8` |
+| Volta à origem com filtros | **VERDE** — `app/core/respostas.py:80-116`, `app/chamados/tests/test_regularizacao_criar_view.py:65-79` |
+| Exibe nome e dias registrados | **VERDE** — `app/colaboradores/views.py:3350-3352` |
+| Sem origem, volta ao Início | **VERDE** — `app/colaboradores/views.py:3351`, `app/core/urls.py:21` |
+| Preserva a observação, inclusive a linha em branco inicial | **VERDE** — `app/colaboradores/views.py:3348-3349`, `app/templates/colaboradores/partials/_form_regularizar.html:12-13` |
+| Dia ou hora inválida recebe mensagem de recusa | **VERDE** — `app/colaboradores/views.py:3334-3344` |
+| Endereço, permissão e gravação | **VERDE** quanto ao funcionamento atual. Identidade com a versão anterior [nao verificado]. `app/colaboradores/urls.py:97`, `app/colaboradores/views.py:3323-3346` |
+| Sem permissão, continua barrado e deixa registro | **VERDE** — `app/colaboradores/views.py:3323-3325` |
+| Registro único guarda somente o número da conta | **VERDE** para `usuario`. A ausência de CPF nos demais campos permanece no bloqueio 1. `app/core/recusa_critica.py:78-85` |
+
+- **FILA 3** — As recusas de validação continuam saindo por `render` direto, sem registro crítico. (`app/colaboradores/views.py:3334-3349`)
+- **FILA 4** — A expressão «tudo que digitou» é absoluta demais. Os campos de dia e hora passam por `strip()`, e a categoria inválida não possui opção correspondente no formulário. (`app/colaboradores/views.py:3330-3333`, `app/templates/colaboradores/partials/_form_regularizar.html:7-9`)
+
+Os dois serviços publicam o endereço esperado, e a gaveta reutiliza o formulário. (`app/escala/services/cadastro_realidade.py:22`, `app/ponto/services/diagnostico_escala.py:43`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:24`)
+
+**Produção e execução da suíte após a cura:** [nao verificado]. Verificação exclusivamente por leitura. Nenhum arquivo alterado. [nao verificado]
 
 ## 02/01 01:59 · sessao d43024ffbefa · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1819,60 +1876,4 @@ RED executados, mutantes, suíte e comportamento em produção permanecem **[nao
 
 **AVISO AO RONALD:** quem baixou pelo site passa a ser dispensado do reenvio de holerites não lidos. `app/holerite/servicos.py:103-105`. O lembrete automático de ciência conserva sua elegibilidade. `app/holerite/management/commands/lembrar_holerites.py:77-84`. Quantidade de pessoas afetadas **[nao verificado]**.
 
-## 02/01 01:36 · sessao ca8521f6f7d8 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | proximo: segunda volta, L-3 e L-5 | onde: app/ferias/services.py:889
-
-### 1. Decisões entregues
-
-- **L-1 cumprida.** Agendar consulta `pode_agendar` e o passivo está vazio. `app/templates/ferias/saldo.html:46`, `app/core/juizes.py:2125`.
-- **L-2 cumprida.** Cancelar consulta `pode_cancelar_em` com o dia da view. `app/ferias/views.py:121`, `:840`, `app/templates/ferias/saldo.html:70`.
-- **L-4 cumprida.** Lista e PDF consultam `vencendo` antes do corte e da contagem, respectivamente. `app/ferias/views.py:76`, `app/relatorios/services.py:323`.
-- **L-6 cumprida.** Simulação escolhe a porta pelo juiz e desfaz a transação. `app/ferias/management/commands/listar_ferias_dp.py:98-111`.
-- **L-7 cumprida.** Nenhuma alteração em `app/ferias/models.py`, conferida pelo diff contra a BASE.
-- **L-8 cumprida.** Cancelamento comum, leitor do robô e acesso ao saldo preservados. `app/ferias/services.py:256`, `:661`, `app/ferias/views.py:119`.
-- **L-9 cumprida.** Os quatro controles consultam a autorização entregue pela view. `app/ferias/views.py:122`, `app/templates/ferias/saldo.html:10`, `:46`, `:70`, `:88`.
-
-### 2. Antes e depois, para quem usa
-
-- **Vencido em 29/12:** em 31/12, com estado gravado adquirido, aparecia na lista e no PDF. Agora sai de ambos. O válido de 03/01 entra, respeitado o saldo. `app/ferias/models.py:99-106`, `:257-263`. Aval «perguntam a vencendo» (`x_2_aval.txt:7`).
-- **Direito totalmente consumido:** antes poderia entrar pelo estado adquirido atrasado. Agora sai se o saldo for zero ou negativo. Ciclo realmente em curso também sai. `app/ferias/models.py:99-103`.
-- **Agendamento em gozo ou cancelado:** o estado do agendamento é irrelevante para esse filtro. Entra o período adquirido com saldo e limite na janela, inclusive saldo devolvido por cancelamento. `app/ferias/models.py:99-106`, `:257-263`, `app/ferias/services.py:670`.
-- **Estado gravado atrasado:** antes excluía períodos válidos marcados em curso, vencido ou concedido. Agora entram quando o juiz responde adquirido. `app/ferias/views.py:65-78`.
-- **Corte:** antes carregava até 300 candidatos da lista; agora carrega todos os candidatos dentro do limite superior, inclusive vencidos antigos, julga e mostra até 300. Na cena do teste, carrega 302 e mostra 2. O KPI já consultava o juiz. `app/ferias/views.py:37`, `:65-79`, `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-90`. Aval «antes do corte das 300 linhas» (`x_2_aval.txt:7`).
-- **PDF:** conta todos os períodos aprovados pelo juiz, sem corte de 300. `app/relatorios/services.py:322-325`.
-- **Novo período e Criar primeiro período:** antes qualquer leitor do saldo via os links quando aplicáveis; agora só quem tem `editar_ferias`. `app/templates/ferias/saldo.html:10`, `:88`.
-- **Agendar:** para quem tem direito, o predicado é idêntico ao anterior; para quem não tem, desaparece. `app/ferias/models.py:235-236`, `app/templates/ferias/saldo.html:46`.
-- **Cancelar:** antes bastava estado agendado. Agora exige direito e início posterior ao dia da view. No caso de origem, aparece na véspera e desaparece em 31/12. `app/ferias/models.py:336-343`, `app/templates/ferias/saldo.html:70`. Aval «com o dia da view» (`x_2_aval.txt:7`) e «só aparecem para quem tem editar_ferias» (`x_3_aval_saldo.txt:2`).
-- **Impacto:** o aval informa 719 contas de saldo próprio e nenhuma abertura em sete dias. Quantas pessoas ou linhas mudariam na lista e no PDF em produção [nao verificado]. `x_3_aval_saldo.txt:4`.
-
-### 3. Contexto, direito e simulação
-
-- O contexto entrega colaborador, períodos, hoje e os novos atributos usados pelo saldo. Sobram `aviso_a_partir`, `vencendo_no_dia`, `iniciado_no_dia` e `editavel_no_dia`, usados pela seção compartilhada. `app/ferias/views.py:827-842`, `app/templates/ferias/saldo.html:14-88`.
-- Antes, `hoje` vinha diretamente de `date.today()`; agora vem de `_hoje_ferias`, que conserva a data da request. A ordem dos ciclos continua decrescente por início e a dos agendamentos crescente por início. `app/ferias/views.py:16-20`, `:832`, `app/ferias/models.py:461`.
-- Mesmo prefetch e mesma sincronização por período. Os três predicados do agendamento leem atributos em memória. Nenhuma consulta por agendamento nem escrita adicional introduzida pelo contexto. `app/ferias/views.py:832-840`, `app/ferias/models.py:336-343`, `app/ferias/services.py:382-402`. Contagem executada [nao verificado].
-- O direito é exatamente o mesmo das quatro portas. Cancelar exige também POST, que o formulário envia. Nenhuma autorização divergente encontrada. `app/ferias/views.py:122`, `:128`, `:284`, `:344`, `app/templates/ferias/saldo.html:71`.
-- DP: antes passava `True` para todos; agora passa `False` para agendado e em gozo, `True` para concluído, inclusive antigo. As três situações continuam aceitas pelo escritor nas condições anteriores. A transação externa continua voltando integralmente. `app/ferias/models.py:353-357`, `app/ferias/services.py:695-708`, `app/ferias/management/commands/listar_ferias_dp.py:98-116`.
-
-### 4. Guarda e testes [nao verificado]
-
-- O passivo está vazio para os dois padrões reconhecidos pela guarda. A busca na casa não encontrou outra ocorrência produtiva desses padrões. A guarda inteira executada [nao verificado]. `app/core/management/commands/gerar_diagrama.py:1119-1173`.
-- M3 continua conferindo detecção, multiplicidade e exceção morta sobre textos de ensaio. A guarda viva continua lendo os arquivos reais. `app/core/tests/test_piramide_dos_juizes.py:44`, `:166-173`, `:409-423`, `:452-467`.
-- L-1 fica vermelha na BASE pelo passivo e pega a volta do predicado próprio. Pode escapar uma condição incompleta, como somente `p.status == 'adquirido'`. `app/core/tests/test_piramide_dos_juizes.py:166-173`, `app/ferias/test_hj090_volta7.py:346-351`.
-- L-2 pega a condição antiga e o uso do relógio da parede. Compara consultas com um e dois agendamentos. `app/ferias/test_hj090_volta7.py:311-327`.
-- L-4: o teste da lista pega corte prematuro e estado atrasado; o do PDF pega filtro antigo pelo total e pelos nomes. Faltam casos de saldo zero e ciclo realmente em curso. `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-98`.
-- L-6 pega `True` fixo e confere saldo, estado, observação e ausências após rollback. A trilha de auditoria não é conferida. `app/ferias/test_hj090_um_juiz.py:81-92`.
-- L-9 pega a retirada do direito de qualquer dos quatro controles. `app/ferias/test_hj090_volta7.py:329-351`. RED e mutantes executados [nao verificado].
-
-### 5. Fila — seis itens
-
-1. **L-3.** Em `app/ferias/services.py:889-891`, testar `not vivo.pode_excluir` e contar os não cancelados somente para a mensagem. Prova curta em duas conexões: criação vence a trava, agendamento fica com estado vazio, exclusão espera e recusa com contagem 1. Preservar o teste de somente cancelados em `app/ferias/test_hj090_um_juiz.py:409`.
-2. **L-5.** Após `app/ferias/services.py:696`, recusar com `AgendamentoNaoCancelavel` se `permitir_concluido` e o objeto travado não puder corrigir concluída. Trocar a mensagem de `app/ferias/views.py:450-451` pela frase do aval. Provar com remarcação vencedora para o futuro, POST concorrente HTMX e comum, conferindo mensagem, saldo, datas, ausências e trilha.
-3. A lista pode mostrar **Vencido** dentro de Vencendo se o estado gravado estiver atrasado. O PDF também continua imprimindo o estado gravado. `app/templates/ferias/_tabela_ferias.html:29`, `app/relatorios/services.py:342-355`.
-4. O saldo calcula `vencendo_no_dia`, mas o aviso ainda consulta a data da parede por `vencendo_em_breve`. Possível divergência na virada do dia. `app/templates/ferias/saldo.html:28`, `app/ferias/models.py:230-232`.
-5. Lacunas de testes identificadas acima. Para liberar teto, unir lista e PDF na mesma cena congelada (`app/ferias/test_ferias_em_gozo_pelo_juiz.py:84-98`), compartilhar cenário de saldo dos testes de direito e data e condensar as verificações repetidas (`app/ferias/test_hj090_volta7.py:311-351`). Reaproveitar a espera concorrente de `app/ponto/tests/test_abono_a4_portas.py:485-519`, `:615-620` para ambas as provas. Cabimento exato [nao verificado].
-6. **Mensagem do commit:** a frase «Agendar e Cancelar aparecem quando a porta aceita» é imprecisa. O cancelamento comum ainda aceita férias iniciadas, e agendamento tem validações adicionais. Corrigir a frase para os juízes dos botões. `app/ferias/services.py:661-674`, `app/ferias/views.py:240-270`. As demais afirmações funcionais e o caso de origem conferem nos termos acima.
-
-**Tetos conferidos contra a BASE:** produto **18/40**, testes **90/90** (`git diff --numstat`). Correspondem à entrega `x_6_entrega.md`. Sem execução de suíte ou banco. [nao verificado]
-
-_3347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
