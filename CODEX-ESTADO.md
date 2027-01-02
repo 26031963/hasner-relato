@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:25** · publicado em **01/01/2027 21:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:33** · publicado em **01/01/2027 21:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:33 · sessao deaaa71cb841 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: A — manter x_7 e fechar a conta das horas normais na última volta | onde: app/ponto/calculador/ajustes_semanais.py:158
+
+**1. MESMA CLASSE? Não.**
+
+- x_1: “A conta do horista só ocorre quando conservado”. Erro na publicação de uma perda decidida. `ajustes_semanais.py:146-160`.
+- x_2: “O cálculo aritmético ignora a edição humana”. Erro na classificação do repouso. `cadastro.py:69`.
+- A classe atual é **publicar dúvida onde a perda já determina zero**. `ajustes_semanais.py:146-158`.
+
+**2. LEI.** Sim. D-6 determina a perda e D-9 estabelece a fórmula do descanso conservado. A Lei 605, art. 6, fundamenta também o zero devido no regime antigo. O vínculo misto e a fórmula indisponível não impedem o zero quando a perda está decidida. `app/docs/CORTES.md:4989,4999`, `test_inventario_ausencia.py:35-51`, `test_inventario_folha.py:241-253`.
+
+**3. DECISÃO A.** O corte autoriza a construção dentro do teto. Impacto financeiro declarado zero. Incidência do defeito por competência [nao verificado]. `CLAUDE.md:228-233`, `app/docs/CORTES.md:4987,5004-5005`. Contagem informada de x_7: 74/66, conferência independente [nao verificado].
+
+**4. Censo completo das 72 combinações**, agrupando os três vínculos em cada célula.
+
+Legenda: `N` = None. `B/P` = base/espera calculadas. `F1(v)` = divisão antiga, inclusive dúvida do feriado editado. `F2(v)` = v/6. Ambas devolvem zero se `sobra(v)` for zero. `H` = fórmula do horista. `G` = causas acumuladas da semana, faltas, cadastro e HE pendente. `J` = causa específica do horista. `I` = causa do feriado editado, quando aplicável. `S` = causa da escala excluída. `ajustes_semanais.py:132-161`.
+
+Cada saída representa **(reflexo, pendente; horista [todo, nenhum, misto]; causa)**. Base zero está incluída na base conhecida. Base `None` somente sai na exclusão. `ajustes_semanais.py:133,142`.
+
+| Descanso | Repousos | Base conhecida | Base `None` | Regra |
+|---|---|---|---|---|
+| Conservado | 1 | F1(B),F1(P); N,N,N; G+I+[J,–,J] | Impossível | D-4/9 conforme, ressalva D-4 abaixo. `ajustes_semanais.py:150-160` |
+| Conservado | 2 | F2(B),F2(P); H,N,N; G+[–,–,J] | Impossível | D-3/9, ressalva numérica em H. `ajustes_semanais.py:149-160` |
+| Conservado | Ausente | Impossível | Impossível | D-2. `ajustes_semanais.py:145-146` |
+| Perdido | 1 | 0,0; 0,N,0; G | Impossível | D-6 conforme x_7. `ajustes_semanais.py:146-148` |
+| Perdido | 2 | 0,0; 0,N,0; G | Impossível | D-6 conforme x_7. `ajustes_semanais.py:146-148` |
+| Perdido | Ausente | 0,0; 0,N,0; G | Impossível | D-7 conforme x_7. `ajustes_semanais.py:140-148` |
+| Nulo | 1 | N,N; N,N,N; G | Impossível | D-7 conforme. `ajustes_semanais.py:145-148` |
+| Nulo | 2 | N,N; N,N,N; G | Impossível | D-7 conforme. `ajustes_semanais.py:145-148` |
+| Nulo | Ausente | N,N; N,N,N; G | Impossível | D-2/7 conforme. `ajustes_semanais.py:140-148` |
+| Fora | 1 | Impossível | N,N; N,N,N; S | D-8. `ajustes_semanais.py:132-134` |
+| Fora | 2 | Impossível | N,N; N,N,N; S | D-8. `ajustes_semanais.py:132-134` |
+| Fora | Ausente | Impossível | N,N; N,N,N; S | D-8. `ajustes_semanais.py:132-134` |
+
+A classe da perda termina com x_7. Restam estas divergências no censo.
+
+- Conservado, dois repousos, todo horista. Falta aplicar D-12 a H. Em x_7, substituir o cálculo por `max(0,sobra(s.trabalho,max(s.excedente,base+espera)))/6`, preservando a condição. Mesmo número de linhas. `ajustes_semanais.py:158`, `pontualidade.py:73`.
+- Fora, qualquer repouso ou vínculo. SDF misto recebe causa de SDF puro. Em `ajustes_semanais.py:24`, substituir por `return ('SDF: parcela fixa' if all(c.sdf for c in cs if c and c.vinculo) else 'SDF misto com escala semanal') if any(c and c.sdf for c in cs) else None`.
+- Conservado, um repouso, feriado editado e extras positivas. Permanece o caso reduzido por x_3. A origem da célula é ambígua. `cadastro.py:69`, `celula.py:799-808,1465-1469`.
+- Na bateria de x_7, estender o laço da perda a repousos `(1,2,None)` e aos mapas `js` e `js|{6:FOLGA}`, na mesma linha. `test_v3_ajustes_semanais.py:231-232`.
+
+**5. SEMANA VAZIA E RESTOS.**
+
+- Vazia, todo horista, dois repousos. `(0−0)/6 = 0`, correto. `ajustes_semanais.py:63,94-105,158`.
+- Negativo por representação numérica. Trabalho noturno de 77 segundos pode produzir trabalho legal de `1.4666666666666666` contra cota de `1.4666666666666668`. H fica negativo. `noturno.py:76-77`, `he_diaria.py:121-125`, `ajustes_semanais.py:86,158`.
+- Resto positivo. Trabalho de 120 minutos e meio segundo, extras de 120 minutos, produz H de 1/12 de segundo. D-12 pede zero. `ajustes_semanais.py:158`, `pontualidade.py:73`.
+- Negativo material também é aceito pela expressão se as extras superarem o trabalho. Exemplo aritmético 60−61. Alcance desse estado pela cadeia real [nao verificado]. A troca acima elimina ambos os negativos e o resto inferior a um segundo. `ajustes_semanais.py:158`.
 
 ## 01/01 21:25 · sessao 5f28ca9cec1e · O280 · verificador · origem=Code
 
@@ -909,14 +958,4 @@ A cópia veio sem metadados Git. `git show HEAD~1` falhou. A base foi reconstitu
 - Permanecem t1, t7 a t11 e t13. Saem t2 a t6 e t12, exclusivos da cura retirada. `x_6_placar.txt:8-21`.
 - Os oito grupos `cura_*` são prova histórica aproveitável. O resultado na árvore reduzida é [nao verificado]. O aval exige nova prova, leitura e suíte nessa árvore. `app/docs/CORTES.md:4938`.
 
-## 01/01 21:11 · sessao 84f6eac1809d · - · - · origem=Ronald (tmux)
-
-- **2804 — JA FAZ**, exclui corretamente RC2 das mortes. O placar contabiliza RC2 como ALARME, porém ainda não inclui na lista A5, saldo registrado separadamente. `app/core/services/crons_quebrados.py:16,46`, `app/core/management/commands/pipeline_placar.py:78-82,133-149`, `app/docs/BACKLOG.md:2810`.
-- **2805 — FECHAR**, há teste ORM que exige RC2 com pendência deixada pelo evento. O teste específico de encerrados permanece em dublê. `app/ponto/tests/test_varredura_cluster_evento.py:65-85`, `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:388-396`.
-- **2806 — FECHAR**, rótulo ainda PONTO, deveria ESTRUTURA pela L-099. Dano do rótulo [nao medido]. `app/ponto/services/cluster_espurio.py:150,232`, `app/docs/LEIS.md:124`.
-- **2809 — FECHAR**, o serviço relê sob trava, verifica a permanência no universo e grava trilha na mesma transação. Prova concorrente [nao verificado]. `app/ponto/services/cluster_espurio.py:273-304`.
-- **2815 — FECHAR**, fragilidade de teste persiste, `assertIn` aceita 10 quando espera 1. Dano produtivo [nao medido]. A alteração de produção cruzaria o leitor do livro `vigiar_fio_morto.py`. `app/chamados/tests/test_selo_emissor_fio_mudo.py:245-274`, `app/chamados/management/commands/vigiar_fio_morto.py:77,209`.
-
-Nenhuma abertura proposta, teto zero voltas pela ausência de dano medido. `CLAUDE.md:263-283`. Consultas e referências adicionais enviadas ao agente principal.
-
-_3196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
