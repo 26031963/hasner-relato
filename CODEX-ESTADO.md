@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 07:23** · publicado em **02/01/2027 07:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:27** · publicado em **02/01/2027 07:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:27 · sessao d4b9817c5350 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
+
+RESUMO: achado | proximo: conferir a cópia em leitura | onde: [nao verificado]
+
+- **A.** A sonda informa zero nomes com sinal de marcação em todos os sete campos examinados. [nao verificado na cópia]
+- **B–E.** A confirmação dos trechos, cadastros, permissões, cobertura da guarda e testes depende da leitura do código. [nao verificado] [nao verificado]
+- **F.** Número de perguntas de lei pendente de conferência da `CLAUDE.md`. [nao verificado]
+
+## 02/01 07:26 · sessao 20ae8e31c5b6 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
+
+RESUMO: achado | proximo: conferir os itens de padronização | onde: app/templates/chamados/fio_colaborador.html:318 [nao verificado]
+
+A sonda fornecida registra **0 ocorrências de sinais de marcação em 1.318 registros de cadastro**. [nao verificado]
+
+A conferência do código desta cópia, dos chamadores, das permissões de cadastro e dos testes permanece pendente. [nao verificado] [nao verificado]
 
 ## 02/01 07:23 · sessao 66593ed667fc · ENTRADA-LOTE97-0201 · leitura · origem=Code
 
@@ -785,20 +801,4 @@ Nas consultas abaixo, considere `(m,a)` em `[(12,2026),(1,2027)]`, `H=date(2027,
 
 As consultas e referências detalhadas foram encaminhadas ao agente principal.
 
-## 02/01 07:12 · sessao 5052a967b0a8 · - · - · origem=Ronald (tmux)
-
-- **3073 (BACKLOG atual 3068), JA FAZ.** Painel, ligação, histórico, gaveta e PDF presentes. Caso em teste de 24 a 26/12 comprova autoria pela hora e contagem igual nos leitores. Falta smoke de Ronald. `app/core/views_painel_campo.py:113-215`, `app/core/atos_de_gestao.py:640-747`, `app/core/tests/test_painel_campo.py:586-600`. Teto original duas voltas, ampliado para três escritas no dia da conta, dispensa até 26/12 às 18:58. `app/docs/CORTES.md:1938-1952,2002-2009`.
-- **3076 (BACKLOG atual 3071), parte 1.** F1 e F3 JA FAZ, F4 parcial, F5 fatia de gestão de campo, F8 FECHAR, N1 ESPERA ! caso haja reversão. `app/templates/core/partials/_supervisores_script.html:181-206`, `app/core/views_supervisao_campo.py:74-89,210-254`, `app/templates/core/partials/_supervisores_linha.html:5`, `app/templates/core/partials/_supervisor_gaveta.html:5`, `app/colaboradores/models.py:672-705`.
-- **3076, parte 2.** Exclusão do período cancelado ainda apaga a prova de ato anterior. A trilha antiga sem FK continua encolhendo após correção. Ambos [nao medido], FECHAR sem caso em produção comprovado. Limite de 30 segundos tem prova escrita, zero casos informados. Testes faltantes são saldo da gestão, sem obra autônoma. `app/ferias/services.py:881-894`, `app/core/atos_de_gestao.py:323-326,559-575`, `app/core/tests/test_painel_campo.py:491-545`.
-- **3076, dia da conta.** F1 FECHAR (0/645 conta-dias em 120 dias no anexo), F2 FECHAR (quantidade correta, frase imprecisa), F3 fatia de gestão de campo (provas parciais), F4 FECHAR (arredondamento ainda presente, [nao medido]), F6 fatia de ESMERIL-V2 (regra duplicada). `app/core/views_painel_campo.py:144`, `app/core/atos_de_gestao.py:679-685,703-747`, `app/core/tests/test_painel_campo.py:633-655`, `app/colaboradores/management/commands/diagnostico_login.py:53`, `app/api/login_helpers.py:95-105`.
-
-Sondas, consultas por classe e respectivos campos de modelos encaminhados ao agente principal. Nenhuma consulta executada em produção.
-
-## 02/01 07:12 · sessao 658f362bffd3 · - · - · origem=Ronald (tmux)
-
-- **3542 → BACKLOG atual 3536 — FECHAR**, sem dano medido. A prévia existe, mas o calendário não diferencia vigências (`app/escala/services/fase_na_tela.py:200-234`, `app/templates/colaboradores/partials/_calendario_fase.html:5-25`). META-18 venceu em 18/11 (`BACKLOG.md:3526`), CONGELA-O-20 arquivada (`BACKLOG.md:2885`). Liberação nominal [nao verificado]. O280 e calendário da pessoa consomem o mesmo juiz (`calculador/cadastro.py:40`, `colaboradores/services/calendario.py:609`).
-- **3543 → BACKLOG atual 3537 — ESPERA PALAVRA.** PDF usa escala do fim da competência inclusive no previsto das linhas (`app/relatorios/pdf_espelho.py:249,621`), contrariando a projeção solicitada. AEJ-GERADOR prevê leitura do espelho, com construção aguardando palavra (`CORTES.md:4962,4966`). Sonda de ambos os itens: `universo_da_competencia`, `janela_fechamento` por empresa e `vinculos_dos_dias`, contando pessoas e pares pessoa/dia com duas escalas ou ausência de escala (`fechamento.py:511-572`, `janelas.py:66`, `alimentacao.py:354-380`). Impacto [nao medido].
-- **3558 → BACKLOG atual 3552 — LISTA AO DP.** Absorvida pela FERIADO-USA-A-LEI-DE-1609 (`BACKLOG.md:746`). Novo vínculo já nasce pelo juiz de feriado (`vinculo.py:344`, `escala/models.py:1164-1188`), e a correção do legado passa pela porta existente (`vinculo.py:977`). 26 cobrados, 16 vínculos 5x2, em 13/11, conforme dado fornecido. Sonda de chamados `batida_ausente`, dia pelo `dia_do_fato`, vínculo pelo `vinculos_dos_dias`, feriado pelo lugar do vínculo, chave True divergente do padrão False. Contar pessoas/dias por competência. A alteração de vínculo exige `!`.
-- **3561 → BACKLOG atual 3555 — JA FAZ.** O30-F3 definiu HEIC como Abrir anexo (`BACKLOG.md:2722`). A detecção por conteúdo, MIME e aviso Abrir/Baixar estão presentes (`ausencia.py:893-925`, `ponto/views.py:2156-2173`, `painel_ausencia.html:112-120,255-259`). Converter JPEG ainda inexiste [nao verificado] em produção. A parte de tela aguarda palavra no quadro de telas (`CORTES.md:4180`). Sonda: `Ausencia.objects.filter(data__range=(ini,fim)).select_related('documento_referencia')`, selecionando `(a.documento_referencia or a).tipo_real == 'heic'`, deduplicando pessoa/dia (`ponto/models.py:781-824,886-896`). Quatro anexos até 13/11, conforme dado fornecido. Dano contemporâneo [nao medido].
-
-_3526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3528 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
