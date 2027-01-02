@@ -33972,3 +33972,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:45 superado REGISTRO-DE-RECUSA-SEM-CPF r_registro2/r.rc (02:39 rc=9): parada por mim, vale r_registro3.
 - 02:45 superado PORTA-SEM-LOGIN construtor1b/r.rc (02:44 rc=8): faltava o anexo; vale construtor1c.
 - 02:45 colhido PORTA-SEM-LOGIN ensaio_selo/r.rc (02:44 rc=0): o teste das rotas, repetindo com POST, acusa as duas views de Férias.
+- 02:47 Registro sem CPF APROVADO na leitura final (laudo_registro3, bloqueia 0, fila 6), com APROVA-DIFF. A frase falsa da mensagem foi trocada, mesma árvore (e2857d47af).
+- 02:47 colhido PIRAMIDE-DOS-JUIZES r_lote4/r.rc (02:46 rc=1): os 10 defeitos plantados pegos; o único vermelho é a linha do ruff do teste de Férias que já foi curada no lote 2d e ainda está na base desta cópia. A prova se refaz sobre a prévia do c81.
+- 02:47 PUXADA PIRAMIDE-DOS-JUIZES -> vaga seguinte: ausência, uma regra de datas (construtor_juiz2), espera vaga
+- 02:49 colhido PORTA-SEM-LOGIN construtor1c/r.rc (02:47 rc=0): 13 de produto e 45 de teste; a regra do teste das rotas foi acertada pela sessão; prova r1 e leitura verif1 largadas.
+- 02:50 colhido PIRAMIDE-DOS-JUIZES verif_lote4/r.rc (02:48 rc=0): bloqueia 1, a proposta do robô com números zero quando falta o dado do lote; consertado na segunda volta (8ce8c68b72, 39 de produto e 90 de teste), releitura em verif_lote4b.
+- 02:50 colhido PIRAMIDE-DOS-JUIZES verif_lote6/r.rc (02:48 rc=0): bloqueia 0, fila 3; leitura final no opus agora.
+- 02:50 colhido PILULA-UMA-MEDIDA r_cal2/r.rc (02:47 rc=0): calendário, 12 de 12.
+- 02:50 colhido PORTA-SEM-LOGIN ensaio_selo2/r.rc (02:49 rc=0): a regra nova do teste das rotas acusa só as duas views de Férias.
+- 02:55 A prova r_lote5 da pirâmide não tinha rodado: o lançador das 02:17 achou a pasta presa e saiu sem veredito. Largada de novo às 02:55; o c80 espera por ela.
+- 02:55 colhido PIRAMIDE-DOS-JUIZES construtor_juiz3/r.rc (02:49 rc=0): dia útil, 24/35 e 70/70, gravado em 56fa2e2daa com os mapas refeitos; prova r_juiz3 (11 defeitos), leitura verif_juiz3 e checagens largadas.
+- 02:55 colhido PIRAMIDE-DOS-JUIZES verif_lote4b/r.rc (02:52 rc=0): bloqueia 0, fila 2.
+- 02:55 colhido PORTA-SEM-LOGIN verif1/r.rc (02:52 rc=0): bloqueia 0, fila 4; prova r1 em curso.

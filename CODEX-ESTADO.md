@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:49** · publicado em **02/01/2027 02:49** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:52** · publicado em **02/01/2027 02:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:52 · sessao cf285cf04474 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir para a guarda e suíte do comboio | onde: mensageria/nucleo/ferramentas.py:182-187
+
+**1. Bloqueio fechado**
+
+- Porta indisponível ou antiga, sem `lote`: ambas devolvem somente `fonte`, `refs: []` e `erro`. Nenhum número. `mensageria/nucleo/ferramentas.py:182-187`.
+- A view tolera as chaves ausentes e não arma proposta. `mensageria/nucleo/views.py:154-158`.
+- O copiloto serializa o contexto e tem instrução explícita para dizer que a informação está indisponível quando recebe `erro`. A frase efetivamente produzida pelo modelo está [nao verificado]. `mensageria/nucleo/copiloto.py:133-136,367-381`.
+
+**2. Testes** [nao verificado]
+
+- Voltar com os zeros faz falhar a comparação do dicionário inteiro. `mensageria/nucleo/tests/test_contagem_do_lote.py:26-28`.
+- O teste de ausência de gravação em `MensagemSaida` voltou a exercer uma proposta com `refs=[10]`. `mensageria/nucleo/tests/test_proposta_lote.py:81-84`.
+
+**3. Mensagem do commit** [nao verificado]
+
+- Mesma lista, corte de 200, número e rótulo da Central: correto. `app/chamados/services/validacao.py:1608-1617`, `app/chamados/tests/test_fila_validar_lote.py:489-503`.
+- Contagem pelo tamanho do lote e separação dos casos sem classificação na proposta: correto. `mensageria/nucleo/ferramentas.py:197-199,1510-1514`.
+- Ausência de números quando falta a resposta: correto. `mensageria/nucleo/ferramentas.py:182-187`.
+- Uma classificação por pergunta: correto. `app/api/views_mensageria.py:556-561`, `app/chamados/services/validacao.py:1594-1601`.
+- Opções do aplicativo filtradas pela regra da resposta, preservando objeto e ordem nos formatos usuais: correto. `app/api/views.py:2529-2531`, `app/api/tests/test_hx_api_chamado_vivo.py:81-97`.
+- Código do Domínio formado por espaços conta como vazio: correto. `app/api/views_mensageria.py:1291-1293`, `app/colaboradores/services/cadastro.py:84-96`.
+
+**4. Tetos**
+
+- Recontagem do x_4 fornecido: produto **39/40**, testes **90/90**. Ambos dentro do teto. [nao verificado]
+- HEAD e `git numstat` independentes [nao verificado]. A cópia não contém `.git`.
+
+**5. Segunda volta**
+
+Nenhum defeito novo identificado nas três alterações do x_3. `mensageria/nucleo/ferramentas.py:182-187`, `mensageria/nucleo/tests/test_contagem_do_lote.py:28`, `mensageria/nucleo/tests/test_proposta_lote.py:83`.
+
+**Fila remanescente**
+
+1. Confirmação do chat usa colaboradores visíveis e a Central usa a fila global. Divergência anterior à peça. `app/core/views_ia.py:152-162`, `app/chamados/views_cobrar.py:465-468`.
+2. Lista de escolha iniciada por dicionário e seguida de texto pode derrubar a consulta. Existência desse formato no acervo [nao verificado]. `app/chamados/services/disputa_emissao.py:1620-1625`, `app/api/views.py:2529-2531`.
+
+RED, mutantes, suíte e impacto em produção [nao verificado]. [nao verificado]
+
+## 02/01 02:52 · sessao 6a2a29859b84 · PORTA-SEM-LOGIN · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: r1 | onde: app/core/tests/test_rota_pede_sessao.py:250
+
+### Decisões
+
+- **D-1 cumprida.** Decoradores nas duas views, conforme pedido. `app/ferias/views.py:416`, `:470`.
+- **D-2 cumprida.** As três recusas passam diretamente por `resposta_acao`, com `ok=False`.
+  - «Voce nao tem permissao para desfazer ferias (acao editar_ferias). Peca ao responsavel pelo DP.» `app/ferias/views.py:383`.
+  - «Voce nao tem permissao para corrigir ferias concluidas (acao editar_ferias).» `app/ferias/views.py:433`.
+  - «Voce nao tem permissao para corrigir datas de ferias (acao editar_ferias).» `app/ferias/views.py:501`.
+- **D-3 cumprida.** Frases idênticas ao x₂, mesma ação exigida e mesma volta `/ferias/<cid>/saldo/`. Sucessos e demais recusas preservados no patch. `app/ferias/views.py:377`, `:427`, `:494`; `app/ferias/urls.py:13`.
+- **D-4 cumprida.** Escape aplicado, frase e HTTP 400 preservados. `app/core/live_cell.py:27`.
+- **D-5 cumprida.** GET 405 ou redirecionamento 301/302 sem consulta ao usuário provoca POST. Nenhuma acusação anterior é descartada pela condição nova. `app/core/tests/test_rota_pede_sessao.py:248`.
+- **D-6 cumprida pelo x₂.** Somente os dois arquivos de produto autorizados. A comparação independente com o pai do commit ficou indisponível porque a cópia não contém `.git` [nao verificado]. [nao verificado]
+
+### Respostas
+
+- Sem ação, com HTMX, antes vinha HTML da seção e aviso. Agora vem 204 vazio e o mesmo aviso. Os formulários usam `outerHTML`, mas o HTMX não troca conteúdo em 204. A seção permanece inteira. `app/ferias/views.py:873`; `app/core/respostas.py:176`; `app/templates/ferias/_secao_colab.html:146`, `:162`, `:166`; `app/static/js/htmx-1.9.10.min.js:1`.
+- Sem HTMX, permanece o redirecionamento com mensagem Django. A tela de saldo ainda exige `ver_ferias` ou ser o próprio colaborador. `app/core/respostas.py:184`; `app/ferias/views.py:119`.
+- A recusa HTMX agora também registra o aviso no log de recusas críticas, conforme o contrato de `resposta_acao`. `app/core/respostas.py:164`; `app/core/recusa_critica.py:88`.
+
+### Sonda e testes [nao verificado]
+
+- GET 401/403 continua aceito, inclusive nas rotas do robô protegidas por token. Rotas opacas, públicas cadastradas e métodos diferentes de GET/POST continuam fora da sondagem. `app/api/views_mensageria.py:93`, `:104`; `app/core/tests/test_rota_pede_sessao.py:91`, `:134`, `:242`.
+- Os quatro subtestes de visitante devem cair pelo redirecionamento incorreto na BASE. Os três de falta de ação devem cair pelo HTTP 200 em vez de 204. `app/ferias/test_corrigir_concluida.py:64`, `:72`.
+- O teste do escape deve cair pela diferença literal no corpo. A sonda deve acusar cada decorador removido, pois a busca do agendamento antecede a consulta ao usuário. `app/core/tests/test_live_cell_exige_acao.py:72`; `app/ferias/views.py:424`, `:489`; `app/core/tests/test_rota_pede_sessao.py:101`, `:252`.
+- Execução dos RED e mutantes [nao verificado].
+
+### Fila — quatro achados
+
+1. **Sessão expirada com HTMX.** As novas views agora seguem as vizinhas, com 302 para o login. Existe risco de o HTML do login substituir a seção. Navegação inteira no navegador [nao verificado]. `app/ferias/views.py:365`, `:416`, `:470`; `app/config/settings/base.py:108`; `app/templates/ferias/_secao_colab.html:146`.
+2. **Outras três views sem decorador.** `cancelar_admin_massa`, `agendar_lote` e `vender_dias` têm guarda por ação e redirecionam na recusa. Nenhuma dessas recusas redesenha a seção. `app/ferias/views.py:576`, `:640`, `:1025`.
+3. **Acusação anterior à mudança da sonda.** `core:live_cell` devolve 400 para tipo desconhecido antes de consultar o usuário. A regra antiga já a acusaria. Resultado efetivo da sonda [nao verificado]. `app/core/live_cell.py:25`; `app/core/tests/test_rota_pede_sessao.py:252`.
+4. **Imprecisões na mensagem do commit.** A antiga renderização podia gravar a sincronização do período, contrariando «Nada se gravava». O título também generaliza a exigência de entrada. O caso de origem recebia diretamente a seção apenas com HTMX. `app/ferias/views.py:839`, `:377`, `:1025`; `app/ferias/services.py:396`. As demais afirmações conferem com D-1 a D-5.
+
+**Teto pelo numstat fornecido no x₂** — produto **13/15**, testes **43/45**. Os 45 do x₃ antecedem o ajuste da sonda. Numstat independente [nao verificado]. [nao verificado]
 
 ## 02/01 02:49 · sessao 0f92679616b1 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -640,105 +718,4 @@ TRIAGEM: segue com x_4 | elimina o foco residual dentro do teto | onde: app/temp
 
 Execução no navegador, RED, suíte e conferência do teto pelo Git [nao verificado]. [nao verificado]
 
-## 02/01 02:20 · sessao 2360351150d2 · REGISTRO-DE-RECUSA-SEM-CPF · construtor · origem=Code
-
-RESUMO: verde | proximo: certificar RED e mutantes pelo Code | onde: app/core/recusa_critica.py:78
-
-Diff entregue na cópia, dentro do teto.
-
-## Decisões aplicadas [nao verificado]
-
-| Decisão | Implementação |
-|---|---|
-| C-1 | Somente PK da conta ou `-`. `app/core/recusa_critica.py:78` |
-| C-2 | Máscara única sobre a linha inteira, com proteção dos identificadores estruturados. `app/core/recusa_critica.py:85-88` |
-| C-3 | `7:x` e `7` agrupados sob `7`. `app/core/recusa_critica.py:125-127` |
-| C-4 | O `colab` cru de chamados passa pela máscara existente. `app/chamados/views.py:111` |
-| C-5 | Preservação do nome e do texto da tela conferida pelos testes adicionados. `app/core/tests/test_contrato_recusa_critica.py:258,270` |
-| C-6 | Campos, ordem e leitura histórica preservados. `app/core/recusa_critica.py:80-94` |
-
-## Teto
-
-Contagem por `git diff --numstat HEAD`.
-
-- **Produto: 7/15 linhas.** Registrador e documentação da API.
-- **Testes: 50/50 linhas.** Contrato central (39), selo do ESTADO (6) e cinco expectativas ajustadas (5). [nao verificado]
-
-## RED esperado
-
-- Login CPF e admissão repetida expõem o número na base. `app/core/tests/test_contrato_recusa_critica.py:250`
-- CPF corrido e pontuado aparecem integralmente na base, inclusive em `colab`. `app/core/tests/test_contrato_recusa_critica.py:269`
-- O agrupamento histórico separa a mesma conta na base. `app/core/tests/test_contrato_recusa_critica.py:287`
-
-## Cinco defeitos a plantar
-
-| Trecho literal | Troca | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| `usuario = u.pk if getattr(u, 'pk', None) else '-'` | Restaurar `pk:username` da base | `test_login_cpf_e_admissao_de_cpf_repetido`, linha 250 |
-| `\|(?<![^\W_])(?<![.:-])\d{11}(?![^\W_]\|[.:-])` | Remover a alternativa de CPF corrido | `test_mascara_linha_inteira_sem_conta_preservando_identificadores`, linha 269 |
-| `\d{3}\.\d{3}\.\d{3}-\d{2}\|` | Remover a alternativa de CPF pontuado | Mesmo teste, subcaso pontuado, linha 274 | [nao verificado]
-| `(?<![^\W_])(?<![.:-])\d{11}(?![^\W_]\|[.:-])` | Substituir por `\d{11}` | Mesmo teste, preservação dos identificadores, linha 270 | [nao verificado]
-| `usuario = d['usuario'].split(':', 1)[0]` | `usuario = d['usuario']` | `test_ponte_le_o_MESMO_contador_com_rotulo_de_admin`, linha 287 |
-
-Mutantes em `app/core/recusa_critica.py:78,86,125`. Testemunhas em `app/core/tests/test_contrato_recusa_critica.py`.
-
-**Verificação realizada:** sintaxe dos oito arquivos Python, sintaxe do selo shell e `git diff --check`, sem erros.
-
-Suíte, RED efetivo, morte dos mutantes e produção [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
-
-## 02/01 02:19 · sessao 50548f0f6bf2 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: decidir cobertura do alerta na competência aberta | onde: app/core/views_config.py:382
-
-**BLOQUEIO — NX31: alerta de empate perdido na competência aberta.**
-
-- Em 02/01/2027, com corte no dia 21, a competência de janeiro abrange 21/12 a 20/01. Uma CCT vencida em 31/12 pode ter empatado com outra durante essa competência. `app/ponto/janelas.py:22`
-- Antes havia alerta. Agora ele desaparece, embora o motor continue aplicando o piso legal nos dias empatados de dezembro. `app/core/services/aplicacao_convencao.py:63`, `app/ponto/calculador/cadastro.py:51`
-- O inverso também ocorre: uma segunda CCT começando em 03/01 pode produzir empate no fechamento de 20/01, ainda sem alerta em 02/01. `app/folha/export.py:431`, `app/core/regua_cct.py:297`
-- Empates vigentes hoje continuam acusados. O filtro de hoje cumpre literalmente o aval, mas retira um aviso existente sobre conflitos que alcançam competências ainda abertas. `app/core/views_config.py:382`
-- Ocorrência e impacto em produção [nao verificado].
-
-**Decisões**
-
-- M-1 — Cumprida. Mesmas recusas, mesma ordem e cancelamento repetido sem novo carimbo ou trilha. `app/pautas/services.py:321-343`
-- M-2 — Cumprida. Teto estático compartilhado com a mesma expressão anterior. `app/escala/models.py:1236-1246`, `app/escala/services/fase_na_tela.py:28`
-- M-3 — Cumprida. Predicado único, referência de hoje entregue pela view. `app/core/regua_cct.py:252`, `app/core/views_config.py:382`
-- M-4 — Cumprida. Seleção e consultas preservadas. `app/core/regua_cct.py:277-298`
-- M-5 — Cumprida para hoje. Datas ausentes, vencidas e futuras excluídas, extremos inclusivos e ambos os selos preservados. `app/core/regua_cct.py:253`, `app/templates/core/config/aplicacoes.html:84`
-- M-6 — Cumprida. Relógio fixado dentro da vigência, conferências preservadas. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:46`, `app/core/tests/test_o223_porta_humana_da_aplicacao.py:141`
-- M-7 — Cumprida pelo patch fornecido. Passivo de recálculo vazio. `app/core/juizes.py:2125`
-
-**Pauta — antes e depois**
-
-| Pessoa e estado | Botão | Porta |
-|---|---|---|
-| Autor, aberta | Sim → sim | 204 → 204 |
-| Autor, feita | Não → não | 403 → 403 |
-| Autor, cancelada | Não → não | 204 → 204 |
-| Não autor, qualquer estado | Não → não | 403 → 403 |
-
-Prova: autoria filtrada antes da montagem da resposta, canceladas excluídas de ambos os blocos e exceção convertida em recusa de permissão. `app/pautas/services.py:35,321,337,368,372`, `app/pautas/views.py:63,123`, `app/pautas/models.py:64`, `app/templates/core/_copiloto.html:433`
-
-**Início do turno e convenção**
-
-- Sugestão e cadastro preservam datas, paridade, tratamento de ausência e mensagem de recusa. `app/escala/services/fase_na_tela.py:28-34`, `app/escala/models.py:1232-1246`
-- Sem ciclo de importação identificado na leitura estática, nem consumidor do teto antigo identificado na busca. `app/escala/models.py:1-7`, `app/colaboradores/views_fase.py:43-46`. Importação em execução [nao verificado].
-- Régua mantém a recusa de referência `None`, `datetime` e demais tipos inválidos. CCT sem datas continua descartada. Motor e exportação continuam lendo a mesma régua. `app/core/regua_cct.py:253,384,437`, `app/ponto/calculador/cadastro.py:51`, `app/folha/export.py:441`
-- `listar()` já carrega sindicato, empresa e praça por `select_related`. Sem consulta adicional por linha. `app/core/services/aplicacao_convencao.py:38-43`
-
-**Testes novos — leitura do RED** [nao verificado]
-
-- Pauta: na BASE a oferta ignora a recusa simulada. `app/pautas/tests/test_selo_p2b_render.py:65-71`
-- Âncora: na BASE ambos os subtestes ignoram o teto simulado. `app/escala/tests/test_ancora_no_futuro.py:31-37`
-- Vigência: na BASE falha pelo falso empate da vencida. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76-92`
-- Predicado comum: na BASE aparece o alerta indevido. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:94-99`
-- Os três testes antigos mantêm suas asserções pelo patch fornecido. `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:120,133`, `app/core/tests/test_o223_porta_humana_da_aplicacao.py:142`
-- Execução dos REDs e mutantes [nao verificado].
-
-**Mensagem e teto**
-
-- Mensagem verdadeira pela leitura do patch, inclusive o caso de origem e a preservação dos escritores. Ressalva sobre o alcance temporal do aviso descrita no bloqueio. `app/core/views_config.py:382`, `app/pautas/services.py:335-343`
-- Teto pelo patch fornecido: produto **30/30**, testes **50/50**. Numstat independente e HEAD [nao verificado]. A cópia não contém `.git`. [nao verificado]
-- Fila 1 — encerramento documental de EMPATES-SEM-VIGENCIA ainda pendente, conforme encaminhamento de x_4. `app/docs/BACKLOG.md:1830`
-
-_3374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3376 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
