@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:21** · publicado em **01/01/2027 21:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:22** · publicado em **01/01/2027 21:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:22 · sessao 33e86997306c · ENTRADA-LOTE67-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: CLAUDE.md:255-283
+
+**ENTRADA-LOTE67-0101 — 01/01/2027**
+
+O anexo foi lido pelo texto fornecido. Na cópia, as 15 linhas do BACKLOG estão deslocadas em −1. Identidade do commit [nao verificado]. Nenhum arquivo gravado, teste executado ou acesso à produção. [nao verificado]
+
+**Critério comum:** menos de 10 pessoas sem dinheiro errado exportado vai à saída existente. Cadastro e batida têm tratamento administrativo. Teto de construção independente deste lote: zero voltas. CLAUDE.md:255-283; app/docs/LEIS.md:124.
+
+### Leitura por item
+
+- **2852 — G2.** Medida concluída em 06/11, 09:2x: 46 casos, 12 para admin, 2 em obras existentes, 32 sem obra. Dos 8 G2, 3 BATIDA, 2 CADASTRO, 3 sem dia. Erro atual [nao verificado]. app/docs/RELATO-ARQUIVO.md:47703-47718.
+- **2853 — Empresa 1.** Em 06/11, 09:2x, uma pessoa e 19 dias acusados indevidamente. Hoje o vigia exclui empresa sem `em_rollout`, conforme corte LU2-07 de 16/11. Cruza livro dos toques se alterar o vigia. app/chamados/services/vigia_fio.py:284-295; app/docs/CORTES.md:941.
+- **2856 — G1.** Medida de 06/11: cinco casos conferidos, 12/12 datas retentoras com porta, zero defeito. Exemplo registrado: 21/10 retido por 29/10, que oferecia cobrança de cadastro. Horário [nao verificado]. app/docs/RELATO-ARQUIVO.md:47694-47702.
+- **2857.1 — Projeção futura.** Correta. Em 19/12, dezembro 0 e janeiro 69 pessoas/2.139 dias. O código permite projeção e invalida quando muda o insumo. Janeiro hoje pode ser competência corrente. app/docs/BACKLOG.md:2856; app/ponto/services/ausencia.py:223-252.
+- **2857.2 — Segundo escritor.** Já corrigido. O comando chama a porta que invalida e rederiva. Exemplo hipotético: licença de três dias lançada em 19/12 às 09h ganha fim em 21/12 e invalida a projeção atingida. [nao medido]. app/ponto/management/commands/curar_ausencia_sem_fim.py:29-50; app/ponto/services/ausencia.py:2033-2046.
+- **2857.3 — Predicado parcial.** Ainda aparece em quatro sítios, usando o mesmo juiz. Atestado integral de 480 minutos e parcial de 479 minutos têm tratamentos distintos previstos no teste. Dano [nao medido]. Cruza o motor novo em app/ponto/calculador/alimentacao.py:629. app/ponto/services/efeito_ausencia.py:48-55; app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:71-116.
+- **2857.4/5 — DIFF.** Ainda exclui resultados indisponíveis e competências guardadas. Alcance [nao medido]. Pertence ao motor novo, no próprio `diff_calculador.py`. Competência 06 sem medida. app/ponto/management/commands/diff_calculador.py:141-197,602-625.
+- **2860 — F3.** Rejulgar o mês na transição True→False e reatar somente pai na fila já pousaram em 05/11, 17:5x. Medida anterior: 20 pais/61 dias, 13 silenciados destinados à lista. F4 e conteúdo dos oito itens do opus [nao verificado]. Cruza `vigiar_fio_morto.py`; mudança de escala/vínculo ou exportada exige `!`. app/escala/folgas.py:365-388,570-622; app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54-91; app/docs/RELATO-ARQUIVO.md:55289-55296.
+- **2863 — Crons.** Marca retirada. O comando atual lê `timezone.localdate()` na borda. Desapareceu a dependência do relógio importado dos testes. Medida de pessoas/dias inaplicável. app/core/management/commands/crons.py:19-22,41-55; app/docs/BACKLOG.md:891.
+- **2866 — Funil.** Em 05/11, 18:2x, 91 procedentes, 30 já cobertos, quatro não verificáveis, 226 não conferidos. Zero bloqueava a fila 1. Cinco itens de S1 tocavam `motor_calculo_v2.py`; F-150 tocava exportada 09. Casos individuais e impacto atual [nao verificado]. app/docs/RELATO-ARQUIVO.md:55325-55331.
+- **2867 — G3/G4.** Em 06/11, 19 casos: quatro ESTRUTURA, dois CADASTRO, cinco BATIDA, oito sem dia. Exemplo 16/10: irregular retido com porta de validação; 15/10: irregular, dono BATIDA. Hora [nao verificado]. Um estrutural coberto pelo FIO, três resíduos fechados. app/docs/RELATO-ARQUIVO.md:55475-55493; app/docs/BACKLOG.md:2857.
+- **2869.1 — Corrida de férias.** Possível entre períodos aquisitivos distintos. Exemplo hipotético: 02/01 às 09h, duas remarcações concorrentes de dez dias para 20–29/01; podem sobrepor, deveriam impedir a segunda. Em 19/12, 18:43: zero sobreposições em 109 pessoas. app/ferias/services.py:636-658,723-748; app/docs/RELATO.md:7033-7036.
+- **2869.2/3 — Órfãs e erro 500.** Já há contador de órfãs e tratamento de `ValidationError`. Em 13/12: 54 pessoas/59 dias sem origem válida e duas pessoas/cinco dias sem ausência correspondente. Lista ao DP. A recusa hoje tem mensagem própria. app/ferias/services.py:135-165; app/ferias/views.py:741-752; app/docs/BACKLOG.md:767.
+- **2869.4 — Trilha.** Ainda falta na remarcação. Exemplo hipotético: 02/01 às 09h, remarca dez dias sem registrar edição; a lei exige trilha. [nao medido]. app/ferias/views.py:741-757; CLAUDE.md:27.
+- **2869.5/6/7 — Relógio, confirmação, selo.** Relógio misto persiste: se host UTC, 31/12 às 22h local pode retornar 01/01. Confirmação herdada é comportamento intencional testado. Selo AST foi ampliado. Ocorrências reais [nao verificado]. app/ferias/services.py:381,703,743-746; app/ferias/tests/test_remarcar_limpa_janela_f346.py:107-118,150-233.
+- F-346 não abriu na entrada de 19/12. Cruza HAIKU em `app/ferias/services.py`, chamado por app/core/intake.py:32-35 e app/core/views_ia.py:746; livro em `vigiar_fio_morto.py:283-286`; PIRÂMIDE pelos juízes de férias em app/core/juizes.py:282-291. app/docs/RELATO.md:7036.
+- **2873.1/2 — Toast.** Produto já distingue 200 de 201 caracteres. Exemplo hipotético em 01/01, 10h: HTTP 400 com 200 caracteres exibe corpo, 201 exibe HTTP 400. O selo ainda carece de bordas. O ramo cru `metodo` permanece, mas `require_POST` antecede. [nao medido]. app/templates/core/_dialogo.html:61-74; app/core/tests/test_toast_le_o_motivo.py:25-43; app/escala/views_wizard.py:169-185.
+- **2877 — Competência antiga.** Absorvida pela E4CAL-L1-P1. Registro histórico de 02/11, 22:01–22:07: 35.435 status nulos passaram a zero, sem alteração dos demais campos. Hoje dia encerrado, sem lavra, retorna corretamente `sem_certidao`, sem cobrança. app/docs/RELATO-ARQUIVO.md:48100; app/ponto/status_dia.py:298-306; app/relatorios/furos.py:150-153.
+- **2878 — Forma.** O homônimo antigo ainda existe, mas o caminho de produção lê `faltas_na_ata` e a autoridade que exclui lâmpada pendente. A métrica classifica preenchimento, contando fatos; a referência histórica de linha ficou velha. Dano atual [nao medido]. app/relatorios/furos.py:39-63; app/ponto/services/lastro.py:120-147; app/inteligencia/calculadores.py:60-70; app/docs/LEIS.md:139.
+- **2884 — Dormentes.** Matriz realizada em 04/11: 3.016 registros, 1.332 cutucadas, zero erros registrados. Fase 2 absorvida pelo BACKFILL-UNICO. Sobra sem fato novo destinada a quarentena e arquivo; exportada segue sua guarda. app/docs/RELATO-ARQUIVO.md:47992; app/docs/BACKLOG.md:1115; app/docs/LEIS.md:147.
+- **2888 — Faixa.** Campo continua ausente. Juiz recusa tipo desconhecido e há lista administrativa. Em 19/12: novembro 124/304, dezembro 93/148, janeiro [nao medido]. Exemplo hipotético: tipo cadastrado em 12/12 às 09h sem faixa provoca recusa nomeada. Cruza PIRÂMIDE e aparência, pela ficha de tipo. Exige migration e `!`. app/ponto/models.py:582-615; app/ponto/precedencia.py:104-109,309-330; app/docs/BACKLOG.md:2887.
+- **2889 — Efeito sem catálogo.** Risco ainda existe. Exemplo hipotético em 12/12 às 09h: treinamento de 480 minutos cadastrado como desconta; após falha de leitura fria, catálogo congelado devolve abona, podendo justificar os 480 minutos indevidamente. Ocorrência real [nao verificado]. Cruza HAIKU e PIRÂMIDE pelos leitores do catálogo. app/ponto/catalogo/ausencias.py:103,240-286; app/core/intake.py:359-373; app/core/juizes.py:1561; app/ponto/management/commands/vigiar_ausencia.py:174-205.
+
+### Sondas de leitura para dezembro/2026 e janeiro/2027 — propostas, não executadas
+
+Em todas, repetir para `(m,a)=(12,2026),(1,2027)`. `ini,fim=janela_fechamento(m,a,e)` por empresa; `C(S)=(len({c for c,d in S}),len(set(S)))`, onde `S` contém pares pessoa/dia. app/ponto/janelas.py:22-33,66-69.
+
+- **2852/2867:** `e6_oraculo --mes 12 --ano 2026` e `--mes 1 --ano 2027`, sem CSV. Conta divergências pelo dono real. Reconstrução exata dos grupos históricos G2/G3/G4 [nao verificado]. app/ponto/management/commands/e6_oraculo.py:294-393.
+- **2853:** `C((r[1],r[2]) for r in censo_alcance(empresas=[1],agora=agora,competencia=(m,a),limite=10**9)['alcance_dias'] if r[4]=='sem_porta' and r[6]=='sem_pergunta_viva')`. app/chamados/services/vigia_fio.py:526-542,560-564,685-703.
+- **2856:** obter `dias_que_seguram(e,m,a,hoje=hoje)['dias']`; para cada pessoa retida, consultar `CelulaDia.objects.filter(colaborador_id=cid,data__range=(ini,fim),status_dia__in=('ok','folga')).exclude(data__in=datas_retencao)`. Contar pares e conferir portas pelo censo anterior. app/folha/fora_da_folha.py:131-187; app/escala/models.py:1978-1982,2115.
+- **2857.1:** para cada `f` em `FechamentoMensal.objects.filter(mes=m,ano=a,derivado_em__isnull=False)`, contar `(f.colaborador_id,d)` em sua janela. Separar competência futura pelo início posterior à referência. app/ponto/models.py:410-415,469.
+- **2857.2/3:** contar candidatas `Ausencia.objects.filter(dias_corridos__gt=1,data_fim__isnull=True).exclude(status='rejeitada').exclude(tipo__in=set(CAT.EM_ABERTO_VIVOS)|{'ferias'})`, expandindo o intervalo e recortando a janela. Para parciais, ler `ausencias_do_periodo(c,ini,fim,para='folha')` e selecionar `a.tipo in Ausencia.TIPOS_PAGOS and cobre_parte_do_dia(a)`. app/ponto/models.py:690-699,753-774; app/ponto/turnos.py:2745,2807-2824.
+- **2857.4/5:** obter IDs de `FechamentoMensal.objects.filter(mes=m,ano=a)`; por ID, `diff_calculador --mes m --ano a --colab ID --pares-da-autoridade --periodos-do-fechamento`, sem CSV. Separar recusados, falhas e dias comparados. Universo exato dos dias omitidos [nao verificado]. app/ponto/management/commands/diff_calculador.py:33-67,165-186,548-554,602-625.
+- **2860:** nas competências abertas fora de `competencias_a_lavrar(e,hoje)`, contar pares devolvidos por `dias_folga_nao_definida_sem_porta(e,ini,fim,hoje,agora=agora)` e verificar reata pelo comando em DRY. app/escala/services/cadastro_realidade.py:492-499; app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:97-109.
+- **2869.1/2:** consultar `AgendamentoFerias.objects.filter(periodo_aquisitivo__colaborador__empresa=e,status__in=STATUS_QUE_ESPELHAM,data_inicio__lte=fim,data_fim__gte=ini)`. Expandir intervalos recortados, contar pares com multiplicidade maior que um. Para órfãs, usar `ferias_espelho_x_agendamento()` e recortar seus pares por janela. app/ferias/models.py:120,311-331; app/ferias/services.py:135-165.
+- **2869.4/5/6:** `LogAuditoria.objects.filter(modelo='AgendamentoFerias',acao='editar',criado_em__date__range=(ini,fim))` mede trilhas existentes. Agendamentos confirmados: `qs.filter(confirmacao='confirmado',confirmado_em__isnull=False)`. Datas de início/fim na virada são candidatas ao relógio misto. Remarcações sem trilha, hora de leitura e erros HTTP históricos [nao verificado]. app/core/models.py:349-371; app/ferias/models.py:314-331.
+- **2877/2878:** `CelulaDia.objects.filter(colaborador__empresa=e,data__range=(ini,fim),status_dia__isnull=True,veredito__isnull=False)`. Contar pares que o `status_dos_dias_lavrados` responde como `sem_certidao`. Para lâmpadas pendentes, sonda sobre `ata` usando `marcos_apagados` da autoridade. app/escala/models.py:2069-2077,2115; app/ponto/services/lastro.py:120-147; app/ponto/status_dia.py:224-306.
+- **2884:** selecionar `PerguntaDisputa.objects.filter(conversa=False,colaborador__empresa=e)`, recortar pelo dia de `_dia_de_turno_da_pergunta(p)`, verificar `pergunta_viva(p,agora=agora)` e agrupar pais terminais de `chamado_que_lista(p)` por `recusa_da_reabertura()[0]`. app/chamados/models.py:1424-1470,3038-3063; app/chamados/juizes.py:373-377,963; app/chamados/services/fio.py:100-119.
+- **2888:** `C(recusas_de_faixa((c.pk,d) for c in universo_da_competencia(m,a) for d in dias_da_janela_de(c)))`. app/ponto/precedencia.py:309-330; app/ponto/services/fechamento.py:511.
+- **2889:** comparar `dict(TipoAusencia.objects.filter(ativo=True).values_list('codigo','efeito'))` com `{k:v[0] for k,v in CAT.CATALOGO.items()}`. Contar pares cobertos por tipos divergentes via `cobertura_ausencia_periodo(...,para='folha')` e ausências parciais. Mede exposição, ocorrência da falha [nao verificado]. app/ponto/models.py:582-614; app/ponto/turnos.py:3001-3024.
+- **2863/2866/2869.3/7/2873:** relógio de importação, pareceres agregados, lacunas de teste e respostas HTTP não têm consulta histórica individual demonstrada nos modelos. Sonda mínima: fonte, teste dirigido e registros de resposta quando disponíveis. [nao medido]. [nao verificado]
+
+### Cortes que exigem palavra
+
+- **FAIXA-NO-CADASTRO:** MANHA-1211 autorizou registro, execução pendente mesmo após o contrato 20. Texto específico no CORTES [nao verificado]. CONGELA-O-20 continua exigindo corte para ampliação. **Autoriza criar o campo de faixa e semear a migration pelo mapa vigente?** app/docs/RELATO.md:19562-19568; app/docs/CORTES.md:877.
+- **ESMERIL-V2:** desde 29/12, primeiro passo exclusivamente de leitura. Cada construção adicional aguarda palavra. **Autoriza tratar as bordas do toast e retirar o homônimo sem leitor numa fatia do ESMERIL?** app/docs/CORTES.md:3751,3769.
+- **BACKFILL-UNICO:** registrado para a fila 1 antes de cair o último horizonte; o alcance retroativo ocorre uma vez. **Autoriza abrir a fatia dos dormentes quando chegar a vez do BACKFILL-UNICO?** app/docs/BACKLOG.md:1115; app/docs/CORTES.md:869.
+
+### Fecho
+
+| BACKLOG anexo | Item | Saída | Motivo | Prova |
+|---|---|---|---|---|
+| 2852 | G2 | FECHAR | Medida concluída | app/docs/BACKLOG.md:2851 |
+| 2853 | Empresa 1 | JA FAZ | Vigia respeita operação | app/chamados/services/vigia_fio.py:294 |
+| 2856 | G1 | FECHAR | Retentoras com porta | app/docs/RELATO-ARQUIVO.md:47694 |
+| 2857 | Projeção | JA FAZ | Projeção autorizada e invalidável | app/ponto/services/ausencia.py:223 |
+| 2857 | Segundo escritor | JA FAZ | Comando usa porta | app/ponto/services/ausencia.py:2033 |
+| 2857 | Parcial | FECHAR | Mesmo juiz, dano não medido | app/ponto/services/efeito_ausencia.py:48 |
+| 2857 | DIFF | FATIA DE motor novo | Instrumento da dona | app/ponto/management/commands/diff_calculador.py:602 |
+| 2857 | Comp. 06 | FECHAR | Sem medida nem caso demonstrado | app/docs/BACKLOG.md:2856 |
+| 2860 | Rejulgar | JA FAZ | Transição rejulga mês | app/escala/folgas.py:570 |
+| 2860 | Reatar | JA FAZ | Porta restringe aos pais na fila | app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54 |
+| 2860 | F4 e opus 1–8 | FECHAR | Dano atual não demonstrado | app/docs/BACKLOG.md:2859 |
+| 2863 | Relógio, import e docs | FECHAR | Marca retirada | app/core/management/commands/crons.py:41 |
+| 2866 | Procedentes | FECHAR | Triagem agregada sem origem individual | app/docs/RELATO-ARQUIVO.md:55325 |
+| 2867 | G3/G4 | FECHAR | Medida e destinos concluídos | app/docs/BACKLOG.md:2866 |
+| 2869 | Corrida | FECHAR | Zero sobreposições medidas | app/docs/RELATO.md:7036 |
+| 2869 | Órfãs | LISTA AO DP | Contador existente | app/docs/BACKLOG.md:767 |
+| 2869 | ValidationError | JA FAZ | Recusa tratada | app/ferias/views.py:741 |
+| 2869 | Trilha | FECHAR | Sem dano medido | app/ferias/views.py:741 |
+| 2869 | Relógio | FECHAR | Ocorrência não demonstrada | app/ferias/services.py:703 |
+| 2869 | Confirmação | JA FAZ | Preservação testada | app/ferias/services.py:743 |
+| 2869 | Selo AST | FECHAR | Sem dano medido | app/ferias/tests/test_remarcar_limpa_janela_f346.py:150 |
+| 2873 | Bordas do selo | ESPERA PALAVRA | ESMERIL aguarda liberação específica | app/docs/CORTES.md:3751 |
+| 2873 | Texto cru | FECHAR | Ramo protegido pelo decorador | app/escala/views_wizard.py:169 |
+| 2877 | Competência antiga | JA FAZ | Absorvida pela E4CAL-L1-P1 | app/docs/BACKLOG.md:2876 |
+| 2878 | Homônimo | ESPERA PALAVRA | Limpeza registrada no ESMERIL | app/docs/LEIS.md:139 |
+| 2878 | Métrica e referência | FECHAR | Métrica lê fatos; referência histórica | app/inteligencia/calculadores.py:60 |
+| 2884 | Matriz | FECHAR | Medida entregue | app/docs/RELATO-ARQUIVO.md:47992 |
+| 2884 | Cura dos becos | ESPERA PALAVRA | Absorvida pelo BACKFILL-UNICO | app/docs/BACKLOG.md:1115 |
+| 2888 | Faixa | ESPERA PALAVRA | Lista administrativa; migration pendente de aval | app/docs/RELATO.md:19562 |
+| 2889 | Fallback | FECHAR | Exposição possível, dano real não medido | app/ponto/catalogo/ausencias.py:283 |
+
+**Nenhuma obra independente abre.** Sem pedido de construtor neste lote. CLAUDE.md:260-283.
 
 ## 01/01 21:21 · sessao 6a3fe538f75b · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -788,213 +885,4 @@ RESUMO: bloqueia 1 | fila 5 | proximo: corrigir retorno do foco durante carregam
 4. Se o nome mudar durante a atualização, busca e ordenação podem conservar os atributos antigos. Defeito anterior à troca. `app/templates/colaboradores/partials/_gaveta_posto_script.html:269-275`, `app/static/js/hasner-table.js:194,238`.
 5. Ampliar a conferência de apóstrofos para razão social, títulos e scripts. A expressão atual cobre um subconjunto dos comandos. `app/colaboradores/tests/test_gaveta_da_ficha.py:115`.
 
-## 01/01 21:05 · sessao f77b0534648e · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: livro pronto para receber o fiscal; confirmação do navegador sem decisão de NSR | proximo: fechar essa escolha e abrir P2A com RED | onde: app/ponto/livro_marcacao.py:25-48
-
-## 1. JÁ FAZ?
-
-- **Trava por chave:** existe `pg_advisory_xact_lock`, incluindo o schema na chave e funcionando mesmo sem registro anterior. Reaproveitar o desenho com aquisição sem bloqueio. app/core/services/carga_semanal.py:35-40.
-- **Trava com prazo:** existe na exportação da folha, mas é de sessão e tem espera incompatível com a batida. app/folha/porta_export.py:960-1015.
-- **Sequencial:** a matrícula calcula o maior número mais um, mas grava fora do `atomic` local. O contador de setores permite saltos. Nenhum serve diretamente ao NSR. app/colaboradores/models.py:429-441, app/colaboradores/services/contas_setores.py:113-149.
-- **SHA-256:** existe cálculo isolado para PDF. Precedente de cadeia entre registros [nao verificado]. app/relatorios/pdf_base.py:151-178.
-- **Imutabilidade:** copiar a proteção SQL e a ordem de reversão da migration do livro. app/ponto/migrations/0084_livro_da_marcacao.py:39-54.
-- **Configuração por empresa:** vigência nula com leitor já existe na janela de HE e na rescisão. app/colaboradores/models.py:47,118-120, app/core/configuracao_efeito.py:225-229, app/folha/services/rescisao_veredito.py:56-57.
-
-## 2. O ENCAIXE
-
-As três portas chamam o livro antes das recusas de cadastro ou apuração. app/api/views_core.py:401, app/api/views.py:423, app/ponto/views.py:273-274.
-
-**Proposta de construção**, fundamentada em x_2(2),(4),(5) [nao verificado].
-
-- Dentro de `registra_toque`, consultar marco e CNPJ da empresa numa única consulta. Se a consulta falhar, preservar a escrita do livro.
-- Marco nulo: manter a inserção atual, sem consulta fiscal, trava ou pendência.
-- Marco ligado: identificar a linha efetivamente persistida. Executar o fiscal **depois do `atomic` do livro**, entre a inserção da linha 39 e o retorno da linha 40. app/ponto/livro_marcacao.py:25-40.
-- Transação fiscal própria, com captura da falha depois do rollback. Sua falha deixa o livro preservado. `atomic` externo envolvendo as portas deve ser conferido na prova de concorrência [nao verificado].
-- Incluir toda a duração fiscal no tempo que o livro devolve para compensação da hora da batida. app/api/views_core.py:508, app/api/views.py:530, app/ponto/services/triagem_batida.py:645.
-
-`ignore_conflicts=True` não entrega a identidade necessária. As chaves atuais distinguem três casos. app/ponto/models.py:131-136.
-
-| Entrada | Recuperação proposta |
-|---|---|
-| Hora interpretável | Buscar por colaborador, tipo e `hora_lida`. |
-| Hora ilegível, texto presente | Buscar por colaborador, tipo e `hora_aparelho` limitado a 64 posições. |
-| Hora vazia | Com marco ligado, usar inserção que devolva a PK. Cada chegada tem linha própria. |
-
-O fiscal busca o registro pelo ID recuperado e devolve internamente o NSR existente. Conferir empresa e conteúdo persistido antes de considerar reenvio. A identidade definitiva entre tentativas depende da parte 3. app/ponto/tests/test_livro_da_marcacao.py:131-150; x_1, P2-11 e P3-4 [nao verificado].
-
-## 3. PEDIDO E CONFIRMAÇÃO
-
-**Ninguém fecha expressamente a escolha.** P2-4 e P2-11 mandam numerar a marcação antes do julgamento. O aval x_3(3) delega a decisão à parte 2 e proíbe formar pares. x_2(2) não distingue as confirmações [nao verificado].
-
-O navegador grava cada confirmação com `nav_conf` e hora de aparelho vazia. A pergunta de confirmação pode ser devolvida antes da gravação da batida. app/ponto/livro_marcacao.py:43-48, app/ponto/views.py:340-354.
-
-No caso de pedido às 18h50 e confirmações às 18h51 e 18h53, descrito em x_3 [nao verificado].
-
-- Numerar tudo: três registros tipo 7 no AFD.
-- Numerar somente o pedido: um registro tipo 7 às 18h50.
-- Numerar somente confirmações: dois registros tipo 7 e perda fiscal dos pedidos sem confirmação.
-
-Escolher apenas a primeira confirmação exigiria reconhecer sua relação com o pedido, operação proibida por x_3(3). Minha proposta é numerar todas as linhas, sujeita à resposta da pergunta 1 [nao verificado].
-
-## 4. A TABELA
-
-`RegistroFiscal` em `app/ponto/models.py`, junto de `ToqueMarcacao`, com migration 0085. O arquivo é `models.py` comum, permitido ao construtor Codex. app/ponto/models.py:120-138, CLAUDE.md:329-333.
-
-Campos propostos, conforme P2-7 a P2-9 [nao verificado].
-
-| Campo | Tipo no banco | Representação fiscal |
-|---|---|---|
-| `id` | BigAutoField | Identidade interna |
-| `toque_id` | BigInteger, único | Referência à linha do livro |
-| `empresa_id` | BigInteger | Empresa histórica |
-| `cnpj` | Char(14) | Estabelecimento |
-| `nsr` | PositiveInteger | 9 posições, de 1 a 999999999 |
-| `tipo` | Char(1) | `7` nesta fatia |
-| `marcacao` | DateTime | 24 posições |
-| `cpf` | Char(11) | 12 posições após prefixar zero |
-| `gravacao` | DateTime | 24 posições |
-| `coletor` | Char(2) | `01` ou `02` |
-| `conexao` | Char(1) | `0` provisório |
-| `codigo_anterior` | Char(64), admite vazio | Antecessor |
-| `codigo` | Char(64) | SHA-256 hexadecimal |
-
-- Unicidade de `(cnpj, nsr)` e de `toque_id`. Preparar a mesma sequência para os outros tipos da P2B. Sem nome nesta fatia. P2-1, P2-2, x_2(6) [nao verificado].
-- CNPJ normalizado para 14 dígitos. Duas empresas com o mesmo CNPJ normalizado, no mesmo schema, compartilham sequência. Sem CNPJ válido, registrar falha fiscal e preservar toque e batida. app/core/identifiers.py:46-62, app/colaboradores/models.py:43,173-176.
-- O cadastro possui unicidade textual. Ocorrência de duplicidade normalizada, inclusive entre schemas, [nao verificado].
-- Gatilhos recusam UPDATE, DELETE e TRUNCATE em produção. Reversão remove gatilhos, função e tabela. app/ponto/migrations/0084_livro_da_marcacao.py:39-54.
-- Máscara: admitir UPDATE exclusivamente dos campos pessoais no banco `sombra`, com marcador local à transação da máscara e conferência do destino. A casa já confere banco configurado e conectado. bin/sombra_mascara.py:32-67. Implementação proposta [nao verificado].
-- A troca do CPF altera os bytes do SHA. Provar a cadeia com registros sintéticos criados depois da máscara. P2-7 [nao verificado].
-
-## 5. A TRAVA
-
-Proposta baseada na trava existente em app/core/services/carga_semanal.py:35-40 [nao verificado].
-
-1. Abrir transação fiscal e tentar `pg_try_advisory_xact_lock` por schema e CNPJ normalizado.
-2. Sob a trava, conferir NSR existente, ler último NSR e último código tipo 7, calcular e inserir.
-3. Confirmar a transação. A trava termina junto. Em rollback, nenhum NSR é consumido.
-4. Usar tentativas curtas dentro do orçamento restante de 20 ms, incluindo o livro, com limites locais para os comandos SQL. Espera bloqueante pela trava: zero.
-5. Prazo esgotado, registrar falha sanitizada e seguir com a batida. Uma tentativa única poderia perder o segundo toque simultâneo.
-
-A trava no PostgreSQL vale entre trabalhadores do gunicorn. CNPJs distintos têm chaves distintas. Tempo efetivo, inclusive confirmação da transação, [nao verificado].
-
-O anexo x_6 informa 566 pessoas, pico de 4 toques/s, 913 toques refeitos, p95 de 2,89 ms e pior de 15,63 ms. Nenhum acima de 20 ms. Medida fiscal adicional [nao verificado]. Repetir essa carga inteira concentrada num CNPJ, conforme x_2(5). Mais de 5% acima de 20 ms gera AVISO.
-
-## 6. O CÓDIGO
-
-`hora_lida` é a hora interpretada da marcação. `chegada` é a hora do servidor imediatamente anterior à escrita do livro. O texto original fica em `hora_aparelho`. app/ponto/livro_marcacao.py:27-36.
-
-Para o fiscal, proponho usar a hora interpretada quando confiável e `chegada` quando ausente, ilegível ou futura. A hora da gravação fiscal é capturada na inserção fiscal. A regra atual das 48 horas da apuração permanece na sua porta. app/api/hora_do_aparelho.py:98-153; x_2(1),(7) [nao verificado].
-
-Função pura proposta em `app/ponto/services/hash_afd.py`, após validação das entradas, conforme P2-7 a P2-9 [nao verificado].
-
-```python
-def codigo_afd(nsr, marcacao, cpf, gravacao, coletor, conexao, anterior):
-    def hora(dt):
-        return dt.astimezone(ZoneInfo("America/Sao_Paulo")).strftime(
-            "%Y-%m-%dT%H:%M:00%z"
-        )
-    texto = (
-        f"{nsr:09d}7{hora(marcacao)}0{cpf}"
-        f"{hora(gravacao)}{coletor}{conexao}{anterior}"
-    )
-    return sha256(texto.encode("iso-8859-1")).hexdigest()
-```
-
-- São 73 bytes sem antecessor e 137 com antecessor. Hexadecimal minúsculo. Representação provisória autorizada por x_2(7) [nao verificado].
-- CPF ausente, inválido ou reservado para sistema: proposta de falha fiscal sem NSR, sem inventar valor. O validador atual aceita um placeholder que o fiscal precisa rejeitar. app/colaboradores/models.py:7-37.
-- Nunca imprimir exceção original do fiscal. O normalizador pode incluir CPF no erro e `engolir` imprime causa e traceback. app/core/identifiers.py:24-42, app/core/observ.py:73-92.
-- Coletor deriva do canal já gravado. app/ponto/registro_batida.py:83-91. Conexão `0` e fuso de São Paulo são provisórios por x_2(7).
-
-## 7. O MARCO ZERO
-
-Proposta: `Empresa.marco_zero_fiscal = DateField(null=True, blank=True, editable=False)`. Converter o dia para meia-noite em São Paulo e comparar o instante original, antes de arredondar para o leiaute. Toque anterior recebido depois continua sem NSR. P2-18, x_2(1),(4) [nao verificado].
-
-- `editable=False` retira o campo do formulário automático do admin. app/colaboradores/admin.py:20-44, app/core/tests/test_contract_configuracao_nao_mente.py:70-97.
-- O formulário próprio recebe campos explicitamente. app/colaboradores/views.py:588-662.
-- Proteger também criação e atualização genéricas de empresa, que aceitam `**campos`. app/colaboradores/services/estrutura.py:81-105.
-- Comandos conhecidos de normalização e janela de HE recebem campos específicos. app/colaboradores/management/commands/normalizar_identificadores.py:110-112, app/ponto/management/commands/aplicar_janela_he_total.py:41-58. Outros instrumentos genéricos [nao verificado].
-- Ativação real, responsável, registro inicial e trava contra retroatividade pertencem à P2B. Nesta fatia, preencher exclusivamente em teste e ensaio. x_2(2),(4), P2-16 a P2-18 [nao verificado]. [nao verificado]
-
-## 8. CENSO
-
-| Local | Efeito da P2A |
-|---|---|
-| app/ponto/livro_marcacao.py:25,39,64-97 | Escritor único e leitor informativo. Chamador produtivo do leitor [nao verificado]. |
-| app/core/portas.py:40-43,109-115 | Declarar entidade fiscal e escritor. |
-| app/core/tests/test_selo_mapa_contrato.py:41-49 | Declarar contrato do módulo fiscal. |
-| app/docs/MAPA.md:1-4,13-22 | Conferir regeneração pelo selo de diagrama. |
-| app/core/tests/test_medida_turno_do_par.py:421,647-653 | CLASSIFICAR: conferir novo uso de hora/data. |
-| app/ponto/tests/test_livro_da_marcacao.py:303-315 | Teto atual de três consultas. Ajustar somente pelo adicional autorizado. |
-| app/ponto/tests/test_selo_chokepoint_escrita.py:385,400,413 | Testa escritor da batida diretamente. Manter seus tetos. |
-| bin/sombra_regras_pessoais.py:190-197 | CPF fiscal entra no inventário obrigatório. |
-| bin/sombra_selo_pessoal.py:23-54 | Conferir cobertura e transformação da máscara. |
-| bin/sombra.sh:204-207,391-426 | Fluxo de máscara, selo e inventário do banco. |
-| bin/sombra_incremental.sh:33-37 | Lista própria de tabelas. Conferir cópia fiscal sem sobrescrever histórico. |
-| scripts/drill_restore.sh:48 | TRUNCATE geral já incompatível com o livro. |
-
-Voltas de migrations que exigem conferência: `test_contas_setores_migration.py:14-25`, `test_contas_setores_catalogo.py:398-409`, `test_contas_setores_escritor.py:984-988`, `test_uniformes_pessoa.py:274-284`, todos em `app/colaboradores/tests/`, e `app/chamados/tests/test_origem_mensagem_dp.py:31-52`. O teste de uniformes restaura uma migration fixa anterior ao marco novo.
-
-## 9. OS CASOS ANTES DO CÓDIGO
-
-Casos do contrato renumerados para P2A, começando com NSR 1 conforme o aval. Provas e defeitos propostos [nao verificado].
-
-| Nº | Entrada e resultado esperado | Concorrência real e defeito plantado |
-|---|---|---|
-| 1 | Dois postos, mesmo CNPJ → 1 e 2 | Duas conexões simultâneas. Retirar trava. |
-| 2 | Outro CNPJ → 1 próprio | Bater enquanto o primeiro está travado. Usar chave global. |
-| 3 | Reenvio do 2 → permanece 2 | Dois envios idênticos simultâneos. Ignorar toque existente. |
-| 4 | Novo E segundos depois → 3 | Enviar instantes distintos em paralelo. Deduplicar pela janela da apuração. |
-| 5 | S colado, recusado → 4 | E e S em conexões distintas, ordem controlada. Numerar após julgamento. |
-| 6 | Pessoa em férias → 5 | Disputar sequência com toque normal. Pular pessoa em férias. |
-| 7 | Falha fiscal → próximo NSR 6 | Falhar depois do INSERT, antes do commit, com outro toque concorrente. Consumir número fora da transação. | [nao verificado]
-| 8 | Toque anterior ao marco → sem NSR | Envio atrasado simultâneo a toque posterior. Comparar pela chegada. |
-| 9 | Origem do aval: duas pessoas, dois postos, mesmo segundo | Números consecutivos, cadeia verificável e batidas iguais. Trocar campo do hash ou omitir antecessor. |
-
-Usar `TransactionTestCase`, threads, conexões PostgreSQL independentes e barreiras. A casa já prova concorrência distinguindo PIDs das sessões. app/ponto/tests/test_f4e_ordem_batida.py:110-138,332-352.
-
-Acrescentar RED de UPDATE/DELETE/TRUNCATE; CPF inválido e sigilo; marco desligado nas três portas; latência sob contenção; vetores SHA calculados independentemente. Precedentes de falha, imutabilidade e comparação de resposta em app/ponto/tests/test_livro_da_marcacao.py:242-315. Execução [nao verificado].
-
-## 10. O TAMANHO
-
-Estimativa de linhas novas ou alteradas por arquivo [nao verificado].
-
-| Produto | Linhas |
-|---|---:|
-| ponto/models.py | 35 |
-| ponto/migrations/0085_* | 82 |
-| colaboradores/models.py | 4 |
-| colaboradores/migrations/0068_* | 15 |
-| colaboradores/services/estrutura.py | 6 |
-| ponto/livro_marcacao.py | 43 |
-| ponto/services/livro_fiscal.py | 108 |
-| ponto/services/hash_afd.py | 35 |
-| core/portas.py | 8 |
-| docs/MAPA.md | 8 |
-| **Total** | **344/350** |
-
-| Teste | Linhas | [nao verificado]
-|---|---:|
-| test_livro_fiscal.py | 90 |
-| test_hash_afd.py | 56 |
-| test_livro_concorrencia.py | 130 |
-| test_livro_fiscal_portas.py | 112 |
-| test_marco_fiscal.py | 40 |
-| test_livro_da_marcacao.py | 6 |
-| Cinco testes de migrations antigas, até 3 cada | 15 | [nao verificado]
-| test_medida_turno_do_par.py | 6 |
-| **Total** | **455/460** |
-
-Duas migrations ordinárias são necessárias porque o marco foi antecipado para a P2A pelo x_2(2). Máscara e selo pessoal ficam fora do teto por x_2(6). Se estourar, consolidar fixtures e parametrizar os casos das portas. Preservar os RED e mutantes obrigatórios [nao verificado].
-
-## 11. PERGUNTAS QUE FALTAM
-
-1. **Confirmação do navegador.** Toda linha recebe NSR, incluído no teto, ou somente o pedido, cerca de mais 3/15 linhas de produto/teste? x_3(3) [nao verificado]. [nao verificado]
-2. **CPF de trabalhador inválido.** Falha fiscal sem NSR até saneamento, incluída no teto, ou representação excepcional expressamente autorizada pelo Ministério, estimativa de 15/35 linhas? P2-7, x_2(6) [nao verificado].
-3. **Pergunta pronta ao Ministério:** “O SHA-256 deve usar ISO-8859-1, concatenação sem separadores, hexadecimal minúsculo, segundos iguais a 00 e o código da última marcação tipo 7, inclusive quando houver registros de outros tipos entre elas?” Manter a proposta atual custa zero adicional. Adequar à resposta, estimativa de 10/25 linhas. x_2(7), P2-8 e P2-9 [nao verificado].
-
-O rito exige RED, volta intermediária, mutantes, verificador, suíte e opus final com APROVA-DIFF. CLAUDE.md:23-25,151-154,175-178, .claude/skills/codex-e-agentes/SKILL.md:28-32.
-
-**Leitura encerrada.** Nenhum arquivo criado, editado ou apagado. Hash independente da cópia, estado em produção e testes da P2A [nao verificado]. [nao verificado]
-
-_3193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3194 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
