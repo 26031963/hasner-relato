@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:42** · publicado em **02/01/2027 02:42** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:42** · publicado em **02/01/2027 02:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:42 · sessao 8cca6288b853 · PORTA-SEM-LOGIN · construtor · origem=Code
+
+RESUMO: achado | proximo: revisar a correção defensiva | onde: app/ferias/views.py:421
+
+Nenhuma alteração realizada. Os achados constam no censo fornecido, mas permanecem [nao verificado] no código da cópia.
 
 ## 02/01 02:42 · sessao 20a9278497dd · PORTA-SEM-LOGIN · construtor · origem=Code
 
@@ -786,54 +792,4 @@ Preservar o selo estrutural dos envelopes e o hash do medidor. `app/core/tests/t
 
 A cópia ainda contém o escritor anterior ao x_2, e a regularização negada ainda retorna 403 direto. `app/core/recusa_critica.py:78`, `app/colaboradores/views.py:3324-3325`. Execução dos testes e produção após a cura [nao verificado].
 
-## 02/01 02:09 · sessao 128f87166579 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: garantir recusa sem escrita na resposta HTMX | onde: app/ferias/views.py:871
-
-### 1. L-3 — exclusão
-
-- Nos quatro estados oficiais, a decisão permanece igual. Estado vazio ou qualquer outro texto não cancelado passa a impedir a exclusão. O campo aceita textos sem restrição de escolhas no banco definido pelas migrations. `app/ferias/models.py:247-248,321`, `app/ferias/migrations/0001_initial.py:68`.
-- A contagem da mensagem corresponde ao predicado da recusa. Período vazio ou somente com cancelados continua excluível. `app/ferias/services.py:892-898`.
-- Quantos períodos reais mudam de resposta [nao verificado].
-
-### 2. L-5 — todos os chamadores produtivos
-
-Legenda: G = aceita a gravação, R = recusa. Antes → depois, sem corrida e satisfeitas as demais condições.
-
-| Porta | Agendado | Em gozo | Concluída | Concluída antiga | Cancelado |
-|---|---|---|---|---|---|
-| Corrigir concluída (`app/ferias/views.py:433-446`) | R→R | R→R | G→G | G→G | R→R |
-| Simulação DP (`app/ferias/management/commands/listar_ferias_dp.py:98-116`) | G→G | G→G | G→G | G→G | R→R |
-| Admin individual (`app/ferias/views.py:385-392`) | G→G | G→G | R→R | R→R | R→R |
-| Lote (`app/ferias/views.py:581,610-614`) | G→G | G→G | R→R | R→R | R→R |
-
-- O robô consulta férias, sem chamar o escritor. `app/api/views_mensageria.py:919-922`, `mensageria/nucleo/core_client.py:168-176`.
-- A simulação desfaz integralmente suas gravações. Nenhuma correção legítima perde acesso fora da corrida nos estados examinados. `app/ferias/services.py:695-710`, `app/ferias/management/commands/listar_ferias_dp.py:109-116`.
-
-### 3. Relógio
-
-- `pode_corrigir_concluida` usa exclusivamente o estado gravado, sem consultar data. Vale igualmente para tela, porta e comando. O teste congela 02/01/2027, mas a data é indiferente ao predicado. `app/ferias/models.py:353-357`, `app/templates/ferias/_secao_colab.html:163`, `app/ferias/test_hj090_um_juiz.py:429`.
-- Sem mudança de estado, direito ou justificativa insuficiente, não há divergência causada pelo relógio. `app/ferias/views.py:430-446`.
-
-### 4. Bloqueio — recusa ainda pode gravar
-
-- O escritor recusa antes de devolver saldo, alterar agendamento ou rejeitar ausências. A transação impede devolução parcial. `app/ferias/services.py:691-710`.
-- **O POST recusado em HTMX ainda sincroniza todos os períodos do colaborador ao montar a resposta.** Um período adquirido, com saldo e limite vencido em 31/12, pode ser gravado como vencido em 02/01 durante essa resposta. Também existe recálculo de dias de direito. A exigência de recusar sem gravar nada fica incompleta. `app/ferias/views.py:425-429,450-453,836,871`, `app/ferias/services.py:385-399`, `app/ferias/models.py:99-106`.
-- O teste novo mantém o período válido até dezembro de 2027 e não confere seu estado gravado. Esse caso escapa. `app/ferias/test_hj090_um_juiz.py:74-76,419,435`.
-
-### 5. Testes [nao verificado]
-
-- Pelo patch fornecido, as conferências anteriores da lista, PDF, direito, calendário, quantidade de consultas e simulação foram preservadas. `app/ferias/test_ferias_em_gozo_pelo_juiz.py:76-89`, `app/ferias/test_hj090_volta7.py:310-334`, `app/ferias/test_hj090_um_juiz.py:82-92`.
-- Sem a cura L-3, o teste falha pela exclusão indevida do período com estado vazio. Sem L-5, falha pela alteração do agendamento remarcado. Os testes têm condições para detectar esses defeitos. `app/ferias/test_hj090_um_juiz.py:407-410,423-438`. Execução [nao verificado].
-
-### 6. Mensagem x_5 e fila
-
-1. Lista, PDF e corte em 300 conferem, assim como o caso de origem. Porém, a situação impressa ainda pode dizer Vencido. `app/ferias/views.py:76-79`, `app/relatorios/services.py:323-325,342-355`, `app/templates/ferias/_tabela_ferias.html:29`.
-2. Agendar e Cancelar consultam os juízes dos botões. A afirmação de que consultam exatamente o juiz das portas é imprecisa. `app/ferias/services.py:584-587,669`, `app/ferias/models.py:235-236,342-343`. Corrigir a mensagem.
-3. Os quatro controles respeitam o direito. O acesso ao saldo está preservado. O aviso Vencendo ainda consulta o relógio da parede. `app/ferias/views.py:119-123`, `app/templates/ferias/saldo.html:10,28,46,70,88`, `app/ferias/models.py:230-232`.
-4. Os testes simulam a mudança antes da trava, sem duas conexões concorrentes. Permanecem as lacunas de cobertura da leitura anterior. `app/ferias/test_hj090_um_juiz.py:396-439`.
-5. A cópia não contém metadados Git. `git show` e `git diff --numstat` falharam. Comparação direta com a base e tetos de produto 32/40 e testes 90/90 informados em x_6 [nao verificado]. [nao verificado]
-
-A mensagem sobre as duas portas sob trava confere no escritor. A promessa de que nada é alterado precisa da correção do bloqueio acima. `app/ferias/services.py:696-700,892-895`, `app/ferias/views.py:871`.
-
-_3369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
