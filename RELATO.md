@@ -20374,6 +20374,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 12:52:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81ef32d57d (3273 car., na trilha privada)
+
 **02/01 12:13:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ffffde0945 (639 car., na trilha privada)
 
 **02/01 12:02:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7212b88f4b (2914 car., na trilha privada)
@@ -34476,3 +34478,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:43 ESMERIL-V2: leitura final da hora fixa no opus, APROVADO na árvore 4c9f1e34a, bloqueia 0, fila 1 (final/laudo_r14.md); entra no c82 depois do Vincular
 - 12:45 colhido O280 medida_f11h/r4.rc (12:44 rc=0): os cinco pontos da leitura verif_f11h em produção, 11 e 12/2026, só leitura: pausa curta antes do marco, entrada sem classificação, espera que o mês perde e extra da grade partida, zero dias; dia com duas jornadas, 1 pessoa em cada mês (col922 e col451, 3 dias)
 - 12:45 DESPACHO QUATRO-LETRAS-DO-MOTOR-0201-1250: conferência -> Codex; lista do DP, caso da bateria e MAPA-MOTOR-V3 -> sessão; pontos 1, 2 e 3 no programa -> Codex construtor, na última volta da 11a ou na 11b
+- 12:47 colhido QUATRO-LETRAS-DO-MOTOR-0201-1250 r.rc (12:47 rc=0): conferência verde, divergências 0, 7 observações; as quatro respostas na lista do motor novo, três casos na bateria, 6 pessoas na LISTA DO DP no topo; falta o ponto 2 no programa
+- 12:47 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/ensaio_3/r.rc (12:45 rc=0): ensaio inteiro verde com 256 MB no banco de ensaio, 82 de 82 comandos, erro 0; o c78 começou a subir sozinho às 12:45
