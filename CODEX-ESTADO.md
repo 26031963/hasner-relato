@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:34** · publicado em **02/01/2027 02:34** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:34** · publicado em **02/01/2027 02:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:34 · sessao 9139373a4cfa · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: fechar a máscara do registro | onde: app/core/recusa_critica.py:86
+
+**1. Os bloqueios do x_2**
+
+- **BLOQUEIA 1:** o CPF isolado passou a ser mascarado, mas a expressão preserva ocorrências adjacentes a outros caracteres. O teste exige essa preservação e chamados ainda entrega valores sem validação ao registrador. `app/core/recusa_critica.py:86`, `app/core/tests/test_contrato_recusa_critica.py:270-281`, `app/chamados/views.py:115`
+- O nome continua aparecendo no registro da gaveta do posto. `app/colaboradores/views.py:790-794`
+- **VERDE:** os quatro testes anteriormente incompatíveis foram corrigidos. `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1558`, `app/ponto/tests/test_aviso_abono_portas_f2.py:162`, `app/folha/tests/test_porta_sem_beco.py:117`, `app/folha/tests/test_he_retem_so_o_colab.py:327`
+- **VERDE:** a regularização barrada por permissão registra somente identificadores numéricos e motivo fixo, sem login, CPF ou nome. `app/colaboradores/views.py:3323-3325`, `app/core/recusa_critica.py:77-88`
+
+**2. Tela, campos, endereços e permissão**
+
+- **VERDE:** casca, formulário, gaveta e endereço publicado coerentes com o aval. O juiz permanece `regularizar_batida`. `app/templates/colaboradores/regularizar.html:1-7`, `app/colaboradores/urls.py:97`, `app/colaboradores/views.py:3323`
+- A junção dos blocos do template mantém seu conteúdo. `app/templates/colaboradores/regularizar.html:2`
+
+**3. Recusa e gravação**
+
+- **VERDE:** erros de validação impedem a chamada ao escritor. Vínculo encerrado impede a criação da regularização e seus itens. `app/colaboradores/views.py:3334-3349`, `app/chamados/services/regularizacao_ext.py:250-259`
+- **VERDE:** a gravação aceita conserva o escritor, parâmetros, tratamento da observação e conversão dos horários. `app/colaboradores/views.py:3330-3345`
+
+**4. Mensagem do commit** [nao verificado]
+
+- Página da casa, retorno com filtros, nome e dias registrados, fallback para o Início — **VERDE**. `app/core/respostas.py:80-118`, `app/colaboradores/views.py:3350-3353`
+- Observação preservada, inclusive a quebra inicial — **VERDE** no HTML. `app/colaboradores/views.py:3348`, `app/templates/colaboradores/partials/_form_regularizar.html:12-13`
+- Data ou hora inválida recebe motivo de recusa — **VERDE** para linhas com dia. `app/colaboradores/views.py:3334-3342`
+- Permissão barrada mantém 403 e ganha registro — **VERDE**. `app/colaboradores/views.py:3323-3325`
+
+**5. Teto**
+
+- Anexo x_1, contando somente entradas: produto **40/40**, teste **61/70**. Numstat Git efetivo [nao verificado]. [nao verificado]
+
+**Fila**
+
+1. A mudança anunciada para o envelope de recusa não aparece na cópia. Continua `render` direto. `app/colaboradores/views.py:3349`
+2. «Tudo que digitou» tem ressalvas quanto aos valores aparados, categorias inválidas e horas sem dia. `app/colaboradores/views.py:3330-3341`
+3. Retorno a parcial interno continua possível. `app/core/respostas.py:114-115`
+4. Teste da permissão negada continua sem cobrar o registro. `app/chamados/tests/test_regularizacao_criar_view.py:50-56`
+5. Navegador, três entradas, teclado e resoluções [nao verificado].
+6. Identidade do HEAD, mensagem efetiva, produção e resultado da suíte [nao verificado]. [nao verificado]
+
+Leitura somente. Nenhum arquivo alterado, nenhuma suíte executada. [nao verificado]
 
 ## 02/01 02:34 · sessao f4a697e5637a · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
 
@@ -956,27 +999,4 @@ Execução dos RED, mutantes e suíte: **[nao verificado]**, conforme o rito sol
 
 LEI-AKITA: origem=app/ferias/services.py, testemunha=PeriodoAquisitivo.pode_excluir e AgendamentoFerias.pode_corrigir_concluida, RED=app/ferias/test_hj090_um_juiz.py, quem-mais-le=tela e simulação do DP, juizes novos=0, padrao=Single Source of Truth
 
-## 02/01 01:54 · sessao 9f409550f7e4 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: sanar o registro de CPF | onde: app/core/recusa_critica.py:78
-
-1. **VERDE — Placar.** A variável local foi renomeada nos dois usos. A chave JSON continua `lido_em`, como espera o JavaScript. A cura elimina o falso positivo do contrato P13. (`app/chamados/views.py:1031-1042`, `app/templates/chamados/painel_gestao.html:290-292`, `app/pautas/tests/test_contract_um_escritor.py:24-31`)
-
-2. **VERDE — Relógio.** `SupervisorLavradoTest` agora toma emprestados os dois métodos, equilibrando o início e o fim do congelamento. O outro empréstimo de classe congelada localizado também está pareado. (`app/chamados/tests/test_supervisor_grudado.py:148-152`, `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:27`)
-
-   A confirmação de todos os arquivos alterados pelo comboio ficou pendente porque a cópia não contém `.git`. [nao verificado]
-
-3. **VERDE — Cartão da Central.** O teste conserva a igualdade exata do endereço, incluindo a volta, e acrescenta recorte e supervisor. Mantém as verificações de destaque, aviso e rolagem. Nenhuma cobrança anterior foi afrouxada. (`app/folha/tests/test_os6_botao_do_dia_c6.py:238-256`, `app/templates/chamados/painel_gestao.html:505-507`)
-
-4. **BLOQUEIA — Registro da recusa.** O registrador grava `user.pk:username`. O cadastro de colaboradores usa o CPF como `username`, portanto a nova chamada pode gravar o CPF integral de quem foi barrado. O código da casa estabelece o uso de ID para evitar essa exposição. (`app/core/recusa_critica.py:78-84`, `app/colaboradores/views.py:1432-1443`, `app/core/middleware.py:132-133`)
-
-   - **Verde:** preserva a resposta 403 e seu texto. (`app/colaboradores/views.py:3323-3325`)
-   - **Fila:** itens ausentes, data ou hora inválida e categoria inválida continuam saindo pelo `render` direto, sem registro de recusa crítica. (`app/colaboradores/views.py:3334-3349`)
-
-5. **VERDE — Cerca.** Os dois modelos são importados dentro da função que os utiliza. A direção exigida pelo A16 foi restaurada. Não encontrei consumidor externo dos nomes removidos nem ciclo de importação criado pela cura. (`app/ponto/services/geofence.py:13-19`, `app/ponto/services/geofence.py:434-454`, `app/core/tests/test_contract_direcao_a16.py:123-136`)
-
-6. **FILA — Brecha no selo do relógio.** O selo examina chamadas `ast.Call`, mas o empréstimo que causou o vazamento é uma atribuição. Assim, o selo sequer detectaria a versão defeituosa anterior. Convém fazê-lo cobrar também empréstimos por atribuição. (`app/core/tests/test_selo_freeze_setup_nao_emprestado.py:74-94`, `app/chamados/tests/test_supervisor_grudado.py:152`)
-
-**Verificação final:** a suíte inteira após as cinco curas permanece [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-_3364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
