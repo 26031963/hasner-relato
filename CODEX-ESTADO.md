@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:27** · publicado em **02/01/2027 09:27** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:35** · publicado em **02/01/2027 09:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:35 · sessao d05e5a0d8150 · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: aprovar a peça | onde: app/folha/tests/test_gestao_folha.py:1025
+
+1. Sim. Uma consulta extra por linha produziria 49 consultas de diferença entre 1 e 50 pessoas. Cairia `self.assertEqual(*medidas)` em `app/folha/tests/test_gestao_folha.py:1052`. A comparação de 1 com 5.000 linhas também permanece na linha 1062.
+
+2. A carga permanece igual. Datas das pessoas, início das escalas, competência, lavra e quantidade de linhas são preservados (`app/colaboradores/models.py:327-331`, `app/folha/tests/test_gestao_folha.py:657-671`, `:1027-1034`).
+
+3. O `setUp` já fixava `timezone.now` no mesmo `LAVRADO`, com limpeza por `addCleanup`. O novo decorador vale apenas para R14. Não há conflito aparente (`app/folha/tests/test_gestao_folha.py:629-633`, `:1025`). A restauração do relógio foi conferida por leitura. Execução do teste seguinte [nao verificado].
+
+4. Fila para o mesmo risco dos 30 segundos (`app/pautas/context_processors.py:13-33`):
+   - `CustoTest.test_consultas_nao_crescem_por_pessoa` (`app/folha/tests/test_gestao_folha.py:615-623`).
+   - `RecolherTest.test_A2_R9_sql_e_tempo_por_estado` (`app/folha/tests/test_gestao_folha.py:1327-1332`).
+
+5. Sim. A mensagem corresponde à única linha acrescentada e ao resultado da prova apresentada. Duas falhas sem a cura e quatro sucessos com ela, nas duas imagens (anexos `x_1_diff.txt:5-28`, `x_2_prova.txt:1-7`). A identificação individual das duas consultas extras [nao verificado].
 
 ## 02/01 09:27 · sessao efc0401f13a7 · ESMERIL-V2 · construtor · origem=Code
 
@@ -691,16 +707,4 @@ Sonda HE e detalhes dos cortes enviados ao agente principal. Nenhuma escrita ou 
 
 Sondas exatas, referências dos modelos e limites de interpretação já remetidos ao agente principal. Nenhuma nova obra independente demonstrada pelas quatro linhas (`CLAUDE.md:255-283`).
 
-## 02/01 07:20 · sessao 746e4b34b001 · - · - · origem=Ronald (tmux)
-
-- **3622 nome e filtro de status** — achados atuais nos templates `ponto/turnos_abertos.html:130`, `core/dashboard2.html:280`, `relatorios/espelho_lote.html:101` e `ponto/fila_justificativas.html:68`. Cabe na revisão de renderização segura. O status vem do GET, não do banco (`ponto/views.py:1720,1729-1736`). `Justificativa.status` existe, com três escolhas (`ponto/models.py:156-185`). Exposição em produção [nao verificado]. FATIA PILULA, 1 volta proposta.
-- **Login/Último acesso** — a gaveta da ficha não entrega `colab_user` nem `push_sub` pelo contexto real (`colaboradores/views.py:1235-1256`), e o teste injeta ambos (`colaboradores/tests/test_gaveta_da_ficha.py:111-114`). Vincular recebe conta e a pinta verde mesmo bloqueada (`colaboradores/views.py:336-337,399-400`, `painel_vinculo.html:93-95`). Gestao Usuários já distingue bloqueio (`gestao_usuarios.html:51,72-74`). FATIA PILULA. Borda 2100 e dois avisos [nao verificado].
-- **PWA** — 566 ativos, 32 PWA e 448 somente nativo, dado 01/01 23:10 [nao verificado na cópia]. A classificação ignora FCM (`colaboradores/views.py:67-73,121-123`), mas o juiz existente considera FCM ou PWA (`core/canal.py:14-30`). ESPERA PALAVRA, item 10 do SUPERVISOR-GRUDADO citado no dado, literal ausente desta cópia.
-- **Falta pendente** — mesmo crachá amarelo da decidida (`ponto/espelho.html:206`), contra L-039 e L-088 (`LEIS.md:89,122`). O juiz já fornece palavra e cor (`ponto/services/espelho.py:317-343`). FATIA PILULA, teto esgotado conforme dado 01/01 22:55. Alteração de template sem tocar juiz.
-- **Foco Postos** — fechamento durante carregamento perde retorno, pois o foco de origem já guardado na abertura só é restaurado se existe painel carregado (`core/_drawer_generico.html:18,107-112`, `painel_posto.html:61`). Duas leituras, 01/01 21:15, dado. FATIA PILULA, teto esgotado.
-- **TELA-50** — continua contando batidas da vida (`colaboradores/views.py:1173`, `painel_colaborador.html:8`, `BACKLOG.md:3213`). O contador atual corresponde ao rótulo genérico, competência desejada [nao verificado]. FECHAR sem caso demonstrado. Censo de linhas antigas [nao verificado].
-- **Fila antiga** — CSS carregado na abertura (`base.html:17`, `base_app.html:17`), recarga resolve. JA FAZ após recarregar. Tab já usa `drawer.inert` (`_drawer_generico.html:216-221`), mas prova real e foco pós-gravação [nao verificado]. Arquivados ainda substitui corpo sem guarda de abertura (`_meus_arquivados.html:59-62`), FATIA CENTRAL. Mapa ainda busca botões globais no retorno assíncrono (`geo-colab-map.js:52-78`), FATIA PILULA. Gestão Folha app e pontos de laudo restantes [nao verificado].
-- **Sondas** — população atual do login bloqueado `Colaborador.objects.filter(situacao='desligado',usuario__is_active=False)` (`colaboradores/models.py:322-353`). Para PWA, ativos com login/onboarding, sem assinatura ativa e com `canal_de_push(c)` verdadeiro (`models.py:353,356,371`, `ponto/models.py:568-578`, `core/canal.py:19-30`). Cada conjunto `C`, por mês, `Batida.objects.filter(colaborador__in=C,timestamp__year=ano,timestamp__month=mes).values('colaborador_id','timestamp__date').distinct()` (`ponto/models.py:27-28`) permite contar pessoas e dias com batida, somente aproximação da exposição às telas. Falta: pares `(a.colaborador_id,d)` para `a` em `Ausencia.objects.filter(tipo='falta',status__in=ABERTAS,data__lte=fim)` e `d` em `dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim)` (`ponto/models.py:774-784,840`, `ponto/services/ausencia.py:1098`, `ponto/turnos.py:3056-3072`). Cliques e estado transitório de navegador não são contáveis nesses modelos. [nao medido]
-- **Cortes** — `CORTES.md:4932-4945` até 03/01 21h para lista específica de obras, só defeito visível segura, volta adicional única 20/30; `:5090-5101` última volta da gaveta 6/20, dois casos; `:5018-5050` e `:5113-5137` fatias de ficha/Postos. Não há autorização geral de reconstrução dos itens da fila.
-
-_3539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
