@@ -33984,3 +33984,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:55 colhido PIRAMIDE-DOS-JUIZES construtor_juiz3/r.rc (02:49 rc=0): dia útil, 24/35 e 70/70, gravado em 56fa2e2daa com os mapas refeitos; prova r_juiz3 (11 defeitos), leitura verif_juiz3 e checagens largadas.
 - 02:55 colhido PIRAMIDE-DOS-JUIZES verif_lote4b/r.rc (02:52 rc=0): bloqueia 0, fila 2.
 - 02:55 colhido PORTA-SEM-LOGIN verif1/r.rc (02:52 rc=0): bloqueia 0, fila 4; prova r1 em curso.
+- 02:56 Pirâmide, lote 6: leitura final no opus APROVADO, bloqueia 0, fila 6 (final/laudo_lote6.md); falta a folha igual antes e depois, que entra na mesma medida do lote das datas da ausência, depois das 04:45. Mensagem completada, mesma árvore.
+- 02:56 Medido em produção, só leitura, 02:56: a consulta de quem já bateu leva 0,6 s para 559 pessoas e levaria 0,03 s com uma linha; foi para a LISTA-PENDENCIAS da pirâmide.
