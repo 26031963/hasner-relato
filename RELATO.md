@@ -34369,3 +34369,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:58 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:58 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
 - 11:03 colhido BANCO-E-ROBO-0201-1000 volta13/r.rc (11:01 rc=1): 13ª conferência, um ponto no banco, queda entre a última pergunta boa e o encerramento; agora a última pergunta vem depois de a sonda parar e a hora em que o banco subiu é comparada; seis casos ensaiados, 14ª largada 11:04; o robô segue verde
 - 11:03 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:02 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
+- 11:11 colhido BANCO-E-ROBO-0201-1000 volta14/r.rc (11:07 rc=1): 14ª conferência, três pontos no banco: variável a mais no contêiner, o último segundo dos 2 minutos e a religada que a medição não vê; os três fechados e ensaiados às 11:11; 15ª largada 11:12; o robô segue verde
+- 11:11 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:11 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
+- 11:12 achado no registro do banco, só para a lista da ESMERIL-V2: o chamado 18545 tenta fechar a cada minuto e a nota repetida é recusada pelo banco 1.448 vezes por dia; nada se duplica e nada se grava errado
