@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:46** · publicado em **02/01/2027 05:47** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:47** · publicado em **02/01/2027 05:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:47 · sessao 9bc9f41ef3dc · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: repor a conferência viva de K4 | onde: app/folha/fora_da_folha.py:92
+
+## Bloqueio
+
+**A-5 descumprida.** O K4 apagado conferia uma regra ainda viva da Folha. Quando a tarefa publica `rota=None`, `fio='sistema'` e `nao_sei=True`, a Folha deve responder `nao_sei`. A projeção do comparador executava o verdadeiro `_fio_da_porta`. A conferência desapareceu com `app/chamados/tests/test_e3_r3_c6_sem_banco.py:204` (BASE).
+
+As testemunhas indicadas na entrega deixam escapar esse caso.
+
+- `app/chamados/tests/test_e3_volta7_sem_banco.py:80` confere somente a projeção da tarefa.
+- `app/chamados/tests/test_e3_r3_c6_sem_banco.py:38` fornece um envelope cujo fio já é `nao_sei`.
+- `app/chamados/tests/test_e3_r3_c5_sem_banco.py:49` também fornece o fio já normalizado.
+
+O defeito de devolver `porta['fio']` diretamente quando há desconhecimento escaparia dessas conferências. A normalização continua sendo responsabilidade de `app/folha/fora_da_folha.py:92`. Outra testemunha específica permanece [nao verificado].
+
+## 1. Decisões do pedido
+
+| Decisão | Resultado |
+|---|---|
+| A-1 | Cumprida. `app/chamados/juizes.py:1830,1863,1927`. |
+| A-2 | Cumprida. `app/core/juizes.py:293,1566,1725,2347`. |
+| A-3 | Cumprida. A órfã já recebe defeito em `app/core/tests/test_piramide_dos_juizes.py:97`. O novo alvo tem limite inscrito em `app/core/juizes.py:2134` e teste em `app/core/tests/test_piramide_dos_juizes.py:146`. |
+| A-4 | Cumprida para a catraca nominal de chamadores. `app/chamados/tests/test_e3_pendentes_app.py:12,124`. Proibição da Folha preservada em `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:21`. |
+| A-5 | **Descumprida**, conforme bloqueio acima. |
+| A-6 | Entrada integral retirada em `app/config/crons.py:915–918`. |
+| A-7 | Mapas acertados em `app/docs/MAPA-JUIZES.md:195,200`, `app/docs/MAPA.md:100` e `app/docs/JUIZES.md:95`. Autoria separada das alterações da sessão [nao verificado]. |
+
+## 2. Leitores restantes
+
+Zero referências executáveis aos dois nomes encontradas na varredura da cópia, incluindo `bin/`, cron, painel, robô e templates. As ocorrências restantes em produção são históricas (`app/chamados/juizes.py:1753`, `app/chamados/services/vigia_fio.py:122`, `app/folha/fora_da_folha.py:26`).
+
+## 3. Corpos preservados
+
+Nenhuma linha executável das quatro funções mudou, conforme x_3 e os corpos atuais em `app/chamados/juizes.py:1830,1863,1927` e `app/chamados/services/tarefa_do_dia.py:1236`.
+
+## 4. Testes apagados [nao verificado]
+
+Conferência da tabela de x_4. Os números dos testes retirados referem-se à BASE. [nao verificado]
+
+| Retirado | Testemunha vigente conferida |
+|---|---|
+| F5B:133 — terminal | `app/chamados/tests/test_o261e_f5b_juiz_porta.py:104,133,139`. |
+| F5B:183 — silêncio/histórico | `app/chamados/tests/test_e3_portas_tarefa.py:106,486,493`. |
+| F5B:221 — lote | `app/chamados/tests/test_e3_portas_tarefa.py:135`; paridade efetiva em `app/chamados/tests/test_e2_tarefa_do_dia.py:909`. |
+| F5B:354 — registro | Autoridade aposentada. `app/chamados/tests/test_e3_pendentes_app.py:127`. |
+| M6 — contrato C17 | Respostas vigentes em `app/chamados/tests/test_o261e_f5b_juiz_porta.py:133,152,165,176,186`. Resposta vazia em `app/chamados/tests/test_o261e_f5_alcance.py:186`. |
+| DIFF:26,41,53,71,89,99,103 | Contratos exclusivos do instrumento aposentado. `app/chamados/tests/test_e3_pendentes_app.py:132`. |
+| DIFF:131 — fachada | `app/chamados/tests/test_e3_volta7_sem_banco.py:80`. |
+| DIFF:148 — consumidores | `app/chamados/tests/test_e3_leitores_c17_chamadores.py:124,137,156,172` e `app/folha/tests/test_os6_fio_unico_sem_banco.py:212–255`. |
+| DIFF:160 — papel do vigia | `app/chamados/tests/test_e3_bloqueantes.py:213` e `app/chamados/tests/test_o261e_f5_alcance.py:393`. |
+| DIFF:173 — A/B | `app/chamados/tests/test_e3_portas_tarefa.py:56`. |
+| DIFF:192 — fila/isento | `app/chamados/tests/test_e3_portas_tarefa.py:47,73`. |
+| K4:204 — envelope | **Conferência parcial perdida**, conforme bloqueio. Beco preservado em `app/chamados/tests/test_e3_r3_c5_sem_banco.py:212`; pauta em `app/chamados/tests/test_e3_r3_c6_sem_banco.py:161`. |
+| K4:224 — assinatura | Exclusiva do comparador aposentado. `app/chamados/tests/test_e3_pendentes_app.py:132`. |
+| D2 — concordância | `app/chamados/tests/test_e3_r3_c14_sem_banco.py:142`. |
+| Volta7 — DIFF A/B | `app/chamados/tests/test_e3_portas_tarefa.py:56,428`. |
+| OS6 — DIFF | `app/folha/tests/test_os6_fio_unico_sem_banco.py:215,231,250,255`. |
+
+## 5. Testes que mudaram de alvo [nao verificado]
+
+- **F5B:** A/B exige rota, fila, ambos os verbos e fio; membro sem verbo exige preservação do mapa e ausência de porta. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:152,245`. O mutante m5 derrubou este último segundo x_5.
+- **F3:** conserva a conferência do dia no C11 e dos dois contraexemplos da tarefa. `app/escala/tests/test_f3_beco1_folga_na_lista.py:74,233,251`.
+- **CxR:** conserva a pré-condição de ausência conhecida de porta e exige resultado positivo do C11, inclusive a consulta ao juiz. `app/ponto/tests/test_cxr_tela_le_o_motor.py:385,410`.
+
+## 6–9. Registro, cron, mensagem e teto
+
+- **Registro:** x_3 confirma a retirada exclusiva de uma constante, um registro, uma camada, nove composições e três limites. Nenhum outro limite foi aumentado. `app/core/juizes.py:131,294,1567,1725,2347`.
+- **Cron:** somente as cinco linhas da entrada aposentada saíram. `app/config/crons.py:915–918`.
+- **Mensagem:** identifica a aposentadoria do juiz e do comparador e sua razão. O impacto efetivo em produção permanece [nao verificado]. `app/chamados/juizes.py:1753`.
+- **Tetos:** produto **9/10**, testes **60/60**, pela soma da primeira coluna de x_3 [nao verificado independentemente]. [nao verificado]
+
+## Fila
+
+1. Dar baixa no achado do comparador aposentado, ainda listado em `app/docs/BACKLOG.md:2684`.
+2. Ampliar futuramente a catraca nominal. Ela verifica chamadas resolvidas por AST, mas deixa de fora imports isolados e arquivos de `bin/` e templates. `app/chamados/tests/test_e3_pendentes_app.py:30,69,77`.
+
+A prova integral de `r_juiz4b` permanece [nao verificado]. Nenhum teste foi executado nesta conferência. [nao verificado]
 
 ## 02/01 05:46 · sessao a571ce3f93b2 · ENTRADA-LOTE79-0201 · leitura · origem=Code
 
@@ -873,102 +952,4 @@ Resultado esperado dos quatro mutantes [nao verificado].
 
 O requisito textual do selo está atendido nos dois arquivos, conforme `bin/tests/test_atomicidade_da_porta.sh:116`. A certificação do RED permanece com o Code e o Opus verificador.
 
-## 02/01 04:59 · sessao 9d8b72dfad36 · ENTRADA-LOTE77-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:3551
-
-**ENTRADA-LOTE77-0201.** Os registros do anexo foram localizados na numeração atual da cópia. O arquivo `x_1_linhas.md` não está disponível separadamente, portanto usei o anexo incorporado ao pedido. A identidade Git da cópia está [nao verificado].
-
-**Sondas.** Todas são propostas de leitura, sem execução. Para `(m,y)` em `[(12,2026),(1,2027)]`, percorrer empresas `e`, obter `i,f=janela_competencia(e,m,y)` e contar cada conjunto de pares distintos `P` por `(len({c for c,d in P}),len(P))`. `D` representa as datas inclusivas de `i` a `f`. Resultados de dezembro e janeiro [nao medido]. `app/folha/export.py:51-55`, `CLAUDE.md:264-269`.
-
-Teto desta entrada: **zero voltas de construção**. Alterar escala, vínculo, exportada ou motor v2 exige `!`. Vale a separação entre estrutura, cadastro e batida. `CLAUDE.md:193-195,255-283`, `app/docs/LEIS.md:124`.
-
-## Outubro
-
-**3426 → 3424 — Furo sem DiaPago.** Fechada em 26/10 21:4x. A lavra atual cria linha para cada furo apurado. Em 20/10 09:4x eram 28 dias/24 pessoas, 19 no desligamento, 5 de cadastro e 4 dentro do vínculo. Setembro conserva 10.759 linhas NULL e 134 apuradas. Na competência 10, o registro de fechamento confirma 16/16 vínculos encerrados na data correta. Furo legítimo vai à lista de batida/cadastro. Cruza PIRAMIDE, motor e AEJ. `app/docs/BACKLOG.md:1972,3424`, `app/ponto/services/dia_pago.py:297-301,364-365`.
-- Sonda: `F={}; recalcular_fechamento_mes(m,y,empresa_id=e.pk,somente_leitura=True,calcular_devido=True,coletar_furos=F,propagar_falha=True); P={(c,d) for c,ds in F.items() for d in ds}-set(DiaPago.objects.filter(mes=m,ano=y,tipo='dia').values_list('colaborador_id','data'))`. Estratificar por `Colaborador.data_demissao`, `data_admissao` e cobertura. `app/ponto/services/fechamento.py:655-704`, `app/ponto/models.py:341-348`, `app/colaboradores/models.py:328-334`.
-- Corte de 26/10 14:4x preserva setembro. `app/docs/PROMPTS.md:1489`; texto correspondente em CORTES [nao verificado].
-
-**3436 → 3434 — Anexos órfãos.** Em 18/10 07:06 sobraram quatro arquivos de 509.496 bytes. A recusa nova já limpa o arquivo recém-gravado. Os quatro antigos continuam aguardando `!`, mesmo após o export de 21/10. `app/ponto/services/ausencia.py:349-369,718-751`, `app/docs/PROMPTS.md:1298,1300`.
-- Sonda: comparar nomes existentes no storage `ausencias/documentos/` com `set(Ausencia.objects.exclude(documento='').values_list('documento',flat=True))`. Separar por data do arquivo. Pessoa e dia do fato não são recuperáveis pelo órfão. `app/ponto/models.py:808-812`.
-- **Autoriza apagar os quatro órfãos nomeados, depois de confirmar novamente que estão sem referência?** Corte literal em CORTES [nao verificado]. `app/docs/BACKLOG.md:3434`, `CLAUDE.md:193-195`.
-
-**3438 → 3436 — Corrente vazia.** Em 21/10 faltaram 11 elos, carimbos 103→89, constatado 22/10 01:0x. Hoje a derivação é isolada e existe aviso independente de retrato desatualizado. O contador específico ainda não foi demonstrado. `app/config/crons.py:62-100`, `app/folha/retrato_folha.py:1747-1754`, `app/folha/views_retrato.py:222-227`.
-- Sonda operacional: por dia civil, confrontar carimbos de `processar_cartorio` e dos elos de `corrente('processar_cartorio')` em `logs/fim/`. Sem esses registros não se distingue corrente vazia de elo interrompido, nem se contam pessoas/dias afetados. Corte de 26/12 preserva a corrente. `bin/cron_run.sh:19-26`, `bin/encadeado.sh:43-53,78-93`, `app/docs/CORTES.md:2553-2564`. Instrumento separado pela L-105.
-
-**3440 → 3438 — Regeneração e situação.** Absorvida por SEM-CELULA-11. Em 25/10 10:19 pousou a391c6e4: 11 afastados, 671 células criadas, ausência de célula 330→0. Ambos escritores passam pela vigência, caminho que deixa de excluir afastados. Cruza PIRAMIDE, O280 e calendário da PILULA. `app/docs/BACKLOG.md:1888`, `app/ponto/portas/celula.py:307,1648-1690`, `app/docs/CORTES.md:794`.
-- Sonda por `d in D`: `G=set(EscalaColaborador.objects.filter(q_vinculo_cobre_a_data(d),ativa=True,colaborador__empresa=e).exclude(colaborador__situacao='ativo').values_list('colaborador_id',flat=True)); P|={(c,d) for c in G-set(CelulaDia.objects.filter(data=d,colaborador_id__in=G).values_list('colaborador_id',flat=True))}`. `app/escala/models.py:1130-1136,1983-1994`, `app/escala/alimentacao.py:221-243`.
-
-## Novembro
-
-**3508 → 3506 — BO-ADMIN.** Triagem entregue em 11/11 08:3x: 13/13, estrutura 3, batida 1, admin 2, falta informação 7. O aval de 08:22 autorizava exclusivamente triagem. Identidades, dias e defeitos individuais [nao verificado]. Sonda mínima: recuperar as 13 ocorrências originais e classificá-las pela L-099. Impossível formular consulta exata sem esses casos. Cruzamentos [nao verificado]. `app/docs/BACKLOG.md:3506`, `app/docs/PROMPTS.md:2089`, `app/docs/LEIS.md:124`.
-
-**3525 → 3523 — Nascimento lê tranca.** Ainda pode nascer pergunta em dia trancado. C6 cala a pergunta depois; o emissor deveria consultar C20 antes. Em 12/11, 58 perguntas de três pessoas, horários e dias distintos [nao verificado]. Cruza PIRAMIDE. `app/chamados/models.py:3501-3720`, `app/chamados/juizes.py:1119-1138,1622-1635`, `app/docs/CORTES.md:871`.
-- Sonda: `L=LogAuditoria.objects.filter(acao='pergunta_emitida',modelo='PerguntaDisputa'); Qp=PerguntaDisputa.objects.filter(pk__in=L.values('objeto_id'),conversa=False,colaborador__empresa=e,data_evento__range=(i,f))`. Contar `(p.colaborador_id,p.data_evento)` quando `periodo_trancado(e.pk,m,y).fechado_em<=log.criado_em` e confirmar C20. Histórico de retrancas [nao verificado]. `app/core/models.py:349-371`, `app/chamados/models.py:3710-3720`.
-- ACERVO-TRANCA item 4, apenas registro e censo antes da construção. **Autoriza a porta de nascimento a consultar C20 após o censo dos emissores?** `app/docs/PROMPTS.md:2170`, `app/docs/BACKLOG.md:3523`. Literal em CORTES [nao verificado].
-
-**3526 → 3524 — Vínculo anterior à reativação.** Oito perguntas em 12/11, todas no acervo trancado. A tranca já as cala. Regra em competência aberta [nao verificado]. Cruza PIRAMIDE e vínculo. `app/chamados/juizes.py:1119-1138`, `app/colaboradores/services/desligamento.py:340-365`.
-- Sonda: para `p` em `PerguntaDisputa.objects.filter(colaborador__empresa=e,conversa=False,data_evento__range=(i,f))`, obter `r=HistoricoVinculo.objects.filter(colaborador_id=p.colaborador_id,motivo='reativacao',data__gt=p.data_evento).order_by('data','criado_em').first()` e `v=vinculo_do_dia_carregado(p.colaborador_id,p.data_evento)`. Contar quando `r and v and v.data_fim and v.data_fim<r.data`, separando pela tranca. `app/colaboradores/models.py:550-584`, `app/escala/alimentacao.py:309`.
-- ACERVO-TRANCA item 5 reserva a regra geral. **Perguntas de vínculo anterior à reativação devem ser caladas também em competência aberta?** `app/docs/PROMPTS.md:2170`, `app/docs/BACKLOG.md:3524`. Literal em CORTES [nao verificado].
-
-**3535 → 3533 — Folga com célula de trabalho.** Em 16/11 14:0x, 37 conflitos. Existe C5, mas mede outro universo e sem deduplicação. O esperado do contrato novo é zero. Cruza célula e PIRAMIDE. `app/chamados/management/commands/auditar_invariantes_chamados.py:1543-1583`.
-- Sonda por `d in D`: interseção de `FolgaDia.objects.filter(q_vinculo_cobre_a_data(d,prefixo='escala_colaborador__'),escala_colaborador__ativa=True,escala_colaborador__colaborador__empresa=e,data=d).values_list('escala_colaborador__colaborador_id','data')` com `CelulaDia.objects.filter(colaborador__empresa=e,data=d,trabalha=True).values_list('colaborador_id','data')`. `app/escala/models.py:1883-1906,1984-1997`.
-- RESIDUO-ALEM-DA-COMPETENCIA item 3, só contrato. **Autoriza o contador nesse universo ou determina aproveitar C5?** `app/docs/PROMPTS.md:2406`, `app/docs/BACKLOG.md:3533`. Literal em CORTES [nao verificado].
-
-**3553 → 3551 — HJ-073.** Em 17/12, sombra: 29/161 chamados Decidir, 23 pessoas, cinco supervisores sem ato por veto de área, 252 sem dia excluídos. A fila ainda classifica por verbo; a gaveta respeita o veto. O ajuste seria de encaminhamento, preservando permissões. F0 refeito. Cruza CENTRAL-DE-ACAO-LISTA-F5 e supervisor escolhido. `app/chamados/services/verbos.py:30-55`, `app/chamados/services/resolver_caso.py:486-493`, `app/docs/BACKLOG.md:3544,3099`.
-- Sonda: `q=qs_vivos(f_empresa=str(e.pk)); V=particionar_verbos(q,agora=timezone.now())['mapa']; ch=list(q.filter(pk__in=[k for k,v in V.items() if v=='decidir'])); ds=dias_do_fato(ch)`. Para cada usuário ativo de perfil supervisão/supervisor_posto, contar pares com `ds[c.pk] in D and recusa_de_area(u,c)`. Estratificar por área, módulo e supervisor. `app/chamados/services/painel.py:139-160`, `app/chamados/juizes.py:197`, `app/chamados/utils.py:83-91`.
-- Corte de 25/12 manda registrar Decidir sem ação, sem construir. **Autoriza essa fatia da Central, preservando o veto de área?** `app/docs/CORTES.md:2129,4805-4815`.
-
-**3555 → 3553 — HJ-075.** Em 13/11 08:52 o servidor do col1032 estava correto; aparelho ainda mostrava escala antiga. Print pendente, cache [nao verificado]. O defeito lateral de escolher `.first()` permanece, mas já foi triado em 17/12, seis pessoas/46 dias. Cruza PIRAMIDE. `app/api/views.py:915-972`, `app/docs/BACKLOG.md:3553-3554`.
-- Sonda atual, para cada colaborador da empresa e `d in D`: comparar `v=EscalaColaborador.objects.filter(colaborador=c,ativa=True).first()` com `w=vinculo_do_dia_carregado(c.pk,d)`, e, nos dias de trabalho, `v.tipo_escala.marcos_do_dia(d)` com `w.marcos_do_dia(d)`. Contar divergências por par. Isso mede servidor; histórico/cache do aparelho [nao verificado]. `app/escala/models.py:1343-1409`, `app/escala/alimentacao.py:309`.
-- REGISTRAR-HJ-1311 determina aguardar print. `app/docs/PROMPTS.md:2212`.
-
-## Dezembro
-
-**3580 → 3578 — Rótulo C58.** Ainda imprime “estoque antigo” sem filtro de idade. Em 13/12, zero dinheiro; pessoas/dias e hora [nao medido]. A saída de lista ao DP/admin já existe. Cruza AEJ-GERADOR pelo arquivo do vigia, cuja construção aguarda palavra. `app/chamados/management/commands/vigiar_fio_morto.py:239-240`, `app/chamados/services/vigia_fio.py:881-902`, `app/docs/BACKLOG.md:2660,2940`, `app/docs/CORTES.md:4967-4970`.
-- Sonda: `r=fatos_ocupados_sem_lastro([e]); P=PerguntaDisputa.objects.filter(pk__in=r['False']+r['None']+r['outros'],conversa=False,data_evento__range=(i,f)).values_list('colaborador_id','data_evento').distinct()`. `app/chamados/models.py:3036-3064`.
-
-**3584 → 3582 — A4, dois itens pousados.** Push passou a dizer a espera real. Em 17/12 eram 25 chamados/12 pessoas em 90 dias e um chamado em 30 dias. O lote agora anuncia CSV/ZIP, eliminando o botão PDF que abria HTML. Cliques antigos [nao medido]. Pouso f14753762. `app/docs/RELATO.md:4914`, `app/ponto/services/ausencia.py:1012-1014`, `app/templates/relatorios/atestados_lote.html:46-47`, `app/relatorios/views.py:383-401`.
-- Sonda push: obter IDs em `ChamadoColaborador.objects.filter(modulo_origem='ausencia_colab',colaborador__empresa=e).values_list('contexto_json__ausencia_id',flat=True)`; filtrar `Ausencia.objects.filter(pk__in=ids,status='aguardando_documento')`; expandir cada ausência por `dias_da_ausencia(a.tipo,a.data,a.data_fim,i,f)`. `app/ponto/models.py:775-784,840`, `app/chamados/models.py:52-62`, `app/ponto/turnos.py:3056`.
-- Sonda lote: `linhas(Colaborador.objects.filter(empresa=e),i,f,tipos=sorted(TIPOS_MEDICOS),status=['aprovada'])`; contar pares por lançamento e intervalo. Mede elegíveis, não cliques. `app/ponto/services/atestados_lote.py:47-66`.
-
-**3597 → 3595 e 3613 → 3609 — Retrato por evento.** Pousou 31/12 05:01. O corte manda aviso em 03/01, com rodadas, duração e maior espera. Teto concedido de duas voltas, mais uma exclusivamente para espera da conta, consumido. Raspado de 31/12 12:43: uma de oito competências atrasada, uma pessoa esperando conta. `app/docs/BACKLOG.md:2848,3595,3609`, `app/docs/CORTES.md:4321-4327,4360,4560`.
-- Sonda comum: `r=RetratoFolha.objects.filter(empresa=e,mes=m,ano=y).first(); F,L,corte=_ler_fatos(r); old={l['colab']:l for l in r.linhas}`. Candidatos são pessoas com `visto` diferente, evento presente sem visto anterior, fechamento posterior ao corte sem visto ou presença divergente entre F e old. Separar `L[c][1]` (esperando conta). Contar datas pelos `EventoCelula` desses IDs na janela, com `Q(criado_em__gte=corte)|Q(processado_em__gte=corte)|Q(pk__in=eventos_pendentes().values('pk'))`. `app/folha/management/commands/lavrar_retrato_folha.py:43-103`, `app/folha/models.py:447-464`, `app/escala/models.py:2163-2171`.
-- **1. Marca de cinco minutos:** ainda lida depois do consumo; 21/571 rodadas puladas. Correto não perder a rodada devida. Histórico de rodadas não persistido nos modelos; sonda comum mede candidatos prontos há mais de 15 minutos. `app/chamados/management/commands/consumir_eventos_celula.py:32-42`.
-- **2. Trava:** continua presa durante montagem. Duração e pessoa/dia causal [nao medido]. Sonda comum mede espera; duração exige registro das rodadas. `app/chamados/management/commands/consumir_eventos_celula.py:19-25,42`.
-- **3. Remoção isolada:** pode reduzir a hora de mudanças, pois o máximo é calculado sobre linhas sobreviventes. Sonda comum, candidatos em `old.keys()-F.keys()`, verificar se remoção única reduz o máximo de `refeita_em`. Histórico removido [nao verificado]. `app/folha/management/commands/lavrar_retrato_folha.py:126-131`, `app/folha/views_retrato.py:216-218`.
-- **4. Empresa oculta:** endereço aceita empresa fora do conjunto visível. 31/12 12:43, zero pessoas e zero preferências. Sonda: `X=Empresa.objects.exclude(pk__in=empresas_visiveis().values('pk')); RetratoFolha.objects.filter(empresa__in=X,mes=m,ano=y)`, contar `colab` e pares das `datas` no JSON; contar `PreferenciaUI.objects.filter(dados__retrato_folha_empresa__in=[str(pk) for pk in X.values_list('pk',flat=True)])`. `app/folha/views_retrato.py:163-177`, `app/colaboradores/models.py:198-218`, `app/colaboradores/queries.py:83-92`.
-- **5. Foto da manhã:** ainda apaga o visto, podendo refazer até 19 linhas sem mudança. Sonda comum, candidatos sem `visto` com evento vivo anterior ao corte; comparar `montar_linhas(e,m,y,agora=agora,colaborador_ids=ids)` com old, retirando só `visto/refeita_em`. `app/folha/management/commands/lavrar_retrato_folha.py:91-103,177-190`.
-- **6. Pedido aberto:** os dois lugares ainda têm o predicado equivalente; divergência [nao verificado]. Sonda da classe: `eventos_pendentes().filter(pedido_recalculo__isnull=False,recalculado_em__isnull=True,colaborador_id__in=ids,data__range=(i,f)).values_list('colaborador_id','data').distinct()`. Cruza fluxo de eventos do supervisor; nenhum juiz precisa mudar. `app/folha/management/commands/lavrar_retrato_folha.py:58`, `app/chamados/reconciliador.py:1579-1582,1700`.
-- **3613** repete os itens 5 e 6. Ambos seguem para o aviso de 03/01. `app/docs/BACKLOG.md:2848,3609`.
-
-## Fecho
-
-| Linha anexo → atual | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| 3426 → 3424 | Furo | JA FAZ | Lavra atual contempla furo; setembro preservado | `app/docs/BACKLOG.md:1972` |
-| 3436 → 3434 | Órfãos antigos | ESPERA ! | Exclusão expressamente retida | `app/docs/PROMPTS.md:1298` |
-| 3438 → 3436 | Alarme | JA FAZ | Derivação isolada e aviso de frescor existente | `app/folha/retrato_folha.py:1747` |
-| 3438 → 3436 | Contador próprio | FECHAR | Recorrência e dano adicional não demonstrados | `app/docs/BACKLOG.md:3436` |
-| 3440 → 3438 | Células | JA FAZ | Cura absorvida pela SEM-CELULA-11 | `app/docs/BACKLOG.md:1888` |
-| 3508 → 3506 | Triagem | FECHAR | Treze itens triados conforme aval | `app/docs/BACKLOG.md:3506` |
-| 3525 → 3523 | Nascimento | ESPERA PALAVRA | Censo e autorização da porta C20 | `app/docs/PROMPTS.md:2170` |
-| 3526 → 3524 | Reativação | ESPERA PALAVRA | Regra geral ainda pendente | `app/docs/BACKLOG.md:3524` |
-| 3535 → 3533 | Contador | ESPERA PALAVRA | Contrato somente registrado | `app/docs/PROMPTS.md:2406` |
-| 3553 → 3551 | Decidir | ESPERA PALAVRA | Corte manda registrar na Central | `app/docs/CORTES.md:2129` |
-| 3555 → 3553 | App | JA FAZ | Servidor correto; print pendente | `app/docs/BACKLOG.md:3553` |
-| 3580 → 3578 | C58 | FECHAR | Rótulo sem dano medido, arquivo guardado | `app/docs/BACKLOG.md:3578` |
-| 3584 → 3582 | Push | JA FAZ | Mensagem lê espera real | `app/ponto/services/ausencia.py:1012` |
-| 3584 → 3582 | PDF | JA FAZ | Lote anuncia formatos disponíveis | `app/relatorios/views.py:389` |
-| 3597 → 3595 | Cinco minutos | FECHAR | Medida vai ao aviso contratado | `app/docs/BACKLOG.md:2848` |
-| 3597 → 3595 | Trava | FECHAR | Dano individual não medido | `app/docs/BACKLOG.md:3595` |
-| 3597 → 3595 | Remoção | FECHAR | Sem caso individual demonstrado | `app/docs/BACKLOG.md:3595` |
-| 3597 → 3595 | Empresa oculta | FECHAR | Zero pessoas e preferências | `app/docs/BACKLOG.md:3595` |
-| 3597 → 3595 | Foto manhã | FECHAR | Medida incorporada ao aviso | `app/docs/BACKLOG.md:2848` |
-| 3597 → 3595 | Pedido aberto | FECHAR | Predicados equivalentes | `app/chamados/reconciliador.py:1700` |
-| 3613 → 3609 | Foto manhã | FECHAR | Duplicado do item anterior | `app/docs/BACKLOG.md:3609` |
-| 3613 → 3609 | Pedido aberto | FECHAR | Duplicado do item anterior | `app/docs/BACKLOG.md:3609` |
-
-**Nenhuma obra independente abre.** Não há pedido de construtor a emitir nesta entrada. `CLAUDE.md:264-283`.
-
-_3427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
