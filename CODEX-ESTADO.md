@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:47** · publicado em **02/01/2027 05:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:50** · publicado em **02/01/2027 05:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:50 · sessao a65c1b655102 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: liberar a volta | onde: bin/recursos.sh:81
+
+**1. Os dois bloqueios foram curados.**
+
+- O selo limpa a variável herdada antes de carregar `recursos.sh`. Valores vazios ou inferiores a 192 MiB dão vermelho. `bin/tests/test_recursos_sourced.sh:104`, `x_4_prova.txt:6-7`
+- As duas mensagens podem sair juntas, mas já são compatíveis. A remoção do volume ficou condicionada à rotação da senha. `bin/sombra_db.sh:69-83`
+
+**2. Nenhuma regressão encontrada.** O rc, a ordem e o comando da cura foram preservados. Os demais blocos do selo estão intactos. `bin/sombra_db.sh:57-88`, `x_3_commit.patch`
+
+**3. Mensagem do commit** [nao verificado]
+
+- Nascimento com 256 MiB, recusa de tamanho inferior e selo com mínimo de 192 MiB confirmados. `bin/recursos.sh:83`, `bin/sombra_db.sh:68,98`, `bin/tests/test_recursos_sourced.sh:104`
+- Recriação manual com preservação do volume e ressalva sobre a senha confirmadas. `bin/sombra_db.sh:69-83`
+- **Fila 1.** O pico e o estouro estão registrados em `bin/recursos.sh:81-82`. O incidente efetivo, o passo 0732, a espera do deploy e a recriação em produção estão [nao verificado].
+
+**4. Teto respeitado.** Produto 12/25, teste 7/15, contando linhas que entram. `x_3_commit.patch:14-16` [nao verificado]
 
 ## 02/01 05:47 · sessao 9bc9f41ef3dc · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -898,58 +917,4 @@ As 15 linhas conferem com `app/docs/BACKLOG.md:751-810`. O anexo foi utilizado a
 
 **Nenhuma obra independente abre.** O critério de entrada e os cortes vigentes deixam as saídas existentes, as sobras encaminhadas e as perguntas indicadas acima (`CLAUDE.md:255-283`). Os números atuais de 12/2026 e 01/2027 permanecem [nao verificado].
 
-## 02/01 04:59 · sessao 43d6d868b10b · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar o selo, a suíte e os quatro mutantes | onde: app/ponto/tests/test_reconciliar_geofence.py:138 e app/core/tests/test_gestao_campo.py:778
-
-**Entrega estática concluída.** Diff na cópia, sem commit. Resultado da suíte e dos mutantes [nao verificado]. [nao verificado]
-
-### Decisões executadas
-
-| Decisão | Local |
-|---|---|
-| T-1 — Seis chamados, com conferência antes e depois do commit real | `app/ponto/tests/test_reconciliar_geofence.py:138` |
-| T-2 — Dois toques em `TransactionTestCase` | `app/core/tests/test_gestao_campo.py:775` |
-| T-3 — Segunda conexão, NOWAIT, SQLSTATE `55P03` e fechamento da conexão | `app/core/tests/test_gestao_campo.py:50` |
-| T-4 — Conferência de entrada fora de transação | `app/ponto/tests/test_reconciliar_geofence.py:139` e `app/core/tests/test_gestao_campo.py:779` |
-| T-5 — Montagem reaproveitada em `setUp` e relógios congelados por classe | `app/ponto/tests/test_reconciliar_geofence.py:135` e `app/core/tests/test_gestao_campo.py:774` |
-| T-6 — Mixins de montagem compartilhada | `app/ponto/tests/test_reconciliar_geofence.py:14` e `app/core/tests/test_gestao_campo.py:59` |
-
-### Teto conferido
-
-Primeira coluna do `git diff --numstat`, contra os respectivos pais.
-
-| Arquivo | Linhas novas |
-|---|---:|
-| `app/ponto/tests/test_reconciliar_geofence.py:7` | 50 |
-| `app/chamados/tests/test_resolver_atos.py:562` | 40 |
-| **Cerca** | **90/90** |
-| `app/core/tests/test_gestao_campo.py:50` | 71 |
-| `app/core/tests/test_smoke_validar_posto.py:1` | 53 |
-| `app/ponto/tests/test_lugar_da_equipe.py:1` | 85 |
-| `app/core/tests/test_medida_turno_do_par.py:449` | 1 |
-| **Validar** | **210/210** |
-
-Os casos movidos têm 21 e 12 linhas, respectivamente. Todas as linhas novas têm até 140 colunas. A análise sintática passou nos dois arquivos. [nao verificado]
-
-### Conferências preservadas
-
-- Cerca — seis chamados, substituições, batidas retiradas, posto sem pino, estados finais e trilha. `app/ponto/tests/test_reconciliar_geofence.py:126` e `:138`.
-- Validar — portas, comprovantes falsos, alteração de dono, correção pela central, limites de 50 e 51 metros, idempotência, coordenadas e autoria da trilha. `app/core/tests/test_gestao_campo.py:312` e `:778`.
-
-O enxugamento reuniu instruções, consultas repetidas e montagem compartilhada. A sonda da cerca verifica as classificações das batidas no pino corrigido. `app/ponto/tests/test_reconciliar_geofence.py:148`.
-
-### Quatro mutantes para o Code
-
-| Defeito | Trecho literal → troca | Teste que deve falhar | [nao verificado]
-|---|---|---|
-| Cerca sem transação | `with transaction.atomic():` → `if True:` (`app/ponto/services/geofence.py:501`) | `test_origem_edicao_do_posto_e_substituicoes` |
-| Cerca sem trava | `Posto.objects.select_for_update(no_key=True).filter(` → `Posto.objects.filter(` (`app/ponto/services/geofence.py:503`) | Mesmo teste, pela ausência de recusa na segunda conexão |
-| Validar sem transação | `with transaction.atomic():` → `if True:` (`app/core/views_gestao_campo.py:178`) | `test_validar_dois_toques_so_gravam_coordenadas` |
-| Validar sem trava | `Posto.objects.select_for_update(no_key=True)` → `Posto.objects` (`app/core/views_gestao_campo.py:179`) | Mesmo teste, pela ausência de recusa na segunda conexão |
-
-Resultado esperado dos quatro mutantes [nao verificado].
-
-O requisito textual do selo está atendido nos dois arquivos, conforme `bin/tests/test_atomicidade_da_porta.sh:116`. A certificação do RED permanece com o Code e o Opus verificador.
-
-_3428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3429 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

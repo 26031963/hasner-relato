@@ -34119,3 +34119,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:39 DESPACHO ENTRADA-LOTE79-0201: 15 linhas da fila antiga -> Codex leitura
 - 05:42 colhido PIRAMIDE-DOS-JUIZES construtor_juiz3b/r.rc (05:39 rc=0): a função entrou na lista; 24 de 35 e 70 de 70 linhas; o contrato passa, 43 testes
 - 05:42 DESPACHO PIRAMIDE-DOS-JUIZES: provas r_juiz3d e r_juiz4b -> pistas; leitura verif_juiz4b -> Codex; releitura do lote 3 -> opus
+- 05:49 colhido FILA-POR-CAUSA-EM-LOTE construtor2/r.rc (05:41 rc=0): 30 de 45 linhas, resultado igual na fila real; a fila inteira leva 54 s de relógio e 34 de processador, com a máquina cheia; último corte no construtor3
+- 05:49 colhido SOMBRA-MEMORIA-COMPARTILHADA construtor2/r.rc (05:41 rc=0): 12 de 25 e 7 de 15 linhas; cinco defeitos pegos; releitura verif2 no Codex
+- 05:49 colhido PIRAMIDE-DOS-JUIZES laudo_juiz3b: APROVADO, bloqueia 0; falta a prova r_juiz3d
+- 05:50 colhido SOMBRA-MEMORIA-COMPARTILHADA verif2/r.rc (05:50 rc=0): bloqueia 0, fila 1; segue a leitura final no opus
+- 05:50 colhido ENTRADA-LOTE79-0201 r.rc (05:46 rc=0): 15 linhas lidas, nenhuma obra abre; quatro esperam palavra
+- 05:50 colhido PIRAMIDE-DOS-JUIZES verif_juiz4b/r.rc (05:47 rc=0): um bloqueio, uma conferência da Folha que saiu com o comparador; confiro com o defeito plantado antes da volta
