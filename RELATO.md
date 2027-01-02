@@ -34157,3 +34157,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:17 DESPACHO O280: estudo da menor troca para o defeito que sobrou no mês fechado, sem construir -> Codex leitura; a construção espera a letra do AVISO das 02:06
 - 06:18 DESPACHO ENTRADA-LOTE85-0201: 22 linhas de instrumento -> Codex leitura
 - 06:18 três pedidos prontos, parados à espera de letra: supervisor (02:04), gaveta de feriado (05:20) e o estudo do mês fechado (02:06)
+- 06:33 colhido ENTRADA-LOTE84-0201 r.rc (06:21 rc=0): 14 linhas, nenhuma obra abre; da BO-354 medi 17 perguntas de saída vivas com a saída já na célula
+- 06:33 colhido ENTRADA-LOTE83-0201 r.rc (06:23 rc=0): 15 linhas, nenhuma obra abre; cinco esperam palavra com a PIRAMIDE
+- 06:33 colhido ENTRADA-LOTE85-0201 r.rc (06:23 rc=0): 22 linhas de instrumento, sem prova de dano desde 01/12
+- 06:33 colhido O280 estudo_f11d/r.rc (06:22 rc=0): a troca cabe em seis linhas, os três casos da regra refeitos; espera a letra do AVISO das 02:06
+- 06:33 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO construtor2/r.rc (06:21 rc=0): um fecho por servidor, seis casos do selo verdes, 90 de 90 e 27 de 45 linhas
+- 06:33 DESPACHO BO-354: causa das 17 perguntas de saída vivas com a saída acesa -> Codex sonda
