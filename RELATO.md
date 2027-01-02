@@ -34235,3 +34235,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:42 colhido PILULA-UMA-MEDIDA construtor_vincular/r.rc (08:40 rc=0): 9 de 12 de produto e 15 de 30 de teste; commit 5abe16cac7 em refs/rescaldo/vincular-app1; seis checagens verdes e a do import vermelha só pelo módulo do livro, que sobe com o c78
 - 08:42 DESPACHO PILULA-UMA-MEDIDA: prova com cinco defeitos plantados -> pistas; leitura do diff -> Codex verificador
 - 08:45 colhido PILULA-UMA-MEDIDA verif_vincular1/r.rc (08:44 rc=0): 0 seguram, 3 na fila; as duas telas concordam nos sete casos de login e aplicativo, sem consulta nova ao banco
+- 08:49 colhido PILULA-UMA-MEDIDA r_vincular1/r.rc (08:48 rc=0): 128 testes verdes e cinco de cinco defeitos pegos; a peça do Vincular está pronta e entra no comboio depois do c81
+- 08:53 CENTRAL-DE-ACAO-LISTA-F5: c82 em ensaio sobre o topo do c81, duas peças (Vincular 5abe16cac7 e ensaio reduzido bbd1715e78, por último); o recibo do ensaio reduzido vale na montagem nova; selo da mensagem largado
