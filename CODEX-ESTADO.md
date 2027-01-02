@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:17** · publicado em **01/01/2027 21:17** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:18** · publicado em **01/01/2027 21:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:18 · sessao 00a1824b2a6f · - · - · origem=Ronald (tmux)
+
+Resolver conferida, com os achados enviados ao agente principal.
+
+- Recorte único em `app/chamados/services/resolver.py:105`, usado pela lista viva, lista lavrada, gaveta, HE decidida e releitura do Cobrar.
+- A prévia anterior à subida precisa da presença explícita de `supervisor_id`, inclusive vazio, dentro dos filtros assinados. A resposta JSON existente permite pedir nova prévia sem erro de servidor (`app/chamados/views_cobrar.py:168-172,237`).
+- Reutilizar o mesmo mapa de donos na seleção e na apresentação, inclusive nas releituras do envio (`app/chamados/services/resolver.py:294`, `app/chamados/views_cobrar.py:91,182,227`).
+- Folha e Gestão de campo conservam suas entradas independentes (`app/chamados/views_resolver.py:538-555`, `app/core/views_gestao_campo.py:81-83`).
+- Estimativa para Resolver de 49–71 linhas de produto e 77–112 de teste [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi gravado. Duas janelas de leitura ultrapassaram o limite aproximado solicitado, em `app/chamados/services/resolver.py:42-198` e `app/templates/chamados/partials/_js_resolver.html:120-249`.
+
+## 01/01 21:18 · sessao ce052db40dfd · - · - · origem=Ronald (tmux)
+
+Uniformes usa uma única lista para Abertos, Histórico e PDF (`app/colaboradores/views_uniformes.py:45`). O recorte deve usar o posto congelado do pedido, com o leitor opcional de `core/filtro.py:37,171`. Reaproveitar a carga dos donos para o campo, filtro, barra e PDF (`app/core/views_supervisao_campo.py:24,56`).
+
+A propagação precisa alcançar `extra` das gavetas, atalhos e gravações, `base` da paginação e PDF, inclusive `supervisor_id=`. Manter `fu.extra` separado para evitar duplicação com o select (`views_uniformes.py:77-110,119-129,178-208`). O aviso acompanha a lista por troca OOB (`app/templates/colaboradores/uniformes/lista.html:7-14`).
+
+Custo incremental de até quatro consultas fixas para opções e mapa. Há uma ressalva no perfil legado `supervisor_posto`, que já pode repetir a leitura dos donos na autorização (`app/colaboradores/mixins.py:225-233,263-265`).
+
+O menu Uniformes permanece pendente de clique nas duas cascas, portanto o caso de origem pelo menu exige resolver essa divergência (`app/docs/BACKLOG.md:3142`, `app/docs/CORTES.md:3874`, `app/colaboradores/tests/test_uniformes.py:371-385`).
+
+Estimativa de 31–39 linhas de produto específicas de Uniformes e 33–45 de teste, além dos componentes compartilhados [nao verificado]. Censo, pedidos e referências detalhadas enviados ao agente principal. Nenhum arquivo alterado. [nao verificado]
 
 ## 01/01 21:17 · sessao 927a0736510e · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -797,52 +821,4 @@ Nenhum arquivo foi alterado.
 
 Consultas, cortes e referências encaminhados ao agente principal. Nenhum arquivo alterado.
 
-## 01/01 21:01 · sessao a38a77094596 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: B — registrar o caso no AVISO e na bateria, antes da troca do motor | onde: app/ponto/calculador/cadastro.py:69
-
-**1. MESMA CLASSE? Sim.**
-
-- x_1, ponto 4: “Folga mensal coincidente com feriado desaparece”. `app/escala/models.py:1598-1606`.
-- x_1, ponto 5: “Repouso anterior à admissão entra na conta”. `app/ponto/calculador/lavratura_dia.py:46`.
-- x_2: “O cálculo aritmético ignora a edição humana”. `app/ponto/calculador/cadastro.py:69`.
-
-Classe: contagem de repousos que desrespeita o cadastro válido do dia. `app/ponto/calculador/ajustes_semanais.py:151-154`.
-
-**2. LEI VIVA.** A célula é soberana, inclusive quando editada. A folga humana do caso x_2 deve contar como repouso. `CLAUDE.md:130-135`, `app/docs/LEIS.md:71`, `app/docs/CORTES.md:1018`, `app/escala/models.py:1365-1367`. O motor antigo também conta esse dia no multiplicador. `app/ponto/motor_calculo_v2.py:3983-3989`.
-
-**3. PORTAS DE PRODUÇÃO.**
-
-- Sim. `trocar_plantao` grava o cedente com `False`. A porta `editar_dia` grava `origem='editada'`. `app/ponto/portas/celula.py:969-971,799-808`.
-- Sim. `desfazer_permuta` restaura o `trabalha_antes`, inclusive uma folga originalmente causada pelo feriado. `app/ponto/portas/celula.py:1376-1387,1465-1469`.
-- O Plano de Folgas também pode restabelecer o resultado calculado com feriado sobre uma edição anterior. `app/escala/folgas.py:974,999,582-584`.
-- A edição exclusiva de horários por essa porta [nao verificado]. Ela monta o DNA pelo template. `app/ponto/management/commands/gerar_celulas.py:73-93`.
-
-**4. DECISÃO B.** A cura proposta cabe no teto e corrige x_2, mas introduz erro ao restaurar um feriado originalmente sem trabalho. Passaria de `False` para `True` em `repouso`. `app/ponto/calculador/cadastro.py:69`, `app/ponto/portas/celula.py:1465`.
-
-Os anexos x_6 e x_7 informam zero casos nas três competências e 25 células editadas, todas de trabalho. Medida independente [nao verificado]. Aplica-se a redução de escopo prevista em `CLAUDE.md:228-233,250-253`, respeitando os demais portões de aprovação.
-
-**5. CENSO DA CLASSE — cura proposta / regra D-4.**
-
-- Folga fixa: verdadeiro / verdadeiro. `app/escala/models.py:1094-1117`.
-- Folga marcada: verdadeiro / verdadeiro. `app/escala/models.py:1598-1606`.
-- Fase de ciclo em folga: verdadeiro / verdadeiro, sem reflexo semanal para ciclos excluídos. `app/escala/models.py:1579-1584`, `app/ponto/calculador/ajustes_semanais.py:19-24`.
-- Feriado que suprimiu trabalho: falso / falso, quando gerado ou sem célula. `app/escala/models.py:1655-1666`.
-- Célula gerada: mantém a classificação atual. `app/ponto/portas/celula.py:1691-1697`.
-- Sem célula: mantém a classificação aritmética. `app/escala/models.py:1367`.
-- Editada em dia comum ou folga deliberada em feriado: verdadeiro / verdadeiro. `app/ponto/calculador/cadastro.py:69`, `app/ponto/portas/celula.py:799-808`.
-- **Editada restaurando feriado que suprimiu trabalho: verdadeiro / falso. Divergência.** `app/ponto/portas/celula.py:1465-1469`.
-- Intermitente convocado: verdadeiro no cadastro, excluído do repouso quando trabalhou / excluído. `app/escala/models.py:1079-1082`, `app/ponto/calculador/ajustes_semanais.py:151-153`.
-- Fora do vínculo: falso / falso. Antes da admissão ou após demissão, excluído da contagem pela lavratura. `app/ponto/calculador/cadastro.py:48-69`, `app/ponto/calculador/lavratura_dia.py:46`.
-
-**A classe ainda não acabou.** A origem `editada` registra o ato humano, mas não distingue a criação de uma folga da restauração de um feriado. `app/ponto/portas/celula.py:799-808,1465-1469`.
-
-## 01/01 21:01 · sessao 4648d800b2fc · - · - · origem=Ronald (tmux)
-
-- **2818 — ESPERA PALAVRA.** O prefixo continua aceito no POST humano e reconhecido pelo juiz. Há risco de duas pautas simultâneas para uma pessoa. Medida de produção [nao medido]. O congelamento de 10/11 permanece registrado, sem soltura expressa. `app/pautas/services.py:176-212`, `app/chamados/services/fabrica_da_celula.py:307-370`, `app/docs/BACKLOG.md:2817`, `app/docs/PROMPTS.md:2039`.
-- **2822 — LISTA AO DP.** Existe porta de decisão administrativa, mas a emissão de pergunta por entrada órfã ainda pode contornar a ausência de turno previsto. Sem incidência comprovada em dezembro ou janeiro. `app/docs/CORTES.md:959`, `app/chamados/services/disputa_emissao.py:262-307`, `app/escala/servico_jornada.py:417-468`, `app/ponto/views.py:173-187`.
-- **2824 — JA FAZ.** O par passou a ser julgado conjuntamente e gravado em unidade atômica. A fixture do caso 960 verifica duas novas batidas, inclusive a passagem da meia-noite. `app/chamados/tests/test_bug_par_projetado.py:255-281`, `app/chamados/services/validacao.py:663-709`, `app/docs/BACKLOG.md:2823`.
-
-Consultas somente de leitura, referências complementares e limites encaminhados ao agente principal.
-
-_3185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
