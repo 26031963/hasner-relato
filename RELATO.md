@@ -1,5 +1,7 @@
 
 
+AVISO AO RONALD (00:41 02/01): O DIA DO CHAMADO, A MEDIDA QUE VOCÊ PEDIU, em produção, só leitura, nada mudou. São 7.684 chamados vivos, e as duas respostas são a da lista, que lê a data escrita no chamado, e a do juiz, que também procura na célula, na batida e nas perguntas. Dias diferentes: nenhum. Iguais: 6.700. Só o juiz responde: 657. Só a da lista responde: nenhum. Nenhuma das duas: 327. POR QUE SÓ O JUIZ RESPONDE nos 657: a lista foi feita sem data para esses tipos; 401 são disputas da supervisão, em que o dia está nas perguntas, 252 são de GPS, em que o dia é o da batida, e 4 são justificativas. POR QUE NINGUÉM RESPONDE nos 327: 281 são chamados que a pessoa abriu, sem dia nenhum; 18 são defeito de cadastro; 16 nasceram com a data vazia; 12 são de outros tipos. O que isso muda na prática, medido só no código: cinco lugares que perguntam à lista deixam de fora ou deixam passar esses 657 por falta de data; quantos decidiriam diferente não foi medido. Espera você, sem pressa e sem parar nada: (a) ficar só o juiz, e 657 ganham dia; ou (b) ficarem os dois, cada um com a sua pergunta escrita: que data foi declarada, e de que dia o chamado trata.
+
 AVISO AO RONALD (00:28 02/01): O MÊS FECHADO DO MOTOR NOVO ESTÁ GUARDADO, porque as duas voltas acabaram com quatro defeitos. Ninguém é pago por ele: 0 colabs, 0 min, comp nenhuma. Rodei os casos no código guardado e os quatro são reais: (1) entrada antecipada recusada: o motor tira a mesma hora duas vezes, e a extra da semana sai 60 minutos onde a regra dá 120; no horista, o descanso sai 390 onde dá 400; (2) feriado com a pausa suprimida, quando a consulta falha: 540 minutos à espera, e o certo é 480; (3) a parte noturna da extra à espera sai zero, e o certo é 60; (4) consulta que falhou aparece como dúvida. O conserto já foi ensaiado numa cópia: 32 linhas de produto, e os quatro casos, mais três parecidos, deram certo. O caso do horista também existe na parte que sobe no comboio c78, que só serve à comparação; ele se cura nesta mesma volta.
 RESPOSTA, uma letra: (a) MAIS UMA VOLTA, só para esses quatro, com até 35 linhas de produto e 45 de teste além das 220 e 245 de hoje; é o que eu recomendo. (b) FICA GUARDADO, e a segunda parte da 11 e a 12 esperam com ele. Enquanto você não responde, a vaga do motor vai para as outras obras. Casos e conserto em logs/O280/red_f11c/.
 
@@ -33753,3 +33755,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:35 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup6/r.rc (00:34 rc=1): esperado, só a parte do relógio dos 2 minutos (repetida em r_sup7) e os dois defeitos repetidos contra o teste certo em r_sup6b e r_sup6c; o resto verde
 - 00:36 colhido PIRAMIDE-DOS-JUIZES logs/avais/PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 (00:36 rc=0): conferência verde, 7 observações que entram nos pedidos de cada lote
 - 00:36 DESPACHO PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040: medida do dia do chamado em produção -> Codex sonda; lote 1 (ADR 0004, 24 de 30 linhas) -> sessão, commit pronto para o c79
+- 00:37 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_uniformes5/r.rc (00:35 rc=0): a volta de Uniformes fechou o ponto da leitura em 40/40 e 70/70; commit em refs/rescaldo/uniformes5; prova r_uniformes3 e leitura verif_uniformes5 largadas
+- 00:37 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup7b/r.rc (00:35 rc=0): a virada dos 2 minutos, verde
+- 00:37 colhido PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 r.rc (00:36 rc=0): conferência verde
+- 00:38 colhido TEXTO-CRU-EM-COMANDO r3/r.rc (00:38 rc=0): a linha de teste nova e os três defeitos de escape em dobro, tudo verde
+- 00:38 colhido GESTAO-DE-CAMPO-CELULAR verif_campo_uni/r.rc (00:38 rc=0): verde, fila 3
+- 00:38 colhido GESTAO-DE-CAMPO-CELULAR verif_validar/r.rc (00:38 rc=0): bloqueia 3
+- 00:41 colhido PIRAMIDE-DOS-JUIZES medida6/r.rc (00:39 rc=0): 7.684 vivos, 0 com dia diferente, 657 só no juiz, 327 em nenhum; AVISO no topo
+- 00:41 colhido PIRAMIDE-DOS-JUIZES adr1/r.rc (00:40 rc=0): só o ADR mudou, 24 linhas, cinco checagens verdes
+- 00:41 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_uniformes5/r.rc (00:39 rc=0): bloqueia 1, no mesmo arquivo da leitura anterior
+- 00:41 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: LAÇO de Uniformes (mesmo arquivo, contagem igual) -> Codex leitura, antes de qualquer troca
+- 00:41 DECIDIDO (PARADA 5): no lugar do posto, "3 dias" conta períodos de 24 horas da mesma janela corrida dos 30 dias, e não o dia civil da batida; a catraca do dia do turno barrou a conta própria | contestável
