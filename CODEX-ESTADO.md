@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 14:07** · publicado em **02/01/2027 14:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:04** · publicado em **02/01/2027 15:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:04 · sessao 94dc2c134ae3 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir construtores da 11a e 11b | onde: CLAUDE.md:31 [nao verificado]
+
+**Conferência por item**
+
+- (1) Conforme. A volta adicional está expressamente autorizada pelo novo aval. Permanecem os portões de prova e leitura. CLAUDE.md:167-177, x_1_aval.txt:5.
+- (2) Conforme. O limite novo emenda expressamente os bloqueios anteriores dessa família. app/docs/CORTES.md:5398,5758, x_1_aval.txt:6.
+- (3) Conforme. A exceção ao teto e ao laço está expressa no aval. CLAUDE.md:234,277-281, x_1_aval.txt:7.
+- (4) Conforme. A construção antecipada da 11b está expressamente autorizada. app/docs/CORTES.md:3966,5769, x_1_aval.txt:8.
+- (5) Conforme quanto à autonomia. CLAUDE.md:195-207, x_1_aval.txt:9.
+- (6) Conforme. Complementa a obrigação diária existente. app/docs/CORTES.md:5771, x_1_aval.txt:10.
+- (7) Conforme quanto às ações previstas. app/docs/CORTES.md:5774.
+
+**Observações**
+
+1. A suíte inteira da árvore da 11a deve anteceder o opus final, além da bateria do comboio. .claude/skills/cura-e-selos/SKILL.md:50-51.
+2. Cada caso novo da família deve registrar também as batidas e a resposta da regra no MAPA. x_1_aval.txt:6.
+3. O teto registrado da 11b é 145/80. Os 90 testes cabem na folga de 15%, com AVISO. O contrato específico de 45/90 está [nao verificado]. app/docs/CORTES.md:5299,5310.
+4. O item (5) enumera sete motivos: lei faltante, número pago indevido, trava exclusiva, peça guardada, total da família, resposta jurídica e pedido da 13. Preservar todos. x_1_aval.txt:9.
+5. A linha diária também deve identificar nominalmente as pendências que seguram. app/docs/CORTES.md:5771.
+6. Faltou explicitar no item (7) a proibição de trocar quem paga e de criar lei nova. x_1_aval.txt:13.
+7. A árvore guardada, o ensaio executado, a situação dos comboios e os números de produção estão [nao verificado].
+
+**Alcance do conserto**
+
+8. A parte noturna cabe no item (1). É parcela da mesma extra reconhecida, cuja decisão continua pendente. O aval autoriza expressamente a versão do ensaio que fecha o caso, e a regra existente protege a dúvida conhecida. app/docs/CORTES.md:5300, x_1_aval.txt:4-5.
+
+A linha ensaiada merece prova adicional com decisões misturadas: ela também alcança `extra_50` quando sua espera isolada é inferior a um segundo. Confirmar que a extra inteira abaixo do limite continua zero na origem. app/ponto/calculador/ajustes_semanais.py:94-111, app/ponto/calculador/pontualidade.py:73.
+
+O `fechamento.py` da peça guardada está [nao verificado] na cópia. A conclusão sobre seu alcance vem dos anexos x_4 e x_5.
+
+## 02/01 15:04 · sessao 21197c6cdd57 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: leitura única do item (6) | onde: CLAUDE.md:213 [nao verificado]
+
+**Conferência item por item**
+
+- (1) Verde. As duas convenções remetem à legislação vigente. A extra semanal a 50% já foi decidida pelo Ronald. LEIS.md:1053,1108; CORTES.md:5804. [nao verificado]
+- (2) Verde. A exclusão da folga trabalhada aprovada está expressamente decidida no item (3) e na EMENDA. CORTES.md:5805,5808. [nao verificado]
+- (3) Verde. O atraso conserva o descanso, conforme a decisão da casa. motor_calculo_v2.py:3067-3070; RELATO.md:120. [nao verificado]
+- (4) Verde. A cláusula 38 sustenta a exclusão semanal, e a medida mensal pertence à lista de cadastro do DP. LEIS.md:1028; CORTES.md:1243. [nao verificado]
+- (5) Verde. Horista continua em dúvida e minuto continua como medida. A troca do responsável está na EMENDA do novo aval. CORTES.md:5301,5400; x_1_aval.txt:12. [nao verificado]
+- (6) Verde para iniciar a leitura única. O encaminhamento respeita CLAUDE.md:200-216. [nao verificado]
+- (7) Verde. Exigir leitura prévia das fontes segue a regra vigente. CLAUDE.md:203-207. [nao verificado]
+
+**Observações**
+
+1. Pareceres 03 e 04, dossiê v3, convenções integrais e texto legal original do mínimo de 50% [nao verificado]. A leitura do item (6) continua devida.
+2. O AVISO já registra a interpretação mais ampla da Portaria sobre perda do descanso. Ronald resolveu expressamente esse ponto em favor do trabalhador. RELATO.md:120.
+3. A cópia ainda apresenta a classe convencional da HE semanal como indeterminada. O acerto pertence à construção já autorizada, respeitando a última frase preservada do item (5). ajustes_semanais.py:96,109; CORTES.md:5807.
+4. Falta explicitar no roteiro a manutenção da contagem de pessoas em 12x36 por competência no AVISO final. CORTES.md:5301.
+5. Os registros novos de x_2 e o aval MOTOR-NOVO-NAO-PARA na cópia [nao verificado].
+
+**Pronto e Proibido:** o roteiro cobre a tabela, a frase abaixo, a média mensal e a linha no RELATO. Respeita o limite de zero linhas de programa e mantém a fatia 13 fechada. MAPA-MOTOR-V3.md:43-47,85; x_1_aval.txt:14-15.
+
+Nenhum arquivo alterado.
 
 ## 02/01 14:07 · sessao 4b3b25eb8151 · O280 · leitura · origem=Code
 
@@ -1145,39 +1203,4 @@ O aval é compatível com o papel de leitura e o padrão da obra. `.claude/skill
 
 Manter os três tamanhos e métodos `ensaio_`, com relógio monotônico real, plantio fora da medida e contador SQL por conexão. `app/chamados/tests/test_resolver_lavrado.py:873`, `app/chamados/tests/e4b_c4_medir_queries.py:49`. Se ultrapassar 320 linhas, retirar primeiro o ensaio adicional do ramo de prazo pós-saída da vigia. Preservar as doze medidas, pico/cal­ma, individual e drenagem exigidos pelo aval. Programa: zero linhas. Cabimento efetivo e faixas de quebra [nao verificado].
 
-## 02/01 12:21 · sessao ff593e7e880f · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: comprovar o ensaio a 256 MB e conferir os impedimentos | onde: x_3_troca.txt:121-138 [nao verificado]
-
-**Quatro pontos da 6ª rodada**
-
-1. Fechou. Os segundos são calculados ao encerrar a vigia. Outra espera de até 900 s recolhe as rotinas restantes e identifica as ainda vivas. x_3_troca.txt:177-197,505-511.
-2. Fechou. Garante a conferência do banco ou a volta, registra as pendências manuais e mantém a vigia por mais 600 s. x_3_troca.txt:42-60.
-3. Fechou. Restaura o arquivo guardado antes da inspeção, limitada a 10 s. x_3_troca.txt:376-393.
-4. Fechou. Duas leituras divergentes provocam a volta, inclusive na foto final, religando a vigia. Ensaio da mudança do teto de memória confirmado. x_3_troca.txt:421-426,445-454; x_5_ensaio.txt:89-97.
-
-**Conferência do aval**
-
-- (a) Reserva, trava e impedimentos contemplados. x_6_lancador.txt:10-20; bin/sombra_trava.sh:21-39; x_3_troca.txt:330-353.
-- (b) Duas cópias integrais, conferência por `pg_restore -l`, número de tabelas, hora e tamanho. x_3_troca.txt:141-158.
-- (c) Configuração comparada, arquivo guardado, recriação exclusiva do banco, sem baixar imagem nem apagar volume. x_3_troca.txt:171-174,230-256,323-327.
-- (d) Vigia independente, prazo de 120 s, volta automática, serviços e batida verdadeira contemplados. x_3_troca.txt:278-296,376-393,480-502.
-- (e) Vigia das pautas pela porta dos crons, segundos e identificação das rotinas contemplados. x_3_troca.txt:503-511; bin/cron_run.sh:9-14.
-- Janela e ato único protegidos. x_3_troca.txt:330-353; x_4_alvo.txt:25-27.
-
-**Observações**
-
-1. Ensaio obrigatório a 256 MB com vigia completo [nao verificado]. A guarda impede a troca sem o resultado exigido. x_3_troca.txt:135-138.
-2. Se a própria volta terminar sem resposta, a contagem ainda pode avançar depois do encerramento da vigia. Caso excepcional para conferência manual. x_3_troca.txt:396-408,458-463.
-3. Reserva efetiva, impedimentos vazios, cópias concluídas e publicação do AVISO à noite [nao verificado].
-4. Anexos ausentes da cópia. Conferência feita pelo dado raspado. Igualdade com o roteiro de produção [nao verificado]. O lançador exige essa igualdade. x_6_lancador.txt:9.
-
-**Segura a largada:** faltar qualquer condição obrigatória, especialmente a prova do ensaio a 256 MB. x_1_aval.txt:3; x_3_troca.txt:135-138,342-349.
-
-## 02/01 12:20 · sessao 5e648228110b · - · - · origem=Ronald (tmux)
-
-Filas conferidas nas linhas 1785, 3597 e 3616 de `app/docs/BACKLOG.md`. Os resultados detalhados, pendências consolidadas e provas dos casos fechados foram enviados ao agente principal.
-
-A execução da bateria permanece [nao verificado]. O histórico Git está indisponível nesta cópia [nao verificado]. Nenhum arquivo foi modificado.
-
-_3630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3632 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
