@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:07** · publicado em **02/01/2027 12:08** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:09** · publicado em **02/01/2027 12:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:09 · sessao 9ea8e63479e3 · - · - · origem=Ronald (tmux)
+
+- `app/escala/utils.py:2395-2425` lê apenas a primeira pausa, assim como as portas antigas da v3 em `app/ponto/calculador/periodo.py:515-522` e `alimentacao.py:643`. O cadastro da porta nova já contempla ambas, por `cadastro.py:73-83`, usando sua duração acumulada e bruto menos previsto.
+- A falha restante está em `pausa_janela.py:77-94,103-104`: encontrar uma pausa batida impede examinar as ausentes e atribui fonte `batida` ao conjunto. `intrajornada.py:48-60` passa a indenizar toda a supressão mesmo com a flag desligada. Registrado em `app/docs/BACKLOG.md:3597`.
+- Reutilizar as posições já julgadas da ata (`app/ponto/juiz_batida.py:225-274,321-392`), incluindo pausas abaixo do piso e descansos da mesma jornada (`app/ponto/turnos.py:499-565`, `pausa_janela.py:81-84`). Para duas declaradas e uma efetivamente ausente, flag False gera dúvida específica e retém a diferença de HE e indenização. Flag True mantém a conta de supressão. Preservar a distinção de pausa curta, L-031, `app/docs/LEIS.md:79-80`. A causa já chega à lavratura e retém a diferença pelo caminho `intrajornada.py:74-95`, `he_diaria.py:135-179`, `lavratura_dia.py:107-114`.
+- Estimativa de 18–30 linhas de produto e 35–55 de testes [nao verificado]. A função atual do v2 fica intacta. [nao verificado]
+- Testes com fixture existente 08–19, pausas 12–13 e 16–16:15 (`app/ponto/tests/test_o280_bateria_da_lei.py:1219-1225,6731`):
+  - Ambas batidas, qualquer flag: previsto 585, trabalho 585, indenização e HE zero.
+  - Só primeira, flag True: trabalho 600, devido 75, gozado 60, indenização/devolução 15, HE excedente zero.
+  - Só segunda, flag True: trabalho 645, gozado 15, indenização/devolução 60, HE excedente zero.
+  - Uma ausente, flag False: dúvida, ausência sem HE nem indenização afirmadas.
+  - Uma única pausa cadastrada de 60, batida 60/20/50: indenização respectivamente 0/40/0, qualquer flag. Guardas existentes em `app/ponto/tests/test_v3_intrajornada_julgada.py:90-119`.
+- O caso real col221 consta do anexo x_1, item (3)e. Batidas e resultado individual [nao verificado].
+
+## 02/01 12:09 · sessao 5e583f75f487 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: concluir a leitura do passo 3 antes da 11a | onde: app/docs/LEIS.md:138
+
+**Conferência do aval e do roteiro**
+
+- **(1)** Lista única, três partes, fontes e donos conferem. O mapa já estava previsto. (app/docs/CORTES.md:3944).
+- **(2)** A emenda da porta da troca confere. (x_1_aval.txt:6,20).
+- **(3)a)** Pela medida informada, 7 pessoas em novembro, 5 em dezembro, B5 e B8 zerados. Ambos os meses abaixo do limite. Recontagem independente [nao verificado].
+- **(3)b)** Prova da extra recusada sem reflexo corretamente incluída. (app/docs/CORTES.md:4989).
+- **(3)c–g)** Leituras, condições e cinco casos reais conferem. Confirmadas 13 marcas de falha esperada. (x_1_aval.txt:10–14; app/ponto/tests/test_o280_bateria_da_lei.py:1420–6461).
+- **(3)h)** Fotografia, prazo, ensaio e preservação do motor velho conferem. (x_1_aval.txt:15).
+- **(4)** Ordem 11b, fatia pequena, 12. Tetos 60/120, duas voltas e guarda com AVISO conferem. (x_1_aval.txt:16).
+- **(5)** Ordem corrigida. Leitura da lei antes do construtor, cinco RED, lista única, tetos 280/340, duas voltas e retorno ao Ronald conferem. (app/docs/LEIS.md:138; x_1_aval.txt:17).
+- **(6), (7) e Proibido:** integralmente contemplados. (x_1_aval.txt:18–22).
+
+**Observações para a execução**
+
+1. Gravar o mapa no commit do marco. (app/docs/LEIS.md:134).
+2. Manter as propriedades fixas e os portões de pouso de cada fatia. (CLAUDE.md:39,166). [nao verificado]
+3. Registrar se a recontagem usou mês civil ou competência e os minutos afetados. (app/docs/LEIS.md:125; CLAUDE.md:233).
+4. Preservar o teto diário cadastrado e a tolerância consumida pelo noturno e pela HE. Art. 58 §1 integral [nao verificado]. (app/docs/CORTES.md:4640; app/ponto/calculador/noturno.py:72; app/ponto/calculador/he_diaria.py:132).
+5. Na segunda pausa, respeitar também a ressalva SDF. (app/docs/LEIS.md:81).
+6. Contrato da volta no topo do RELATO. Ensaio verde obrigatório antes da abertura da 13. (x_1_aval.txt:15,23). [nao verificado]
+7. Dúvidas sem resposta sobem juntas, numeradas, com candidatas lidas e custos. Preservar a resposta atual enquanto não houver corte. (CLAUDE.md:203–227).
+8. Preservar os testes verdes respaldados pela regra. Eventual resposta errada segue a L-110. (app/docs/LEIS.md:138).
+9. Explicitar selo LEI-AKITA no commit, B3 e igualdade campo a campo do fechamento, espelho e TXT nas quatro competências. (CLAUDE.md:60; .claude/skills/paradas-e-avais/SKILL.md:21; app/docs/CORTES.md:3934).
+10. Conferir a frequência dos AVISOS da 11/12 contra o aval anterior, cujo literal está [nao verificado].
+
+**Referências:** nenhuma renomeação demonstrada. Mapa, tolerância e indenização de 4 a 6 horas confirmados. (app/docs/CORTES.md:3944; app/docs/PROMPTS.md:3636,1221). Peça f11g, logs recentes e avais de janeiro na cópia [nao verificado].
+
+## 02/01 12:09 · sessao eb9fe2dd405f · - · - · origem=Ronald (tmux)
+
+**Item (3) d) — fatia 10 responde parcialmente.**
+
+A regra escrita manda a justificativa aprovada abonar `max(0, previsto − todo trabalho do dia)`, inclusive quando falta a saída informada, sem perda de DSR. `app/docs/CORTES.md:922`
+
+- B09, com trabalho determinado, já responde: 480 − 120 = **360 minutos abonados**, sem falta, desconto de pontualidade ou furo. `app/ponto/tests/test_v3_lavratura_dia.py:66-71,115-118`
+- Col428, 25/09: 660 − 589 = **71 minutos**. A fórmula nova existe, mas a reprodução integral desse caso no novo está [nao verificado]. `app/ponto/tests/test_v3_justificativa_ate_previsto.py:84-99,113-118`
+- Col789, 11/10: 440 − 0 = **440 minutos**. A entrada sem saída continua aberta, e o caso B09 aberto afirma expressamente abono `None`. `app/ponto/tests/test_v3_justificativa_ate_previsto.py:60-82,102-111`; `app/ponto/tests/test_v3_lavratura_dia.py:71`
+
+O defeito restante está em `app/ponto/calculador/noturno.py:51-52,70-72` e `app/ponto/calculador/lavratura_dia.py:60,87`. Trabalho indeterminado deixa o saldo abonável indeterminado, apesar da aprovação.
+
+Proposta para a fatia pequena: aproveitar a dispensa já julgada na ata (`app/escala/services/leitor_celula.py:134-145`) e o trabalho conhecido dos pares fechados (`app/ponto/calculador/pontualidade.py:126-153`). Abonar somente o saldo quando a saída faltante estiver efetivamente dispensada. Preservar dúvida nas demais situações. Estimativa de 8–15 linhas de produto e 15–25 de teste [nao verificado].
+
+A soma mensal já consome o abono do dia. `app/ponto/calculador/fechamento.py:27,58,114`. O DSR não recebe falta descoberta no aberto aprovado, mas pode permanecer indeterminado pelo trabalho semanal desconhecido. `app/ponto/calculador/lavratura_dia.py:111`; `app/ponto/calculador/ajustes_semanais.py:138-149`.
 
 ## 02/01 12:07 · sessao 98c117851d34 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -806,156 +867,4 @@ RESUMO: vermelho | divergencias 2 | proximo: acertar o registro e preparar a lar
 
 Estado do c81, pista livre, proporções atuais de produção e registro diário no RELATO: [nao verificado].
 
-## 02/01 11:38 · sessao 128e79ddd48b · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 7 | proximo: corrigir e repetir o ensaio | onde: x_3_troca.txt:88-477
-
-**Divergências**
-
-1. **(a)** Um apply de folha direto pode passar pelos impedimentos enquanto executa consultas curtas. A troca pode interrompê-lo. `x_3_troca.txt:88-119; app/folha/management/commands/regerar_txt_dominio.py:66-135`
-2. **(c)** A falha de reconexão deixa a rede diferente da anterior, contrariando o aval. O ensaio confirma esse resultado. Manter o banco assim exige autorização. `x_1_aval.txt:5; x_3_troca.txt:339-349; x_5_ensaio.txt:76-83`
-3. **(d/e)** Depois da primeira resposta, `segura` verifica somente a porta. Consultas SQL podem ficar sem resposta por minutos, sem volta e sem contabilizar esses segundos. `x_3_troca.txt:383-387,460-464`
-4. **(d)** O prazo pode vencer dentro de `liga_redes`, sem acionar a volta. Em caso de exceção, `caiu` concede outros 120 segundos. `x_3_troca.txt:44-47,339-349,432-441`
-5. **(d)** Se o banco sumir na segunda pergunta de `encerra_sonda`, termina com erro sem voltar. Basta uma queda nesse instante. `x_3_troca.txt:404-412`
-6. **(e)** A sonda para antes de uma eventual volta final. O tempo de reconexão da rede pode ser contado como indisponibilidade mesmo com o banco já respondendo. `x_3_troca.txt:362-380,404-409`
-7. **(e)** A exceção depois do ato encerra sem informar os segundos fora nem as rotinas caídas. O ensaio reproduz essa omissão. `x_3_troca.txt:44-50; x_5_ensaio.txt:63-67`
-
-**Demais pontos**
-
-- (b) Cópias integrais, conferência por `pg_restore -l`, contagem, hora e tamanho contemplados. `x_3_troca.txt:122-139`
-- (c) Nenhum comando apaga volume, baixa versão ou para outro serviço. A janela inicial e a marca exclusiva impedem repetir o ato. `x_3_troca.txt:159-162,304-329`
-- (d/e) Filtro da batida de aparelho corrigido. Vigia pela porta dos crons e tratamento do rc 2 corretos. `x_4_alvo.txt:56-58; app/ponto/models.py:50-60; bin/cron_run.sh:22-25`
-
-**O que segura hoje**
-
-- Revisão vermelha impede a largada. `x_6_lancador.txt:8-9`
-- Às 11:34 ainda havia `sombra.sh` e um contêiner excedente. `x_5_ensaio.txt:88-90`
-- Ensaio efetivo a 256 MB com vigia completo, reserva às 20:30 e publicação imediata do AVISO no RELATO [nao verificado].
-- Anexos examinados pelo dado raspado. Presença física dos arquivos `x_*` na cópia [nao verificado].
-
-## 02/01 11:38 · sessao 24956254185b · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: guardar a peça e conferir RED e mutantes | onde: app/ponto/calculador/noturno.py:117
-
-**Cura construída**, dentro do teto, usando as duas linhas de x_3. `app/ponto/calculador/he_diaria.py:176`.
-
-### R-1 a R-4
-
-| Regra | Conferência |
-|---|---|
-| R-1 | 60 − 40 = 20 minutos à espera, todos noturnos. `he_diaria.py:176-177`. |
-| R-2 | Sem atraso: 60/60. Recusa: 0/0. Atraso de 20: 40/40. `he_diaria.py:154-177`. |
-| R-3 | Contas dos cinco vizinhos abaixo. |
-| R-4 | Comparações por `sobra`, retenção semanal preservada e expectativas anteriores intactas no diff. `he_diaria.py:173-180`. |
-
-### Vizinhos do R-3
-
-Contas por leitura, sem execução independente.
-
-| Vizinho | Resultado |
-|---|---|
-| HE50 e HE100 | 180 minutos noturnos à espera = 120 a 50% + 60 a 100%, ambos integralmente noturnos. `test_o280_fechamento.py:207`. |
-| Hora reduzida convencional | Uma ponta noturna de 60 minutos de relógio corresponde a 68,571429 legais. O recorte usa o fator 8/7 e devolve os 60 de relógio na parcela noturna. `he_diaria.py:138-140`, `176-177`. |
-| Folga e feriado sem decisão | Folga de 240 minutos, dos quais 180 noturnos, conserva sua rubrica própria. Feriado de dobra com 420 minutos trabalhados integralmente noturnos conserva a cota de 420. Ambos retornam antes da alteração. `he_diaria.py:98-119`. |
-| Duas jornadas | No exemplo existente, 630 minutos normais + 420 de folga = 1.050. Cada jornada é julgada separadamente. `test_v3_he_diaria_dos_julgados.py:128-136`, `noturno.py:96-118`. |
-| Pausa indenizada | Os 45 minutos à espera continuam com parcela noturna indeterminada. Na recusa, a espera continua zero. Caso expressamente reservado pelo aval, conforme x_4. `he_diaria.py:171-177`. |
-
-### Achado adicional da mesma família
-
-O leitor do descanso do horista ainda recebe os **60 minutos retidos**, embora apenas 20 estejam à espera. `_extras_do_dia` converte essa ponta inteira em 68,571429 minutos legais, quando a espera corresponde a 22,857143. `noturno.py:117`, `ajustes_semanais.py:118-124`.
-
-Contraexemplo por conta manual, com o mesmo gesto noturno num horista, quatro outros dias diurnos de 480 minutos e carga semanal de 2.520:
-
-- Trabalho legal: 500 × 8/7 + 1.920 = 2.491,428571.
-- Excedente semanal: zero.
-- Descanso pela espera efetiva: (2.491,428571 − 22,857143) / 6 = **411,428571**.
-- Descanso pela ponta inteira: (2.491,428571 − 68,571429) / 6 = **403,809524**.
-- Diferença: **7,619047 minutos**.
-
-A fórmula consumidora está em `ajustes_semanais.py:161`. Execução do contraexemplo e ocorrência em produção [nao verificado].
-
-Esse achado recomenda guardar a peça conforme x_1, item 2, para a leitura da tabela de minutos por decisão.
-
-### RED e defeitos a plantar
-
-Novo teste em `app/ponto/tests/test_v3_ajustes_semanais.py:158-161`.
-
-Na BASE, o resultado previsto pela leitura é `(20, 20, None, 0)`. A asserção exige `(20, 20, 20, 0)`. RED efetivamente executado [nao verificado].
-
-**Mutante 1 — `he_diaria.py:176`**
-
-Trocar:
-
-```python
-esperados = _retidos(retidos,janela,pendencia or 0,fator,minimo=1e-7)
-```
-
-Por:
-
-```python
-esperados = retidos
-```
-
-Resultado esperado do mutante: parcela noturna `None`.
-
-**Mutante 2 — `he_diaria.py:177`**
-
-Trocar o trecho:
-
-```python
-_medida(_dentro(esperados,janela))*v/pendencia
-```
-
-Por:
-
-```python
-_medida(_dentro(retidos,janela))*v/pendencia
-```
-
-Resultado esperado do mutante: parcela noturna 60, superior à espera de 20.
-
-Morte dos mutantes [nao verificado].
-
-### Teto conferido
-
-| Arquivo | Entradas | Teto |
-|---|---:|---:|
-| `he_diaria.py:176` | 2 | 2 |
-| `test_v3_ajustes_semanais.py:158` | 4 | 4 |
-
-`git diff --check` limpo. Novos `except`: **0**. Novos `fallback`: **0**. Somente os dois arquivos autorizados alterados.
-
-LEI-AKITA: origem=he_diaria.py:84, testemunha=_retidos:62, RED=test_v3_ajustes_semanais.py:158, quem-mais-le=noturno.py:99-120, fechamento.py:59-67, ajustes_semanais.py:118-124, diff_calculador.py:74, juizes novos=0, padrao=Single Source of Truth.
-
-Suíte, certificação do RED e mutantes ficam com a sessão e o opus verificador. [nao verificado]
-
-## 02/01 11:33 · sessao 2b1742a0b7e2 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir os dois RED | onde: CLAUDE.md:22 [nao verificado]
-
-**a) Conferência das regras**
-
-- S-1 respeita a fonte única do recorte. S-2 atende à regra de feedback. S-3 impede envio com supervisor divergente. S-4 preserva permissões. `app/docs/LEIS-UI.md:23`, `:56`, `:68`; `app/docs/CORTES.md:4807`.
-- R-1 e R-2 respeitam a L-097. R-3 preserva os casos vizinhos. R-4 executa o limite literal autorizado pelo Ronald. `app/docs/LEIS.md:117`; `CLAUDE.md:31`; `x_1_aval.txt:3`.
-- O rito contempla RED, verificação independente, suite, prova da folha e deploy. `CLAUDE.md:150`, `:175`; `app/docs/CORTES.md:5009`, `:5012`.
-
-**b) Conferência dos pedidos fornecidos**
-
-- Supervisor — caso de origem, três gestos, prévia tardia e campo devolvido estão cobertos. Teto correto, 158+10=168 e 285+20=305. Pronto e Proibido preservados. `x_3_pedido_do_supervisor.md:11`, `:32-43`.
-- Motor — caso de origem, RED de 20/20, teto de 2/4 e proteção do motor vigente estão escritos. `x_4_pedido_do_motor.md:9`, `:13`, `:36`, `:40`.
-- R-4 contempla os dois estados do segundo caso, recusado e sem decisão, com destino à bateria anterior à troca. `x_4_pedido_do_motor.md:34`; `x_8_lista_da_bateria.txt:4-5`.
-
-**c) Os minutos batem com a regra**
-
-- Previsto 480 min. Trabalhado 240+260=500 min. Excedente de 20 min à espera de decisão. A saída tardia integra o trabalhado pela L-097. `app/docs/LEIS.md:117`; `app/ponto/calculador/he_diaria.py:126-137`.
-- Os 20 minutos são noturnos pela prorrogação da jornada comum CLT, pois houve trabalho entre meia-noite e 05h. `app/docs/LEIS.md:85`; `app/docs/CORTES.md:4991`; `app/ponto/calculador/noturno.py:23`.
-
-**Observações**
-
-1. Os cortes de 02/01 e os arquivos das peças mais recentes não foram encontrados na cópia. Conferência desses textos feita pelos anexos fornecidos. [nao verificado]
-2. As referências internas aos anexos em `x_3_pedido_do_supervisor.md:7` e `x_4_pedido_do_motor.md:7` diferem da numeração deste pacote.
-3. R-4 deixa implícitos o retorno ao Ronald e a espera das duas partes seguintes. Ambos estão expressos no aval e no rito da sessão. `x_4_pedido_do_motor.md:34`; `x_1_aval.txt:3`.
-4. A prova de 358 testes informa 23 falhas esperadas. A execução consta do anexo, sem confirmação independente. `x_6_ensaio_do_motor.txt:8-10`. [nao verificado]
-5. Na classificação da Central, conferir também a exigência de opus final por concorrência. `CLAUDE.md:176-177`.
-
-_3595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
