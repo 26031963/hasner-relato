@@ -1,7 +1,216 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:04** · publicado em **01/01/2027 21:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:05** · publicado em **01/01/2027 21:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:05 · sessao f77b0534648e · AEJ-GERADOR · leitura · origem=Code
+
+RESUMO: livro pronto para receber o fiscal; confirmação do navegador sem decisão de NSR | proximo: fechar essa escolha e abrir P2A com RED | onde: app/ponto/livro_marcacao.py:25-48
+
+## 1. JÁ FAZ?
+
+- **Trava por chave:** existe `pg_advisory_xact_lock`, incluindo o schema na chave e funcionando mesmo sem registro anterior. Reaproveitar o desenho com aquisição sem bloqueio. app/core/services/carga_semanal.py:35-40.
+- **Trava com prazo:** existe na exportação da folha, mas é de sessão e tem espera incompatível com a batida. app/folha/porta_export.py:960-1015.
+- **Sequencial:** a matrícula calcula o maior número mais um, mas grava fora do `atomic` local. O contador de setores permite saltos. Nenhum serve diretamente ao NSR. app/colaboradores/models.py:429-441, app/colaboradores/services/contas_setores.py:113-149.
+- **SHA-256:** existe cálculo isolado para PDF. Precedente de cadeia entre registros [nao verificado]. app/relatorios/pdf_base.py:151-178.
+- **Imutabilidade:** copiar a proteção SQL e a ordem de reversão da migration do livro. app/ponto/migrations/0084_livro_da_marcacao.py:39-54.
+- **Configuração por empresa:** vigência nula com leitor já existe na janela de HE e na rescisão. app/colaboradores/models.py:47,118-120, app/core/configuracao_efeito.py:225-229, app/folha/services/rescisao_veredito.py:56-57.
+
+## 2. O ENCAIXE
+
+As três portas chamam o livro antes das recusas de cadastro ou apuração. app/api/views_core.py:401, app/api/views.py:423, app/ponto/views.py:273-274.
+
+**Proposta de construção**, fundamentada em x_2(2),(4),(5) [nao verificado].
+
+- Dentro de `registra_toque`, consultar marco e CNPJ da empresa numa única consulta. Se a consulta falhar, preservar a escrita do livro.
+- Marco nulo: manter a inserção atual, sem consulta fiscal, trava ou pendência.
+- Marco ligado: identificar a linha efetivamente persistida. Executar o fiscal **depois do `atomic` do livro**, entre a inserção da linha 39 e o retorno da linha 40. app/ponto/livro_marcacao.py:25-40.
+- Transação fiscal própria, com captura da falha depois do rollback. Sua falha deixa o livro preservado. `atomic` externo envolvendo as portas deve ser conferido na prova de concorrência [nao verificado].
+- Incluir toda a duração fiscal no tempo que o livro devolve para compensação da hora da batida. app/api/views_core.py:508, app/api/views.py:530, app/ponto/services/triagem_batida.py:645.
+
+`ignore_conflicts=True` não entrega a identidade necessária. As chaves atuais distinguem três casos. app/ponto/models.py:131-136.
+
+| Entrada | Recuperação proposta |
+|---|---|
+| Hora interpretável | Buscar por colaborador, tipo e `hora_lida`. |
+| Hora ilegível, texto presente | Buscar por colaborador, tipo e `hora_aparelho` limitado a 64 posições. |
+| Hora vazia | Com marco ligado, usar inserção que devolva a PK. Cada chegada tem linha própria. |
+
+O fiscal busca o registro pelo ID recuperado e devolve internamente o NSR existente. Conferir empresa e conteúdo persistido antes de considerar reenvio. A identidade definitiva entre tentativas depende da parte 3. app/ponto/tests/test_livro_da_marcacao.py:131-150; x_1, P2-11 e P3-4 [nao verificado].
+
+## 3. PEDIDO E CONFIRMAÇÃO
+
+**Ninguém fecha expressamente a escolha.** P2-4 e P2-11 mandam numerar a marcação antes do julgamento. O aval x_3(3) delega a decisão à parte 2 e proíbe formar pares. x_2(2) não distingue as confirmações [nao verificado].
+
+O navegador grava cada confirmação com `nav_conf` e hora de aparelho vazia. A pergunta de confirmação pode ser devolvida antes da gravação da batida. app/ponto/livro_marcacao.py:43-48, app/ponto/views.py:340-354.
+
+No caso de pedido às 18h50 e confirmações às 18h51 e 18h53, descrito em x_3 [nao verificado].
+
+- Numerar tudo: três registros tipo 7 no AFD.
+- Numerar somente o pedido: um registro tipo 7 às 18h50.
+- Numerar somente confirmações: dois registros tipo 7 e perda fiscal dos pedidos sem confirmação.
+
+Escolher apenas a primeira confirmação exigiria reconhecer sua relação com o pedido, operação proibida por x_3(3). Minha proposta é numerar todas as linhas, sujeita à resposta da pergunta 1 [nao verificado].
+
+## 4. A TABELA
+
+`RegistroFiscal` em `app/ponto/models.py`, junto de `ToqueMarcacao`, com migration 0085. O arquivo é `models.py` comum, permitido ao construtor Codex. app/ponto/models.py:120-138, CLAUDE.md:329-333.
+
+Campos propostos, conforme P2-7 a P2-9 [nao verificado].
+
+| Campo | Tipo no banco | Representação fiscal |
+|---|---|---|
+| `id` | BigAutoField | Identidade interna |
+| `toque_id` | BigInteger, único | Referência à linha do livro |
+| `empresa_id` | BigInteger | Empresa histórica |
+| `cnpj` | Char(14) | Estabelecimento |
+| `nsr` | PositiveInteger | 9 posições, de 1 a 999999999 |
+| `tipo` | Char(1) | `7` nesta fatia |
+| `marcacao` | DateTime | 24 posições |
+| `cpf` | Char(11) | 12 posições após prefixar zero |
+| `gravacao` | DateTime | 24 posições |
+| `coletor` | Char(2) | `01` ou `02` |
+| `conexao` | Char(1) | `0` provisório |
+| `codigo_anterior` | Char(64), admite vazio | Antecessor |
+| `codigo` | Char(64) | SHA-256 hexadecimal |
+
+- Unicidade de `(cnpj, nsr)` e de `toque_id`. Preparar a mesma sequência para os outros tipos da P2B. Sem nome nesta fatia. P2-1, P2-2, x_2(6) [nao verificado].
+- CNPJ normalizado para 14 dígitos. Duas empresas com o mesmo CNPJ normalizado, no mesmo schema, compartilham sequência. Sem CNPJ válido, registrar falha fiscal e preservar toque e batida. app/core/identifiers.py:46-62, app/colaboradores/models.py:43,173-176.
+- O cadastro possui unicidade textual. Ocorrência de duplicidade normalizada, inclusive entre schemas, [nao verificado].
+- Gatilhos recusam UPDATE, DELETE e TRUNCATE em produção. Reversão remove gatilhos, função e tabela. app/ponto/migrations/0084_livro_da_marcacao.py:39-54.
+- Máscara: admitir UPDATE exclusivamente dos campos pessoais no banco `sombra`, com marcador local à transação da máscara e conferência do destino. A casa já confere banco configurado e conectado. bin/sombra_mascara.py:32-67. Implementação proposta [nao verificado].
+- A troca do CPF altera os bytes do SHA. Provar a cadeia com registros sintéticos criados depois da máscara. P2-7 [nao verificado].
+
+## 5. A TRAVA
+
+Proposta baseada na trava existente em app/core/services/carga_semanal.py:35-40 [nao verificado].
+
+1. Abrir transação fiscal e tentar `pg_try_advisory_xact_lock` por schema e CNPJ normalizado.
+2. Sob a trava, conferir NSR existente, ler último NSR e último código tipo 7, calcular e inserir.
+3. Confirmar a transação. A trava termina junto. Em rollback, nenhum NSR é consumido.
+4. Usar tentativas curtas dentro do orçamento restante de 20 ms, incluindo o livro, com limites locais para os comandos SQL. Espera bloqueante pela trava: zero.
+5. Prazo esgotado, registrar falha sanitizada e seguir com a batida. Uma tentativa única poderia perder o segundo toque simultâneo.
+
+A trava no PostgreSQL vale entre trabalhadores do gunicorn. CNPJs distintos têm chaves distintas. Tempo efetivo, inclusive confirmação da transação, [nao verificado].
+
+O anexo x_6 informa 566 pessoas, pico de 4 toques/s, 913 toques refeitos, p95 de 2,89 ms e pior de 15,63 ms. Nenhum acima de 20 ms. Medida fiscal adicional [nao verificado]. Repetir essa carga inteira concentrada num CNPJ, conforme x_2(5). Mais de 5% acima de 20 ms gera AVISO.
+
+## 6. O CÓDIGO
+
+`hora_lida` é a hora interpretada da marcação. `chegada` é a hora do servidor imediatamente anterior à escrita do livro. O texto original fica em `hora_aparelho`. app/ponto/livro_marcacao.py:27-36.
+
+Para o fiscal, proponho usar a hora interpretada quando confiável e `chegada` quando ausente, ilegível ou futura. A hora da gravação fiscal é capturada na inserção fiscal. A regra atual das 48 horas da apuração permanece na sua porta. app/api/hora_do_aparelho.py:98-153; x_2(1),(7) [nao verificado].
+
+Função pura proposta em `app/ponto/services/hash_afd.py`, após validação das entradas, conforme P2-7 a P2-9 [nao verificado].
+
+```python
+def codigo_afd(nsr, marcacao, cpf, gravacao, coletor, conexao, anterior):
+    def hora(dt):
+        return dt.astimezone(ZoneInfo("America/Sao_Paulo")).strftime(
+            "%Y-%m-%dT%H:%M:00%z"
+        )
+    texto = (
+        f"{nsr:09d}7{hora(marcacao)}0{cpf}"
+        f"{hora(gravacao)}{coletor}{conexao}{anterior}"
+    )
+    return sha256(texto.encode("iso-8859-1")).hexdigest()
+```
+
+- São 73 bytes sem antecessor e 137 com antecessor. Hexadecimal minúsculo. Representação provisória autorizada por x_2(7) [nao verificado].
+- CPF ausente, inválido ou reservado para sistema: proposta de falha fiscal sem NSR, sem inventar valor. O validador atual aceita um placeholder que o fiscal precisa rejeitar. app/colaboradores/models.py:7-37.
+- Nunca imprimir exceção original do fiscal. O normalizador pode incluir CPF no erro e `engolir` imprime causa e traceback. app/core/identifiers.py:24-42, app/core/observ.py:73-92.
+- Coletor deriva do canal já gravado. app/ponto/registro_batida.py:83-91. Conexão `0` e fuso de São Paulo são provisórios por x_2(7).
+
+## 7. O MARCO ZERO
+
+Proposta: `Empresa.marco_zero_fiscal = DateField(null=True, blank=True, editable=False)`. Converter o dia para meia-noite em São Paulo e comparar o instante original, antes de arredondar para o leiaute. Toque anterior recebido depois continua sem NSR. P2-18, x_2(1),(4) [nao verificado].
+
+- `editable=False` retira o campo do formulário automático do admin. app/colaboradores/admin.py:20-44, app/core/tests/test_contract_configuracao_nao_mente.py:70-97.
+- O formulário próprio recebe campos explicitamente. app/colaboradores/views.py:588-662.
+- Proteger também criação e atualização genéricas de empresa, que aceitam `**campos`. app/colaboradores/services/estrutura.py:81-105.
+- Comandos conhecidos de normalização e janela de HE recebem campos específicos. app/colaboradores/management/commands/normalizar_identificadores.py:110-112, app/ponto/management/commands/aplicar_janela_he_total.py:41-58. Outros instrumentos genéricos [nao verificado].
+- Ativação real, responsável, registro inicial e trava contra retroatividade pertencem à P2B. Nesta fatia, preencher exclusivamente em teste e ensaio. x_2(2),(4), P2-16 a P2-18 [nao verificado]. [nao verificado]
+
+## 8. CENSO
+
+| Local | Efeito da P2A |
+|---|---|
+| app/ponto/livro_marcacao.py:25,39,64-97 | Escritor único e leitor informativo. Chamador produtivo do leitor [nao verificado]. |
+| app/core/portas.py:40-43,109-115 | Declarar entidade fiscal e escritor. |
+| app/core/tests/test_selo_mapa_contrato.py:41-49 | Declarar contrato do módulo fiscal. |
+| app/docs/MAPA.md:1-4,13-22 | Conferir regeneração pelo selo de diagrama. |
+| app/core/tests/test_medida_turno_do_par.py:421,647-653 | CLASSIFICAR: conferir novo uso de hora/data. |
+| app/ponto/tests/test_livro_da_marcacao.py:303-315 | Teto atual de três consultas. Ajustar somente pelo adicional autorizado. |
+| app/ponto/tests/test_selo_chokepoint_escrita.py:385,400,413 | Testa escritor da batida diretamente. Manter seus tetos. |
+| bin/sombra_regras_pessoais.py:190-197 | CPF fiscal entra no inventário obrigatório. |
+| bin/sombra_selo_pessoal.py:23-54 | Conferir cobertura e transformação da máscara. |
+| bin/sombra.sh:204-207,391-426 | Fluxo de máscara, selo e inventário do banco. |
+| bin/sombra_incremental.sh:33-37 | Lista própria de tabelas. Conferir cópia fiscal sem sobrescrever histórico. |
+| scripts/drill_restore.sh:48 | TRUNCATE geral já incompatível com o livro. |
+
+Voltas de migrations que exigem conferência: `test_contas_setores_migration.py:14-25`, `test_contas_setores_catalogo.py:398-409`, `test_contas_setores_escritor.py:984-988`, `test_uniformes_pessoa.py:274-284`, todos em `app/colaboradores/tests/`, e `app/chamados/tests/test_origem_mensagem_dp.py:31-52`. O teste de uniformes restaura uma migration fixa anterior ao marco novo.
+
+## 9. OS CASOS ANTES DO CÓDIGO
+
+Casos do contrato renumerados para P2A, começando com NSR 1 conforme o aval. Provas e defeitos propostos [nao verificado].
+
+| Nº | Entrada e resultado esperado | Concorrência real e defeito plantado |
+|---|---|---|
+| 1 | Dois postos, mesmo CNPJ → 1 e 2 | Duas conexões simultâneas. Retirar trava. |
+| 2 | Outro CNPJ → 1 próprio | Bater enquanto o primeiro está travado. Usar chave global. |
+| 3 | Reenvio do 2 → permanece 2 | Dois envios idênticos simultâneos. Ignorar toque existente. |
+| 4 | Novo E segundos depois → 3 | Enviar instantes distintos em paralelo. Deduplicar pela janela da apuração. |
+| 5 | S colado, recusado → 4 | E e S em conexões distintas, ordem controlada. Numerar após julgamento. |
+| 6 | Pessoa em férias → 5 | Disputar sequência com toque normal. Pular pessoa em férias. |
+| 7 | Falha fiscal → próximo NSR 6 | Falhar depois do INSERT, antes do commit, com outro toque concorrente. Consumir número fora da transação. | [nao verificado]
+| 8 | Toque anterior ao marco → sem NSR | Envio atrasado simultâneo a toque posterior. Comparar pela chegada. |
+| 9 | Origem do aval: duas pessoas, dois postos, mesmo segundo | Números consecutivos, cadeia verificável e batidas iguais. Trocar campo do hash ou omitir antecessor. |
+
+Usar `TransactionTestCase`, threads, conexões PostgreSQL independentes e barreiras. A casa já prova concorrência distinguindo PIDs das sessões. app/ponto/tests/test_f4e_ordem_batida.py:110-138,332-352.
+
+Acrescentar RED de UPDATE/DELETE/TRUNCATE; CPF inválido e sigilo; marco desligado nas três portas; latência sob contenção; vetores SHA calculados independentemente. Precedentes de falha, imutabilidade e comparação de resposta em app/ponto/tests/test_livro_da_marcacao.py:242-315. Execução [nao verificado].
+
+## 10. O TAMANHO
+
+Estimativa de linhas novas ou alteradas por arquivo [nao verificado].
+
+| Produto | Linhas |
+|---|---:|
+| ponto/models.py | 35 |
+| ponto/migrations/0085_* | 82 |
+| colaboradores/models.py | 4 |
+| colaboradores/migrations/0068_* | 15 |
+| colaboradores/services/estrutura.py | 6 |
+| ponto/livro_marcacao.py | 43 |
+| ponto/services/livro_fiscal.py | 108 |
+| ponto/services/hash_afd.py | 35 |
+| core/portas.py | 8 |
+| docs/MAPA.md | 8 |
+| **Total** | **344/350** |
+
+| Teste | Linhas | [nao verificado]
+|---|---:|
+| test_livro_fiscal.py | 90 |
+| test_hash_afd.py | 56 |
+| test_livro_concorrencia.py | 130 |
+| test_livro_fiscal_portas.py | 112 |
+| test_marco_fiscal.py | 40 |
+| test_livro_da_marcacao.py | 6 |
+| Cinco testes de migrations antigas, até 3 cada | 15 | [nao verificado]
+| test_medida_turno_do_par.py | 6 |
+| **Total** | **455/460** |
+
+Duas migrations ordinárias são necessárias porque o marco foi antecipado para a P2A pelo x_2(2). Máscara e selo pessoal ficam fora do teto por x_2(6). Se estourar, consolidar fixtures e parametrizar os casos das portas. Preservar os RED e mutantes obrigatórios [nao verificado].
+
+## 11. PERGUNTAS QUE FALTAM
+
+1. **Confirmação do navegador.** Toda linha recebe NSR, incluído no teto, ou somente o pedido, cerca de mais 3/15 linhas de produto/teste? x_3(3) [nao verificado]. [nao verificado]
+2. **CPF de trabalhador inválido.** Falha fiscal sem NSR até saneamento, incluída no teto, ou representação excepcional expressamente autorizada pelo Ministério, estimativa de 15/35 linhas? P2-7, x_2(6) [nao verificado].
+3. **Pergunta pronta ao Ministério:** “O SHA-256 deve usar ISO-8859-1, concatenação sem separadores, hexadecimal minúsculo, segundos iguais a 00 e o código da última marcação tipo 7, inclusive quando houver registros de outros tipos entre elas?” Manter a proposta atual custa zero adicional. Adequar à resposta, estimativa de 10/25 linhas. x_2(7), P2-8 e P2-9 [nao verificado].
+
+O rito exige RED, volta intermediária, mutantes, verificador, suíte e opus final com APROVA-DIFF. CLAUDE.md:23-25,151-154,175-178, .claude/skills/codex-e-agentes/SKILL.md:28-32.
+
+**Leitura encerrada.** Nenhum arquivo criado, editado ou apagado. Hash independente da cópia, estado em produção e testes da P2A [nao verificado]. [nao verificado]
 
 ## 01/01 21:04 · sessao 6ae1ceca2196 · O280 · verificador · origem=Code
 
@@ -699,15 +908,4 @@ O anexo está no texto recebido. Na cópia, as 12 entradas do BACKLOG estão uma
 
 **Nenhuma obra independente abre.** As três fatias aguardam as respectivas donas. Os itens visuais formam uma única obra de uma volta, mas esperam a palavra do Ronald. CLAUDE.md:273-283, app/docs/CORTES.md:4180.
 
-## 01/01 20:43 · sessao 6ba54ced586c · - · - · origem=Ronald (tmux)
-
-- **2745 MSG-0 — JA FAZ.** Escritor único em `app/ponto/services/justificativa.py:29-185`, chamado pelas portas `app/api/views.py:1981` e `app/ponto/views.py:1665`. Pousado em 19/12. Avisos 1–3 absorvidos em 25/12 (`app/docs/CORTES.md:2046-2063`, `app/docs/BACKLOG.md:3075`).
-- **2745 item 4 — FATIA DE APP-MENSAGENS MSG-1.** O corte de 25/12 reservou a pergunta “E sobre isto?” para MSG-1 (`CORTES.md:2056`). As portas atuais de abertura livre não recebem dia estruturado (`app/chamados/services/abertura.py:19-58`, `app/api/views.py:2085-2145`). Impacto real [nao medido]. Arquivo comum com livro dos toques e ESMERIL-V2 `app/api/views.py`.
-- **2745 saldos do opus — FECHAR.** Cascata ainda seleciona dia por contexto ou criação, enquanto o juiz começa pela célula (`justificativa.py:235-246`, `chamados/juizes.py:92-145`). Origem retida pode ser visitada duas vezes, mas a trilha deduplica e não soma encerramento (`justificativa.py:225-230`, `reconciliador.py:442-510`). R1/R5 estão nos cenários montados de `test_materializar_saida_caracterizacao.py:314,416`. R7 e selo vazio do laudo [nao verificado]. Ponteiro documental antigo em `CORTES.md:1146` diverge da regra de encerramento da origem de qualquer módulo (`justificativa.py:189-231`). Ausência de dano medido.
-- **2748 quatro itens visuais — ESPERA PALAVRA.** Corte posterior `QUADRO-DAS-TELAS-3012-1506`, `CORTES.md:4180`, inclui explicitamente TELA-DO-COLAB-VISUAL, só registro até nova palavra. Rodapé ainda fixo (`base.html:401`, `base_app.html:146`), toast nas duas cascas (`base.html:328`, `base_app.html:92`), usuário (`base.html:310`), convite (`core/onboarding.html:70`). Incidência real por pessoa/dia [nao medido]; exige smoke. **Ronald, autoriza abrir TELA-DO-COLAB-VISUAL, uma volta, com smoke nas duas cascas?**
-- **2749 agenda — FATIA DE APP-MENSAGENS.** O beco persiste: texto livre grava followup (`chamados/views.py:1244-1310`), enquanto os botões de detalhe chamam a transição verdadeira (`detalhe_local.html:164-179`, `acoes_chamado.py:154-194`, `escala/services/agenda.py:39-46`). Dois casos em 28/11; alcance atual [nao medido]. Corte de registro no `PROMPTS.md:3276`, literal em CORTES [nao verificado]. Alteração da escrita de agenda exige !.
-- **2749 iOS — FECHAR.** Servidor fornece o horário gravado em `api/views.py:1139`, renderização nativa atual [nao verificado]. Nenhum campo comprova apresentação “agora”.
-
-Sondas e respectivas referências encaminhadas ao coordenador. Nenhuma execução contra produção.
-
-_3173 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3174 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
