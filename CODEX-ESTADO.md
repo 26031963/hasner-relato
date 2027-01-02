@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:39** · publicado em **02/01/2027 05:39** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:41** · publicado em **02/01/2027 05:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:41 · sessao 29c977641f64 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/services/fila_por_causa.py:209
+
+**Decisões implementadas**
+
+- G-1. Disputa compartilhada por identidade, colaborador reaproveitado da fila e célula carregada por prefetch. [fila_por_causa.py:210](chamados/services/fila_por_causa.py#L210)
+- G-2. Colaboradores ausentes da fila são carregados em lote, com suas empresas. A tranca recebe essas instâncias. [fila_por_causa.py:211](chamados/services/fila_por_causa.py#L211), `chamados/juizes.py:1355`.
+- G-3. A carga das perguntas mantém todos os campos e delega o julgamento ao juiz existente. [fila_por_causa.py:216](chamados/services/fila_por_causa.py#L216)
+- G-4. O teste espera 20 consultas tanto para 3 quanto para 12 chamados. [test_fila_por_causa.py:322](chamados/tests/test_fila_por_causa.py#L322)
+
+**Consultas previstas por tamanho** (3 e 12)
+
+| Origem | Consultas |
+|---|---:|
+| Fila — `fila_por_causa.py:163` | 1 |
+| Células e vínculos — `escala/alimentacao.py:379` | 2 |
+| Feriados, fase, batidas e previstos — `fila_por_causa.py:180-206` | 4 |
+| Eleição das disputas — `chamados/services/fio.py:180-195` | 2 |
+| Perguntas, células e decisões — `fila_por_causa.py:216-217` | 3 |
+| Trancas das duas competências — `chamados/juizes.py:1225` | 2 |
+| Usuário de sistema — `chamados/juizes.py:1433` | 1 |
+| Leitura dos toques — `chamados/juizes.py:1474-1529` | 5 |
+| **Total** | **20** |
+
+Pessoas externas à fila acrescentam uma consulta em lote quando presentes (`fila_por_causa.py:211`). Contagem em execução [nao verificado].
+
+**Objetos por pergunta:** de até cinco objetos ORM na junção para um objeto `PerguntaDisputa`, mais as decisões correspondentes e as relações compartilhadas (`fila_por_causa.py:216-221`). A eleição pelo destino ainda tem sua própria junção em `chamados/services/fio.py:188`.
+
+**Teto acumulado contra o pai da BASE**
+
+| | Entradas | Teto |
+|---|---:|---:|
+| Produto | 30 | 45 |
+| Teste | 90 | 90 | [nao verificado]
+
+Somente os dois arquivos autorizados foram editados. Sintaxe e `git diff --check` passaram.
+
+**RED-CERTO e defeitos a plantar**
+
+Ambos devem morrer em `test_fila_por_causa.py:314`, no teste `test_consultas_independem_do_tamanho`. [nao verificado]
+
+1. Em `fila_por_causa.py:217`, trocar `.prefetch_related('celula', 'decisoes')` por `.select_related('disputa__colaborador__empresa', 'celula').prefetch_related('decisoes')`. Restaura as montagens repetidas e as 19 consultas.
+2. Em `fila_por_causa.py:220`, apagar `pergunta.disputa = disputas_por_id[pergunta.disputa_id]`. Reintroduz consultas individuais durante a leitura da tranca.
+
+RED na BASE, mutantes, suíte e desempenho da fila inteira [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
+
+## 02/01 05:41 · sessao 5d68f00315bc · SOMBRA-MEMORIA-COMPARTILHADA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED e mutante | onde: bin/tests/test_recursos_sourced.sh:104
+
+- **K-1.** O selo carrega `recursos.sh` e exige pelo menos 192 MiB. Valor menor ou vazio acusa `recursos.sh/shm-valor`. `bin/tests/test_recursos_sourced.sh:104-105`
+- **K-2.** A mensagem restringe a cura destrutiva à senha trocada e manda preservar o volume na cura de memória. Comando e rc preservados. `bin/sombra_db.sh:83-84`
+
+**Mutante:** substituir `268435456` por `67108864` em `bin/recursos.sh:83`. Resultado esperado: `VERMELHO 5`, rc 1. Execução [nao verificado].
+
+**Teto contra o pai da BASE:** 12/25 linhas de produto e 7/15 de teste, conforme `git diff --numstat HEAD^`. [nao verificado]
+
+Sintaxe dos dois scripts e `git diff --check` passaram. Diff entregue na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=bin/sombra_db.sh:83, testemunha=bin/recursos.sh:83, RED=bin/tests/test_recursos_sourced.sh:104, quem-mais-le=bin/sombra.sh:115, bin/sonda_leitura.sh:104, bin/simular_folha.sh:68, juizes novos=0, padrao=n/a (instrumento)
 
 ## 02/01 05:39 · sessao 3eedc238b04d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -831,22 +893,4 @@ Sondas por competência e empresa, modelos conferidos, foram encaminhadas ao age
 
 Sondas somente leitura e referências dos modelos encaminhadas ao agente principal. Dezembro/janeiro [nao medido].
 
-## 02/01 04:54 · sessao 593efa43a0a4 · - · - · origem=Ronald (tmux)
-
-- **754 — JÁ FAZ.** Matriz usa datas publicadas pelo retentor (`app/folha/views.py:710,728`). Preview conta dias (`app/folha/views.py:524`). Caso de teste com falta da saída às 17h de 05/10 e discordância em 07/10, dois dias publicados (`app/folha/tests/test_raiox_dias_deriva.py:124`). Pouso registrado em 13/12 (`app/docs/BACKLOG.md:754`).
-- **756 — JÁ FAZ.** Juiz centralizado inclusive em lote (`app/colaboradores/services/desligamento.py:29`), leitores efetivos nas portas da API (`app/api/views_core.py:183,411`) e resumo (`app/inteligencia/resumo.py:63`). Pouso em 03/12. Quantidade de casos em produção [nao verificado] (`app/docs/BACKLOG.md:756`).
-- **757 — FECHAR.** Zero desligados retidos em 13/12 (`app/docs/BACKLOG.md:757`). Contador ainda restrito a furo de espelho (`app/folha/fora_da_folha.py:162–187`). A lei manda encaminhar dias sem decisão como informativo ao DP (`app/folha/export.py:1447–1477`).
-- **758 — FECHAR.** Zero mudanças na virada em 13/12 (`app/docs/BACKLOG.md:758`). Resíduo confirmado de dois relógios (`app/folha/fora_da_folha.py:143–145,341–357`). A correção remanescente já pertence à RC1-6-EXPORT-FILTRO-NO-JUIZ (`app/docs/BACKLOG.md:755`).
-
-Consultas propostas e respectivas referências aos modelos já enviadas ao agente principal. Nenhuma consulta executada.
-
-## 02/01 04:54 · sessao a2e125d2c92b · - · - · origem=Ronald (tmux)
-
-- 751 — LISTA AO DP. Retirada e devolução de dia com rejeição legada ainda pode recriar aprovação. 18 candidatos, nenhuma sequência provada em 13/12. Preservação exige palavra do Ronald. `app/ponto/services/ausencia.py:1666–1678,1735–1748`, `app/docs/BACKLOG.md:751`.
-- 777 — JA FAZ. Pedido válido sem comprovante entra em `aguardando_documento`; texto do PWA ainda diz obrigatório. `app/ponto/services/ausencia.py:649–663,1112–1130`, `app/templates/ponto/submeter_ausencia.html:50–52`.
-- 778 — FECHAR. Mensageria ainda usa lista com status gravado, gestão usa juiz correto. 0 vencidos entre 28 períodos em 12/12. Reabre com 10 pessoas. `app/api/views_mensageria.py:921`, `app/ferias/services.py:256–268`, `app/ferias/views.py:37–39`, `app/docs/BACKLOG.md:778`.
-- 779 — JA FAZ para texto e uma fração ≥14. ESPERA PALAVRA para mínimo de 5 nas demais, cura guardada, 0 irregularidades em 40 pessoas medidas em 13/12. `app/ferias/models.py:265–275,364–385`, `app/templates/ferias/agendar.html:10`, `app/docs/CORTES.md:892`, `app/docs/BACKLOG.md:806–807`.
-
-Sondas e exemplos hipotéticos detalhados foram enviados à consolidação. Toda medida nova em 12/2026 e 01/2027 permanece [nao verificado].
-
-_3421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3423 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

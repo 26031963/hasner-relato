@@ -20334,6 +20334,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 05:39:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d5f6329914 (1096 car., na trilha privada)
+
 **02/01 04:57:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a12e1ffe15 (1310 car., na trilha privada)
 
 **02/01 04:50:47 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c0829c88b1 (287 car., na trilha privada)
@@ -34105,3 +34107,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:19 PUXADA FILA-POR-CAUSA-EM-LOTE -> vaga 2: construtor1
 - 05:21 colhido GESTAO-DE-CAMPO-CELULAR verif_trava1/r.rc (05:19 rc=0): verde, fila 0; segue a leitura final no opus
 - 05:21 colhido SOMBRA-MEMORIA-COMPARTILHADA construtor1/r.rc (05:19 rc=0): 11 de 25 e 6 de 15 linhas; o selo cai na base e pega os três defeitos; leitura verif1 no Codex
+- 05:38 colhido GESTAO-DE-CAMPO-CELULAR laudo_trava1 e laudo_trava1b: a mensagem da cerca era falsa, corrigida com a mesma árvore; APROVADO, bloqueia 0
+- 05:38 colhido SOMBRA-MEMORIA-COMPARTILHADA verif1/r.rc (05:23 rc=0): dois furos, o selo não cobrava o valor e a mensagem do login mandava apagar o volume; volta curta
+- 05:38 colhido PIRAMIDE-DOS-JUIZES r_juiz4/r.rc (05:24 rc=1): os sete defeitos pegos; cai um contrato por falta de registro do lote 3, não do 4
+- 05:38 superado PIRAMIDE-DOS-JUIZES verif_juiz4/r.rc (05:24 rc=2): a leitura só sai com a prova verde; refaz depois do registro
+- 05:38 colhido FILA-POR-CAUSA-EM-LOTE construtor1/r.rc (05:29 rc=0): 24 de 45 e 90 de 90 linhas; resultado igual em 1.041 de 1.041 chamados reais, 56 consultas no lugar de 6.910
+- 05:38 colhido FILA-POR-CAUSA-EM-LOTE r1/r.rc (05:35 rc=0): verde, seis defeitos pegos; a fila inteira ainda leva 68 s, e a volta 2 tira os objetos repetidos
+- 05:38 superado CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b/suite/r.rc (05:30 rc=9): parada por mim; a rodada b2 tem a mesma árvore com a mensagem certa
+- 05:38 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/akita/r.rc (05:34 rc=0): o selo da mensagem passa nos treze elos
+- 05:38 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1: construtor_juiz3b | PUXADA FILA-POR-CAUSA-EM-LOTE -> vaga 2: construtor2 | SOMBRA-MEMORIA-COMPARTILHADA espera a próxima
+- 05:39 DESPACHO ENTRADA-LOTE79-0201: 15 linhas da fila antiga -> Codex leitura
