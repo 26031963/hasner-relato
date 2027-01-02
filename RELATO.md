@@ -34307,3 +34307,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:12 colhido O280 r_f11d/r.rc (10:11 rc=1): 24 de 26 defeitos pegos; um ficou equivalente e o outro pediu um caso novo; o único erro das partes certas é um módulo de teste que o c81 tirou
 - 10:12 colhido O280 r_f11d2/r.rc (10:11 rc=1): o caso novo tinha a conta errada (extra autorizada conta a hora inteira: 520 minutos no dia, 72 na semana); corrigido, prova 3 largada
 - 10:13 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:12 rc=0): ensaio da troca com os seis pontos fechados, 0,4 s fora; com falha fingida voltou em 2 s
+- 10:15 colhido O280 verif_f11d/r.rc (10:14 rc=2): a leitura não largou, porque a prova 3 deixou passar dois defeitos; estudo em curso
+- 10:15 colhido O280 r_f11d3/r.rc (10:14 rc=1): o certo passa em 51 testes; d5 e v2b escaparam
