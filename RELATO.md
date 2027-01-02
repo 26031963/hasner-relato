@@ -34309,3 +34309,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:13 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:12 rc=0): ensaio da troca com os seis pontos fechados, 0,4 s fora; com falha fingida voltou em 2 s
 - 10:15 colhido O280 verif_f11d/r.rc (10:14 rc=2): a leitura não largou, porque a prova 3 deixou passar dois defeitos; estudo em curso
 - 10:15 colhido O280 r_f11d3/r.rc (10:14 rc=1): o certo passa em 51 testes; d5 e v2b escaparam
+- 10:15 O280: o d5 escapou porque a trava "if not autorizada" nunca mudava o resultado (com extra autorizada a base não é recortada); ela saiu, sem linha a mais. O v2b pediu o caso do dia que fecha exato no previsto, 52 minutos. Teto 6 de 8 e 15 de 15; prova 4 com 15 módulos do motor e quatro defeitos, leitura atrás
+- 10:18 colhido BANCO-E-ROBO-0201-1000 volta4/r.rc (10:16 rc=1): robô verde e cinco dos seis pontos do banco fechados; dois pontos novos (conta que não vem, e a volta conferida com as rotinas caídas) feitos e ensaiados às 10:17; 5ª conferência largada
+- 10:18 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor7/r.rc (10:16 rc=1): o teste novo do navegador dava erro também com o código certo, por uma transação aberta em volta do Cobrar todos; a tela não mudou; teste acertado no teto (285 de 285), prova 2 largada
+- 10:18 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_sup4/r.rc (10:16 rc=2): a leitura não largou, espera a prova 2
+- 10:18 colhido O280 r_f11d4/r.rc (10:17 rc=0): 347 testes do motor novo verdes e os quatro defeitos pegos; leitura por outro Codex em curso
