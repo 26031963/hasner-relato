@@ -20326,6 +20326,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 02:19:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6404ac823 (2853 car., na trilha privada)
+
 **02/01 01:43:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67b46b8ceb (1040 car., na trilha privada)
 
 **02/01 01:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:de689558ba (514 car., na trilha privada)
@@ -33914,3 +33916,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:15 colhido PILULA-UMA-MEDIDA verif_editar1/r.rc (02:12 rc=0): bloqueia 1 (a recusa de conta protegida perde a volta), fila 6; cura na segunda volta.
 - 02:16 colhido PIRAMIDE-DOS-JUIZES construtor_lote5/r.rc (02:14 rc=0): gravado em 6b43c2bb30, 30/30 e 50/50; prova r_lote5 e leitura verif_lote5 largadas.
 - 02:16 DESPACHO PIRAMIDE-DOS-JUIZES: lote 6 (ponto e folha) -> Codex construtor | leitura do lote 5 -> Codex
+- 02:17 Editar colaborador: triagem do achado do Codex (verif_editar1/triagem.md): verdadeiro, só na corrida da conta que vira protegida com a tela aberta, já era assim; vai para a lista da obra.
+- 02:19 colhido PILULA-UMA-MEDIDA verif_posto2/r.rc (02:16 rc=0): bloqueia 2 (segundo Esc puxa o foco; longitude zero), fila 5; as duas voltas usadas.
+- 02:19 DESPACHO PILULA-UMA-MEDIDA: laço da gaveta do posto -> Codex sonda (laco_posto3)
+- 02:20 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_e/akita/r.rc (02:19 rc=0): mensagens dos quatro elos verdes.
+- 02:20 DESPACHO PILULA-UMA-MEDIDA: fotos das três telas na pista (foto_0201)
