@@ -34170,3 +34170,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:40 BO-354: 17 perguntas de saída vivas com a saída já na célula (13 em 12/2026, 4 em 01/2027); cinco causas, nenhuma com dez pessoas: lista ao DP, sem obra. As outras 2.056 pedem saída que falta de verdade
 - 06:40 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/elos/r.rc (06:38 rc=0): 78 de 78 conferências nos 13 elos do c80; falta a bateria, com o c78 no ar
 - 06:40 CENTRAL-DE-ACAO-LISTA-F5: os 17 elos do c81 armados para 07:16, depois da troca de turno
+- 06:42 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_c/suite/r.rc (06:41 rc=1): 24.011 testes, 3 falhas: o arquivo de tela que só existe publicado depois do c80, um teste com relógio solto e um nome a tirar da lista
+- 06:42 PUXADA PILULA-UMA-MEDIDA -> vaga livre: construtor_relogio1, duas linhas de teste; a inteira do c81 se repete depois que o c80 subir
+- 06:46 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO leitura1/r.rc (06:43 rc=0): bloqueia 1, justo: o módulo que o servidor já leu segue com o corpo velho, e o conferente lia o novo
+- 06:46 DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): IMPORT-TARDIO-PREMISSA-DO-TOPO gastou a volta; reduz ao que cabe nas 90 linhas: deixa de julgar módulo já na memória e segue o corpo velho dele | contestável
+- 06:46 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: a redução -> Codex construtor; os casos do selo já escritos pela sessão, doze defeitos caem no ensaio
+- 06:46 colhido PILULA-UMA-MEDIDA construtor_relogio1/r.rc (06:44 rc=0): uma linha no teste da gaveta, um nome a menos na lista
