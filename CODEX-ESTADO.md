@@ -1,7 +1,148 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:50** · publicado em **02/01/2027 11:50** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:53** · publicado em **02/01/2027 11:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:53 · sessao 3d8f781d4da0 · O-PROJECOES · sonda · origem=Code
+
+RESUMO: achado 2 | proximo: construtor do arquivo de teste | onde: app/chamados/tests/test_resolver_lavrado.py:873
+
+**Achados da sonda**
+
+- A proporção fornecida de células é 52,12 por ativo em 30 dias. Uma pessoa admite somente uma célula por dia. O cenário de 30 dias deve ter 30 células por pessoa, registrando essa diferença de população na medida. `app/escala/models.py:2137`.
+- O x_3 fornecido é de 02/01/2027. O JSON desta cópia é de 12/12/2026. Para os tempos históricos abaixo, prevalece o anexo fornecido. `app/config/crons_duracao.json:127`.
+- O ensaio cabe no mandato de medir com dados inventados, pelo papel construtor e pelo molde já existente. `.claude/skills/codex-e-agentes/SKILL.md:16`, `app/chamados/tests/test_resolver_lavrado.py:873`.
+
+## 1–4. As sete rotinas
+
+**lavrar_badge_navbar — 298 s / intervalo 300 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:436`.
+
+- Lê ChamadoColaborador vivo de qualquer idade, DisputaSupervisao, PerguntaDisputa, DecisaoPergunta, FollowupChamado e LogAuditoria. Atividade humana nas janelas hoje, 48h, 72h e 7 dias. `app/chamados/services/painel.py:209`, `app/chamados/services/verbos.py:287`, `app/chamados/services/raiox.py:72`.
+- Particiona a fila lendo Colaborador, Empresa, CelulaDia trabalhando, Batida apurável desde o chamado mais antigo menos 60 dias, vínculos, feriados e a lavra da fase. `app/chamados/services/fila_por_causa.py:63`, `:142`.
+- Grava uma PlacarNavbar, pk=1. Custo proporcional aos chamados, perguntas, batidas e extensão histórica. Há ordenações e consultas por fatos além das passadas em lote. `app/chamados/management/commands/lavrar_badge_navbar.py:38`, `:59`, `:81`, `:92`.
+- Cenário mínimo por pessoa: chamado aberto ou em análise, sem silêncio futuro, data do fato, célula, disputa e perguntas vinculadas. Para exercitar aceite, cobrança recente, usuário e resposta posterior. Sem cobranças, esse ramo devolve zeros cedo. `app/chamados/services/painel.py:162`, `app/chamados/services/verbos.py:315`.
+- `call_command('lavrar_badge_navbar', '--apply')`. E/S direta de stdout e gravação ORM. Processo filho ou envio direto [nao verificado]. `app/chamados/management/commands/lavrar_badge_navbar.py:23`.
+
+**lavrar_placar_situacional — 30 s / intervalo 300 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:430`.
+
+- Lê Colaborador, Empresa, Posto, User, EscalaColaborador vigente hoje, DeviceColaborador ativo, TokenAcessoWeb sem limite temporal, PushSubscription ativa, DisputaSupervisao aberta, Justificativa pendente, Batida histórica para adesão e dos últimos 7 dias. `app/colaboradores/queries.py:20`, `:55`, `app/colaboradores/services/situacional.py:30`, `:126`.
+- Para turno aberto, lê células, vínculos e batidas na janela de três dias. Consultas em lote, montagem proporcional às pessoas e insumos. Grava Empresa+1 PlacarSituacional e remove placares obsoletos. `app/ponto/turnos.py:2488`, `app/core/management/commands/lavrar_placar_situacional.py:55`, `:100`.
+- Mínimo indispensável: ativo, empresa ativa e em rollout, **usuário com login de 11 dígitos**, escala vigente hoje. Ajudante `pessoa()` sozinho não garante usuário. Plantar dispositivos, batidas recentes e coordenadas para alcançar os demais ramos. `app/colaboradores/queries.py:20`, `:55`, `app/chamados/tests/test_resolver.py:59`.
+- `call_command('lavrar_placar_situacional', '--apply')`. Transação própria para publicação. E/S direta de stdout. Envio ou processo filho [nao verificado]. `app/core/management/commands/lavrar_placar_situacional.py:98`.
+
+**consumir_eventos_celula — 88 s / intervalo 60 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:454`.
+
+- Lê EventoCelula pendente com tentativas<5, criado até o início da rodada. Lotes de 500, prazo de 45 s conferido ao terminar cada lote, exclusão dos processados anteriores a 7 dias. `app/chamados/reconciliador.py:1541`, `:1579`, `:1654`.
+- Por colaborador relê chamados vivos, células, perguntas, disputas, decisões, batidas, turnos, vínculos e justificativas conforme a premissa. Rejunta, retrata, fecha, fabrica perguntas e decide ponta pequena. `app/chamados/reconciliador.py:1260`, `:1770`, `app/chamados/rejuncao.py:98`, `app/ponto/services/ponta_pequena.py:110`.
+- Grava chamados, perguntas, disputas, followups, trilhas, decisões e baixa/tentativas dos eventos. Pedido financeiro acrescenta recálculo de fechamento. Custo por eventos, pessoas atingidas e acervo vivo de cada pessoa. `app/chamados/reconciliador.py:1687`, `:1739`, `:1770`.
+- Mínimo: cada pessoa com evento pendente ligado a célula existente e chamados/perguntas dos fatos. Incluir células acusadoras e absolutórias, dias encerrados, competência aberta e empresa com limite positivo de HE. `app/ponto/portas/celula.py:1729`, `app/chamados/reconciliador.py:1816`, `app/ponto/services/ponta_pequena.py:110`.
+- Guardas: trava advisory por schema ocupada, `--semear`, fila vazia, eventos mortos, posteriores ao corte, adiados e teto de tempo. Contabilizar todas. `app/chamados/management/commands/consumir_eventos_celula.py:19`, `app/chamados/reconciliador.py:1557`, `:1680`.
+- Aos minutos divisíveis por cinco, chama também o retrato por fato: lê RetratoFolha, fechamentos e eventos, refaz até 150 candidatos e grava RetratoFolha. Preparar fotos anteriores e fatos novos para medir esse ramo. `app/chamados/management/commands/consumir_eventos_celula.py:40`, `app/folha/management/commands/lavrar_retrato_folha.py:72`.
+- `call_command('consumir_eventos_celula')`. Transações próprias por grupo e baixa; `atomic(durable=True)` para pedido de recálculo. Dublês de envio abaixo. `app/chamados/reconciliador.py:1697`, `:1748`.
+
+**lavrar_he_pendente — 3765 s / teto 3600 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:1713`.
+
+- Lê todas as empresas ativas, pessoas ativas, decisões HE vigentes e competência corrente mais anterior enquanto não exportada. Chama o espelho para cada pessoa-competência. `app/ponto/management/commands/lavrar_he_pendente.py:31`, `app/ponto/services/he_pendente_lavrado.py:125`, `:217`, `:330`.
+- Espelho lê batidas apuráveis, células/DNA/atas, vínculos, TipoEscala, FolgaDia, ausências, feriados, convenções, carga semanal, parâmetros, AgendaBloco, DiaPago e fechamento. A janela visual pode começar antes da competência, com batidas nas bordas −1/+1 dia. `app/ponto/services/espelho.py:20`, `:425`, `:1057`, `:1331`, `app/core/regua_cct.py:243`, `:332`, `:531`.
+- Grava MetricaSnapshot por empresa-competência. Pode revogar DecisaoHE do sistema e recalcular FechamentoMensal/DiaPago. Revisão dos candidatos seguida da publicação completa; repete se as decisões mudarem. `app/ponto/services/he_pendente_lavrado.py:186`, `:225`, `:238`, `app/ponto/portas/he.py:470`, `:558`.
+- Mínimo: escala com horários e células válidas, empresa com janela HE ativa desde antes dos fatos, batidas fora da janela; candidatos com recusa do sistema e ponta atualmente acima do limite. Plantar nos dois lados da virada. `app/ponto/services/espelho.py:451`, `:756`, `app/ponto/services/he_pendente_lavrado.py:98`, `:195`.
+- Guardas: empresa inativa, pessoa inativa, anterior exportada, ausência de ponta, falha de espelho. Custo proporcional a pessoas × competências × extensão visual, com releitura nos casos de revogação. `app/ponto/services/he_pendente_lavrado.py:145`, `:195`, `:330`.
+- `call_command('lavrar_he_pendente', '--apply')`. Trava de publicação e transações próprias. Processo filho/envio direto [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:225`, `:268`.
+
+**processar_cartorio — 760 s / teto 3600 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:697`.
+
+- Lê todas as CelulaDia passadas da empresa, sem piso temporal e sem filtro de situação. Por pessoa lê cadastro, vínculos, batidas desde primeira célula−1 até última+2 dias inclusive, adesão histórica, grade, ausências, chamados e perguntas. `app/ponto/management/commands/processar_cartorio.py:51`, `app/ponto/services/cartorio.py:1288`, `:1378`, `:1440`, `:1610`.
+- Grava veredito, ata, impressão, julgada_em e insumos da célula; pode emitir/reconciliar chamados, perguntas, justificativas e eventos. Releitura após emissão ou reconciliação. `app/ponto/services/cartorio.py:1130`, `:1176`, `:2209`, `app/ponto/portas/celula.py:1872`, `:2043`.
+- Custo maior que uma passada simples: cada dia filtra a lista de batidas da pessoa inteira, podendo crescer como dias × batidas; cresce linearmente em pessoas com histórico fixo. `app/ponto/services/cartorio.py:1610`.
+- Mínimo: células passadas **sem carimbo**, vínculo vigente na data, ao menos uma batida apurável na vida, dias encerrados com pares completos e incompletos, sem competência entregue. Evitar isenção, limbo, igualdade de impressão e ausência de grade. `app/ponto/services/cartorio.py:1432`, `:1446`, `:1637`, `:1673`.
+- `call_command('processar_cartorio', '--apply', empresa=emp.pk)` para cada empresa operacional. Limite zero, sem `--forcar`. Transação e trava por pessoa. Medir cada empresa e o total da frota. `app/config/crons.py:17`, `:2041`, `app/ponto/management/commands/processar_cartorio.py:25`, `app/ponto/services/cartorio.py:1070`.
+- Emissão pode chamar `chamados.push_utils.push_supervisao`, importado dentro do emissor. `app/ponto/management/commands/detectar_ausencias.py:790`.
+
+**lavrar_cxr_do_motor — 1800 s / teto 3600 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:1940`.
+
+- Lê todas as empresas e pessoas com Batida em cada uma das duas competências, inclusive exportada. Chama o espelho (insumos descritos em HE) e o carregador do dono, que relê batidas, turnos, cadastro e lavra de fase. `app/ponto/services/cxr_na_lista.py:28`, `:62`, `app/ponto/management/commands/e6_oraculo.py:118`.
+- Grava uma MetricaSnapshot diária com itens e pares cobertos. Custo por pessoa-competência, dias do espelho e divergências; deduplicação por busca em lista pode ser quadrática nos itens da pessoa. `app/ponto/services/cxr_na_lista.py:99`, `:113`, `:142`.
+- Mínimo: batida em ambas as competências para todos, células e escala com divergência real. Replicar o padrão do teste que faz entrada antecipada acima do teto. Sem batida, pessoa excluída; sem divergência, não abre o carregador do dono. `app/ponto/tests/test_cxr_tela_le_o_motor.py:52`, `app/ponto/services/cxr_na_lista.py:68`.
+- `call_command('lavrar_cxr_do_motor', '--apply')`. Conferir `cobertos`, `universo=2*N` e erros zero. E/S direta de stdout; processo filho/envio [nao verificado]. `app/ponto/management/commands/lavrar_cxr_do_motor.py:27`, `app/ponto/services/cxr_na_lista.py:125`.
+
+**vigiar_fio_morto — 693 s / teto 3600 s.** Tempo do x_3 [nao verificado]. Grade `app/config/crons.py:1878`.
+
+- Censo: chamados vivos de qualquer idade com célula apontada e veredito acusador; perguntas, decisões, vínculos, batidas, ausências, cadastro e travas do dia pela carga da tarefa. `app/chamados/services/vigia_fio.py:298`, `:366`, `app/chamados/services/tarefa_do_dia.py:556`.
+- Alcance: empresas visíveis em rollout, competências corrente e anterior não exportada, FechamentoMensal, exportações, células que retêm folha e respectivos chamados/perguntas. Lê também a lista Cadastro x Realidade. `app/chamados/services/vigia_fio.py:168`, `:526`, `app/folha/fora_da_folha.py:131`, `app/folha/export.py:955`.
+- Censos adicionais: PerguntaDisputa/DecisaoPergunta históricas, Pauta, batidas atrasadas, Justificativa, Ausencia, PeriodoAquisitivo, AgendamentoFerias e ToqueMarcacao de ontem. `app/chamados/management/commands/vigiar_fio_morto.py:195`, `:280`, `app/ponto/livro_marcacao.py:63`, `app/ferias/services.py:116`.
+- Mínimo: por pessoa, célula acusadora passada com chamado de furo ligado, outra célula retendo folha, código numérico de folha, fechamento existente, competência aberta e perguntas reais. Incluir dias sem pergunta e outros com fio vivo. Molde `app/chamados/tests/test_o261e_f5_alcance.py:42`.
+- Guardas: ausência de chamados com célula, nenhuma lâmpada acesa, alcance vazio, empresa invisível/fora do rollout, competência entregue e falta de fechamento. O custo depende do acervo histórico e dos dias retidos; parte das consultas é em lote. `app/chamados/services/vigia_fio.py:362`, `:575`, `:598`.
+- Grava carimbo JSON em disco, usando `os.replace`. `call_command('vigiar_fio_morto','--alarme','--alarme-passivo')`. Capturar `SystemExit(2)` como resultado e conferir cobertura. Usar `override_settings(VIGIA_FIO_CARIMBO=...)`, caminho temporário já previsto no CI. `app/chamados/management/commands/vigiar_fio_morto.py:123`, `:320`, `app/config/settings/ci.py:33`.
+
+**Guardas e dublês comuns**
+
+- Chamar os comandos diretamente no banco de teste. O envelope encadeado usa flock, carimbo de execução diária e espera pelos arquivos do gatilho; pode sair sem executar. As raízes da grade são diárias, sem filtro semanal nessas sete entradas. `bin/encadeado.sh:79`, `app/config/crons.py:2033`.
+- Dublês nos pontos de envio `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`, mantendo o restante do caminho real. Os emissores importam `push_colaborador`, `push_supervisao` e `push_fcm_colaborador`. `app/chamados/push_utils.py:12`, `:89`, `:114`, `app/chamados/fcm_utils.py:49`, `:108`, `app/chamados/services/disputa_emissao.py:2065`.
+- Usar `TransactionTestCase`, dados confirmados antes da medição, um processo por rotina/tamanho. Processos internos adicionais nas sete rotinas [nao verificado]. Molde `app/chamados/tests/test_resolver_lavrado.py:127`.
+
+## 5. Proporções
+
+Todos os números abaixo são divisões das contagens fornecidas por **566 ativos**. A distribuição efetiva das linhas entre ativos e demais pessoas é [nao verificado].
+
+| Grandeza | Linhas/ativo |
+|---|---:|
+| Chamados na fila | 11,083 |
+| Pessoas com fila | 99,29% |
+| Perguntas vivas / totais / 30 dias | 43,141 / 132,371 / 29,659 |
+| Chamados totais / 30 dias | 85,283 / 12,216 |
+| Disputas / decisões / followups em 30 dias | 14,677 / 33,753 / 36,496 |
+| Eventos criados em 24h / pior hora | 7,943 / 1,019 |
+| Eventos processados em 24h / pior hora | 7,892 / 1,002 |
+| Eventos recalculados em 24h / pior hora | 0,0088 / 0,0035 |
+| Batidas / células em 30 dias | 46,306 / 52,117 |
+| Turnos / DiaPago / fechamentos em 30 dias | 14,823 / 63,512 / 1,300 |
+| EscalaColaborador / HistoricoVinculo | 3,011 / 5,860 |
+| Postos / empresas | 0,417 / 0,0124 |
+| Ausências / justificativas / decisões HE em 30 dias | 0,965 / 1,489 / 7,380 |
+
+Fila por módulo, linhas por ativo, calculadas do dado raspado [nao verificado]:
+
+- batida_ausente 8,205; turno_aberto 0,852; disputa_supervisao 0,629; gps_fora_geofence 0,433; chamados 0,417.
+- sem_previsao_escala 0,145; ausencia_colab 0,117; turno_aberto_24h 0,095; disputa_supervisao_manual 0,076; par_relampago 0,046.
+- colaborador_em_ferias 0,0124; geofence e cluster_batida_espuria 0,0106 cada; desligamento_revisao 0,0088; ping_geo_fora e justificativa_colab 0,0071 cada.
+- agenda_dia e justificativa 0,0035 cada; beneficio, acesso_bloqueado e regularizacao_externa 0,0018 cada.
+
+A 5.000 ativos, alvos de 55.415 chamados na fila, 215.707 perguntas vivas, 231.528 batidas/mês e 5.097 eventos na rajada de uma hora. A quantidade pendente simultânea em produção é [nao verificado]. Manter sete empresas cadastradas e três em operação reproduz a cardinalidade da grade. `app/config/crons.py:17`.
+
+## 6. Plantio
+
+- Ajudante existente `povoar(ec, faixa, horas)` usa `bulk_create` de células com `montar_dna` e batidas. Ampliar para lotes de pessoas, aproveitando a mesma montagem. `app/chamados/tests/test_escala_botao_admin.py:14`.
+- DNA por dia com geradora vigente, marcos, pausas e lâmpadas pela autoridade da escala. O gerador da casa já carrega células em lotes de 500, mas cria individualmente. `app/ponto/management/commands/gerar_celulas.py:73`, `app/ponto/portas/celula.py:1641`.
+- `bulk_create` deixa de disparar signals, inclusive materialização de turno e julgamento da célula. Completar com `recompute_turnos`, lavras necessárias e `recalcular_fechamento_mes` antes da medição. Semear explicitamente eventos e preservar células sem carimbo para o cartório. `app/ponto/signals.py:1`, `:168`, `app/ponto/nucleo.py:40`, `app/ponto/services/fechamento.py:654`.
+- Preparar 30 dias por ativo, atravessando virada de competência, com histórico adicional somente se declarado no cenário. A proporção de células dos anexos excede essa capacidade mensal. `app/escala/models.py:2137`.
+
+## 7–8. Memória e consultas
+
+- Programa: `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss` antes/depois, KiB em Linux [nao verificado]. Usar processo fresco depois do plantio para atribuir o pico à rotina.
+- O banco local de teste nasce com `POSTGRES_USER` igual ao usuário padrão do CI. A pista usa `pista_db` e `env_pista`. Privilégio efetivo de superusuário na pista, imagem e funcionamento de `pg_read_file('/sys/fs/cgroup/memory.peak')` [nao verificado]. `bin/db_teste.sh:23`, `:55`, `app/config/settings/ci.py:10`, `bin/pista_roda.sh:54`, `:84`.
+- Segunda opção: medir externamente o cgroup do `pista_db`, amostrando `memory.current` durante a rodada, ou `docker stats`, registrando pico, base e concorrência. Disponibilidade na pista [nao verificado].
+- `CaptureQueriesContext` usa o deque do Django, cujo limite habitual é 9.000 consultas [nao verificado na dependência instalada]. A versão fixada na cópia é Django 5.2.14. `app/requirements.txt:13`.
+- Contador sem teto: `connection.execute_wrapper` com inteiro incrementado a cada chamada e retorno de `execute(sql, params, many, context)`. A casa possui esse molde em `app/chamados/tests/e4b_c4_medir_queries.py:49` e `app/escala/management/commands/hub_smoke.py:109`.
+
+## 9. Desenho de um arquivo, até 200 linhas
+
+Proposta `app/chamados/tests/test_projecoes_escala.py` [nao verificado, arquivo a criar pelo construtor]. Orçamento estimado de 195 linhas, usando `TransactionTestCase` e métodos `ensaio_` explicitamente chamados, como `app/chamados/tests/test_resolver_lavrado.py:873`.
+
+| Método | Responsabilidade | Linhas estimadas |
+|---|---|---:|
+| `plantar_cadastro(n)` | Empresas, postos, usuários, pessoas e vínculos inventados | 25 |
+| `plantar_mes()` | DNA, células e batidas em lotes, materializar turnos e pagamentos | 35 |
+| `plantar_fila()` | Distribuir módulos por maiores restos, perguntas, eventos e estados | 35 |
+| `preparar(rotina)` | Estado específico, competências, retrato anterior, carimbos | 20 |
+| `medir(rotina)` | Relógio monotônico real, consultas sem teto, RSS, envio simulado, saídas, teto 3600 s | 30 |
+| `test_cenario_e_cobertura` | Cenário pequeno, conferir proporções e percursos abaixo | 30 |
+| `ensaio_600`, `ensaio_1800`, `ensaio_5000` | Um label e rotina por pedido de pista | 20 |
+
+O teste pequeno deve conferir IDs efetivamente percorridos por spies com `wraps` e pelos efeitos gravados: fila e badge, total situacional N, união de pessoas dos eventos baixados, espelhos HE, células julgadas, CXR `cobertos`, dias com lâmpada acesa e alcance. Conferir falhas e guardas antes de aceitar os tempos. Referências das testemunhas: `app/core/management/commands/lavrar_placar_situacional.py:87`, `app/chamados/reconciliador.py:1697`, `app/ponto/services/he_pendente_lavrado.py:156`, `app/ponto/services/cartorio.py:2209`, `app/ponto/services/cxr_na_lista.py:125`, `app/chamados/services/vigia_fio.py:366`.
+
+Cada pedido pela pista com `--parallel 1`, label explícito, banco próprio e plantio fora do cronômetro. Medir consumidor até drenar, anotando cada rodada, pendentes e mortos. Usar relógio de prazo real mesmo com data congelada. `bin/pista_roda.sh:82`, `app/chamados/reconciliador.py:1737`, `app/chamados/tests/test_resolver_lavrado.py:890`.
+
+Pelo x_3, os candidatos imediatos à quebra são HE e consumidor, com badge a 2 segundos do intervalo. A faixa de pessoas em que quebram continua [nao verificado] até a execução dos ensaios.
 
 ## 02/01 11:50 · sessao 6c1bf0f002cc · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -774,35 +915,4 @@ RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da mediçã
 
 Originais dos anexos, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:44 · sessao f20c6a306249 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e liberar o robô | onde: x_3_troca.txt:147-167,291-305
-
-**a) Regras vivas**
-
-- Banco autorizado expressamente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2: registrar a situação da cópia por schema está dentro do aval. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
-- Pirâmide: emenda expressa para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
-
-**b) Roteiro do banco**
-
-- (a) Preparo, impedimentos, reserva e trava contemplados. `x_3_troca.txt:258-293`, `x_6_lancador.txt:8-17`.
-- (b) As duas cópias integrais são conferidas. `x_3_troca.txt:112-127`.
-- (c) Configuração comparada, arquivo guardado e recriação isolada. `x_3_troca.txt:141-144,190-214`.
-- (d) Reversão, serviços e próxima batida contemplados. `x_3_troca.txt:291-329`.
-- (e) O achado anterior foi corrigido. `ruins` exclui amostras anteriores a `t0`. Os dois novos ensaios confirmam essa correção. `x_3_troca.txt:304-305`, `x_5_ensaio.txt:7-9`.
-- **Divergência restante:** se a porta voltar a responder, mas a conferência SQL falhar e provocar a reversão, pode haver duas interrupções separadas. `parado` conta todo o intervalo entre elas, inclusive os segundos com resposta. `quedas()` também inclui rotinas que caíram nesse intervalo saudável. O aval exige os segundos efetivamente parados e as rotinas daquele instante. `x_3_troca.txt:147-175,291-305`, `x_1_aval.txt:7`.
-
-**c) Proibidos**
-
-- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou permite segunda troca. Início limitado até 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
-- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
-- Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
-
-Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva e emissão dos AVISOS [nao verificado].
-
-_3583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
