@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:25** · publicado em **02/01/2027 09:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:27** · publicado em **02/01/2027 09:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:27 · sessao efc0401f13a7 · ESMERIL-V2 · construtor · origem=Code
+
+RESUMO: achado | proximo: prova RED pelo Code | onde: app/folha/tests/test_gestao_folha.py:1025
+
+- **Cura aplicada:** `@freeze_time(LAVRADO)`. Diff de uma linha adicionada, nenhuma removida. [nao verificado]
+- **R2 preservada:** igualdade exata das consultas em `app/folha/tests/test_gestao_folha.py:1052,1062`.
+- **R3:** o freezegun congela `time.time()`, utilizado pelo `LocMemCache` para calcular e verificar a expiração. Assim, os 30 segundos do selo não transcorrem durante a medida (`app/pautas/context_processors.py:13,24-33`). Código-fonte das duas bibliotecas indisponível localmente [nao verificado].
+- **Mutante RED:** remover o decorador da linha 1025 e inserir a pausa de 31 segundos após o aquecimento. Resultado esperado de 18 contra 16 [nao verificado].
+
+Diff conferido e sintaxe válida. Sem execução da suíte, acesso ao banco ou commit. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 02/01 09:25 · sessao 9c39f6a08af9 · ESMERIL-V2 · leitura · origem=Code
 
@@ -690,11 +703,4 @@ Sondas exatas, referências dos modelos e limites de interpretação já remetid
 - **Sondas** — população atual do login bloqueado `Colaborador.objects.filter(situacao='desligado',usuario__is_active=False)` (`colaboradores/models.py:322-353`). Para PWA, ativos com login/onboarding, sem assinatura ativa e com `canal_de_push(c)` verdadeiro (`models.py:353,356,371`, `ponto/models.py:568-578`, `core/canal.py:19-30`). Cada conjunto `C`, por mês, `Batida.objects.filter(colaborador__in=C,timestamp__year=ano,timestamp__month=mes).values('colaborador_id','timestamp__date').distinct()` (`ponto/models.py:27-28`) permite contar pessoas e dias com batida, somente aproximação da exposição às telas. Falta: pares `(a.colaborador_id,d)` para `a` em `Ausencia.objects.filter(tipo='falta',status__in=ABERTAS,data__lte=fim)` e `d` em `dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim)` (`ponto/models.py:774-784,840`, `ponto/services/ausencia.py:1098`, `ponto/turnos.py:3056-3072`). Cliques e estado transitório de navegador não são contáveis nesses modelos. [nao medido]
 - **Cortes** — `CORTES.md:4932-4945` até 03/01 21h para lista específica de obras, só defeito visível segura, volta adicional única 20/30; `:5090-5101` última volta da gaveta 6/20, dois casos; `:5018-5050` e `:5113-5137` fatias de ficha/Postos. Não há autorização geral de reconstrução dos itens da fila.
 
-## 02/01 07:20 · sessao eb547961cfc7 · - · - · origem=Ronald (tmux)
-
-- **3126 — ESPERA PALAVRA.** O painel permanece sem confirmação explícita. A Resolver oferece a aprovação pela mesma porta, comprovada no teste. A obra esgotou o teto e encerrou em 27/12. Pergunta: “Autoriza reabrir a confirmação no painel, mesmo com a saída pela Resolver?” `app/templates/ponto/partials/painel_ausencia.html:27`, `app/ponto/views.py:2825`, `app/chamados/services/resolver_caso.py:274`, `app/docs/BACKLOG.md:3121`, `app/docs/CORTES.md:845`.
-- **3131 — JA FAZ.** A gaveta informa quantidade e dias das respostas adicionais pelo mesmo seletor usado na gravação. O teste de 22/12 cobre duas respostas adicionais, de 21/12 e 23/12. Pouso registrado em 31/12, teto de uma volta consumido. `app/chamados/services/resolver_caso.py:125`, `app/chamados/services/materializacao.py:2539`, `app/chamados/tests/test_resolver_confirmar_diz_quantas.py:8`, `app/docs/BACKLOG.md:3126`, `app/docs/CORTES.md:4310`.
-
-Consultas de alcance somente leitura encaminhadas à consolidação. Pessoas e dias reais por competência [nao medido]. Nenhuma obra independente abre desses dois itens.
-
-_3538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
