@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:54** · publicado em **01/01/2027 23:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:57** · publicado em **01/01/2027 23:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:57 · sessao a98f0ceb6502 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir a vez aprovada | onde: CLAUDE.md:214 [nao verificado]
+
+**a) Conferência por item**
+
+- (1) Sem divergência. O corte Ronald autoriza expressamente a mudança de ordem. CLAUDE.md:214, app/docs/CORTES.md:3150.
+- (2) Sem divergência. A cobertura conserva sua vez original. app/docs/CORTES.md:3165, app/docs/BACKLOG.md:3088.
+
+**b) Dependência da cobertura**
+
+- Validar: sim. `Batida.posto_efetivo` já existe e recebe o posto da substituição. app/ponto/models.py:94, app/api/views.py:589, app/ponto/services/triagem_batida.py:702.
+- Uniformes: nenhuma dependência encontrada da cobertura futura. O pedido já guarda seu posto e usa o vínculo do dia. As portas de pedir e entregar existem. app/colaboradores/models.py:1187, app/colaboradores/services/uniformes.py:71,75,185.
+- O recorte dos postos do supervisor também existe. app/colaboradores/services/estrutura.py:454.
+
+**c) e d)** Sem outra divergência encontrada. A leitura da emenda está correta. As exceções de escrita e acesso às fotos estão expressas no anexo x_2, frente às regras anteriores de app/docs/CORTES.md:3620,3868,4369,4374.
+
+**Observações**
+
+1. A linha da exceção é especificamente GESTAO-DE-CAMPO-CELULAR-F1, em app/docs/BACKLOG.md:3088. Seu registro atualizado, o AVISO RESPONDIDA e a conferência anterior estão [nao verificado]. Os anexos x_1 e x_2 foram conferidos pelo texto fornecido.
+2. Preservar a precedência da peça 1. A cópia ainda julga pelo posto da ficha. app/ponto/services/geofence.py:433, app/ponto/signals.py:343. Seu pouso posterior está [nao verificado].
+3. Preservar também a prova no aplicativo, a medição de desempenho e todos os critérios de Pronto do anexo x_2:23–27.
+4. A liberação do B3 pelo Ronald é compatível com a regra viva, que também prevê liberação por aprovação independente em caso de ACHADO. .claude/skills/paradas-e-avais/SKILL.md:20–32.
 
 ## 01/01 23:54 · sessao b4669bc6cf53 · ENTRADA-LOTE72-0101 · leitura · origem=Code
 
@@ -1094,12 +1118,4 @@ RESUMO: quatro pontos de interpolação relatados [nao verificado] | proximo: re
 
 A leitura do repositório não foi realizada. Permissões, entradas de dados, ocorrências adicionais, testes existentes e critérios de ENTRADA-DE-OBRA permanecem [nao verificado]. [nao verificado]
 
-## 01/01 23:22 · sessao 21cabbc91b0a · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
-
-RESUMO: aval define os quatro casos e o ato de validar; censo do código e MEDIR pendentes | proximo: conferir a cópia | onde: [nao verificado]
-
-O anexo contém os requisitos da peça, mas não contém os resultados numéricos da sonda MEDIR. [nao verificado]
-
-Não é possível confirmar consultas, índices, testes, precisão dos campos ou contagem de chamados somente pelo anexo. [nao verificado] [nao verificado]
-
-_3261 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
