@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:01** · publicado em **02/01/2027 05:03** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:11** · publicado em **02/01/2027 05:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:11 · sessao b2f4e38d9844 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar selo, suíte e quatro mutantes | onde: app/ponto/tests/test_reconciliar_geofence.py:14
+
+Diff entregue na cópia, sem commit. Sintaxe, largura das linhas e tetos conferidos. Execução da suíte e dos mutantes [nao verificado]. [nao verificado]
+
+### Decisões
+
+- **V-1** — Sonda transferida para a cerca, com import no sentido correto. `app/ponto/tests/test_reconciliar_geofence.py:14`, `app/core/tests/test_gestao_campo.py:5`.
+- **V-2** — Reaproveitamento de `_em_conexao`, montagem compartilhada dos dois casos da cerca e retirada da sonda duplicada. `app/ponto/tests/test_reconciliar_geofence.py:9`, `:122`.
+- **V-3** — Imports internos conferidos com `git show 3ba7f482f8`, inclusive `_em_conexao`, presente em `app/chamados/tests/test_resolver_lavrado.py:119`.
+- **V-4** — Preservadas a entrada sem transação, a recusa `55P03` e a conferência dos seis chamados abertos antes do commit. `app/ponto/tests/test_reconciliar_geofence.py:142`, `:153`, `:154`, `app/core/tests/test_gestao_campo.py:771`, `:776`.
+- **V-5** — Uso de ponto e vírgula reduzido. O maior teste alterado tem 18 linhas. As linhas acrescentadas têm até 140 colunas. `app/ponto/tests/test_reconciliar_geofence.py:141`, `app/core/tests/test_gestao_campo.py:770`.
+
+### Teto conferido por `git diff --numstat`
+
+| Comboio | Arquivo | Linhas novas |
+|---|---|---:|
+| Cerca | `app/ponto/tests/test_reconciliar_geofence.py:14` | 50 |
+| Cerca | `app/chamados/tests/test_resolver_atos.py:256` | 40 |
+| | **Total cerca** | **90/90** |
+| Validar | `app/core/tests/test_gestao_campo.py:51` | 63 |
+| Validar | `app/core/tests/test_smoke_validar_posto.py:25` | 53 |
+| Validar | `app/ponto/tests/test_lugar_da_equipe.py:34` | 85 |
+| Validar | `app/core/tests/test_medida_turno_do_par.py:389` | 1 |
+| | **Total Validar** | **202/210** |
+
+### Conferências preservadas
+
+- Cerca: retiradas, posto efetivo sem pino, substituições, seis estados finais e trilha de encerramento. `app/ponto/tests/test_reconciliar_geofence.py:133`, `:141`, `:155`.
+- Validar: portas, comprovante falso, mudança de dono, correção pela central e limites de distância. `app/core/tests/test_gestao_campo.py:304`, `:311`, `:316`, `:323`, `:329`.
+- Dois toques, alteração exclusiva das coordenadas, auditoria e desaparecimento do botão. `app/core/tests/test_gestao_campo.py:770`.
+
+### RED e mutantes para o Code
+
+Os dois módulos são nomeados nos respectivos arquivos com `TransactionTestCase`, satisfazendo estaticamente o critério de `bin/tests/test_atomicidade_da_porta.sh:116`.
+
+| Defeito | Trecho literal → troca | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| Cerca sem transação | `with transaction.atomic():` → `if True:` — `app/ponto/services/geofence.py:501` | `test_origem_edicao_do_posto_e_substituicoes`, `app/ponto/tests/test_reconciliar_geofence.py:141` |
+| Cerca sem trava | `travados = set(Posto.objects.select_for_update(no_key=True).filter(` → `travados = set(Posto.objects.filter(` — `app/ponto/services/geofence.py:503` | Mesmo teste, conferência `55P03` na linha 154 |
+| Validar sem transação | `with transaction.atomic():` → `if True:` — `app/core/views_gestao_campo.py:178` | `test_validar_dois_toques_so_gravam_coordenadas`, `app/core/tests/test_gestao_campo.py:770` |
+| Validar sem trava | `get_object_or_404(Posto.objects.select_for_update(no_key=True), pk=pk, ativo=True)` → `get_object_or_404(Posto.objects, pk=pk, ativo=True)` — `app/core/views_gestao_campo.py:179` | Mesmo teste, conferência `55P03` na linha 776 |
+
+Resultado efetivo do RED e morte dos quatro mutantes [nao verificado].
 
 ## 02/01 05:01 · sessao 1dcc81124072 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -893,86 +939,4 @@ RESUMO: achado | proximo: nenhuma | onde: app/colaboradores/services/vinculo.py:
 
 [truncado em 20000 de 20711 caracteres]
 
-## 02/01 03:57 · sessao 083489b3753e · ENTRADA-LOTE73-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/chamados/services/fila_por_causa.py:228
-
-## Resultado da entrada
-
-As onze linhas continuam no BACKLOG da cópia, em `app/docs/BACKLOG.md:3403-3413`, duas linhas antes da numeração do anexo.
-
-O dado raspado não contém contagens de produção. Impacto em 12/2026 e 01/2027 permanece [nao medido]. Os exemplos abaixo são casos hipotéticos derivados do código.
-
-**Corte vigente:** PIRAMIDE-VOLTA-3112-0750 autoriza leitura e mantém a P4 fechada. Consertos esperam nova palavra do Ronald. PIRAMIDE-SEM-DATA-3112-1520 retirou somente a espera de 05/01 para a P3. `app/docs/CORTES.md:4693-4714,4828-4832`.
-
-## Os onze lugares
-
-**FERI-01 — LISTA AO DP.** Regra própria viva. Em 25/12/2026, plantão previsto 08h–20h, sem batidas, com os dois plantões vizinhos cumpridos, o sistema manda 1 dia para `feriado_nao_lido`. O juiz mantém trabalho previsto e a gaveta correta é `dia_sem_declaracao`. `app/chamados/services/fila_por_causa.py:97-103,228-248`, `app/ponto/precedencia.py:443-471`, `app/core/juizes.py:323`.
-- A família já recebeu saída de lista ao DP em 01/01 às 09h14. Cruza PIRÂMIDE pela precedência. Teto de construção 0 até autorização. Autoriza corrigir a gaveta pela resposta do juiz se a medida confirmar impacto? `app/docs/BACKLOG.md:1143`, `app/docs/CORTES.md:4703`.
-
-**FERI-02 — JA FAZ.** O trecho permanece como aviso. A dobra pergunta `_feriado_dobra_no_dia`. Em 25/12, 08h–12h, ciclo 12x36 sem cláusula concedente, sistema e juiz dão 0 minutos de dobra. A antiga condição isolada daria 240. `app/ponto/motor_calculo_v2.py:1028-1048,3561-3578,3830-3858`.
-- Medida antiga de 14/09: zero vínculos 12x36 nessas bases. Cruza O280. Teto 0, qualquer alteração no V2 exige `!`. `app/core/juizes.py:511`, `CLAUDE.md:193-195`.
-
-**FERI-03 — JA FAZ.** O comentário antigo sobre a Súmula 146 continua, mas o cálculo consulta o juiz. Em 25/12, 08h–12h, 6x1, ambos dão 240 minutos de dobra. No 12x36 sem cláusula, ambos dão 0. `app/ponto/motor_calculo_v2.py:3741-3755`, `app/docs/LEIS.md:120` (L-086 emendada).
-- Cruza O280 no V2. Teto 0. Mudança exige `!`. `CLAUDE.md:193-195`.
-
-**FERI-04 — JA FAZ.** Absorvido na emissão que lê a rubrica classificada no mensal desde a competência 11/2026. O ramo histórico ainda compara literalmente `12x36`, equivalente ao conjunto do juiz. Em 25/12, 08h–12h, 12x36 sem cláusula: 0 horas de dobra em ambos. `app/folha/export.py:444-458,500,1267-1273`, `app/ponto/motor_calculo_v2.py:4118`.
-- Medida de 19/10, competência 10: 609 fechamentos, 41 ciclos corrigidos, zero TXT alterado. Teto 0. Exportação entregue exige `!` para alterar gravado. `app/folha/export.py:412-416`, `CLAUDE.md:193-195`.
-
-**FERI-05 — JA FAZ.** Ainda compara o literal `12x36`. A resposta coincide com `CICLOS_FERIADO_SIMPLES`. Em 25/12, 08h–12h, ambos concedem 240 minutos de dobra quando a cláusula CCT concede, zero quando não concede. `app/core/regua_cct.py:510-512,545-547`, `app/ponto/motor_calculo_v2.py:4118-4189`.
-- Cruza diretamente o motor novo, que lê a mesma régua. Teto 0. Eventual unificação pertence à O280. `app/ponto/calculador/cadastro.py:85-87`, `app/ponto/calculador/regras.py:333-341`.
-
-**FERI-06 — ESPERA PALAVRA.** A caixa grava `Ausencia.hora_extra_100`, campo sem leitor de cálculo. Em 01/01, 06h–18h, 12x36 sem cláusula concedente, caixa marcada grava `True`, juiz responde `False` para dobra. O pagamento errado [nao verificado]. `app/ponto/views.py:2562,2614`, `app/ponto/models.py:803`, `app/core/juizes.py:515`.
-- Em 22/09 ficaram três opções para Ronald, inclusive retirar a caixa. Resposta posterior [nao verificado]. Cruza PILULA pela gaveta de ausência no mesmo arquivo. Teto 0 até palavra. Autoriza retirar a caixa sem efeito, preservando a coluna? `app/docs/RELATO-ARQUIVO.md:16295`, `app/ponto/views.py:2108`, `app/docs/CORTES.md:4848`.
-
-**FERI-07 — JA FAZ.** A função isolada repete a aritmética sem clamp. Em 28/12, 09h, corte bruto 31, daria 12/2026, contra 01/2027 do juiz. Os três chamadores reais recebem corte normalizado 28 e dão 01/2027. `app/chamados/management/commands/arquivar_competencia_encerrada.py:75-78,178-187,234,255,283`, `app/ponto/janelas.py:48-75`.
-- Cruza PIRÂMIDE pelo juiz da competência. Nenhuma cura necessária na porta examinada. Teto 0. `app/core/juizes.py:325,516`.
-
-**FERI-08 — FECHAR.** Com empresa, consulta o juiz. Sem empresa, usa corte comum ou mês civil explicitamente rotulado. Em 02/01, 09h, ausência de 27/12 numa empresa de corte 21: agregado civil conta 0, competência da empresa conta 1. A distinção está prevista na lei viva. `app/api/views_mensageria.py:728-770,892-946`, `app/docs/LEIS.md:186`.
-- Existe borda adicional: corte bruto 0 produz corte 2 no agregado e 21 pelo juiz. Caso real [nao verificado]. A consulta por empresa já existe. Cruza PIRÂMIDE em `app/ponto/turnos.py:3602` e `app/ferias/services.py:243`. Teto 0. `app/ponto/janelas.py:36-63`.
-
-**FERI-09 — FECHAR.** Cópia viva no cadastro. Em 02/01, 10h, POST com corte 0 grava 2; juiz devolveria 21. O dia 02/01 passaria de competência 01/2027 para 02/2027. O formulário aceita 1–28 e a porta protege competências entregues. `app/colaboradores/views.py:602-606`, `app/ponto/janelas.py:48-75`, `app/templates/colaboradores/empresa_form.html:53-55`, `app/colaboradores/services/estrutura.py:30-61`.
-- Cura descrita em 24/09, dano em produção [nao verificado]. Cruza PILULA no mesmo arquivo de Editar colaborador. Teto 0. `app/docs/RELATO-ARQUIVO.md:16280`, `app/colaboradores/views.py:1513`.
-
-**FERI-10 — JA FAZ.** O SLA da tela e o cron consultam `prazo_estourou`. A linha censada conta o cartão Backlog +7d. Em 02/01, 10h, justificativa `esqueci_entrada` pendente desde 31/12 às 10h: SLA estourado 1, backlog 0, ambos corretos. `app/ponto/views.py:1748-1768`, `app/ponto/catalogo/justificativas.py:21-41`, `app/templates/ponto/fila_justificativas.html:52-55`.
-- A cura de 23/09 deixou deliberadamente o indicador separado. Cruza o arquivo da PILULA. Teto 0. `app/docs/RELATO-ARQUIVO.md:16362`, `app/ponto/views.py:2108`.
-
-**FERI-11 — ESPERA PALAVRA.** Regra própria ainda viva, inclusive com hora UTC. Em 25/12/2026 às 10h local, disputa com 240 minutos de atraso, N4 responde 1 e deveria responder 0 se feriado nacional cadastrado. Em 28/12 às 16h local, dia útil, responde 0 e deveria responder 1. `app/ponto/management/commands/escalonar_chamados_supervisao.py:24-33,166-180`, `app/config/settings/base.py:95-97`.
-- Confirmei a cura descrita em 24/09: hora local e `eh_feriado` nacional. A cópia pronta do lote 3 [nao verificado]. F9 permanece SEM_JUIZ. Teto 0 até palavra. Autoriza integrar essa cura à PIRÂMIDE? `app/docs/RELATO-ARQUIVO.md:16279`, `app/core/juizes.py:378,520`, `app/docs/CORTES.md:4703`.
-
-## Sondas de leitura
-
-Todas abaixo são consultas propostas, sem execução. Para cada competência `(12,2026)` e `(1,2027)`, contar `len({cid for cid,dia in P})` pessoas e `len(P)` pares distintos pessoa-dia. A competência do dia sai do fim retornado por `janela_atual(dia,colaborador.empresa)`. `app/ponto/janelas.py:66-75`.
-
-- **01.** `p=particionar()`; selecionar `c` em `p['gavetas']['feriado_nao_lido']`, `d=p['dias'][c.pk]`, com `fatos_do_dia(c.colaborador,d)['fatos']['feriado_so_no_pagamento']`. Projetar `(c.colaborador_id,d)`. `app/chamados/models.py:52-66`, `app/chamados/services/fila_por_causa.py:139-203`, `app/ponto/precedencia.py:492-496`.
-- **02–05.** Universo comum `Q=DiaPago.objects.filter(ano=a,mes=m,tipo='dia',versao='motor',horas_trabalhadas__gt=0).select_related('colaborador')`. Por linha `r`, obter `ec=vinculo_do_dia_carregado(r.colaborador_id,r.data)`, sua `tipo_escala` e motor mediante `get_motor_cct` com `feriados_do_colab`. `app/ponto/models.py:341-360`, `app/escala/alimentacao.py:309`, `app/core/regua_cct.py:515-547`.
-- **02.** Em `Q`, restringir a `MotorTurnoPartido` e `MotorComercial`; comparar `_feriado_dobra_no_dia(r.data)` com `M.eh_feriado(r.data) and M.feriado_em_dobra`. Contar diferenças. `app/ponto/motor_calculo_v2.py:1048,3561,3830`.
-- **03.** Mesma consulta de 02, somente `MotorComercial`. `app/ponto/motor_calculo_v2.py:3748`.
-- **04.** Em `Q`, selecionar `horas_extras_100_feriado__gt=0` e `_feriado_no_mensal(m,a,r.colaborador.empresa_id)==False`. Comparar o resultado de `_ciclo_do_colab(r.colaborador,m,a)=='12x36'` com pertinência a `CICLOS_FERIADO_SIMPLES`. `app/folha/export.py:402-458,1267-1273`.
-- **05.** Em `Q`, comparar `ciclo=='12x36'` com `ciclo in CICLOS_FERIADO_SIMPLES`, mantendo a cláusula `regua_para(r.colaborador,r.data,tipo_ciclo=ciclo)['feriado_12x36_em_dobra']` igual nos dois lados. `app/core/regua_cct.py:361,510-512`.
-- **06.** `Ausencia.objects.filter(hora_extra_100=True,colaborador__empresa=e)`; expandir `tipo,data,data_fim` com `dias_da_ausencia` dentro de `janela_fechamento(m,a,e)`. Conta exposição à caixa sem efeito. `app/ponto/models.py:774-805`, `app/ponto/turnos.py:3056-3073`.
-- **07.** `v=list(qs_vivos().filter(silenciado_ate__isnull=True))`; `ds=dias_do_fato(v)`. Para cada chamado, usar `ds[c.pk]` se `Command._regra_de_corte(c)=='dia'`, senão `timezone.localdate(c.criado_em)`. Comparar `Command._competencia(d,_corte_da_empresa(c.colaborador.empresa))` ao mês/ano do juiz. `app/chamados/models.py:52,82,105`, `app/chamados/management/commands/arquivar_competencia_encerrada.py:99-126,178-187`.
-- **08.** `cs=set(Empresa.objects.filter(ativa=True).exclude(dia_inicio_competencia__isnull=True).values_list('dia_inicio_competencia',flat=True))`. Comparar `janela_fechamento(m,a,e)` com `periodo_apuracao(m,a,next(iter(cs)))` se corte único, senão mês civil. Fazer diferença simétrica dos pares retornados por `ausencias_do_dp` e `comecam_entre`, filtrados por empresa. Expandir ausências por `dias_da_ausencia`. `app/colaboradores/models.py:40-46`, `app/ponto/turnos.py:3602-3653`, `app/ferias/services.py:243-253`.
-- **09.** Triagem `CelulaDia.objects.filter(colaborador__empresa__dia_inicio_competencia__in=(0,2))`, recortada por competência, com `(colaborador_id,data)`. O POST 0 original foi perdido na normalização; contagem exata dos afetados históricos [nao verificado]. `app/escala/models.py:1982-1993`, `app/colaboradores/services/estrutura.py:102-104`.
-- **10.** `Justificativa.objects.filter(status='pendente').select_related('colaborador__empresa')`. Comparar `timezone.localdate(j.criado_em)<=hoje-timedelta(days=7)` e `prazo_estourou(j,hoje)`. Projetar `(j.colaborador_id,j.data_turno)`. Mede diferença entre indicadores. `app/ponto/models.py:162-205`.
-- **11.** `ChamadoColaborador.objects.filter(area='supervisao',modulo_origem='disputa_supervisao',contexto_json__has_key='escalado_n4_comercial')`. Converter o carimbo para hora local, selecionar dia fora de `seg-sex, 08h–18h, sem feriado nacional`, agrupar pessoa e dia. Push atrasado sem carimbo histórico [nao verificado]. `app/chamados/models.py:52-83`, `app/core/feriados.py:101-105`.
-
-## Fecho
-
-| BACKLOG (anexo) | Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|
-| 3405 | FERI-01 | LISTA AO DP | Gaveta errada; família já encaminhada ao DP | `app/docs/BACKLOG.md:1143` |
-| 3406 | FERI-02 | JA FAZ | Dobra consulta o juiz | `app/ponto/motor_calculo_v2.py:3561` |
-| 3407 | FERI-03 | JA FAZ | Comentário antigo, cálculo unificado | `app/ponto/motor_calculo_v2.py:3748` |
-| 3408 | FERI-04 | JA FAZ | Emissão lê rubrica mensal | `app/folha/export.py:455` |
-| 3409 | FERI-05 | JA FAZ | Predicado equivalente ao juiz | `app/core/regua_cct.py:510` |
-| 3410 | FERI-06 | ESPERA PALAVRA | Decisão pendente sobre caixa sem efeito | `app/docs/RELATO-ARQUIVO.md:16295` |
-| 3411 | FERI-07 | JA FAZ | Chamadores normalizam o corte | `app/chamados/management/commands/arquivar_competencia_encerrada.py:75` |
-| 3412 | FERI-08 | FECHAR | Recorte disponível; dano não comprovado | `app/docs/LEIS.md:186` |
-| 3413 | FERI-09 | FECHAR | Divergência restrita a POST inválido | `app/docs/RELATO-ARQUIVO.md:16280` |
-| 3414 | FERI-10 | JA FAZ | SLA já unificado | `app/ponto/views.py:1748` |
-| 3415 | FERI-11 | ESPERA PALAVRA | Cura descrita; P4 fechada | `app/docs/CORTES.md:4693-4703` |
-
-**Nenhuma obra independente abre.** Não há pedido de construtor a emitir pela ENTRADA-DE-OBRA. `CLAUDE.md:255-283`.
-
-_3411 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3412 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
