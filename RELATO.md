@@ -34193,3 +34193,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:01 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO leitura2/r.rc (07:00 rc=0): bloqueia 0, fila 1; leitura final no opus em curso
 - 07:01 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: leitura final com APROVA-DIFF do conferente (3288175e4f) -> opus
 - 07:02 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_d/akita/r.rc (07:02 rc=0): selo das mensagens verde na árvore de 20 elos, 01f4bdcaff; faltam os elos das 07:16, a suíte e a bateria depois do c80
+- 07:07 colhido ENTRADA-LOTE89-0201 r.rc (07:06 rc=0): dez linhas de novembro, sete já fazem, uma espera palavra, nenhuma obra
+- 07:07 colhido ENTRADA-LOTE90-0201 r.rc (07:06 rc=0): dez linhas, nove fecham, esperam ou já fazem; sobra a prova com âncora velha
+- 07:07 colhido ENTRADA-LOTE91-0201 r.rc (07:06 rc=0): dez linhas de tela, nenhuma obra; catorze itens esperam palavra, nenhum urgente
+- 07:07 colhido ENTRADA-LOTE92-0201 r.rc (07:07 rc=0): dez linhas, nenhuma obra; quatro esperam palavra, nenhuma urgente
+- 07:07 DESPACHO ENTRADA-LOTE93-0201 a ENTRADA-LOTE96-0201: quarenta e duas linhas antigas de produto -> Codex leitura
