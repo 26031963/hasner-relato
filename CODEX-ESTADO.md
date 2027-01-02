@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:47** · publicado em **02/01/2027 06:47** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:49** · publicado em **02/01/2027 06:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:49 · sessao 4c1624c242a1 · IMPORT-TARDIO-PREMISSA-DO-TOPO · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação pelo Code | onde: bin/import_tardio_contra_o_ar.py:208
+
+**Cura entregue**
+
+- J-1: o fecho usa os imports internos velhos dos módulos carregados. `bin/import_tardio_contra_o_ar.py:208`
+- J-2: somente módulos lidos tarde são julgados. `bin/import_tardio_contra_o_ar.py:215`
+
+**Execuções medidas**
+
+| Verificação | Resultado | Tempo |
+|---|---|---:|
+| RED na base, caso i | rc 1 | 22,16 s |
+| Selo inteiro após cura | rc 0 | 15,29 s |
+| Bloco LIDO TARDE | 12/12, rc 0 | 0,67 s |
+| Modo novo | Zero acusados, rc 0 | 9,46 s |
+| Sem argumento | Saída idêntica pelo `cmp`, rc 0 | 5,56 s |
+
+Referências: `bin/tests/test_import_tardio_contra_o_ar.sh:44`, `bin/import_tardio_contra_o_ar.py:285`.
+
+**Medida com `COMMIT_NO_AR=f600735826`**
+
+```text
+IMPORT_TARDIO lidos_ao_subir=308+167 lidos_tarde=185+243 nomes_acusados=0
+IMPORT_TARDIO no_ar=f6007358 imports_tardios=2851 acusados=0 defeitos_declarados=0/0
+```
+
+**Mutantes executados**
+
+| Mutante | Caso que o rejeitou | rc |
+|---|---|---:|
+| Usar o corpo novo do módulo carregado | i, selo:76 | 1 |
+| Julgar o corpo novo do módulo carregado | j, selo:77 | 1 |
+| Ignorar imports relativos | k, selo:78 | 1 |
+| Unificar os fechos dos servidores | d, selo:69 | 1 |
+
+Selo: `bin/tests/test_import_tardio_contra_o_ar.sh`.
+
+**Teto:** 90/90 linhas acrescentadas, 8 removidas contra `f600735826`.
+
+Diff entregue exclusivamente em `bin/import_tardio_contra_o_ar.py:208`, sem commit.
+
+Certificação pelo Code e opus final [nao verificado].
 
 ## 02/01 06:47 · sessao bb5118a2ef3d · ENTRADA-LOTE87-0201 · leitura · origem=Code
 
@@ -721,102 +766,4 @@ Teto de **zero voltas de obra independente** para estas entradas. As fatias da O
 
 [truncado em 20000 de 21850 caracteres]
 
-## 02/01 06:22 · sessao 8d2980b72edc · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: aprovar a troca de 6 linhas e rodar os REDs | onde: app/ponto/calculador/he_diaria.py:169
-
-Referências: C = `app/ponto/calculador/`, T = `app/ponto/tests/`, L = `app/docs/LEIS.md`.
-
-### 1. Os três casos pela regra
-
-Quatro dias autorizados de 528 min somam 2.112. Carga semanal de 2.520. A L-097 exclui a entrada antecipada diurna do trabalho e conserva a saída tardia, sujeita à decisão. L:117.
-
-- **Segunda partida recusada:** 07–12/16:40–20:20. Trabalho = 300−60+220 = 460. Excedente semanal = 460+2.112−2.520 = 52. Retenção = 20. **Autorizados = 32.** L:117.
-- **Feriado com recusa expressa:** 07–12/16:45–20:30. Trabalho = 300−60+225 = 465. Excedente = 57. Retenção = 30. **Autorizados = 27.** A dobra automática pela escala certa continua sendo a regra geral. A hipótese de recusa expressa já está contemplada em T/test_v3_ajustes_semanais.py:118–120 e L:117.
-- **Saída indecisa:** 07–12/17:10–20:20. Trabalho = 300−60+190 = 430. Excedente = 22. Retenção da saída = 20. **Autorizados = 2.** Os 20 minutos ficam sujeitos à decisão administrativa. L:117.
-
-### 2. A menor troca
-
-```diff
-diff --git a/app/ponto/calculador/he_diaria.py b/app/ponto/calculador/he_diaria.py
---- a/app/ponto/calculador/he_diaria.py
-+++ b/app/ponto/calculador/he_diaria.py
-@@ -99,7 +99,10 @@ def he_diaria(rs, c, p, intra, trabalho, base, janela):
-         certa = not any('escala incerta' in r.pendencias for r in rs)
-         campos = (*RUBRICAS[:4],*RUBRICAS[6:]) if feriado else RUBRICAS[4:6]
-         if negada:
--            return _resultado(retidos=_retidos(trabalho,janela,_medida(trabalho)-(0 if folga else c.regua.previsto_min or 0)))
-+            pontas = _fora(trabalho,base)
-+            saldo = max(0,_medida(trabalho)-(0 if folga else c.regua.previsto_min or 0)-_medida(pontas))
-+            retidos = _unir((*pontas,*_retidos(_fora(trabalho,pontas),janela,saldo,minimo=1e-7)))
-+            return _resultado(retidos=retidos if sobra(_medida(pontas)+saldo) else ())
-         if folga and any('classificação do cadastro indisponível' in r.pendencias for r in rs):
-             return _resultado(causa='classificação do cadastro indisponível',campos=campos,pendente=None)
-         if feriado and intra.indenizado is None:
-@@ -167,7 +170,7 @@ def he_diaria(rs, c, p, intra, trabalho, base, janela):
-     livres = _fora(trabalho,_unir(t for q in cotas for t in q.trechos))
-     livres = _fora(livres,_pausa(livres,intra.indenizado,janela)) if intra.indenizado is not None else livres
--    retido = max(0,sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
--    pontas = _retidos(_dentro(livres,ponta),janela,retido,fator)
-+    pontas = _dentro(livres,ponta) if not autorizada else ()
-+    retido = max(medida(pontas),sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))
-     retidos = _unir((*pontas,*_retidos(_fora(livres,pontas),janela,retido-medida(pontas),fator,minimo=1e-7))) if sobra(retido) else ()
-     espera_100 = max(0,pendencia-degrau) if pendencia is not None else 0
-     noturna = _medida(_dentro(retidos,janela))
-```
-
-**6 linhas entram.** A ponta física estabelece o mínimo da retenção. O saldo adicional ocupa somente os trechos restantes. A semana desconta esses trechos na unidade legal correspondente. C/he_diaria.py:137–171, C/ajustes_semanais.py:27–41.
-
-O feriado precisa da primeira alteração porque seu ramo retorna antes da retenção normal. C/he_diaria.py:98–102.
-
-### 3. Guardas refeitas com a troca
-
-| Caso | Conta após a troca | Referência |
-|---|---|---|
-| Entrada recusada | 5×528−2.520−0 = **120** | T/test_v3_ajustes_semanais.py:126–131 |
-| Entrada e saída recusadas | 2.640+60−2.520−60 = **120** | T/test_v3_ajustes_semanais.py:128–132 |
-| Noite 22–07, entrada às 21 | 5×480×8/7+60−2.520−60 = **222,857** | T/test_v3_ajustes_semanais.py:133–139 |
-| Partida, entrada às 07 | 480+4×528−2.520−0 = **72** | T/test_v3_ajustes_semanais.py:140–142 |
-| Entrada 07:57, saída 17:52 | 2.644−2.520−4 = **120** | C/noturno.py:108–116, C/ajustes_semanais.py:35–37 |
-| CCT, partida 10–14/18–22 | Sem aval = 60+60×8/7 = 128,571. Retido = max(68,571;128,571−60) = **68,571** | C/he_diaria.py:129–151,169–171 |
-| 12x36 com dobra | 14×660 = 9.240. Dobra = **660**. Semana fora do cálculo | T/test_o280_fechamento.py:86–92, C/ajustes_semanais.py:19–23 |
-| Horista | Retenção física = 0. 5×480÷6 = **400**. Reflexo pendente = 60÷6 = 10 | T/test_v3_ajustes_semanais.py:143–147 |
-| Folga recusada | Trabalho 240, retenção 240. Excedente adicional autorizado = **0** | C/he_diaria.py:102, T/test_o280_fechamento.py:150–155 |
-| Duas jornadas | Normal 630 + folga 420 = 1.050. Folga autorizada = **420**. No misto feriado recusado, 1.140−660 = **480** retidos | T/test_v3_he_diaria_dos_julgados.py:129–154 |
-
-### 4. Testes para colar [nao verificado]
-
-Em `AjustesSemanaisTest`, após T/test_v3_ajustes_semanais.py:142. São 12 linhas, contando as vazias.
-
-```python
-    def confere_ponta_real(self, decisao, feriado, volta, saida, trabalho, autorizado):
-        js = dict.fromkeys(range(1,5), jornada('17:48',528))
-        c,n = semana(JAN,js|{0:('08:00 20:00 12:00 16:00',f'07:00 12:00 {volta} {saida}',480,dict(decisao=decisao,feriado=feriado,dobra=feriado))})
-        s, = apura(c,n)
-        self.assertEqual((n[JAN].trabalho_min,s.excedente,s.autorizada,s.pendente),(trabalho,trabalho+2112-2520,autorizado,0))
-        self.assertEqual(n[JAN].semana.tolerados,((instante('20:00',JAN),instante(saida,JAN)),))
-    def test_RED_ponta_recusada_com_atraso(self):
-        self.confere_ponta_real('nao',False,'16:40','20:20',460,32)  # L-097: hoje 52.
-    def test_RED_ponta_recusada_no_feriado(self):
-        self.confere_ponta_real('nao',True,'16:45','20:30',465,27)  # L-097: hoje 57.
-    def test_RED_ponta_indecisa_com_atraso(self):
-        self.confere_ponta_real(None,False,'17:10','20:20',430,2)  # L-097: hoje 22.
-```
-
-Vermelhos previstos por leitura. O primeiro tem sem aval = 80−40 = 40; o terceiro, 80−70 = 10. Ambos perdem a retenção ao descontar 60. O feriado perde porque 465−480 < 0. C/he_diaria.py:102,129–171.
-
-### 5. Três defeitos para plantar
-
-- `retido = max(0,sem_aval-sum(r.fora_entrada for r in rs if r.entrada_excluida))` → cai `test_RED_ponta_recusada_com_atraso`, 52 em vez de 32. C/he_diaria.py:169–171.
-- `pontas = ()` no ramo de feriado recusado → cai `test_RED_ponta_recusada_no_feriado`, 57 em vez de 27. C/he_diaria.py:101–102.
-- `pontas = _dentro(livres,ponta) if negada else ()` no ramo normal → cai `test_RED_ponta_indecisa_com_atraso`, 22 em vez de 2. C/he_diaria.py:169–171.
-
-### 6. Limites
-
-- A quantidade diária à espera ainda merece estudo próprio. No terceiro caso, `pendente_min` continua 10, embora existam 20 minutos físicos retidos. C/he_diaria.py:151–155,174–177.
-- Decisões diferentes em duas jornadas e o ramo especial do feriado misto continuam sujeitos à composição existente. C/noturno.py:79–99,116.
-- Permanecem as duas ocorrências da fila anterior, causas repetidas e espera inferior a um segundo. C/ajustes_semanais.py:81–93, C/fechamento.py:66–67.
-
-Veredito por leitura. Nenhum arquivo alterado. Execução dos testes, hash independente e ocorrência em produção [nao verificado]. [nao verificado]
-
-_3476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
