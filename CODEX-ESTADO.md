@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:33** · publicado em **02/01/2027 10:34** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:39** · publicado em **02/01/2027 10:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:39 · sessao a9c75375e3c1 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e liberar o robô | onde: x_3_troca.txt:239-305
+
+**a) Regras vivas**
+
+- Banco expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
+- ESMERIL-V2 tem registro compatível com o funcionamento da cópia por schema. `scripts/backup_all.sh:7,22`.
+- Pirâmide tem emenda expressa para este conserto. `x_1_aval.txt:10`, `app/docs/CORTES.md:4702,4715`.
+
+**b) Banco**
+
+- (a) O achado da sétima conferência foi resolvido. Preparo dentro da espera, nova conferência do contador imediatamente antes do ato e seis casos de ensaio. `x_3_troca.txt:258-293`, `x_5_ensaio.txt:1-7`.
+- (b) As duas cópias integrais são conferidas. `x_3_troca.txt:112-127`.
+- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:141-144,190-214,258-262`.
+- (d) Reversão após dois minutos sem resposta e conferência posterior contempladas. `x_3_troca.txt:291-329`.
+- **(e) Divergência nova:** se uma tentativa for recusada, a sonda continua coletando até a próxima tentativa. Uma falha de conexão nesse intervalo pode fazer a medição incluir minutos em que o banco funcionava, além de atribuir rotinas caídas antes do ato à troca. O aval exige os segundos efetivamente parados e as rotinas daquele instante. `x_3_troca.txt:147-167,239-251,277-281,304-305`, `x_1_aval.txt:7`.
+- Corrigir o intervalo das amostras para a tentativa aceita e usar esse mesmo intervalo na identificação das rotinas caídas.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou permite segunda troca. A janela de início está protegida. `x_3_troca.txt:141-144,285-293`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1663-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
+- Observação: nesta cópia, o passivo está em `app/core/juizes.py:501`.
+
+Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:33 · sessao ceb9ae8ddd04 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -706,35 +737,4 @@ RESUMO: vermelho | divergencias 2 | proximo: fechar D1 e D2 | onde: x_3_o_que_va
 
 **[nao verificado]** Anexos físicos, identidade do commit aprovado, estado real do banco, lançador do c78 e publicação do AVISO. Os anexos foram conferidos pelo texto raspado. [nao verificado]
 
-## 02/01 09:43 · sessao a2085b967e0e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: acertar x_4; demais itens seguem pela fila | onde: x_4_pedido_do_supervisor.md:31
-
-**a) Conferência item por item**
-
-- Supervisor: teto e volta autorizados, com 8 linhas de produto e 22 de teste restantes. Duas divergências no pedido, abaixo. CLAUDE.md:28-29,277-281; x_1_aval.txt:2. [nao verificado]
-- Motor novo: nenhuma divergência encontrada. A volta respeita a L-097 e a zona inviolável do motor que paga. app/docs/LEIS.md:117; CLAUDE.md:123.
-- Import: nenhuma divergência encontrada. As três curas têm autorização expressa. Instrumento exige pouso próprio. x_1_aval.txt:4; app/docs/LEIS.md:133.
-- Rito compatível com a regra vigente. CLAUDE.md:150-176,344-358.
-
-**b) Pedido do supervisor**
-
-- **Divergência 1:** V-2 manda marcar outro pedido pela simples diferença entre campo e lista. Limitar à retransmissão de uma escolha explícita ainda pendente. O aval anterior conserva somente dois gestos que gravam a escolha. x_4_pedido_do_supervisor.md:31; x_9_avais_emendados.txt:8.
-- **Divergência 2:** V-3 e RED exigem prova somente da prévia de Cobrar todos. Faltam Validar em lote, Arquivar em lote e o alcance efetivo dos três atos. x_4_pedido_do_supervisor.md:32,35; x_1_aval.txt:8.
-- O Proibido cabe nos dois arquivos indicados. A exceção autorizada para o teste de folha deve ser preservada, caso necessária. x_4_pedido_do_supervisor.md:15-16,37; x_1_aval.txt:2,5. [nao verificado]
-
-**c) Motor novo**
-
-- Primeiro caso confirmado: 460 + 4×528 − 2.520 − 20 = **32 minutos**. app/docs/LEIS.md:117; x_5_leitura_do_motor.md:7-9.
-- Os demais fecham aritmeticamente em 72−10=62 e 72−40=32. As batidas originais desses dois casos estão [nao verificado].
-- No feriado com recusa expressa, a mesma retenção se aplica aos mesmos trechos. A dobra automática permanece para o feriado elegível. app/ponto/calculador/pausa_janela.py:72-74; app/ponto/calculador/he_diaria.py:86-90.
-- Atenção: os exemplos adicionais do estudo dão 27 e 2. É preciso provar também os casos literais do AVISO. x_6_estudo_do_motor.md:9-11.
-
-**d) Quem constrói o import**
-
-- A ferramenta está fora da lista fechada. O selo pertence ao residual porque nomeia exclusivamente `bin/deploy.sh`. bin/codex_pergunta.sh:344-356; bin/tests/test_import_tardio_contra_o_ar.sh:14,28.
-- **Opus constrói a peça**, pela presença do selo residual, com leitura final e APROVA-DIFF. CLAUDE.md:296-298,348-353.
-
-Os anexos foram conferidos pelo dado fornecido. Hash da cópia, árvores posteriores, execução dos testes e registros ausentes de 31/12 a 02/01 [nao verificado]. [nao verificado]
-
-_3561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3562 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
