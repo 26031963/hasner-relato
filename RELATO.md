@@ -34500,3 +34500,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:56 colhido ESMERIL-V2 r_r14/r.rc (12:56 rc=0): o código certo passa, 57 testes; os dois defeitos plantados quebraram a página em vez de consultar a mais, e não valem como prova; refeitos em r_r14b
 - 12:57 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor15/r.rc (12:57 rc=0): a linha apertada do supervisor provada no commit que sobe, 11 testes verdes e o defeito pego pelo teste certo
 - 12:59 colhido ESMERIL-V2 r_r14b/r.rc (12:59 rc=0): com a hora fixa, uma consulta por pessoa ou por linha ainda derruba o teste da conta; os dois defeitos pegos; a hora fixa fica pronta para o c82
+- 13:05 colhido O280 construtor_f11i/r.rc (13:05 rc=0): a última volta da lista única construída, 32 linhas de programa e 209 de teste; antes da leitura corre o sorteio de dias e semanas
