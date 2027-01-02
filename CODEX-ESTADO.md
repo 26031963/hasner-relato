@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:21** · publicado em **02/01/2027 10:21** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:24** · publicado em **02/01/2027 10:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:24 · sessao 54171d42c8af · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: registrar AVISO com os dois casos | onde: app/ponto/calculador/he_diaria.py:173
+
+C = `app/ponto/calculador/`, T = `app/ponto/tests/`. Contas manuais.
+
+**BLOQUEIO 1 — a espera noturna passa a superar a própria HE à espera.**
+- CLT, janeiro/2027, previsto 480, grade 22–07, pausa 02–03. Batidas 22:00/02:00/03:40/08:00, sem decisão. A L-097 mantém os 60 minutos tardios à espera. `app/docs/LEIS.md:117`.
+- Código: base 440, ponta 60, saldo −40, pendência 20, retenção 60. A fórmula da espera noturna devolve **60×20/20=60**. Antes devolvia 20. C/he_diaria.py:143–177.
+- O mês recebe **20 de HE50 à espera, dos quais 60 noturnos**. Inconsistência criada pela volta. C/fechamento.py:59–67.
+
+**BLOQUEIO 2 — ponta já descontada pela indenização provoca retenção de outros minutos.**
+- CCT sem prorrogação após 05h, carga 2.520, quatro dias de 570. Segunda, grade 00:30–05:00, pausa 02:00–02:15, previsto 255, indenizável. Batidas 00:00/06:00, recusa expressa. Cadastro permitido por `app/escala/models.py:655–665`.
+- Entrada excluída 30, trabalho 330, noturno 270. Indenização 15, atribuída a 05:00–05:15, dentro da própria ponta recusada. C/intrajornada.py:30–60,96–99, C/he_diaria.py:26–34.
+- Pela regra dos trechos físicos, 330+270/7+2.280−2.520−60 = **68,571429**. Os 15 pagos já pertencem aos 60 recusados. `app/docs/LEIS.md:117`, `app/docs/CORTES.md:4997–5003`.
+- Código: sem_aval=90, ponta livre=45, retido=max(45,90−30)=60. Busca mais 15 dentro da grade, em hora noturna. Semana responde **51,428571 autorizados**, classe indeterminada. Perde 17,142857 legais. Defeito também presente na expressão anterior. C/he_diaria.py:143–174, C/ajustes_semanais.py:31–39,95–113.
+
+**R-2, R-3 e R-4 — números pela regra**
+
+- R-2: 460+2.112−2.520−20=32; 530+2.112−2.520−60=62; 500+2.112−2.520−60=32. O código acompanha. C/he_diaria.py:172–174.
+- R-3: nos três feriados recusados, pontas de 20, 60 e 60, saldo adicional zero. Mesmas contas e resultados. C/he_diaria.py:102–105.
+- R-4 diurno: 440+2.112−2.520=32, ponta física vazia. Comum e feriado corretos. C/he_diaria.py:102–105,172–174.
+- R-4 noturno: (440+1.920)×8/7+60−2.520−60=177,142857. Entrada permanece no trabalho e fica retida. C/he_diaria.py:172–174, C/ajustes_semanais.py:27–39.
+- Os resultados decorrem da L-097. Estão cobertos em T/test_v3_ajustes_semanais.py:143–157.
+
+**Vizinhos**
+
+- Autorização integral: confirmada a retirada do `if`. Base e trabalho coincidem. No caso do teste, 520+2.112−2.520−40=72. C/pausa_janela.py:73–74,109–129, T/test_v3_ajustes_semanais.py:147–151.
+- Declarada parcialmente: 70 antecipados, 60 declarados, 10 retidos. Na saída, 67−60=7 retidos. As cotas são retiradas antes da retenção. T/test_v3_he_diaria_dos_julgados.py:12–25, C/he_diaria.py:136–174.
+- Tolerância: entrada 07:57 e saída 17:52, grade 08–17:48. Semana 124−4=120. C/he_diaria.py:149–150, C/noturno.py:108–116.
+- CCT partida 10–14/18–22, entrada 09 e saída 23 recusadas: sem_aval=60+480/7, retido=480/7 legais. Semana 72. A unidade fecha nesse gesto. C/he_diaria.py:137–145,173.
+- Folga comum ou folga-feriado recusada, ciclo semanal: 240 trabalhados−240 retidos=0 extra da folga. C/he_diaria.py:90–105. Intermitente tem retorno próprio, anterior à retenção. C/he_diaria.py:96–97.
+- 12x36: excluída da HE semanal. C/ajustes_semanais.py:19–23.
+- Duas jornadas: retenções calculadas por jornada e cotas autorizadas protegidas. Decisão de origem é diária. A porta mensal devolve dúvida sem classificação individual. C/pausa_janela.py:59, C/noturno.py:87–107, C/fechamento.py:138.
+
+**Propriedades e teto**
+
+- Repetição e inversão de insumos têm controles em T/test_v3_ajustes_semanais.py:199–208. Inversão das batidas em T/test_v3_noturno_dos_julgados.py:166–168.
+- Soma das partes e independência do previsto têm controles em T/test_o280_fechamento.py:57–65,214–218. O bloqueio 1 viola a relação entre total e parcela noturna.
+- Patch x_1: **6/8 produto, 15/15 testes**, nenhuma expectativa anterior alterada. Numstat independente [nao verificado]. [nao verificado]
+- Placar fornecido: d1, d2, d3, d4, d6 e v2b atingem o teste novo. d7 atinge também os testes antigos. d5 era equivalente. T/test_v3_ajustes_semanais.py:143–157. Execução independente [nao verificado].
+
+**FILA 4**
+
+1. Causa de consulta repetida na semana. C/ajustes_semanais.py:81–93,163.
+2. FAMILIA — espera inferior a um segundo. C/fechamento.py:66–67.
+3. Aviso do construtor: espera diária líquida menor que a ponta física. C/he_diaria.py:154–155.
+4. Aviso do construtor: feriado misto tem retorno próprio. C/noturno.py:79–91.
+
+Hash independente, execução dos contraexemplos e ocorrência em produção [nao verificado].
 
 ## 02/01 10:21 · sessao 091e58cf1d68 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -632,12 +683,4 @@ RESUMO: achado | proximo: congelar o relógio do R14 | onde: app/folha/tests/tes
 
 PERGUNTAS DE LEI: 0
 
-## 02/01 09:25 · sessao ea1cd406de76 · - · - · origem=Ronald (tmux)
-
-O vencimento do selo de pautas em 30 segundos explica exatamente duas consultas extras para o superusuário sem grupos (`app/pautas/context_processors.py:13-33`, `app/pautas/services.py:42-48,418-422,499-505`).
-
-A biblioteca Django participa diretamente do caminho. Mudanças internas de SQL, OIDs e `ContentType` entre versões permanecem [nao verificado].
-
-A menor correção proposta é congelar o relógio do método R14, em `app/folha/tests/test_gestao_folha.py:1025`, preservando a igualdade das medidas.
-
-_3556 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
