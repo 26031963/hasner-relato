@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:29** · publicado em **02/01/2027 00:30** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:32** · publicado em **02/01/2027 00:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:32 · sessao 4dd318f98f86 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/tests/test_gestao_campo_uniformes.py:65
+
+Construção entregue na cópia, sem commit. Conferência estática de sintaxe e `git diff --check` concluída. Certificação dos testes, navegador e desempenho [nao verificado]. [nao verificado]
+
+## Decisões implementadas
+
+| Decisão | Implementação |
+|---|---|
+| S-1 | Modo `campo=True` nas portas de Uniformes. Direitos da central preservados. `app/colaboradores/services/uniformes.py:39,91,178,283` |
+| S-2 | Recorte pelo posto do pedido, inclusive na foto e nos endereços diretos. `app/colaboradores/services/uniformes.py:76,186` |
+| S-3 | Separados primeiro, depois por antiguidade, com leitura em lote. `app/colaboradores/services/uniformes.py:283,307` |
+| S-4 | Contador de separados no Meu dia. `app/core/views_gestao_campo.py:77` |
+| S-5 | Entreguei pela porta existente, com autoria e aviso após commit. `app/colaboradores/services/uniformes.py:178,212,218` |
+| S-6 | Elegibilidade pela ficha e pelo vínculo do dia, conferida novamente na gravação. `app/colaboradores/services/uniformes.py:80,116,125` |
+| S-7 | Travas na ordem posto, pessoa e pedido, com releitura do dono. `app/colaboradores/services/uniformes.py:102,187` |
+| S-8 | Separar, Recusar e cadastro sujeitos aos direitos da central. `app/colaboradores/services/uniformes.py:227,240,246` |
+| S-9 | Nome cadastrado do autor, carregado em lote. `app/colaboradores/services/uniformes.py:274,286` |
+| S-10 | Endereços novos, gravações somente por POST, direito e carimbo conferidos. `app/core/urls.py:34`, `app/core/views_campo_uniformes.py:12,34,47` |
+| S-11 | Três botões iguais, controles de 44 px e prova de navegador nas duas cascas. `app/templates/core/gestao_campo.html:6`, `app/core/tests/test_gestao_campo_uniformes.py:191` |
+| S-12 | Entradas do celular concentradas no arquivo novo. `app/core/views_campo_uniformes.py:18` |
+
+## Teto
+
+| Linhas acrescentadas | Entregue | Limite |
+|---|---:|---:|
+| Produto | 200 | 200 |
+| Testes | 220 | 220 | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, acrescida integralmente dos arquivos novos.
+
+## Dez pontos para plantar defeitos
+
+Mutantes propostos para execução individual pelo Code.
+
+| # | Defeito | RED correspondente |
+|---|---|---|
+| 1 | Recortar pela ficha atual | `test_gestao_campo_uniformes.py:89` |
+| 2 | Liberar foto alheia ou retirar a conferência do carimbo | `test_gestao_campo_uniformes.py:101` |
+| 3 | Retirar a releitura do dono sob a trava | `test_gestao_campo_uniformes.py:117` |
+| 4 | Ignorar o vínculo do dia | `test_gestao_campo_uniformes.py:133` |
+| 5 | Aceitar Entreguei antes de Separado | `test_gestao_campo_uniformes.py:140` |
+| 6 | Suprimir a idempotência ou inverter a ordem das travas | `test_gestao_campo_uniformes.py:148` |
+| 7 | Devolver o pedido existente de outro posto | `test_gestao_campo_uniformes.py:161` |
+| 8 | Exibir CPF como autor ou retirar o carregamento em lote dos autores | `test_uniformes_pessoa.py:74`, `test_gestao_campo_uniformes.py:180` |
+| 9 | Autorizar os supervisores nas portas da central | `test_gestao_campo_uniformes.py:171` |
+| 10 | Retirar a igualdade dos três botões ou reduzir seus controles abaixo de 44 px | `test_gestao_campo_uniformes.py:191` |
+
+O caso de origem também verifica a prioridade dos Separados (`test_gestao_campo_uniformes.py:65`). A retirada do contador tem RED próprio em `app/core/tests/test_gestao_campo.py:191`.
+
+Execução na BASE e morte dos mutantes [nao verificado].
+
+## Saldos registrados
+
+- Histórico da Gestão de campo precisa reconhecer os passos de Uniformes. `app/core/atos_de_gestao.py:577`, `app/colaboradores/services/uniformes.py:214`.
+- A leitura viva do Meu dia com aviso pendente continua sendo um saldo. `app/chamados/services/resolver_lavrado.py:137`. Tempo efetivo [nao verificado].
+
+**AVISO AO RONALD:** após certificação, abrir Gestão de campo → Uniformes, escolher a peça, pedir para alguém da equipe, separar pela central e tocar em **Entreguei** no celular. Conferir o aviso e o nome do supervisor na gaveta central. `app/templates/core/_gestao_campo_uniformes.html:13,20`, `app/colaboradores/services/uniformes.py:218,274`.
+
+**LEI-AKITA:** origem=`app/colaboradores/services/uniformes.py:91,178` | testemunha=`app/colaboradores/services/estrutura.py:454` | RED=`app/core/tests/test_gestao_campo_uniformes.py:65` | juízes novos=0 | padrão=Single Writer Principle.
 
 ## 02/01 00:29 · sessao 5bc87572c22a · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1716,99 +1778,4 @@ Execução dos casos, navegador e comportamento em produção [nao verificado]. 
 - Testes de volta existentes em `app/colaboradores/tests/test_volta_calendario_chamado.py:81,85,89,105,118,137,153,169,184`, `test_volta_calendario_drawer.py:21`.
 - Leitura estática concluída, execução dos casos [nao verificado].
 
-## 02/01 00:00 · sessao 77c750c64961 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: achado | proximo: ligar as dez provas existentes, sem duplicação | onde: app/docs/LEIS-UI.md:222
-
-**1. A trava hoje**
-
-- A lista contém **zero nomes**. O selo extrai o JSON de uma única linha e procura cada nome em `PROVAS`. Nome desconhecido dá `KeyError`. Linha ausente dá `AssertionError`. `app/core/tests/test_modelo_da_casa.py:28-32`
-- Nome repetido roda uma vez, porque o resultado é um dicionário. `Ausencias` e `Ausências` também apontam para a mesma prova. `app/core/tests/test_modelo_da_casa.py:21-32`
-- Lista vazia deixa quatro provas rodando obrigatoriamente. Uma mudança nas medidas cobradas por elas fica vermelha. A autorização do Ronald é uma exigência da L13, cuja frase o teste não interpreta. `app/core/tests/test_modelo_da_casa.py:66-108`, `app/docs/LEIS-UI.md:216-222`
-
-**2. As dez provas e os nomes propostos para a lista**
-
-| Nome | Arquivo, classe e função | Já roda sozinho? |
-|---|---|---|
-| Painel Situacional | `app/core/tests/test_modelo_da_casa.py:85` — `ModeloDaCasaTest.prova_painel` | Pelo selo |
-| Ausências com a gaveta | `app/core/tests/test_modelo_da_casa.py:88` — `ModeloDaCasaTest.prova_ausencias`; `app/ponto/tests/test_smoke_gaveta_ausencia.py:186-189` — `SmokeGavetaAusenciaTest.test_base_grande`, `test_base_menor`, `test_app_grande`, `test_app_menor` | Selo + testes próprios |
-| Colaboradores | `app/colaboradores/tests/test_lista_no_modelo.py:85-87` — `ListaNoModeloTest.test_lista_no_modelo` | Sim |
-| Gaveta da ficha | `app/colaboradores/tests/test_gaveta_da_ficha.py:131` — `GavetaDaFichaTest.test_gaveta_nas_portas_e_cascas` | Sim |
-| Ficha completa | `app/colaboradores/tests/test_ficha_no_modelo.py:50` — `FichaNoModeloTest.test_ficha_no_modelo` | Sim |
-| Postos | `app/colaboradores/tests/test_postos_no_modelo.py:70` — `PostosNoModeloTest.test_postos_no_modelo` | Sim |
-| Configurações | `app/core/tests/test_configuracoes_no_modelo.py:29` — `ConfiguracoesNoModeloTest.test_hub_direitos_e_modelo` | Sim |
-| Chamado aberto | `app/chamados/tests/test_chamado_no_modelo.py:88` — `ChamadoNoModeloTest.test_navegador` | Sim |
-| Central | `app/core/tests/test_modelo_da_casa.py:91` — `ModeloDaCasaTest.prova_central` | Pelo selo |
-| Vincular Colaboradores | `app/core/tests/test_modelo_da_casa.py:94` — `ModeloDaCasaTest.prova_vincular` | Pelo selo |
-
-**Nenhuma das dez carece de prova de aparência.** Todas têm verificações de medidas, geometria ou cores nos testes acima. Resultado efetivo da execução [nao verificado]. [nao verificado]
-
-**3. Desenho proposto**
-
-Substituir `app/docs/LEIS-UI.md:222` por exatamente esta linha.
-
-```text
-Telas aprovadas: ["Painel Situacional", "Ausências com a gaveta", "Colaboradores", "Gaveta da ficha", "Ficha completa", "Postos", "Configurações", "Chamado aberto", "Central", "Vincular Colaboradores"]
-```
-
-Em `app/core/tests/test_modelo_da_casa.py:21-37,103-108,178-180`, acrescentar os imports, substituir `PROVAS`, retirar o import de `prova_colaboradores` da classe e aplicar os trechos abaixo nos respectivos métodos. Proposta [nao verificado por execução].
-
-```python
-import unittest
-from importlib import import_module
-PROVAS = {
-    'Painel Situacional': ('prova_painel',),
-    'Ausências com a gaveta': ('prova_ausencias',
-        'ponto.tests.test_smoke_gaveta_ausencia.SmokeGavetaAusenciaTest.test_base_grande',
-        'ponto.tests.test_smoke_gaveta_ausencia.SmokeGavetaAusenciaTest.test_base_menor',
-        'ponto.tests.test_smoke_gaveta_ausencia.SmokeGavetaAusenciaTest.test_app_grande',
-        'ponto.tests.test_smoke_gaveta_ausencia.SmokeGavetaAusenciaTest.test_app_menor'),
-    'Colaboradores': ('colaboradores.tests.test_lista_no_modelo.ListaNoModeloTest.test_lista_no_modelo',),
-    'Gaveta da ficha': ('colaboradores.tests.test_gaveta_da_ficha.GavetaDaFichaTest.test_gaveta_nas_portas_e_cascas',),
-    'Ficha completa': ('colaboradores.tests.test_ficha_no_modelo.FichaNoModeloTest.test_ficha_no_modelo',),
-    'Postos': ('colaboradores.tests.test_postos_no_modelo.PostosNoModeloTest.test_postos_no_modelo',),
-    'Configurações': ('core.tests.test_configuracoes_no_modelo.ConfiguracoesNoModeloTest.test_hub_direitos_e_modelo',),
-    'Chamado aberto': ('chamados.tests.test_chamado_no_modelo.ChamadoNoModeloTest.test_navegador',),
-    'Central': ('prova_central',),
-    'Vincular Colaboradores': ('prova_vincular',),
-}
-# Em provas_aprovadas, substituir o retorno:
-    nomes = json.loads(linha[1])
-    provas = {prova: nome for nome in nomes for prova in PROVAS[nome]}
-    if len(nomes) != len(set(nomes)) or set(nomes) != set(PROVAS):
-        raise AssertionError('L13: lista e provas divergem')
-    return provas
-# Em test_telas_do_modelo, substituir de hoje = ... até o fim:
-        for prova, tela in provas_aprovadas(lei).items():
-            with self.subTest(tela=tela, prova=prova):
-                if '.' not in prova:
-                    getattr(self, prova)()
-                else:
-                    modulo, nome, metodo = prova.rsplit('.', 2)
-                    classe = getattr(import_module(modulo), nome)
-                    self.assertTrue(issubclass(classe, unittest.TestCase) and classe.__module__ == modulo)
-                    self.assertIn(metodo, unittest.TestLoader().getTestCaseNames(classe))
-# Acrescentar a test_guarda_da_lei:
-        with self.assertRaises(AssertionError): provas_aprovadas('Telas aprovadas: []')
-        linha = 'Telas aprovadas: ' + json.dumps(list(PROVAS))
-        with self.assertRaises(AssertionError): provas_aprovadas(linha[:-1] + ', "Central"]')
-```
-Importar o módulo permite consultar a classe sem expô-la à descoberta de testes do selo. Importar diretamente a classe no escopo global pode duplicar sua descoberta. Duplicação efetiva pelo runner [nao verificado]. A duplicação de Colaboradores ocorreria pela chamada manual já existente. `app/core/tests/test_modelo_da_casa.py:37,108`, `app/colaboradores/tests/test_lista_no_modelo.py:87`
-
-**4. Outros leitores.** Só encontrei o selo lendo a lista. `test_leis_indice.sh` lê `CORTES.json` e `LEIS.md`, assim como seu teste em `bin/tests/test_grade_fonte_em_dados.py:739-760`. A suíte inteira inclui os quatro aplicativos envolvidos. `bin/regua.sh:23`
-
-**5. RED e cinco defeitos a plantar na construção** [nao verificado por execução].
-
-RED inicial, exigir lista não vazia em `test_guarda_da_lei`, hoje vermelho pela leitura de `app/core/tests/test_modelo_da_casa.py:32`.
-
-1. Acrescentar `"Sem prova"` — `test_guarda_da_lei` e `test_telas_do_modelo`.
-2. Repetir `"Central"` — `test_guarda_da_lei` reforçado.
-3. Apontar Postos para método inexistente — `test_telas_do_modelo`.
-4. Aumentar a linha de Postos para 30px — `test_postos_no_modelo.py:47`.
-5. Tirar o arredondamento da gaveta de Ausências — `test_smoke_gaveta_ausencia.py:28`.
-
-**6. Teto.** Proposta de 1 linha de produto e 34 de teste, sem contar comentários de localização. Contaria conservadoramente `LEIS-UI.md` como produto. Regra específica de contabilização [nao verificado]. Cabe no aval fornecido, em uma volta. [nao verificado]
-
-**7. PERGUNTAS DE LEI: 0.** A L13 e o aval fornecido resolvem o desenho. `app/docs/LEIS-UI.md:216-227`, `CLAUDE.md:197-207`. O anexo `x_1_aval.txt` estava ausente na cópia, por isso usei o texto colado. Hash, RED e suíte [nao verificado].
-
-_3287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
