@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:25** · publicado em **01/01/2027 21:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:25** · publicado em **01/01/2027 21:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:25 · sessao 5f28ca9cec1e · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | proximo: provar e corrigir a perda do descanso do horista | onde: app/ponto/calculador/ajustes_semanais.py:147
+
+**BLOQUEIO**
+
+- D-9. O cadastro permite intermitente por `tipo_base`, mesmo com ciclo 6x1. Existe teste dessa combinação com cadastro persistido. `test_feriado_um_juiz_porta.py:29-34,364-384`, `regras.py:386-387`. [nao verificado]
+- Semana de dois repousos, cinco dias de 480 minutos trabalhados e falta decidida na quinta. Descanso calculável de 2.400/6 = 400 minutos, integralmente perdido. Esperado **zero**. Sai `perdido`, reflexo zero e `horista=None`. A conta do horista só ocorre quando conservado. `ajustes_semanais.py:146-158`, `app/docs/CORTES.md:4989`.
+- Incidência em produção e execução desse caso [nao verificado].
+
+**CONTRATO**
+
+- D-1. Cumpre. Nove campos, competência herdada, uma resposta por semana. Teste repete com mapas invertidos. `ajustes_semanais.py:16,129,161-162`, `test_v3_ajustes_semanais.py:53-54`. [nao verificado]
+- D-2. Cumpre. Domingo escolhe a fórmula. Cadastro indisponível deixa resposta nula. `ajustes_semanais.py:137-146`, `test_v3_ajustes_semanais.py:213`.
+- D-3. Cumpre. 120/6 = 20. `ajustes_semanais.py:149-155`, `test_v3_ajustes_semanais.py:201-202`.
+- D-4. Cura anterior conferida. 120×2/5 = 48. Feriado parado, 120×1/5 = 24. Editado ambíguo, reflexo nulo. `cadastro.py:69`, `ajustes_semanais.py:151-155`, `test_v3_ajustes_semanais.py:203`.
+- D-5. Gabaritos simples corretos. 60 diários + 120 semanais = 180, reflexo 30. Composição das pendências já encaminhada à 11a. `ajustes_semanais.py:118-144`, `test_v3_ajustes_semanais.py:219-223`.
+- D-6. Falta, suspensão e duas faltas produzem uma perda semanal. Reflexo zero. Atraso de seis minutos conserva. `ajustes_semanais.py:135-147`, `test_v3_ajustes_semanais.py:204-207`.
+- D-7. Sumiço e turno aberto conservam base conhecida de 120, com descanso e reflexo nulos. Falta decidida prevalece. `ajustes_semanais.py:145-147`, `test_v3_ajustes_semanais.py:207-211`.
+- D-8. SDF e ciclos excluídos com causa. `ajustes_semanais.py:19-24,132-134`, `test_v3_ajustes_semanais.py:226-227`.
+- D-9. Gabaritos conservados corretos. 2.400/6 = 400 e (2.700−180)/6 = 420. Perda do horista bloqueia conforme acima. `ajustes_semanais.py:156-160`, `test_v3_ajustes_semanais.py:228-232`.
+- D-10. Semana vazia conservada, reflexo zero. `ajustes_semanais.py:145-155`, `test_v3_ajustes_semanais.py:210`.
+- D-11. Uma resposta adicional por semana, identificada pelo ID. `diff_calculador.py:116-117`, `test_s5b_porta_unica.py:68-91`.
+- D-12. Resta a FAMILIA abaixo. `ajustes_semanais.py:119,141,144`.
+
+**ORIGEM, ESPERA E BASE**
+
+- Origem correta nos dois ramos. 120/6 = 20, 120×2/5 = 48. Falta na quinta produz zero em ambos. `test_v3_ajustes_semanais.py:201-205`, `ajustes_semanais.py:146-155`, `motor_calculo_v2.py:3964-3989`.
+- Pendência isolada comum de 120 dá 20. Pendência própria de folga ou feriado fica fora. `ajustes_semanais.py:118-144`, `he_diaria.py:88-102`.
+- Juntas, deslocando as pendências pelos dias da semana, cinco jornadas de 528, mais 60 comuns e 240 de rubricas próprias: (420−240)/6 = 30. A autorização integral dá (60+120)/6 = 30. `ajustes_semanais.py:94-105,118-144`.
+- Contracaso já destinado à 11a. Segunda com 120 pendentes, sexta recusada e sábado previsto de 60 pendentes. Excedente 180. Publica `max(60,120)/6 = 20`. Autorizando as pendências, (120+60)/6 = 30. `ajustes_semanais.py:98-105,144`.
+- F12 correto. Dobra de 300 excluída, 150×2/5 = 60. Feriado parado, 150×2/4 = 75. Norma nova, 150/6 = 25. `test_v3_ajustes_semanais.py:215-218`.
+- Intervalo indenizado excluído. 2.580−2.520−60 = zero semanal. `ajustes_semanais.py:31-40,95`, `test_v3_ajustes_semanais.py:130-133`.
+
+**DIVISÃO ANTIGA E VIRADA**
+
+- As duas portas ambíguas chegam a `origem='editada'`, `trabalha=False`. Ambas produzem `repouso=None`. `ponto/portas/celula.py:799-808,969-971,1465-1469`, `cadastro.py:69`.
+- Folga fixa, marcada e editada em dia comum continuam repouso. Feriado que suprimiu trabalho, gerado ou sem célula, fica fora. `escala/models.py:1094-1120,1598-1609,1655-1660`, `test_v3_cadastro_por_dia.py:120-122`.
+- Motivo publicado pelo comando. Semana sem extras e com essa única ambiguidade devolve zero sem causa adicional. `ajustes_semanais.py:154-155,161`, `diff_calculador.py:116-117`. [nao verificado]
+- Dia trabalhado e folga trabalhada dividem. Feriado parado em dia previsto fica fora. Domingo originalmente de folga conta. Abono integral em dia previsto fica fora dos dois lados, 120×2/4 = 60. `ajustes_semanais.py:151-155`, `test_v3_ajustes_semanais.py:203,208-209`.
+- Admissão e desligamento respeitados pelo filtro. Admissão no meio da semana, 120/4 = 30. `lavratura_dia.py:45-47`, `test_v3_ajustes_semanais.py:212`.
+- Campo novo sem consulta adicional. Folgas e feriados chegam carregados. `cadastro.py:21-22,34-45,69`, `escala/models.py:1569-1577,1687-1692`.
+- Virada preserva seleção, ordem e composição das linhas diárias. Faltas e abonos carregados desde `lo`. `diff_calculador.py:85-105`, `pontualidade.py:22-68`, `lavratura_dia.py:45-47`.
+- `_fora_da_semana` preserva classificação e precedência anteriores. `ajustes_semanais.py:19-24,59-62`, `x_1_peca.patch`.
+- Selo captura chamadas diretas e apelidos encadeados. Atribuição anotada escapa. `test_s5b_porta_unica.py:68-100,685-707`.
+- Teto informado como **75/75 produto e 66/66 teste**. `x_7_construtor.md:9-19`. Numstat independente [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+- Placar fornecido registra 28 defeitos plantados capturados. `x_5_placar.txt:4-32`. Execução independente e igualdade dos pagamentos reais [nao verificado].
+
+**FILA — 7**
+
+1. Mudança de repousos durante a semana. `ajustes_semanais.py:137`.
+2. Ordem e competência de várias semanas. `test_v3_ajustes_semanais.py:195-197`.
+3. Teste mascara a entrega incorreta dos fatos pelo comando. `test_v3_ajustes_semanais.py:50-54`. [nao verificado]
+4. Apelido por atribuição anotada. `test_s5b_porta_unica.py:703-706`.
+5. Causa específica de SDF misto. `ajustes_semanais.py:24`.
+6. Gabaritos adicionais de férias, afastamento, desligamento, perda pela fórmula antiga e feriado editado sem extras. `test_v3_ajustes_semanais.py:203-213`.
+
+**FAMILIA**
+
+7. Comparações diretas de restos inferiores a um segundo, já encaminhadas à 11a. `ajustes_semanais.py:119,141,144`, `pontualidade.py:73`.
 
 ## 01/01 21:25 · sessao c02fcfc671da · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -858,32 +919,4 @@ A cópia veio sem metadados Git. `git show HEAD~1` falhou. A base foi reconstitu
 
 Nenhuma abertura proposta, teto zero voltas pela ausência de dano medido. `CLAUDE.md:263-283`. Consultas e referências adicionais enviadas ao agente principal.
 
-## 01/01 21:09 · sessao 87df84c9a5c8 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: verde | onde: app/ponto/models.py:120 e bin/deploy.sh:295
-
-1. **Separação.** O modelo e a migration conferem com x_1. As portas e o escritor ficaram em x_2. Identidade com a árvore aprovada por hash [nao verificado].
-2. **Prova a quente.** Sim. O programa executa `django.setup()`, verifica os três módulos ausentes da memória e somente depois troca os arquivos. Os dois passos passam nas duas cascas (x_5:10-17, x_4:2-8).
-3. **Convivência por uma semana.**
-   - Censo: a classe não contém escritas e migrations ficam fora da varredura (app/ponto/models.py:120-138, app/core/censo_escritas.py:78-85).
-   - Mapa: o teste exige que as portas declaradas existam. Modelo sem escritor declarado não o derruba (app/core/tests/test_censo_escritas.py:325-359).
-   - Migration: 0084 depende da 0083. A proteção contra TRUNCATE é dispensada na régua (app/ponto/migrations/0084_livro_da_marcacao.py:5-12, app/config/settings/ci.py:41).
-   - Sombra: nenhum campo novo casa com o padrão de colunas pessoais (bin/sombra_regras_pessoais.py:194-197, app/ponto/models.py:121-128).
-   - Folha: a autoridade de apuração continua lendo `Batida` (app/ponto/turnos.py:3126-3158).
-4. **Ordem.** Migração na linha 295, HUP na 338. A tabela é independente, sem chave estrangeira nem alteração de tabela existente (app/ponto/migrations/0084_livro_da_marcacao.py:14-46).
-5. **Volta.** A batida continua funcionando mesmo se as portas nunca subirem. Seu escritor permanece independente do livro (app/ponto/registro_batida.py:171-230). Reversão executada [nao verificado].
-6. **Processo aquecido.** Sim, desde que recarregado após o primeiro passo. O import tardio encontra `ToqueMarcacao` já carregado (app/ponto/utils_turno_orfao.py:46, app/ponto/models.py:120, x_4:4).
-7. **Mensagem x_6.**
-   - Dois passos e tabela protegida: verdade (app/ponto/migrations/0084_livro_da_marcacao.py:40-46).
-   - Batida igual e risco da junção única: coerentes com a prova (x_4:2-8).
-   - Caso de origem: confirmado para os imports (x_5:10-17).
-   - LEI-AKITA: padrão cadastrado (app/docs/GLOSSARIO.md:11).
-
-**Fila.**
-- O RED `test_livro_da_marcacao.py` anunciado em x_6 não aparece nos dois patches fornecidos. Inclusão no próximo comboio [nao verificado].
-- A contagem futura pode acusar falta de toques durante os dias entre os passos, pois usa a data da migration como início (app/ponto/livro_marcacao.py:65-79, anexo x_2).
-- O deploy dispensa a confirmação dos workers quando não consegue listar seus PIDs (bin/deploy.sh:341). Recarga integral em produção [nao verificado].
-
-Suíte completa, selos executados e banco de produção [nao verificado]. [nao verificado]
-
-_3195 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
