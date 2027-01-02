@@ -34184,3 +34184,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:52 colhido PILULA-UMA-MEDIDA r_relogio1/r.rc (06:50 rc=0): 45 testes verdes e o defeito plantado pego
 - 06:52 DECIDIDO PELA LEI L-099 e AVISO 06:52: o ensaio caiu de novo às 06:48 no vigiar_fio_morto, pela memória compartilhada de 64 MB do sombra_db; não é código; c78, c80 e c81 esperam a letra do Ronald para recriar o contêiner | contestável
 - 06:52 CRON-NAO-CABE-SOMBRA-155-MIN: o ensaio reduzido, autorizado (ENSAIO-CONSTROI-3012-0822) e aprovado em 30/12 (f4e9aa357), nunca subiu; o recibo vale igual sobre o topo do c81; entra no pouso de ferramentas, por último
+- 06:59 colhido PILULA-UMA-MEDIDA verif_relogio2/r.rc (06:56 rc=0): verde, fila 0: o bloqueio da hora real fechou
+- 06:59 colhido PILULA-UMA-MEDIDA r_relogio2/r.rc (06:58 rc=0): 45 testes verdes, defeito plantado pego; peça 18 do c81 pronta (bd5c15c8cc)
+- 06:59 colhido PILULA-UMA-MEDIDA construtor_relogio2/r.rc (06:53 rc=0): o congelamento subiu para a base dos testes
+- 06:59 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO certifica2/r.rc (06:57 rc=0): 38 peças reais, só as duas primeiras do c56u acusam, com razão
+- 06:59 c81 remontado em rodada_d com 20 elos, topo 01f4bdcaff: os 17, a peça 18, o conferente e a memória do ensaio; conferência dos elos armada para 07:16; a suíte e a bateria esperam o c80 no ar
+- 06:59 DESPACHO ENTRADA-LOTE89-0201 a ENTRADA-LOTE92-0201: quarenta linhas antigas de produto -> Codex leitura
+- 07:01 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO leitura2/r.rc (07:00 rc=0): bloqueia 0, fila 1; leitura final no opus em curso
+- 07:01 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: leitura final com APROVA-DIFF do conferente (3288175e4f) -> opus
+- 07:02 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_d/akita/r.rc (07:02 rc=0): selo das mensagens verde na árvore de 20 elos, 01f4bdcaff; faltam os elos das 07:16, a suíte e a bateria depois do c80
