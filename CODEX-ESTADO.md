@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:39** · publicado em **01/01/2027 21:39** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:45** · publicado em **01/01/2027 21:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:45 · sessao 1e11c9405cd9 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED, mutantes e suíte, e encaminhar ao opus final | onde: app/ponto/calculador/ajustes_semanais.py:158
+
+## 1. Entrega
+
+Apliquei integralmente o **x_4_troca.patch**, na BASE `31d15ffa114f84235bd050e89ce1f7c9eb7b171d`, sem alterações adicionais.
+
+Os seis hashes resultantes coincidem com os do anexo.
+
+| Arquivo | Linhas inseridas | Hash |
+|---|---:|---|
+| ajustes_semanais.py:7 | 62 | `b322c70547` |
+| cadastro.py:15 | 4 | `41868c641a` |
+| diff_calculador.py:30 | 8 | `87e7119350` |
+| test_v3_ajustes_semanais.py:8 | 61 | `0461407051` |
+| test_v3_cadastro_por_dia.py:120 | 3 | `813f2188e6` |
+| test_s5b_porta_unica.py:68 | 2 | `2735804507` |
+
+**Teto conferido por `git diff --numstat HEAD`.**
+
+- Produto: **74/75**.
+- Testes: **66/66**. [nao verificado]
+- Seis arquivos com sintaxe Python validada por AST.
+- Novos `except`: **0**.
+- Novos `fallback`: **0**.
+- `git diff --check HEAD` sem apontamentos.
+- HEAD permanece na BASE, sem commit. [nao verificado]
+
+Suíte, RED executado, mutantes executados e igualdade dos pagamentos [nao verificado]. [nao verificado]
+
+## 2. Conferência das decisões
+
+| Decisão | Leitura estática | Onde |
+|---|---|---|
+| D-1 | Uma resposta de nove campos por semana, preservando ordem e competência. | ajustes_semanais.py:16,128–134,160–161 |
+| D-2 | Domingo seleciona a fórmula. Cadastro indisponível produz dúvida com causa. | ajustes_semanais.py:137–146 |
+| D-3 | Norma nova com divisor seis. Origem: 120/6 = 20. | ajustes_semanais.py:150–156 |
+| D-4 | Fórmula antiga por dias trabalhados e repousos reconhecidos. Feriado editado ambíguo deixa reflexo indeterminado. | cadastro.py:69; ajustes_semanais.py:151–156 |
+| D-5 | Cotas comuns mais HE semanal autorizada. Folga e dobra excluídas. Ressalvas de composição destinadas à fatia 11. | ajustes_semanais.py:116–144 |
+| D-6 | Falta decidida produz uma perda semanal, com reflexo zero. | ajustes_semanais.py:135–148 |
+| D-7 | Dúvida preserva base conhecida. Falta decidida prevalece sobre a dúvida. | ajustes_semanais.py:138–148 |
+| D-8 | SDF e ciclos excluídos. Ressalva na causa do SDF misto. | ajustes_semanais.py:19–24,132–134 |
+| D-9 | Horista com perda decidida recebe zero, inclusive com cadastro ausente, um repouso ou vínculo misto. Horas normais passam por `sobra` e limite inferior zero. | ajustes_semanais.py:147–159 |
+| D-10 | Semana vazia, julgada e sem falta conserva o descanso com reflexo zero. | ajustes_semanais.py:145–156 |
+| D-11 | Comando publica um registro adicional por semana, identificado pelo ID. Selo inclui a porta nova. | diff_calculador.py:114–121; test_s5b_porta_unica.py:68,98 |
+| D-12 | Corrigida a conta das horas normais. Permanecem as comparações diretas da família encaminhada à fatia 11. | ajustes_semanais.py:119,141,144,158; pontualidade.py:73 |
+
+## 3. RED e mutantes
+
+Na BASE, os três novos testes semanais encontram primeiro a ausência do campo `repouso` em `CadastroDia`, exigido pelo `_replace` da montagem do cenário. O motivo é verificável estaticamente em `cadastro.py:15` e `test_v3_ajustes_semanais.py:47`. [nao verificado]
+
+As mordidas específicas esperadas são as seguintes.
+
+| Caso | Gabarito | Mutante a plantar |
+|---|---|---|
+| Origem, ambos os regimes | 20 e 48 | Trocar `vezes, divisor = [True], 6` por `[True], 5`. |
+| F12 | Base 150, reflexo 60 | Remover `if q.origem not in ('folga','feriado')`. |
+| Falta e suspensão | Perdido, reflexo zero | Remover `if True in faltas.values()` da seleção de `descanso`. |
+| Abono | Conservado, reflexo 20 | Incluir o dia abonado entre os trabalhados do divisor antigo. |
+| Turno aberto | Base conhecida 120, reflexo nulo | Retirar `None in faltas.values()` da dúvida. |
+| Atraso de seis minutos | Conservado | Fazer a perda considerar também atraso positivo. |
+| Extra diária e semanal | 180/6 = 30 | Trocar `base = decidida+semanal` por `base = decidida`. |
+| HE sem decisão | Base zero, reflexo pendente 20 | Somar `espera` à base decidida. |
+| SDF e 12x36 | Campos nulos e causa | Suprimir a exclusão em `if _fora_da_semana(cs)`. |
+| Horista | 2.400/6 = 400 | Trocar o divisor seis por cinco. |
+| Horista com perda | Zero nos seis arranjos | Trocar `0 if True in tipos else None` por `None`. |
+| Resto e negativo do horista | Zero | Trocar `max(0,sobra(s.trabalho,max(s.excedente,base+espera)))` pela subtração direta. |
+
+Locais dos gabaritos: `test_v3_ajustes_semanais.py:199–232`. Locais das regras: `ajustes_semanais.py:118–159`. Execução dos mutantes [nao verificado].
+
+**Demais selos e propriedades**
+
+- Cadastro — na BASE, a leitura de `.repouso` encontra campo inexistente. Mutante: substituir a expressão de `repouso` por `trabalha is False`, eliminando a distinção dos feriados. `test_v3_cadastro_por_dia.py:120–122; cadastro.py:69`.
+- Porta única — na BASE, falta a chamada exigida pelo conjunto `permitidas`. Mutante: remover `descanso_e_reflexo(...)` do comando. `test_s5b_porta_unica.py:68–91; diff_calculador.py:116`.
+- Idempotência e ordem dos dias — comparação da segunda execução com mapas invertidos. `test_v3_ajustes_semanais.py:53–54`.
+- Consultas — o caminho do teste está dentro de `assertNumQueries(0)`. `test_v3_lavratura_dia.py:25–43`. [nao verificado]
+
+## 4. Ressalvas e defeitos adicionais a plantar
+
+Mantive a troca literal, conforme solicitado. Discordo de considerar integralmente encerradas estas verificações.
+
+| Caso sem prova suficiente | Trecho literal → troca do mutante |
+|---|---|
+| Domingo com cadastro diferente da segunda | `cs[-1].parametros` → `cs[0].parametros`. O cenário atual uniformiza o cadastro. `ajustes_semanais.py:137; test_v3_ajustes_semanais.py:47`. |
+| Ordem de várias semanas | `for s in semanas:` → `for s in reversed(semanas):`. O teste atual recebe uma semana. `ajustes_semanais.py:129; test_v3_ajustes_semanais.py:196`. | [nao verificado]
+| Competência na virada | `Descanso(*s[:3],` → `Descanso(*s[:2], (s.segunda.month,s.segunda.year),`. O gabarito atual compara os campos financeiros. `ajustes_semanais.py:160; test_v3_ajustes_semanais.py:197`. |
+| Entrega dos fatos pelo comando | `descanso_e_reflexo(semanas,cadastro,noturno,lavrados)` → `descanso_e_reflexo(semanas,cadastro,noturno,{})`. O teste recompõe os fatos reais depois de interceptar a chamada. `diff_calculador.py:116; test_v3_ajustes_semanais.py:51–53`. | [nao verificado]
+| Escala 24x48 | `c.ciclo in TipoEscala.CICLICOS` → `c.ciclo == '12x36'`. Falta o caso explícito 24x48. `ajustes_semanais.py:21; test_v3_ajustes_semanais.py:227`. |
+| Apelido por atribuição anotada | `a=h.{porta}` → `a: object=h.{porta}` no cenário do selo. O reconhecedor trata `ast.Assign`. `test_s5b_porta_unica.py:99,703–706`. |
+
+A sobrevivência efetiva dos mutantes propostos está [nao verificado].
+
+**Divergências remanescentes**
+
+- SDF misto recebe a causa `SDF: parcela fixa`. Os valores saem nulos, mas a causa não identifica a mistura. `ajustes_semanais.py:24`.
+- D-12 conserva as comparações diretas de restos em `ajustes_semanais.py:119,141,144`, já destinadas à fatia 11.
+- B13, B14 e B15 têm cenários equivalentes com base de 120 minutos. Os gabaritos literais de 60 minutos solicitados não aparecem nos testes acrescentados. `test_v3_ajustes_semanais.py:201–211`. [nao verificado]
+
+A execução dos 33 defeitos plantados informados no brief permanece sob certificação da sessão [nao verificado].
+
+**LEI-AKITA:** origem=app/ponto/calculador/ajustes_semanais.py:124, testemunha=semana e falta julgadas, RED=test_v3_ajustes_semanais.py:199–232, quem-mais-le=diff_calculador.py:116, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
 
 ## 01/01 21:39 · sessao 2abf832f70f6 · ENTRADA-LOTE68-0101 · leitura · origem=Code
 
@@ -824,45 +929,4 @@ Central conferida e referências enviadas ao agente principal. Os pontos decisiv
 - Arquivados e Validar em lote da Central são portas avulsas de universo próprio, atualmente sem recorte de supervisor. `app/chamados/views_arquivar.py:174-201`, `app/chamados/views_cobrar.py:456-474`.
 - Estimativa da Central de 13 a 24 linhas de produto, além do helper compartilhado, e 32 a 60 de teste [nao verificado]. [nao verificado]
 
-## 01/01 21:16 · sessao 2d674f4cecf4 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie do item (10) | onde: app/colaboradores/views.py:1171
-
-**a) Conferência por assunto**
-
-- **(10) Verde.** A gaveta conta batidas brutas e omite os dados de login e aplicativo. A correção usa fontes existentes. `app/colaboradores/views.py:1171`, `app/colaboradores/views.py:1233`, `app/colaboradores/services/detalhe.py:49`, `app/core/canal.py:19`.
-- **(8) Verde.** A página solta está registrada na fila. A própria view contém a gravação, a permissão e o retorno que precisam ser tratados. `app/docs/BACKLOG.md:3598`, `app/colaboradores/views.py:3308`.
-- **(1) a (7) Verde.** As emendas expressas autorizam a escolha na sessão e sua extensão às três telas. O contorno azul continua valendo. `app/docs/CORTES.md:4804`, `app/docs/CORTES.md:3890`, `app/docs/CORTES.md:4883`, `CLAUDE.md:214`.
-
-**b) LEIS-UI**
-
-- L1, L2 e L6 exigem recorte coerente entre lista, contadores e ações, com componente e aplicador comuns. Compatível com o aval. `app/docs/LEIS-UI.md:12`, `:23`, `:68`.
-- A volta ao contexto deve usar o juiz existente `destino_volta`. `app/docs/CORTES.md:1021`, `app/core/respostas.py:80`.
-- O X é permitido. Deve produzir a ação anunciada e, se for ícone, seguir a L10. `app/docs/LEIS-UI.md:39`, `:121`.
-- Limpar normalmente apaga todos os filtros. O item (4) autoriza expressamente preservar Supervisor nas duas telas. `app/core/filtro.py:306`, `app/core/tests/test_contract_filtro_universal.py:232`.
-- A aparência está autorizada nos limites escritos. L12 e L13 são respeitadas. `app/docs/LEIS-UI.md:203`, `:216`.
-
-**c) Caminhos proibidos**
-
-- **(8) Sim.** As três entradas chegam à mesma porta. É possível corrigir formulário, recusa e retorno em colaboradores, usando o juiz de destino existente. `app/ponto/services/diagnostico_escala.py:222`, `app/escala/services/cadastro_realidade.py:906`, `app/colaboradores/urls.py:97`.
-- **(1) a (7) Sim.** Os pontos de intervenção estão em chamados, colaboradores, core e seus templates. `app/chamados/views_resolver.py:144`, `app/chamados/services/resolver_lavrado.py:122`, `app/chamados/views_cobrar.py:56`, `app/colaboradores/views_uniformes.py:45`.
-
-**d) Sessão**
-
-- Sim, é uma gravação na tabela de sessões existente. O aval autoriza expressamente essa única escrita nos itens (1) e (2) e no Proibido. `app/config/settings/base.py:144`, `CLAUDE.md:214`.
-
-**e) VEZ e TETO**
-
-- Corretos conforme o aval fornecido. Primeiro (10), depois (8), depois (1) a (7), respeitando as vagas e o comboio montado. Tetos respectivos de 15/35, 40/70 e 150/260, com 1, 1 e 2 voltas. `CLAUDE.md:214`, `:277`, `.claude/skills/raias-e-pouso/SKILL.md:44`.
-
-**Observações**
-
-1. O aval literal foi lido pelo anexo da mensagem. Sua presença na cópia, o hash Git e o estado do c77 estão [nao verificado].
-2. Os números de produção, a contagem de pessoas do Vincular e a marcação RESPONDIDA do item (9) estão [nao verificado].
-3. O cumprimento dos tetos depende do diff do construtor. [nao verificado].
-4. A regra do B3 também admite liberação por opus independente em caso de ERRO-BOBO. A sessão pode reservar a liberação ao Ronald. `.claude/skills/paradas-e-avais/SKILL.md:23`.
-5. Se houver alteração em JavaScript comum ou template base, observar o portão de smoke nas duas cascas. `.claude/skills/front-ui/SKILL.md:15`.
-
-**Os três assuntos seguem.** `CLAUDE.md:214`.
-
-_3202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
