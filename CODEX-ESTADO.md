@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:27** · publicado em **01/01/2027 23:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:27** · publicado em **01/01/2027 23:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:27 · sessao bc31c19e95da · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: achado | proximo: RED da peça 1, corrigir posto efetivo e travar antes de encerrar | onde: app/ponto/services/geofence.py:433
+
+## 1. O posto da batida
+
+- A batida guarda `ordem_substituicao`, FK para `OrdemSubstituicao`, e `posto_efetivo`, FK protegida para `Posto`. Ambos admitem valor nulo. `app/ponto/models.py:87-100`
+- Os dois kernels da API e a triagem preenchem esses campos durante a substituição. `app/api/views.py:595-596`, `app/api/views_core.py:573-574`, `app/ponto/services/triagem_batida.py:701-702`
+- A autoridade já existe: **`Batida.posto_para_calculo`**. Devolve o posto efetivo ou, na ausência dele, o posto da ficha. `app/ponto/models.py:102-105`
+- O produtor `verificar_geofence` usa essa propriedade; a reavaliação usa exclusivamente `ch.colaborador.posto`. B3 confirmado na cópia. `app/ponto/services/geofence.py:258,433-444`
+- A cura proposta carrega as batidas com `select_related('posto_efetivo', 'colaborador__posto')` e pergunta à propriedade de cada uma. Continua usando `calcular_distancia`, `raio_do_posto` e `classificar_posicao`. `app/ponto/services/geofence.py:442-444`
+
+## 2. Batidas retiradas e casos antigos
+
+- O filtro é `retratada_em__isnull=True`. A autoridade reutilizável é `batidas_apuraveis`, inclusive para filtrar um lote em memória. `app/ponto/turnos.py:3126-3151`
+- A própria Resolver já filtra as batidas ligadas ao chamado por pessoa e retratação. `app/chamados/services/acoes_chamado.py:322-326`
+- Carregar primeiro as batidas ligadas, inclusive retiradas, permite distinguir uma retirada de uma ocorrência antiga sem batida encontrada. Preservar o julgamento legado com o posto da ficha e precisão desconhecida. `app/ponto/services/geofence.py:409-415,436-444`
+- Se todas as ocorrências forem descartadas, manter o chamado vivo. O destino está registrado na lista do DP. `app/docs/BACKLOG.md:3030`
+- Posto inexistente ou sem pino impede o encerramento. Aplicar essa guarda a cada posto utilizado. `app/ponto/services/geofence.py:434-435`
+- Posto desativado continua existindo e pode ter pino. A regra atual permite julgá-lo. A exclusão física é protegida pelas relações da batida e da pessoa. `app/colaboradores/services/estrutura.py:180-184`, `app/ponto/models.py:94-100`, `app/colaboradores/models.py:324`
+
+## 3. AS TRAVAS
+
+| Porta | Ordem atual | Onde |
+|---|---|---|
+| Edição do posto | Posto, explicitamente quando grava `exigente`, e pelo UPDATE nos demais campos | `app/colaboradores/services/estrutura.py:156-176` |
+| Mudança de município | Escrita do posto → regeneração dos vínculos | `app/colaboradores/services/estrutura.py:197-204` |
+| Atribuição de supervisor | Postos por PK → ligações de conta por PK | `app/colaboradores/services/estrutura.py:317-326,503-504` |
+| Cadastro da pessoa | Pessoa → gravação | `app/colaboradores/services/colaborador.py:72-88,156-178` |
+| Troca de posto da pessoa | Empresas → pessoas → vínculos por PK → células por data | `app/colaboradores/views.py:777-784,1683-1689`, `app/colaboradores/services/vinculo.py:1242-1253` |
+| Troca de calendário | Empresa → pessoa → vínculo | `app/colaboradores/services/vinculo.py:517-519` |
+| Restauração de vínculo | Vínculos por PK → células | `app/colaboradores/services/vinculo.py:1133-1143,1308-1310` |
+| Retratação automática | Pessoa → disputas → chamados → perguntas, quando necessárias | `app/chamados/reconciliador.py:571-599,630` |
+| Produtor geofence | Pessoa → criação ou agregação ao chamado | `app/ponto/services/geofence.py:357-389` |
+| Reavaliação geofence | Julgamento sem trava → porta de retratação | `app/ponto/services/geofence.py:431-457` |
+
+A ordem global é centralizada em `PerguntaDisputa.trava_na_ordem`, com PK crescente dentro de cada grupo. `app/chamados/models.py:3264-3364`
+
+**Sequência proposta, por chamado:**
+
+1. Abrir `transaction.atomic()` e descobrir os postos candidatos pelas ocorrências. `app/ponto/services/geofence.py:409-415`
+2. Travar os postos em PK crescente com `select_for_update(no_key=True)`. Há precedente na casa. `app/colaboradores/services/estrutura.py:317-318`
+3. Travar pessoa, disputas e chamados pela porta global. `app/chamados/models.py:3264-3287`
+4. Reler chamado, situação, pessoa, batidas e postos. Se apareceu posto ainda não travado, abandonar esse encerramento sem adquirir nova trava. `app/chamados/services/acoes_chamado.py:55-72`
+5. Julgar novamente as ocorrências elegíveis. Havendo acusação, falta de pino ou ausência de ocorrências elegíveis, manter vivo. `app/ponto/services/geofence.py:433-446`
+6. Encerrar pela mesma `retratar_com_motivo`, mantendo as travas até o commit, a trilha e as recusas existentes. `app/chamados/reconciliador.py:562-606,647-670`
+
+**Risco de espera circular:** a marca de feriado já trava posto antes de encerrar chamados. A Resolver também trava posto antes da pessoa. Inverter essa ordem na cura permite que cada porta espere pela outra. `app/colaboradores/services/feriado_do_posto.py:348-373`, `app/chamados/services/acoes_chamado.py:55-72`
+
+Usar `no_key=True` segue o precedente que permite referências por FK durante a trava do posto. `app/colaboradores/services/estrutura.py:316-318`
+
+## 4. Evento e vigia
+
+- O sinal atual seleciona somente chamados vivos de pessoas cadastradas no posto editado. `app/ponto/signals.py:342-345`
+- Consulta proposta: manter esse ramo e acrescentar `Q(colaborador_id__in=batidas_apuraveis(None).filter(posto_efetivo_id=instance.pk).values('colaborador_id'))`. Uma consulta SQL de seleção, com subconsulta. `app/ponto/turnos.py:3126-3159`, `app/ponto/signals.py:342-345`
+- Dentro da reavaliação, conferir se a batida efetiva pertence às ocorrências daquele chamado. Isso exclui candidatos encontrados por substituições antigas sem relação com o chamado vivo. Há consultas adicionais por chamado na releitura sob trava. Contagem executada [nao verificado].
+- O contexto guarda nome, endereço, geometria e raio do posto original, além dos IDs das batidas. Falta identificador do posto por ocorrência. `app/ponto/services/geofence.py:344-351,377-394`
+- Manter `transaction.on_commit`. O evento adquire suas próprias travas após a edição ser confirmada. `app/ponto/signals.py:337-346`
+- B4 confirmado: hoje existe uma janela entre julgamento e encerramento. O evento posterior só encontra chamados vivos. `app/ponto/services/geofence.py:431-457`, `app/ponto/signals.py:342-345`
+- O vigia das 07h24 usa `--alarme`, apenas conta candidatos e sai com código 2 quando os encontra. Com `--apply` manual, usa a mesma cura e pode encerrar candidatos diferentes dos atuais. `app/config/crons.py:554`, `app/ponto/management/commands/reconciliar_geofence.py:27-43`
+
+## 5. CENSO
+
+**LEITORES**
+
+- Reavaliação, dois chamadores de produção encontrados: sinal de posto e comando de reconciliação. `app/ponto/signals.py:345`, `app/ponto/management/commands/reconciliar_geofence.py:34`
+- Posto efetivo: produtor, geometria do turno e ping dos dois kernels e do ponto web. `app/ponto/services/geofence.py:222,258`, `app/api/views.py:2352`, `app/api/views_core.py:921`, `app/ponto/views.py:3220`
+- Gaveta da Resolver: permanece medindo pelo posto da ficha, conforme aval. `app/chamados/services/resolver_caso.py:436-442`
+
+**ESCRITORES**
+
+- Registro, retirada e restauração de batidas. `app/ponto/registro_batida.py:171,399-424`
+- Cadastro e edição do posto. `app/colaboradores/services/estrutura.py:127-131,156-184`
+- Alertas e chamados GPS, inclusive agregação de ocorrências. `app/ponto/services/geofence.py:254-389`
+- Fechamento, justificativa vinculada, perguntas e trilha de retratação. `app/chamados/reconciliador.py:647-670`
+
+**PROVAS**
+
+- Reavaliação, legado, dry-run, precisão e evento. `app/ponto/tests/test_reconciliar_geofence.py:68-112`
+- Posto efetivo normal e substituição. `app/ponto/tests/test_motor_substituicao.py:187-206`
+- Agrupamento do produtor. `app/ponto/tests/test_geofence_dedup.py:42-91`
+- Juiz único, posto de referência e raio. `app/ponto/tests/test_contract_geofence_juiz_unico.py:44-71`, `app/ponto/tests/test_juiz_classificar_posicao_nasce.py:30-48`, `app/core/tests/test_selo_raio_de_um_sitio.py:89`
+- Catálogo e retratação atômica com recusas. `app/ponto/tests/test_geofence_catalogo_premissa.py:67-72`, `app/ponto/tests/test_jz1_autoridade_unica.py:187`, `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524`
+- Catraca da trava global e prova concorrente já utilizável como molde. `app/chamados/tests/test_e1_v7_catracas.py:387`, `app/chamados/tests/test_resolver_atos.py:530`
+
+**TESTES QUE CAEM** [nao verificado]
+
+- Se simplesmente excluir toda ocorrência sem batida encontrada, caem as provas que usam IDs históricos sem registro correspondente. `app/ponto/tests/test_reconciliar_geofence.py:41-45,83`, `app/ponto/tests/test_jz1_autoridade_unica.py:199-208`
+- Se exigir batida ligada até no legado, cai também a prova da recusa por competência entregue. `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524`
+- Com o desenho proposto, nenhuma quebra de teste existente identificada por leitura. Execução [nao verificado]. [nao verificado]
+
+## 6. Contrato e matriz de testes [nao verificado]
+
+Entrada: chamados GPS vivos, contexto novo ou legado, `aplicar=False` por padrão e relatório opcional. Preservar retorno e motivos de recusa. `app/ponto/services/geofence.py:409-429,457-465`
+
+| Teste proposto | Resultado exigido | Onde | [nao verificado]
+|---|---|---|
+| R1. Batida normal corrigida | Encerra com trilha | `app/ponto/services/geofence.py:446-465` |
+| R2. Substituição ainda acusando | Permanece vivo | `app/ponto/models.py:103-105` |
+| R3. Substituição corrigida em outro posto | Encerra pelo evento | `app/ponto/signals.py:342-345` |
+| R4. Retirada fora e outra dentro | Encerra | `app/ponto/turnos.py:3148-3151` |
+| R5. Todas retiradas | Permanece vivo | `app/docs/BACKLOG.md:3030` |
+| R6. Ocorrência antiga sem batida | Julgamento anterior preservado | `app/ponto/services/geofence.py:409-415` |
+| R7. Posto efetivo sem pino | Permanece vivo | `app/ponto/services/geofence.py:434-435` |
+| R8. Edição concorrente entre julgamento e fecho | Edição espera pela trava | `app/chamados/tests/test_resolver_atos.py:530` |
+| R9. Transferência durante espera da trava | Recusa encerramento se surgir posto não travado | `app/chamados/services/acoes_chamado.py:69-72` |
+| R10. Competência entregue | Recusa preservada | `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524` |
+
+R2–R5, R7 no posto efetivo, R8 e R9 devem demonstrar os defeitos ou suas corridas. R1, R6 e R10 protegem comportamento existente. Vermelhos efetivamente executados [nao verificado].
+
+Padrões realizados: **Single Writer Principle**, arquitetura orientada a eventos e registro imutável com evento compensatório. `app/docs/GLOSSARIO.md:12,16,28`
+
+## 7. Seis defeitos para plantar
+
+1. Julgar tudo pelo posto da ficha. R2. `app/ponto/services/geofence.py:433`
+2. Contar batida retirada. R4. `app/ponto/turnos.py:3148`
+3. Encerrar quando a lista elegível fica vazia. R5. `app/docs/BACKLOG.md:3030`
+4. Liberar a trava antes de encerrar. R8, duas conexões. `app/chamados/tests/test_resolver_atos.py:530`
+5. Retirar o ramo das substituições do sinal. R3. `app/ponto/signals.py:342`
+6. Travar pessoa antes do posto. R8, conferindo também a ordem de aquisição. `app/colaboradores/services/feriado_do_posto.py:348-356`
+
+## 8. Teto e perguntas
+
+| Arquivo | Adições estimadas |
+|---|---:|
+| `app/ponto/services/geofence.py` | 35 |
+| `app/ponto/signals.py` | 5 |
+| `app/ponto/tests/test_reconciliar_geofence.py` | 56 |
+| `app/chamados/tests/test_resolver_atos.py` | 34 |
+| **Total produto / teste** | **40 / 90** | [nao verificado]
+
+Cabe na estimativa, sem folga. Diff efetivo e execução dos seis defeitos [nao verificado].
+
+**Produção:** o anexo B3 informa zero substituições entre os 237 chamados vivos medidos anteriormente. O efeito quantitativo atual da cura permanece [nao verificado]. O estoque e o evento de transferência seguem registrados em `app/docs/BACKLOG.md:3038`.
+
+**PERGUNTAS DE LEI: 0.**
+
+Leitura somente. Banco, logs, suíte e confirmação independente do hash Git [nao verificado]. [nao verificado]
 
 ## 01/01 23:27 · sessao 7a2dc281b261 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -692,119 +831,4 @@ No teste, iniciar o motivo com `\n` na linha 32 e exigir `">\n\n  selfie travou 
 
 Para os cinco, teto de abertura zero, nenhum arquivo das obras de produto indicadas em comum nos caminhos examinados. Instrumentos da fábrica não têm consulta de colabs/dias. Impacto atual [nao medido], sondas mínimas por despachos, pares de laudos, minutos de vaga ociosa, recibos não colhidos e recortes sem volta. Execução atual [nao verificado].
 
-## 01/01 23:05 · sessao c5e9fcb3202b · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir os REDs, mutantes e divergências do contrato | onde: app/ponto/janelas.py:27
-
-## Entrega
-
-Reproduzi integralmente o x_4_troca.patch na cópia. Os **11 hashes de destino coincidem com os do anexo**. A verificação sintática por AST passou nos 11 arquivos. [nao verificado]
-
-A troca está sem commit. Suite, execução dos REDs e morte dos 33 mutantes [nao verificado]. [nao verificado]
-
-| Categoria | Linhas acrescentadas | Teto | Folga |
-|---|---:|---:|---:|
-| Produto | 184 | 205 | 21 |
-| Testes | 181 | 200 | 19 | [nao verificado]
-| Selo | 13 | Fora do teto | — |
-
-A contagem inclui os dois arquivos novos, com 146 e 163 linhas, respectivamente. [fechamento.py:1](/home/ronald/wt-codex-o280-225624/app/ponto/calculador/fechamento.py:1) e [test_o280_fechamento.py:1](/home/ronald/wt-codex-o280-225624/app/ponto/tests/test_o280_fechamento.py:1).
-
-## Conferência D-1 a D-13
-
-Nas referências abaixo, `C/` significa `app/ponto/calculador/` e `T/` significa `app/ponto/tests/`.
-
-| Decisão | Leitura | Onde |
-|---|---|---|
-| D-1 | Porta única e cargas em lote. Ressalva no corte 1. | C/fechamento.py:116-146 |
-| D-2 | Estados distintos e rubricas sem resposta explícita. Ressalva sobre subtotais de classe indeterminada. | C/fechamento.py:23-46,87-92,111-113 |
-| D-3 | Ajustes pelo domingo e parcelas diárias pela jornada. | C/ajustes_semanais.py:43-55, C/fechamento.py:98-100 |
-| D-4 | Retidos transportados e deduzidos do excedente. Achado abaixo para feriado recusado abaixo do previsto. | C/he_diaria.py:62-67,99-103,146-164, C/noturno.py:107, C/ajustes_semanais.py:31-40,88-89 |
-| D-5 | Dobra prevista e folga autorizada tratadas no resíduo. | C/lavratura_dia.py:89-92 |
-| D-6 | Dia sem batida e sem decisão torna a extra semanal indeterminada. | C/fechamento.py:85-91 |
-| D-7 | Rubricas próprias e exclusão do reflexo. | C/fechamento.py:66-71, C/ajustes_semanais.py:116-119 |
-| D-8 | Órfão soma trabalho cru. Ressalva para mês sem dias lavrados. | C/fechamento.py:52-57,98-110 |
-| D-9 | Rubricas de ponto do isento zeradas e ajuste excluído. | C/fechamento.py:72-73,100 |
-| D-10 | Cíclica e SDF excluídas da semana. Reflexo indeterminado quando há extra diária. | C/ajustes_semanais.py:19-24, C/fechamento.py:80-83 |
-| D-11 | Reutiliza `sobra`. Há comparação direta de minutos que merece correção. | C/he_diaria.py:64, C/lavratura_dia.py:90 |
-| D-12 | Composição financeira em memória. | C/fechamento.py:23-32,110-114 |
-| D-13 | Selo transferido para a cadeia comando → mês → parcelas. | T/test_s5b_porta_unica.py:67-102, app/ponto/management/commands/diff_calculador.py:74 |
-
-## Divergências encontradas
-
-Preservei o anexo exatamente, conforme solicitado.
-
-1. **Corte 1.** O caso de origem passa `janela=(ini,fim)` explicitamente. A porta, quando chamada pelo comando, utiliza `janela_fechamento`, cujo juiz limita o corte ao mínimo 2. Portanto, uma empresa cadastrada com corte 1 não obtém fevereiro civil por essa chamada. `app/ponto/janelas.py:22-34,62-69`, C/fechamento.py:119, T/test_o280_fechamento.py:51.
-
-2. **Feriado recusado com trabalho inferior ao previsto.** Para 300 minutos trabalhados e 480 previstos, `_retidos` recebe −180. `sobra(-180)` é diferente de zero, `_he` rejeita a cota negativa e `_retidos` devolve todo o trabalho como retido. Os 300 minutos normais acabam excluídos do excedente semanal. C/he_diaria.py:36-40,62-67,99.
-
-3. **Mês inteiramente fora da vigência.** Se `do_mes` estiver vazio, `_soma([])` devolve zero respondido, inclusive para previsto e trabalhado, embora exista a pendência de vínculo. Isso contraria D-8. C/fechamento.py:43-46,98-110.
-
-4. **Classe semanal indeterminada.** Quando `s.classe` é `None`, o código preserva `s.autorizada` como conhecido de HE50, embora essa classificação ainda esteja sem resposta. C/ajustes_semanais.py:92-113, C/fechamento.py:87-90.
-
-5. **D-11.** A condição `n.he100_feriado_min` compara implicitamente um total de minutos com zero, sem passar por `sobra`. C/lavratura_dia.py:90.
-
-6. **Inventário A1.** O total financeiro de HE, correspondente à soma de HE50 e HE100, ainda não possui rubrica mensal própria. C/fechamento.py:27-31. Sua entrega na 11b [nao verificado].
-
-## REDs e mutantes
-
-A BASE não possui a porta mensal. Os testes mensais, transplantados literalmente para ela, encontram primeiro a ausência do módulo importado. T/test_o280_fechamento.py:5-7.
-
-Abaixo estão os motivos financeiros esperados do RED-CERTO e os mutantes específicos a conferir com a porta presente. Execução [nao verificado].
-
-| RED em `T/test_o280_fechamento.py` | Conta esperada e mutante |
-|---|---|
-| 01, linha 61 | 20 × 504 = 10.080. Zerar `trabalhado` em `_dia`. |
-| 02, linha 66, caso de origem | 10.080 + 360 = 10.440, 120 conhecidos, 120 pendentes, reflexos de 20 conhecidos e 20 pendentes. Restaurar `tolerados = []` em C/noturno.py:107. |
-| 03, linha 72 | 8.952 trabalhados + 504 falta + 564 abono + 60 atraso = 10.080. Trocar `abonado='abono'` por `abonado='falta'`. |
-| 04, linha 78 | 14 × 660 = 9.240, dobra de 660 quando cadastrada. Restaurar a expressão anterior de `residuo`. |
-| 05, linha 85 | 8.400 × 8/7 = 9.600. Trocar `noturno='noturno_legal'` por `noturno='noturno_relogio'`. |
-| 06, linha 88 | Março 11.712 trabalhados, abril 11.088 e reflexo de 20. Zerar `ajuste` em `_compoe`. |
-| 07, linha 94 | 10 × 504 = 5.040. Tornar exclusivo o limite de admissão em C/fechamento.py:129. |
-| 08, linha 99 | 9.660 previstos − 180 = 9.480 trabalhados. Trocar o mapeamento de antecipada pelo de atraso. |
-| 09, linha 106 | Previsto 10.080, rubricas de ponto zeradas. Retirar a atualização do isento em C/fechamento.py:72-73. |
-| 10, linha 110 | 19 × 504 + 240 = 9.816 conhecidos, 264 em dúvida. Usar `trabalho = linha['trabalho']` sem a condição de dúvida. |
-| 11, linha 115 | 10.080 + 120 órfãos = 10.200. Substituir `cru` por zero. |
-| Recusa, linha 120 | A extra recusada não reaparece na semana. Retirar `h.retidos` dos tolerados. |
-| Noturno semanal, linha 133 | 4 × (5 × 480 × 8/7 − 2.520), integralmente noturno. Zerar a soma de `t.noturnos`. |
-| Folga, linha 138 | 240 na rubrica própria, trabalho normal 10.080. Tornar `propria` sempre falso. |
-| Não respondido, linha 143 | Banco, média cíclica, reflexo cíclico e ausência de vínculo preservam seu estado. Restaurar zero na resposta cíclica ou retirar `calado`. |
-| Três estados, linha 155 | Consulta, decisão e dúvida distintas. Forçar `estado = 'duvida'` em `_rubrica`. |
-| Propriedades, linha 159 | Mesmos fatos, mesma resposta e previsto independente. Trocar `previsto='previsto'` por `previsto='trabalho'`. |
-
-### REDs dos dois achados do x_2
-
-| Caso | Motivo do vermelho sem a cura | Onde |
-|---|---|---|
-| Feriado cheio | Resíduo incorreto de 480 | T/test_v3_lavratura_dia.py:94 |
-| Feriado 5h | Resíduo incorreto de 300 | T/test_v3_lavratura_dia.py:95 |
-| Feriado 9h | Resíduo incorreto de 480 | T/test_v3_lavratura_dia.py:96 |
-| Plantão 12x36 | Resíduo incorreto de 660 | T/test_o280_fechamento.py:78-84 |
-| Folga autorizada | 540 minutos acusados como excedente da identidade | T/test_v3_lavratura_dia.py:97 |
-| Recusa semanal | Excedente residual volta a ser autorizado | T/test_v3_ajustes_semanais.py:91-98 |
-| Dia misto recusado | Perda dos 480 minutos retidos, 1.140 − 660 | T/test_v3_he_diaria_dos_julgados.py:153-154 |
-
-Mutantes correspondentes: restaurar `(extra or 0)` no cálculo do resíduo, retirar os retidos da lista dos tolerados e restaurar `()` no ramo de dobra mista recusada. C/lavratura_dia.py:92, C/noturno.py:82-83,107.
-
-## Lacunas de teste e defeitos a plantar [nao verificado]
-
-| Lacuna | Trecho literal → substituição proposta para mutante |
-|---|---|
-| Ordem e isolamento entre duas pessoas | `creditos[cid]` → `creditos[ids[0]]`. O auxiliar atual sempre passa `[self.colab]`. C/fechamento.py:130, T/test_o280_fechamento.py:51 |
-| Competência oficial sem janela explícita | `ini, fim = janela or janela_fechamento(mes, ano, empresa)` → `ini, fim = janela`. Todos os casos mensais atuais passam janela. C/fechamento.py:119, T/test_o280_fechamento.py:51 |
-| SDF mensal | `if d.base is None and d.causa != 'ciclo misto com escala semanal':` → a mesma condição acrescida de `and d.causa != 'SDF: parcela fixa'`. C/fechamento.py:80, T/test_o280_fechamento.py:143 |
-| Fração inferior a um segundo retida | `if not trechos or not sobra(minutos):` → `if not trechos or not minutos:`. O teste direto usa 30 minutos. C/he_diaria.py:64, T/test_o280_fechamento.py:132 |
-
-A morte desses mutantes [nao verificado]. Os casos de feriado recusado abaixo do previsto e de mês vazio precisam primeiro de RED para os defeitos já presentes.
-
-## Guardas finais
-
-- `except` novo: **0**.
-- Ocorrências textuais novas de `fallback`: **0**.
-- Fallback semântico encontrado: **1**, em `return he[4][0].trechos if he else trechos`. C/he_diaria.py:67.
-- Funções de teste do arquivo novo: máximo de 13 linhas. A função preexistente `test_B04_B08_B09_B20_complementos`, ampliada pelo anexo, ficou com 67 linhas. T/test_v3_lavratura_dia.py:66.
-- As duas questões jurídicas permanecem abertas conforme o aval. Quantidades de pessoas atingidas [nao verificado].
-
-**Diff entregue exatamente como ensaiado.** Os achados acima ficam para julgamento da sessão antes da aprovação.
-
-_3246 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
