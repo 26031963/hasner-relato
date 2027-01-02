@@ -1,3 +1,19 @@
+RESPONDIDA por clear_auto às 14:18 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:16 02/01): c80 no ar; a sonda do motor, a prova e a leitura do livro correm soltas; o c81 espera a resposta das duas pistas, no aviso logo abaixo; o próximo passo está no PROXIMO.md de cada obra
+AVISO AO RONALD (14:17 02/01): O C80 ESTÁ NO AR, treze peças, das 13:54 às 14:15, nenhum erro nas telas. Nenhum valor de folha muda.
+PRECISO DE UMA COISA SUA, E É ELA QUE SOLTA O C81: as duas pistas de teste têm uma lista antiga dos arquivos de tela, e a suíte do c81 cai nisso. Entre na pista3 e cole a linha de baixo; depois, a mesma linha na pista 2. A resposta certa é 1 nas duas. Me diga "deu 1 nas duas".
+  ssh saas 'tar -C saas-hasner/app -cf - staticfiles' | tar -C ~/pista/repo/app -xf - && grep -c gestao-campo-lugar ~/pista/repo/app/staticfiles/staticfiles.json
+O QUE MUDOU:
+(1) INTELIGÊNCIA responde com uma conta só. Dois números mudam na tela: Férias em 30 dias dava sempre zero, e agora mostra quem entra; Sem ausência no período vai até o dia escolhido, ou até hoje.
+(2) HOLERITES: com dois holerites no mesmo mês, a barra, a gaveta e o envio apontam o primeiro que a pessoa ainda não assinou. Baixar pelo site passa a contar como visto.
+(3) FÉRIAS: Vencendo e o PDF perguntam ao mesmo lugar; no saldo, os botões só aparecem para quem pode; Corrigir confere de novo na hora de gravar.
+(4) PAUTA, INÍCIO DO TURNO E CONVENÇÃO: o botão Cancelar e a porta dele fazem a mesma pergunta; o aviso de duas convenções só conta a que vale hoje.
+(5) TEXTO DIGITADO POR GENTE aparece sempre como texto, e nunca vira parte da página.
+(6) O REGISTRO DE RECUSAS não guarda mais CPF. As linhas antigas continuam no arquivo do servidor; apagar é decisão sua, e eu não mexi.
+(7) A REGULARIZAÇÃO DE BATIDAS abre e volta sempre dentro da casa.
+(8) POSTO E GPS: a batida de substituição se julga pelo posto em que foi feita, e editar o posto não encerra chamado que ainda acusa.
+As outras cinco são a prova das telas aprovadas, o texto da pirâmide, o arquivo do mapa de Validar, que ninguém usa antes do c81, a trava da revisão dos chamados de GPS e a ordem do ensaio da noite.
+A SEGUIR: com a sua resposta, a suíte do c81 leva uns 25 minutos, a bateria uns 50, e ele sobe sozinho, fora da troca de turno.
+
 RESPONDIDA por /clear às 13:59 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (13:58 02/01): o c80 sobe sozinho, a prova e a leitura da 11a do motor correm soltas; o próximo passo está no PROXIMO.md de cada obra
 RESPONDIDA por REARMA B3 AEJ-GERADOR (02/01 11:19:50 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! AEJ-GERADOR B3 | espera Ronald, só a subida do livro da marcação; o ensaio e as outras obras seguem -- (10:54 02/01) A TRAVA MAIS URGENTE, porque é a segunda peça do c78, que sobe hoje assim que o ensaio ficar verde. A leitura final aprovou a peça que sobe, sem nada que segure (final/laudo_portas.md), e aprovou também a peça do c81 (final/laudo_livrov2.md). A trava soltou só a árvore de uma leitura de antes. O conteúdo que sobe é igual ao que foi lido: conferi.
 RESPONDIDA por REARMA B3 GESTAO-DE-CAMPO-CELULAR (02/01 11:19:50 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! GESTAO-DE-CAMPO-CELULAR B3 | espera Ronald, só a subida destas peças; o resto segue -- (10:54 02/01) Três peças, no c80 e no c81, aprovadas na leitura final com zero bloqueio (laudo_cerca2, laudo_trava1b e laudo_validar3). A reprovação das 05:27 foi só por uma frase errada na mensagem; a frase foi trocada e a mesma pessoa que reprovou aprovou às 05:32, e por isso não pôde soltar a trava.
@@ -34535,3 +34551,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:03 CRON-NAO-CABE-SOMBRA-155-MIN: a leitura final de 30/12 vale para o commit que sobe (bbd1715e78), mesmo conteúdo e mesmo digest 86059e76aca4; só a linha do elo no c82 citava a árvore errada, acertada no montador
 - 14:08 colhido AEJ-GERADOR construtor_p2a/r.rc (14:05 rc=0): parte 2A entregue, 297 de 350 linhas de programa e 458 de 460 de teste; dois commits, fundação e1ff0cde3c e encaixe c11904897d (refs/rescaldo/fiscal1)
 - 14:08 DESPACHO AEJ-GERADOR: sete checagens na cópia, depois prova com defeitos plantados nas pistas -> pista; leitura -> Codex verificador atrás da prova
+- 14:10 colhido O280 laco_f11j/r.rc (14:07 rc=0): mesma classe, sim; é da família de menos de um segundo, e a regra da sonda vale para a 11; dispara o LAÇO por classe
+- 14:10 DESPACHO O280: sonda da família escrita pelo Codex, com controle positivo, roda na árvore da 11a depois do c80 (logs/O280/familia_f11j)
+- 14:10 colhido AEJ-GERADOR checa_p2a e r_fiscal1 (14:09 rc=2): ruff em teste e base de antes do conserto do GPS; os dois commits passaram para cima do topo do c81, 41121d3298 e 7e4c19ad05 (refs/rescaldo/fiscal2), mesmo conteúdo
+- 14:10 superado AEJ-GERADOR verif_fiscal1/r.rc (14:09 rc=2): a prova não abriu; vale a cadeia checa_p2b, r_fiscal2 e verif_fiscal2
+- 14:15 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/pouso/r.rc (14:15 rc=0): c80 inteiro no ar, 13 peças, das 13:54 às 14:15, 94d68e9464, zero erro 5xx; AVISO no topo com a linha das duas pistas
+- 14:15 a L14, lista grande e prévia, entrou no LEIS-UI.md (aval LISTA-GRANDE-E-PREVIA-0201-1335)
+- 14:15 colhido O280 familia_f11j/r.rc e medida_f11k/r.rc (14:15 rc=1): não valem, a cópia da árvore estava sem a pasta staticfiles; pasta criada e as duas relançadas, uma atrás da outra
+- 14:15 colhido AEJ-GERADOR checa_p2b/r.rc (14:13 rc=0): as sete checagens verdes na base do c81; a prova corre nas pistas
