@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:13** · publicado em **02/01/2027 12:15** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:19** · publicado em **02/01/2027 12:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:19 · sessao 7277a8fe6e68 · - · - · origem=Ronald (tmux)
+
+- **processar_alertas_turno**: `call_command('processar_alertas_turno')`, intervalo 300 s. `app/config/crons.py:418`.
+- Seleciona ativos em empresa ativa, usuário numérico de 11 dígitos e onboarding completo. Busca batidas das últimas 36 h e recompõe turnos de D−2 a D+1. A recomposição lê todo o histórico de batidas apuráveis, células, DNA e vínculos, apesar do recorte de gravação. `app/colaboradores/queries.py:20`, `:37`, `app/ponto/management/commands/processar_alertas_turno.py:49`, `app/ponto/turnos.py:3261`.
+- Grava TurnoMaterializado e, quando encerra turno anteriormente aberto, EventoCelula. No ramo crítico grava ChamadoColaborador, AlertaTurno, Justificativa, disputa, perguntas e trilhas. `app/ponto/nucleo.py:60`, `app/ponto/management/commands/processar_alertas_turno.py:304`, `:324`, `:371`, `:392`.
+- Custo linear em pessoas com histórico fixo. Segmentos de vínculo × batidas e releitura do histórico por chamado órfão multiplicam o custo. `app/ponto/turnos.py:2048`, `:2073`, `app/chamados/services/disputa_emissao.py:787`, `:1186`.
+- Plantar todos com onboarding, escala válida, sem isenção, ausência ou HE permitida, entrada e intervalo completo quando previsto, sem saída final. Evitar alerta pos_20 já registrado, chamado crítico preexistente, célula absolutória, régua vetada e competência entregue. `app/ponto/management/commands/processar_alertas_turno.py:81`, `:96`, `:106`, `:121`, `:134`, `:304`, `app/chamados/models.py:1002`, `:1065`, `app/chamados/reconciliador.py:562`.
+- Turma inventada 07–19h, medir 19:20 e 19:30. O juiz admite +20 ±240 s, portanto 19:20 percorre o ramo crítico e 19:30 recompõe e percorre turnos sem emitir lembrete. O teste existente comprova a emissão às 19:20. `app/ponto/turnos.py:3677`, `app/ponto/tests/test_alertas_turno.py:192`, `app/ponto/tests/test_selo_idempotencia_porta_turno.py:97`.
+- Envio direto exige dublê adicional `pywebpush.webpush`, importado dentro de `_enviar_push`; reutilizar `chamados.fcm_utils.push_fcm` e o dublê de supervisão do x_3. Plantar subscription e token fictícios. Trava transacional por pessoa e ordem C→D→Ch→P no repasse. `app/ponto/management/commands/processar_alertas_turno.py:247`, `:286`, `app/chamados/fcm_utils.py:108`, `app/chamados/push_utils.py:89`, `app/chamados/models.py:998`, `app/chamados/services/disputa_emissao.py:1179`.
+- Conferir cobertura dos N IDs em AlertaTurno pos_20, chamados turno_aberto, justificativas e recomputações. `app/ponto/tests/test_selo_idempotencia_porta_turno.py:59`, `:97`.
+
+## 02/01 12:19 · sessao b16bbb8f8cd8 · - · - · origem=Ronald (tmux)
+
+- **vigia_de_hora**, intervalo 600 s, três empresas simultâneas. `app/config/crons.py:17,423,2041`.
+- Lê chamados vivos `batida_ausente` de hoje/ontem de **todas as empresas** em cada execução, e células de trabalho hoje/ontem da empresa solicitada. `app/ponto/services/vigia_de_hora.py:23,159,165`.
+- O juiz lê batidas históricas, células, vínculos, ausências, chamados históricos de ponto, perguntas/decisões. Grava veredito, ata, carimbos, chamados, perguntas e eventos. Custo linear com histórico constante, além de operações cruzadas entre listas de chamados do dia. `app/ponto/turnos.py:3261`, `app/ponto/services/cartorio.py:133,1380,1440,1847,1996,2209`.
+- Pico: entrada +35 min, célula trabalhando, nenhuma batida de hoje desde três horas antes da entrada, adesão histórica, sem carimbo atual, sem cobertura. Alternativamente, chamado vivo do dia obriga julgamento mesmo com batida. Hora calma: entrada +20 min. `app/ponto/services/cartorio.py:934,1440`, `app/ponto/services/vigia_de_hora.py:70,167,176,179`, `app/ponto/tests/test_vigia_de_hora.py:47,69`.
+- Ramo adicional de prazo exige todos os marcos vencidos e turno encerrado, empresa com limite HE positivo, pessoa ativa, célula julgada, competência aberta, sem decisão vigente nem evento válido posterior ao encerramento. Testar saída +35 min com pares completos. `app/ponto/services/vigia_de_hora.py:106,174`, `app/ponto/services/ponta_pequena.py:39`.
+- Executar três `call_command('vigia_de_hora','--apply',empresa=pk)` em fios com `Barrier(3)`, conexões próprias e dados previamente confirmados em `TransactionTestCase`. Trava advisory por empresa. Patches de envio compartilhados fora dos fios em `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`. `app/ponto/management/commands/vigia_de_hora.py:17`, `app/ponto/services/vigia_de_hora.py:146,153,189`, `app/chamados/tests/test_resolver_lavrado.py:119`, `app/chamados/push_utils.py:12`, `app/chamados/fcm_utils.py:49`.
+- Arquivos ou subprocessos próprios [nao verificado]. O comando reporta no stdout. `app/ponto/management/commands/vigia_de_hora.py:27`.
 
 ## 02/01 12:13 · sessao b8ef24b5254f · SOMBRA-MEMORIA-COMPARTILHADA · leitura · origem=Code
 
@@ -730,59 +751,4 @@ RESUMO: zero | proximo: a 11a segue | onde: app/ponto/calculador/ajustes_semanai
 
 O zero vale para o recorte do aval. Quantas das oito pessoas efetivamente alcançam a fórmula semanal do motor e em quantos dias [nao verificado].
 
-## 02/01 12:02 · sessao b8ee97cc653f · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 12 | proximo: leitura e contagem do item (5) | onde: CLAUDE.md:39 [nao verificado]
-
-**Conferência do aval e ajustes na execução**
-
-1. **Lista:** faltou atribuir dono a cada pendência. O documento entra no mesmo commit do marco, conforme app/docs/LEIS.md:124 e :134.
-2. **Porta:** a emenda permite a bateria dos casos que seguram. Permanecem as propriedades fixas e os portões de pouso de cada fatia. (CLAUDE.md:39 e :166). [nao verificado]
-3. **(3)a:** explicitar que B5 e B8 seguram se aparecerem em batida real. As demais sobras, até 10 pessoas por mês, saem como dúvida para o DP. (x_1_aval.txt:8, anexo).
-4. **(3)b:** faltou inteiramente no roteiro a prova de que a extra recusada não retorna pelo reflexo no descanso. (x_1_aval.txt:9, anexo).
-5. **(3)c:** preservar a conta atual do noturno e da HE, inclusive a tolerância diária. Os dois leitores foram confirmados. (app/ponto/calculador/noturno.py:72 e he_diaria.py:132). Texto integral do art. 58 §1 [nao verificado].
-6. **(3)d/e/g:** rito correto. A segunda pausa segue a L-031, com a distinção pelo cadastro. Existem 13 marcas de falha esperada. (app/docs/LEIS.md:79; app/ponto/tests/test_o280_bateria_da_lei.py:1420). Classificação na árvore atual [nao verificado].
-7. **(3)f:** conservar os cinco casos na bateria da 12, inclusive os de outubro. Inclusão efetiva nos arquivos de casos [nao verificado].
-8. **(3)h:** explicitar fotografia anterior, prazo de retorno, ensaio e permanência do motor velho. A 13 exige ensaio de retorno verde. (x_1_aval.txt:15, anexo). [nao verificado]
-9. **(4):** ordem e tetos conferem. Faltou guardar com AVISO se estourar e exigir o caso col28 verde com as demais rubricas iguais. (x_1_aval.txt:4, :16 e :23, anexo). [nao verificado]
-10. **(5):** as duas saídas conferem. Faltou continuar a tabela de cada minuto por decisão, sem segurar a 11a. A contagem de horistas ainda é [nao verificado]. (x_1_aval.txt:17, anexo).
-11. **(6)/(7):** registrar novas pendências na parte posterior à troca e manter a linha diária com os nomes. (x_1_aval.txt:18–19, anexo).
-12. **Proibido:** explicitar troca de pagador, abertura da 13, escrita em competência entregue, lei nova, migration, juiz novo e retenção de comboio montado. (x_1_aval.txt:22, anexo).
-
-**Rito:** conferir dinheiro nas quatro competências antes e depois de cada pouso, com o mesmo banco e relógio. O restante do rito apresentado confere. (app/docs/CORTES.md:3934; .claude/skills/suite-e-pistas/SKILL.md:21; .claude/skills/codex-e-agentes/SKILL.md:30).
-
-**Referências:** MAPA-MOTOR-V3 já era entrega prevista (app/docs/CORTES.md:3944). TOLERANCIA-PELO-CADASTRO e INTRA-4H-A-6H-INDENIZA existem (app/docs/PROMPTS.md:3636 e :1221). Nenhuma renomeação demonstrada.
-
-Os três anexos foram lidos pelo texto fornecido. As referências de 02/01, os logs, a peça f11g e a regra de AVISO das fatias 11/12 na árvore mais recente ficam [nao verificado].
-
-## 02/01 12:01 · sessao 76dfc2a2aade · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 4 | proximo: corrigir a vigia e repetir o ensaio | onde: x_3_troca.txt:169-478
-
-**Os seis pontos da 4ª rodada**
-
-1. Fechou a releitura combinada. `processos()` é chamado novamente junto ao ato. x_3_troca.txt:326-335.
-2. Fechou o caso ensaiado. A rede voltou no contêiner anterior. x_5_ensaio.txt:20-91.
-3. Fechou. A vigia manda voltar independentemente das conferências. x_3_troca.txt:275-288.
-4. **Não fechou (D1).** `quedas()` guarda os trechos antes de esperar, mas `visto` é registrado depois. Uma queda durante essa espera pode ficar fora da lista. A segunda espera também ocorre com a vigia desligada. x_3_troca.txt:169-189,470-475.
-5. **Não fechou (D2).** As religadas entram na soma dos segundos, mas ficam fora da apuração das rotinas caídas. x_3_troca.txt:172,417-429.
-6. **Não fechou (D3).** `caiu` registra os segundos antes da espera das rotinas e termina sem encerrar a vigia. Se a exceção ocorrer após desligá-la, a própria volta fica sem acompanhamento. x_3_troca.txt:42-52,294-300,373-377.
-
-**Demais conferências**
-
-- **(a)** Reserva, trava e impedimentos contemplados. x_6_lancador.txt:10-20; x_3_troca.txt:113-130.
-- **(b)** As duas cópias integrais, conferência, hora e tamanho estão contemplados. x_3_troca.txt:133-150.
-- **(c) D4.** Se a conferência final detectar configuração diferente da autorizada, o roteiro registra erro, mas pode deixar o banco novo nessa condição. x_3_troca.txt:395-402,453-454,472-478.
-- **(d/e)** Batida verdadeira e vigia pela porta dos crons contempladas no percurso normal. x_3_troca.txt:461-469; x_4_alvo.txt:56-58; bin/cron_run.sh:11-25.
-- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. Janela e marca exclusiva contempladas. x_3_troca.txt:163-166,314-337.
-
-**Observações**
-
-- O ensaio a 256 MB com vigia completo permanece [nao verificado].
-- A dupla recusa de rede deixa comando pronto para recuperação. x_3_troca.txt:345-377.
-- Reserva efetiva às 20:30 e publicação do AVISO no RELATO [nao verificado].
-- Arquivos `x_*` ausentes da raiz da cópia. Revisão feita pelos anexos raspados.
-
-**A revisão vermelha impede a largada.** x_6_lancador.txt:8-9.
-
-_3604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
