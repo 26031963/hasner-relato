@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:53** · publicado em **02/01/2027 09:54** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:56** · publicado em **02/01/2027 09:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:56 · sessao 11fa9f341dad · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: fechar D1 | onde: x_3_o_que_vai_rodar.txt:57-59
+
+**a)** A recriação está autorizada. Resta uma divergência com o cumprimento literal do passo (2) do aval (CLAUDE.md:31-32, app/docs/LEIS.md:62).
+
+**b)** D1 melhorou, mas continua aberta.
+
+- Marcadores antigos conferidos, parada limitada a 15 segundos e validade da porta conferida duas vezes (x_3:35,54-57).
+- Remoção e criação continuam sem teto de duração. Se excederem o tempo restante da porta, uma sonda poderá entrar enquanto o contêiner estiver ausente (x_3:57-59).
+- Nesse intervalo, a sonda pode acionar o criador da main, que ainda cria sem `--shm-size` (bin/sonda_leitura.sh:104, bin/sombra_db.sh:91-95).
+- Os 2 segundos medidos no ensaio de mentira não garantem o prazo máximo [nao verificado].
+- D2 permanece fechada (x_3:78-83).
+
+**c)** Volume preservado, inclusive na falha de login. Produção recebe as leituras previstas pelo ensaio. O ensaio inteiro depende do vigia verde (x_3:58-59,83-87, x_5:82-88, bin/sombra.sh:335-336).
+
+**d)** Recriar antes do merge é compatível com a main atual. Seus ajustes preservam a memória compartilhada (bin/sombra_db.sh:98-99, bin/recursos.sh:181-183).
+
+**Observação:** `desiste` não confirma o sucesso do retorno do banco antigo antes de anunciá-lo (x_3:53).
+
+[nao verificado] Anexos físicos, estado vivo, prazo real do kernel, lançador do c78, composição do c81 e publicação do AVISO. A conferência usou os anexos fornecidos no texto.
 
 ## 02/01 09:53 · sessao c6c4e4deec36 · O280 · construtor · origem=Code
 
@@ -672,12 +694,4 @@ Arquivos simultaneamente alterados por outra obra viva [nao verificado]. Testes 
 
 **0.** A regra de apresentação já está escrita em `app/core/tests/test_contract_template_bem_formado.py:115` e o rito em `CLAUDE.md:197-206`.
 
-## 02/01 07:27 · sessao d4b9817c5350 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
-
-RESUMO: achado | proximo: conferir a cópia em leitura | onde: [nao verificado]
-
-- **A.** A sonda informa zero nomes com sinal de marcação em todos os sete campos examinados. [nao verificado na cópia]
-- **B–E.** A confirmação dos trechos, cadastros, permissões, cobertura da guarda e testes depende da leitura do código. [nao verificado] [nao verificado]
-- **F.** Número de perguntas de lei pendente de conferência da `CLAUDE.md`. [nao verificado]
-
-_3547 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3548 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
