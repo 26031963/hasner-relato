@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:03** · publicado em **02/01/2027 12:03** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:04** · publicado em **02/01/2027 12:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:04 · sessao 38213be36c68 · - · - · origem=Ronald (tmux)
+
+- Volta pelo `git revert` do commit exclusivo da troca e `bin/deploy.sh --sem-migrate`, com ensaio do dia verde, três HUP graciosos, confirmação da substituição dos workers e das três rotas. `.claude/skills/raias-e-pouso/SKILL.md:62-64`, `bin/deploy.sh:144-147,302-351,360-396`.
+- Regravar por empresa e competência aberta pelo comando `recalcular_fechamento --mes M --ano A --empresa E --apply`. O dry apenas conta. O arquivo JSON produzido depois do apply pode falhar sem desfazer o recálculo, exigindo fotografia independente anterior. `app/ponto/management/commands/recalcular_fechamento.py:108-131,194-246`.
+- Atenção: omitir `--motivo-exportada` não protege competência entregue comum. A L-113 revogou essa recusa e a guarda específica atual contém setembro. A F13 precisa provar proteção integral do seu escopo e impedir corrida com exportação. `app/ponto/services/fechamento.py:33-51,709-726,761-800,1123-1158`.
+- O orçamento documentado é 21 min por competência nas quatro empresas, incluindo medida da porta. Três competências representam 63 min estimados. Tempo efetivo da volta [nao verificado]. `app/docs/CORTES.md:1524-1528`.
+- Preservar entrada de batidas, drenar escritores antigos e conter emissão/aprovação de folha durante a reconciliação. HUP não interrompe comandos em curso. Mecanismo operacional completo [nao verificado]. `app/docs/LEIS.md:78`, `bin/deploy.sh:302-310`, `app/ponto/services/fechamento.py:2390-2437`.
+- Ensaio com `--refazer`, `--cobre`, `--conferir`, trava externa `--com-a-sombra` e três árvores indicadas por `SOMBRA_ARVORE` nas chamadas `--rodar`. Mesmo banco e instante. Cada chamada repõe a lavra do esmeril e seu hash deve permanecer igual entre pernas; restaurar o banco entre troca e volta falsearia a prova. `bin/sombra.sh:4-29,136-166,173-195,219-231,587-628`.
+- Encerramento da volta plena proposto no primeiro TXT vigente ou holerite entregue produzido pelo V3. Isso exige confirmação de Ronald, pois prazo específico não localizado [nao verificado]. `app/folha/export.py:726-759`, `app/docs/CORTES.md:1524-1532`.
 
 ## 02/01 12:03 · sessao 9ff14dd3599c · O280 · sonda · origem=Code
 
@@ -862,35 +872,4 @@ RESUMO: vermelho | divergencias 3 | proximo: corrigir roteiro do banco e liberar
 - Topo efetivo do c81, respeito à reserva pelos lançadores e emissão dos AVISOS [nao verificado].
 - Anexos x_1 a x_9 conferidos pelo texto fornecido. Sua presença física na cópia está [nao verificado].
 
-## 02/01 11:01 · sessao 0c4067e244a8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: conferir a resposta do banco ao encerrar a sonda e liberar o robô | onde: x_3_troca.txt:320-325
-
-**a) Regras vivas**
-
-- Banco: autorização expressa suficiente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2: registro autorizado, sem construção. `app/docs/CORTES.md:3751,3769`, `x_1_aval.txt:8`.
-- Pirâmide: emenda expressa para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
-
-**b) Roteiro do banco**
-
-- (a) Reserva, trava, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:258-286`.
-- (b) Duas cópias integrais, conferidas por lista e quantidade de tabelas, com hora e tamanho. `x_3_troca.txt:112-127`.
-- (c) Arquivo guardado, parâmetros conferidos e recriação isolada. `x_3_troca.txt:141-144,190-214,258-262`.
-- (d) Reversão, serviços e próxima batida contemplados. `x_3_troca.txt:291-300,340-373`.
-- (e) O teto apontado na décima segunda conferência foi corrigido. A conta definitiva sucede o vigia. `x_3_troca.txt:374-380`.
-- **Divergência:** durante a folga de um segundo entre sondagens, o banco pode cair definitivamente e o vigia terminar. `encerra_sonda` manda parar a thread e aceita a última amostra boa, sem confirmar nova resposta. Nesse caminho, o resultado pode sair verde, omitindo a segunda queda. Contraria o AVISO exigido em `x_1_aval.txt:7`. `x_3_troca.txt:239-242,320-325,360,374-380`. [nao verificado]
-- Os quatro ensaios apresentados não cobrem essa queda entre a última amostra boa e o encerramento. `x_5_ensaio.txt:13-16`.
-- (f) O código confirma que public é copiado se estiver na lista de schemas. `scripts/backup_all.sh:7-22`, `scripts/backup_tenant.sh:10`. A presença efetiva das 12 tabelas no backup está [nao verificado].
-
-**c) Proibidos**
-
-- Nenhum comando encontrado apaga volume, baixa versão ou recria outro serviço. A marca exclusiva impede repetição e o início está limitado às 21:35. `x_3_troca.txt:141-144,285-300`, `x_4_alvo.txt:25-27`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado FERI-01, vínculo e feriados em lote, teto, retirada do passivo, controles do Pronto e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `app/escala/alimentacao.py:354-380`, `app/escala/models.py:1662-1693`, `x_7_pedido_do_robo.md:9-43`.
-- Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
-- Topo efetivo do c81, respeito à reserva pelos lançadores e emissão dos AVISOS [nao verificado].
-
-_3587 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
