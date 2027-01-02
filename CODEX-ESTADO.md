@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:18** · publicado em **01/01/2027 21:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:20** · publicado em **01/01/2027 21:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:20 · sessao efd7522c2a33 · - · - · origem=Ronald (tmux)
+
+- **2863 CRONS** — FECHAR. Marca retirada, borda usa `timezone.localdate()` e não importa testes. Sem medida individual aplicável. `app/core/management/commands/crons.py:41-55`, `app/docs/BACKLOG.md:891`.
+- **2866 FUNIL** — FECHAR entrada agregada. Em 05/11 foram conferidos 91 procedentes, nenhum travava fila 1. Cinco itens de motor exigem `!`. Catálogo individual e impacto atual [nao verificado]. `app/docs/RELATO-ARQUIVO.md:55325-55331`.
+- **2869 F-346** — Não abriu em 19/12, com zero sobreposições em 109 pessoas. Contador de órfãs e tratamento de `ValidationError` já existem. Corrida entre ciclos, trilha, relógio e lacunas de selo não têm dano atual provado. Confirmação preservada intencionalmente pelo teste existente. `app/docs/RELATO.md:7033-7036`, `app/ferias/services.py:135-165`, `app/ferias/views.py:741-757`, `app/ferias/test_remarcar_limpa_janela_f346.py:107-118`.
+- **2873 TOAST** — Produto implementa fronteira de 200 caracteres. Selo ainda incompleto. Ramo `metodo` protegido previamente por `@require_POST`. ESPERA PALAVRA para fatia ESMERIL, conforme corte vigente. `app/templates/core/_dialogo.html:61-74`, `app/core/tests/test_toast_le_o_motivo.py:25-43`, `app/escala/views_wizard.py:168-185`, `app/docs/CORTES.md:3751`.
+
+Consultas, exemplos e cruzamentos foram encaminhados ao agente principal. Nenhum desses itens abre obra independente.
+
+## 01/01 21:20 · sessao 626cfeb86dad · - · - · origem=Ronald (tmux)
+
+- **2857** — projeção futura prevista, rederivação com invalidação já feita e predicados parciais alinhados ao juiz. DIFF ainda omite casos declarados e deve ficar com o motor novo. Medição de dezembro 0, janeiro 69/2.139 em 19/12, sem dano provado. `app/docs/BACKLOG.md:2856`, `app/ponto/services/ausencia.py:223-276,2033-2046`, `app/ponto/management/commands/diff_calculador.py:141-197,602-625`.
+- **2888** — ESPERA PALAVRA. O campo continua ausente, o mapa recusa tipo desconhecido, há lista administrativa e a migração exige autorização. O texto vigente do CONGELA-O-20 permite crescer somente por corte, salvo exceções provadas. Você autoriza criar a faixa no cadastro, semeada pelo mapa vigente? `app/docs/CORTES.md:877`, `app/docs/RELATO.md:19562-19568`, `app/ponto/models.py:582-615`, `app/ponto/precedencia.py:50-109`.
+- **2889** — fallback condicional ainda existe e o risco é demonstrável pelo código. Casos reais de falha de leitura e dano financeiro [nao medido]. FECHAR entrada independente, aproveitando alerta administrativo. `app/ponto/catalogo/ausencias.py:240-286`, `app/ponto/services/vigia_ausencia.py:174-205`, `CLAUDE.md:260-272`.
+
+Sondas, exemplos hipotéticos, cruzamentos e referências dos modelos foram entregues ao agente principal. Nenhum arquivo foi escrito ou teste executado. [nao verificado]
+
+## 01/01 21:20 · sessao 4da0ec3079a3 · - · - · origem=Ronald (tmux)
+
+- **2852 G2 — FECHAR.** Medida pronta 06/11 09:2x, 46 casos, 12 para admin, 2 obras existentes, 32 sem obra, 7 divergentes. G2: 3 BATIDA, 2 CADASTRO, 3 sem dia. `app/docs/BACKLOG.md:2851`, `app/docs/RELATO-ARQUIVO.md:47703-47718`. 
+- **2853 empresa 1 — JA FAZ.** O vigia recorta `Empresa.em_rollout`; medida antiga 1 colab/19 dias, 06/11 09:2x. Corte 16/11 declara empresa 1 fora de operação e libera mudança só pela tela. `app/chamados/services/vigia_fio.py:284-295,560-564`, `app/colaboradores/models.py:45`, `app/docs/CORTES.md:941`, `app/docs/RELATO-ARQUIVO.md:47693`. Consulta `censo_alcance(empresas=[1],agora=agora,competencia=(m,a),limite=10**9)['alcance_dias']`, filtrar `r[4:7]==['sem_porta','e','sem_pergunta_viva']`, contar colabs `r[1]` e pares `(r[1],r[2])`. Assinatura aceita ID ou instância.
+- **2856 G1 — FECHAR.** 06/11 09:2x, 5 casos, 12/12 datas retentoras com porta, 0 bug. Exemplo 21/10 retido por 29/10, fila/cobrar CADASTRO. `app/docs/RELATO-ARQUIVO.md:47694-47702`. Sonda `dias_que_seguram(e,m,a,hoje=hoje)['dias']` comparada com `CelulaDia` do mesmo colab na janela e `status_dia` ok/folga, excluídas datas retentoras. Portas pelo `censo_alcance`. `app/folha/fora_da_folha.py:131-187`, `app/escala/models.py:1978-1982,2115`.
+- **2860 F3 — JA FAZ** (rejulgamento e reata). Rejulga mês quando defeito True→False em `app/escala/folgas.py:365-388,475-488,570-622,637-660`. Reata só pai na fila, 20 pais/61 dias, 13 silenciados na lista. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54-91`, `app/docs/RELATO-ARQUIVO.md:47815`. Pouso 05/11 17:5x, 60/463 perguntas mortas no ensaio, sem migration. `app/docs/RELATO-ARQUIVO.md:47816,55289-55296`. F4 e fila 1–8 sem laudo disponível, [nao verificado]. Sonda F4 `dias_folga_nao_definida_sem_porta(e,ini,fim,hoje,agora=agora)` na janela de competência sem entrega e fora de `competencias_a_lavrar(e,hoje)`, contar pares `(cid,a['data'])`. `app/escala/services/cadastro_realidade.py:492-499`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:97-109`. 
+- **2867 G3G4 — FECHAR.** 06/11 00:3x, 19 casos, 4 ESTRUTURA, 2 CADASTRO, 5 BATIDA, 8 sem dia. Um caso estrutural coberto pelo FIO, 3 resíduos fechados 11/12. `app/docs/RELATO-ARQUIVO.md:55475-55493`, `app/docs/BACKLOG.md:2857`. G2/G3/G4 sonda atual `e6_oraculo --mes 12 --ano 2026` e `--mes 1 --ano 2027`, sem `--csv`, divergências por dono. Rótulos históricos Gx não identificáveis por campo de modelo [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:294-369,390-393`, `app/ponto/models.py:403-414`.
+- **2884 O261 fase 1 FECHAR, fase 2 FATIA DE BACKFILL-UNICO.** Matriz 04/11: 3016, 1332 cutucadas, rollback nulo, 0 erros. `app/docs/RELATO-ARQUIVO.md:47992`. Sonda estoque datado: `PerguntaDisputa.objects.filter(conversa=False,data_evento__range=(ini,fim),colaborador__empresa=e)`; `pergunta_viva(p,agora=agora)`, `chamado_que_lista(p)` em TERMINAIS, `ChamadoColaborador.recusa_da_reabertura()[0]`; agrupar `(p.colaborador_id,p.data_evento)` por motivo. `app/chamados/models.py:3038-3063,1424-1470`, `app/chamados/juizes.py:373-377,963`, `app/chamados/services/fio.py:100-119`. Só registro até último horizonte, depois obra por palavra e `!` se tocar gravado/vínculo. `app/docs/BACKLOG.md:1115,2883`, `app/docs/CORTES.md:869`, `app/docs/LEIS.md:147`. Autoriza abrir BACKFILL-UNICO quando cair o último horizonte?
+
+L-040 lista, L-099 dono, L-113 ato novo e TXT anterior preservado, L-124 horizonte. `app/docs/LEIS.md:90,124,147,160`. Cruzamento livro dos toques em `vigiar_fio_morto.py` para alterações no vigia, registrado no pouso F3. `app/docs/RELATO-ARQUIVO.md:55289-55296`. Teto de todas entradas independentes zero. Medidas de dezembro/janeiro e horários de ocorrências individuais [nao verificado].
 
 ## 01/01 21:18 · sessao 00a1824b2a6f · - · - · origem=Ronald (tmux)
 
@@ -792,33 +820,4 @@ Função pura proposta [nao verificado], conforme P2-7–P2-9, representa os ins
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 01/01 21:03 · sessao f0564c119f8a · - · - · origem=Ronald (tmux)
-
-Censo entregue ao agente principal, incluindo escritores e leitores do livro, selos de escrita, CLASSIFICAR, consultas, inventário pessoal da sombra e testes de reversão das migrations. [nao verificado]
-
-O teste `app/colaboradores/tests/test_uniformes_pessoa.py:274-284` merece atenção especial por restaurar uma migration fixa, anterior ao novo marco zero.
-
-Nenhum arquivo foi criado, alterado ou apagado. Execução dos testes [nao verificado]. [nao verificado]
-
-## 01/01 21:03 · sessao 699127a0180b · - · - · origem=Ronald (tmux)
-
-- Trava por chave existente em `app/core/services/carga_semanal.py:35-40`. Adaptar a trava transacional para tentativa sem bloqueio, com orçamento curto. A implementação atual espera. Trava de sessão com prazo em `app/folha/porta_export.py:960-1015`.
-- Sequenciais existentes em `app/colaboradores/models.py:429-441` e `app/colaboradores/services/contas_setores.py:113-149`. A primeira grava fora do `atomic` local e a segunda permite saltar números. Para NSR, usar último registro fiscal sob trava por CNPJ.
-- O SHA existente em `app/relatorios/pdf_base.py:151-178` é isolado. Precedente de encadeamento [nao verificado].
-- Imutabilidade no banco em `app/ponto/migrations/0084_livro_da_marcacao.py:5-8,40-54`. Testes ORM, SQL e TRUNCATE em `app/ponto/tests/test_livro_da_marcacao.py:273-302`.
-- Marco nulo com leitor tem precedente em `app/colaboradores/models.py:47,118-120` e `app/folha/services/rescisao_veredito.py:56-57`. Proposta `editable=False`, recusa explícita do campo nas portas genéricas de cadastro e teste contra POST adulterado. `app/colaboradores/admin.py:20-44`, `app/colaboradores/views.py:588-662`, `app/colaboradores/services/estrutura.py:81-105`.
-- CNPJ normalizado em `app/core/identifiers.py:43-58`, campo único em `app/colaboradores/models.py:43,173-176`. CNPJ normalizado igual compartilha sequência. Inválido ou vazio gera falha fiscal sem consumir NSR [nao verificado].
-- CPF precisa de normalização e validação, rejeitando explicitamente o placeholder aceito pelo cadastro. `app/core/identifiers.py:23-40`, `app/colaboradores/models.py:7-37`. Exceções podem carregar CPF. `app/core/observ.py:73-92` imprime causa e traceback, exigindo registro fiscal sanitizado.
-- Sombra já verifica o banco configurado e conectado e gera CPF determinístico. `bin/sombra_mascara.py:32-67`. Proposta de exceção SQL exclusivamente para UPDATE dos campos pessoais no banco sombra, mediante marcador transacional local. Inventário e selo em `bin/sombra_regras_pessoais.py:190-197`, `bin/sombra_selo_pessoal.py:23-54`. Cadeia de ensaio deve usar dados sintéticos posteriores à máscara [nao verificado].
-
-Nenhum arquivo foi alterado.
-
-## 01/01 21:01 · sessao 46f625acc0c0 · - · - · origem=Ronald (tmux)
-
-- **2781 — FECHAR.** Fonte sem erro comprovado em 23/12. Restam 71 perguntas de 54 pessoas já distribuídas entre DP e admin. Sonda somente leitura pelo `_fonte_viva` e pelo juiz do turno. [BACKLOG:2780], [RELATO:2239-2248], [CORTES:955].
-- **2782 — FECHAR.** Arquivada em 18/12. Processamento continua síncrono, mas o levantamento de 11/11 atribuiu a demora ao crescimento do lote, com custo unitário estável. [BACKLOG:2781,2343], [RELATO-ARQUIVO:46810], [views_cobrar.py:492-501].
-- **2785 — JA FAZ para o passivo de horas validado e carimbado; cobertura individual do item 07 [nao verificado].** O E4b excluía o caso, mas existe reparador próprio que usa a classificação do vigia de carimbo e o escritor canônico. Residual comprovado fica com O261. [RELATO-ARQUIVO:46989,47532], [vigia_carimbo.py:65-128], [passivo_validado.py:316-398,584-650], [test_o317_passivo_pela_porta.py:201-222].
-
-Consultas, cortes e referências encaminhados ao agente principal. Nenhum arquivo alterado.
-
-_3187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3190 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
