@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:27** · publicado em **02/01/2027 12:27** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:28** · publicado em **02/01/2027 12:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:28 · sessao 6808d6fdc9ed · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_v3_he_diaria_dos_julgados.py:64
+
+O diff da O280 está na cópia, nos oito arquivos autorizados, sem commit. A conferência de sintaxe passou. Suíte e mutantes [nao verificado], conforme o rito de certificação. [nao verificado]
+
+## R-1 a R-8
+
+| Regra | Construção | Testemunha |
+|---|---|---|
+| R-1 | Lista única de trechos do dia | `he_diaria.py:102` |
+| R-2 | Partição física com jornada, destino e decisão | `he_diaria.py:84` |
+| R-3 | Espera líquida separada da compensação | `he_diaria.py:134` |
+| R-4 | Extra paga e espera ocupam seus trechos antes da indenização | `he_diaria.py:102` |
+| R-5 | Semana, descanso e mês leem os trechos | `ajustes_semanais.py:26`, `:118`, `fechamento.py:63` |
+| R-6 | Respostas anteriores preservadas, inclusive a exceção D1 abaixo | `he_diaria.py:208` |
+| R-7 | Leitores dos testes migrados e controle de conservação acrescentado | `test_v3_ajustes_semanais.py:132`, `test_v3_noturno_dos_julgados.py:173` | [nao verificado]
+| R-8 | Comparações e seleção de frações por `sobra` | `he_diaria.py:62`, `fechamento.py:67` |
+
+**D1:** o teste `test_B09_regua_legal_do_partido` exige 120 + 17,142857 minutos pagos sem decisão. Conservei essa resposta conforme a exceção expressa de R-6. Acrescentei o controle da recusa. `test_v3_he_diaria_dos_julgados.py:64`. [nao verificado]
+
+**E4:** uma expectativa existente afirmava dúvida noturna para a entrada excluída das 07 às 08. Foi corrigida para zero minutos noturnos à espera, pois pertence ao mesmo defeito E4. `test_o280_fechamento.py:209`.
+
+## Estruturas retiradas
+
+- `HE.retidos`, `HE.esperas` e `TrabalhoSemana`.
+- `Noturno.pendentes` e `Noturno.esperas`.
+- A segunda seleção de minutos indenizados.
+
+Os totais diários e `cotas` são projeções dos trechos. A semana, o descanso e o mês consomem essa mesma publicação. `noturno.py:11`, `:24`, `ajustes_semanais.py:26`, `:118`, `fechamento.py:63`. O comando `diff_calculador` continua lendo o fechamento em `diff_calculador.py:74`.
+
+## Sete casos
+
+| Caso | Resposta esperada | Teste | [nao verificado]
+|---|---|---|
+| 1 | Descanso 400 e 411,428571 | `test_v3_ajustes_semanais.py:293` |
+| 2 | HE semanal 68,571429 | `test_v3_ajustes_semanais.py:309` |
+| 3 | Espera 60, noturnos à espera zero | `test_o280_fechamento.py:234` |
+| 4 | Trabalho 480, espera 60, todos noturnos | `test_o280_fechamento.py:240` |
+| 5 | 120 a 50%, 0,5 segundo a 100% | `test_o280_fechamento.py:220` |
+| 6 | Extra semanal, base e reflexo zero. Controle | `test_v3_ajustes_semanais.py:314` |
+| 7 | Conservação dos trechos nas quatro decisões | `test_v3_noturno_dos_julgados.py:193` |
+
+Resultado da execução na BASE e na cópia [nao verificado].
+
+## Seis defeitos a plantar
+
+| Regra | Local | Troca literal |
+|---|---|---|
+| R-2 | `he_diaria.py:89` | `(False,_fora(q.trechos,trabalho))` → `(False,())` |
+| R-3 | `ajustes_semanais.py:120` | `q.destino in ('paga','espera')` → `q.destino in ('paga','espera','compensa_atraso')` |
+| R-4, recusa | `he_diaria.py:235` | `pontas = _dentro(livres,ponta)` → inserir antes `livres = _fora(livres,_pausa(livres,indenizado or 0,janela))` |
+| R-4, espera | `he_diaria.py:136` | `candidatos = _unir((*retidos,*excluidos))` → `candidatos = _fora(_unir((*trabalho,*excluidos)),_pausa(trabalho,indenizado or 0,janela))` |
+| R-5 | `fechamento.py:67` | `elif sobra(n.pendente_min or 0):` → `elif sobra(minutos):` |
+| R-6 | `he_diaria.py:208` | `(autorizada or legais and not negada)` → `(autorizada or legais)` |
+
+O mutante R-2 também deve derrubar o caso 4. A morte dos mutantes está pendente de certificação [nao verificado].
+
+## Teto
+
+Contagem pelo `git diff --numstat` contra a BASE informada.
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | 170 | 280 |
+| Testes | 121 | 340 | [nao verificado]
+
+- `except` novos no diff = **0**.
+- `fallback` novos no diff = **0**.
+- Perguntas de lei = **0**.
+
+A homologação da cura permanece com o Code e o opus verificador.
 
 ## 02/01 12:27 · sessao f5640ec8112e · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -741,35 +814,4 @@ Quantidade efetiva de chamados que mudarão de causa em produção [nao verifica
   - Uma única pausa cadastrada de 60, batida 60/20/50: indenização respectivamente 0/40/0, qualquer flag. Guardas existentes em `app/ponto/tests/test_v3_intrajornada_julgada.py:90-119`.
 - O caso real col221 consta do anexo x_1, item (3)e. Batidas e resultado individual [nao verificado].
 
-## 02/01 12:09 · sessao 5e583f75f487 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: concluir a leitura do passo 3 antes da 11a | onde: app/docs/LEIS.md:138
-
-**Conferência do aval e do roteiro**
-
-- **(1)** Lista única, três partes, fontes e donos conferem. O mapa já estava previsto. (app/docs/CORTES.md:3944).
-- **(2)** A emenda da porta da troca confere. (x_1_aval.txt:6,20).
-- **(3)a)** Pela medida informada, 7 pessoas em novembro, 5 em dezembro, B5 e B8 zerados. Ambos os meses abaixo do limite. Recontagem independente [nao verificado].
-- **(3)b)** Prova da extra recusada sem reflexo corretamente incluída. (app/docs/CORTES.md:4989).
-- **(3)c–g)** Leituras, condições e cinco casos reais conferem. Confirmadas 13 marcas de falha esperada. (x_1_aval.txt:10–14; app/ponto/tests/test_o280_bateria_da_lei.py:1420–6461).
-- **(3)h)** Fotografia, prazo, ensaio e preservação do motor velho conferem. (x_1_aval.txt:15).
-- **(4)** Ordem 11b, fatia pequena, 12. Tetos 60/120, duas voltas e guarda com AVISO conferem. (x_1_aval.txt:16).
-- **(5)** Ordem corrigida. Leitura da lei antes do construtor, cinco RED, lista única, tetos 280/340, duas voltas e retorno ao Ronald conferem. (app/docs/LEIS.md:138; x_1_aval.txt:17).
-- **(6), (7) e Proibido:** integralmente contemplados. (x_1_aval.txt:18–22).
-
-**Observações para a execução**
-
-1. Gravar o mapa no commit do marco. (app/docs/LEIS.md:134).
-2. Manter as propriedades fixas e os portões de pouso de cada fatia. (CLAUDE.md:39,166). [nao verificado]
-3. Registrar se a recontagem usou mês civil ou competência e os minutos afetados. (app/docs/LEIS.md:125; CLAUDE.md:233).
-4. Preservar o teto diário cadastrado e a tolerância consumida pelo noturno e pela HE. Art. 58 §1 integral [nao verificado]. (app/docs/CORTES.md:4640; app/ponto/calculador/noturno.py:72; app/ponto/calculador/he_diaria.py:132).
-5. Na segunda pausa, respeitar também a ressalva SDF. (app/docs/LEIS.md:81).
-6. Contrato da volta no topo do RELATO. Ensaio verde obrigatório antes da abertura da 13. (x_1_aval.txt:15,23). [nao verificado]
-7. Dúvidas sem resposta sobem juntas, numeradas, com candidatas lidas e custos. Preservar a resposta atual enquanto não houver corte. (CLAUDE.md:203–227).
-8. Preservar os testes verdes respaldados pela regra. Eventual resposta errada segue a L-110. (app/docs/LEIS.md:138).
-9. Explicitar selo LEI-AKITA no commit, B3 e igualdade campo a campo do fechamento, espelho e TXT nas quatro competências. (CLAUDE.md:60; .claude/skills/paradas-e-avais/SKILL.md:21; app/docs/CORTES.md:3934).
-10. Conferir a frequência dos AVISOS da 11/12 contra o aval anterior, cujo literal está [nao verificado].
-
-**Referências:** nenhuma renomeação demonstrada. Mapa, tolerância e indenização de 4 a 6 horas confirmados. (app/docs/CORTES.md:3944; app/docs/PROMPTS.md:3636,1221). Peça f11g, logs recentes e avais de janeiro na cópia [nao verificado].
-
-_3616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
