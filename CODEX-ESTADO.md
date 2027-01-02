@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:44** · publicado em **02/01/2027 11:44** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:48** · publicado em **02/01/2027 11:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:48 · sessao 451c2f18db8d · O280 · leitura · origem=Code
+
+RESUMO: achado 5 | proximo: levar a tabela ao Ronald | onde: app/ponto/calculador/noturno.py:117
+
+**O280 — leitura do motor novo.** Recomendo a correção da raiz antes da troca do motor. Os cinco achados abaixo incluem os três trazidos nos anexos, com uma divergência na reprodução aritmética do terceiro, e dois vizinhos da mesma família. `he_diaria.py:170-180`, `noturno.py:99-120`, `ajustes_semanais.py:118-161`, `fechamento.py:59-67`.
+
+## 1. Tabela de quem conta cada minuto
+
+Referências abreviadas, válidas para todas as células.
+
+| Referência | Arquivo |
+|---|---|
+| H, N, S, F | `app/ponto/calculador/he_diaria.py`, `noturno.py`, `ajustes_semanais.py`, `fechamento.py` |
+| I, J, P | `app/ponto/calculador/intrajornada.py`, `pausa_janela.py`, `pontualidade.py` |
+| L, C, A | `app/docs/LEIS.md`, `CORTES.md`, `PROMPTS.md` |
+
+**Leis aplicáveis**
+
+- **L1** — L-097, entrada, saída, autorização, recusa e espera. `L:117`.
+- **L2** — L-093 e L-084, teto da pontualidade sobre todo o trabalho real. `L:113,118`, `C:4993`.
+- **L3** — CLT art. 71 §4, L-031, L-131 e proibição de duplicidade HE/intrajornada. `L:79-81,154`, `A:215-216`.
+- **L4** — CLT art. 58 §1, tolerância de 5 por marcação e 10 por dia, salvo cadastro convencional. `C:4640`.
+- **L5** — L-086, L-097, dobra pelo ciclo, recusa administrativa prevalece e folga tem rubrica própria. `L:117,120`, `A:299,3143,3251`.
+- **L6** — Extra declarada pela escala já está autorizada. `A:1103`.
+- **L7** — Excedente semanal em minutos legais, últimos trechos elegíveis, sem repetir pagamento diário. CLT art. 73 §1 e Portaria 2.041. `C:4997-5003`.
+- **L8** — Portaria 2.041 art. 11 §§4 e 7, Súmula 172, descanso do horista pelas horas normais e reflexo pelas extras decididas. `C:3883,4989,4999`.
+- **L9** — CLT art. 73, Súmula 60 II, L-035, CCT PR000251 cl. 10 e 38. `L:85,978,998`, `C:4991`.
+
+**Como ler as células.** A sequência de dez posições é:
+
+`trabalhado / noturno / HE dia / espera / espera noturna / abate atraso / HE semana / reflexo / base horista / indenização`
+
+`+` sim, `–` não, `?` falta lei, `p` espera decisão, `c` consulta indisponível, `a` abate somente pelo teto da L-093, `s` participa se houver excedente semanal elegível, `h` entra enquanto hora normal. `D` significa HE50 na CLT e degrau 120/50–100 na CCT. `C` significa CERTO por leitura, `E` ERRADO, `L` FALTA LEI. `=` significa que o motor acompanha a regra da célula.
+
+### Minutos diurnos
+
+| Tipo e referências da regra/motor | Autorizado | Recusado | Sem decisão | Decisão indisponível |
+|---|---|---|---|---|
+| **1. Entrada antecipada**, turno sem cruzar meia-noite. L1,L2,L8. J:110-130, H:132-155 | `+ – D – – a – + – –` C= | `– – – – – a – – – –` C= | `– – – p – a – p – –` C=¹ | `– – – c – a – c – –` C=¹ |
+| **1b. Entrada em turno que cruza meia-noite**. Mesmas fontes | `+ – D – – a – + – –` C= | `+ – – – – a – – h –` C= | `+ – – p – a – p – –` C= | `+ – – c – a – c – –` C= |
+| **2. Saída tardia, sem atraso**. L1,L7,L8. H:143-180, N:107-120 | `+ – D – – – – + – –` C= | `+ – – – – – – – h –` C= | `+ – – p – – – p – –` C=¹ | `+ – – c – – – c – –` C=¹ |
+| **3. Saída 60 após o marco, atraso 40**. L1,L2,L8. H:143-180, N:117, S:118-161 | `+ – D20 – – a s40 +20 h40 –` C= | `+ – – – – a – – h60 –` C= | `+ – – p20 – a – p20 h40 –` **E1**, motor exclui 60 da base | `+ – – c20 – a – c20 h40 –` **E1**, mesma exclusão |
+| **4. Pausa indenizada, sem ponta**. L3,L8. I:25-59,96-99, H:143,171, S:35-39 | `+ – – – – a – – ? +` L² | Igual L² | Igual L² | Igual se piso conhecido. Se depender da decisão, indenização indeterminada. C |
+| **5. Pausa indenizada junto com ponta**. L1,L3,L7. H:170-180, N:100-117, S:35-39 | Pausa = 4, ponta = 2. C quanto à separação em valores | Pausa = 4, ponta = 2 recusada. **E2**, semana perde minutos adicionais | Pausa = 4, ponta = 2 à espera. **E2/E3**, retenção e atribuição erradas | Igual à anterior, estado consulta. **E2/E3**, se quantidade conhecida |
+| **6. Tolerância válida no dia**. L1,L4. P:181-185, H:149-150, N:108-116 | `+ – – – – – – – h –` C= | Igual, entrada excluída segue 1. C | Igual, entrada excluída segue 1. C | Igual, entrada excluída segue 1. C |
+| **7. Folga comum trabalhada**. L5,L7,L8. H:98-119, F:68-73, S:118-124 | `+ – FT – – – – ? ? –` L³ | `+ – – – – – – – h –` C= | `+ – – pFT – – – – ? –` L³ | `+ – – cFT – – – – ? –` L³ |
+| **8. Feriado com dobra devida**. L3,L5,L8. H:98-119 | `+ – 100F – – – – – ? –` L² | `+ – – – – – – – h –` C= | Igual ao autorizado, escala certa. L² | `+ – – c100F – – – – ? –` L² |
+| **9. Extra declarada, efetivamente trabalhada**. L6,L8. J:75, H:129-169 | `+ – D – – a – + – –` C= | Igual C= | Igual C= | Igual C=, ressalvada pausa dependente da consulta |
+| **10. Excedente somente semanal**. L7,L8. S:96-114,145-161 | `+ – – – – – s + – –` C CLT; L⁴ CCT | `+ – – – – – – – ? –` L⁵ | `+ – – p – – s p – –` C CLT; L⁴ CCT | Igual, `c` no lugar de `p`. C CLT; L⁴ CCT |
+
+¹ Há perda de fração à espera na composição mensal, detalhada no achado E5. `F:66-67`.
+
+² A indenização é devida independentemente da autorização da HE quando o piso é conhecido. A inclusão do minuto indenizado ou da dobra na base normal do horista merece a pergunta D2. O motor conserva esses minutos no trabalhado bruto e usa a fórmula de `S:161`.
+
+³ FT é folga trabalhada, rubrica própria. Na lavratura existe trabalho efetivo, mas o mês o desloca para FT quando autorizado ou pendente. O intermitente tem retorno de trabalho comum. `H:96-97`, `F:68-73`, `test_o280_fechamento.py:150-156`.
+
+### 11. Os mesmos minutos quando noturnos
+
+As demais oito posições das células anteriores permanecem válidas. A tabela abaixo explicita `noturno / espera noturna`, inclusive para prorrogação. L9, `N:16-38,73-77`.
+
+| Tipo | Autorizado | Recusado | Sem decisão | Decisão indisponível |
+|---|---|---|---|---|
+| 11.1 Entrada de turno que não cruza | `+ / –` C | `– / –` C | `– / p` **E4**, pode responder sem número | `– / c` **E4** |
+| 11.1b Entrada de turno que cruza | `+ / –` C | `+ / –` C | `+ / p` C | `+ / c` C |
+| 11.2 Saída tardia | `+ / –` C | `+ / –` C | `+ / p` C¹ | `+ / c` C¹ |
+| 11.3 Saída com atraso | `+ / –` C | `+ / –` C | `+ / p20` C na parcela noturna, **E1** no descanso | `+ / c20` idem |
+| 11.4 Pausa indenizada trabalhada | `+ / –` C | `+ / –` C | `+ / –` C | `+ / –` C |
+| 11.5 Pausa indenizada com ponta | `+ / –` C | `+ / –` C no noturno; **E2** na semana | `+ / p` **E3**, atribuição pode trocar dia por noite | `+ / c` **E3** |
+| 11.6 Tolerância | `+ / –` C | Conforme entrada/saída, C | Igual C | Igual C |
+| 11.7 Folga trabalhada | `+ / –` C | `+ / –` C | `+ / ?` L³ | `+ / ?` L³ |
+| 11.8 Feriado com dobra | `+ / –` C | `+ / –` C | `+ / –` C | `+ / c100F` C |
+| 11.9 Extra declarada | `+ / –` C | `+ / –` C | `+ / –` C | `+ / –` C |
+| 11.10 Excedente semanal | `+ / –` C | `+ / –` C | `+ / p` C CLT; L⁴ CCT | `+ / c` C CLT; L⁴ CCT |
+
+- **CLT comum após 05h**, havendo trabalho entre 00h e 05h, mantém as duas posições noturnas. CLT 12x36 e CCT sem prorrogação zeram ambas após 05h. `L:85`, `C:4991`, `N:16-27`.
+- O trabalho noturno usa hora reduzida de 52min30s, salvo afastamento pela régua. As cotas diárias conservam sua unidade, as semanais usam minutos legais. `H:137-141`, `N:76-77`, `S:27-40`. PR000573 tem hora de 60 minutos expressa, mas o motor semanal declara dúvida por cadastro insuficiente. `L:1024`, `C:4997`, `S:67-69`.
+
+## A. Células ERRADO
+
+**E1 — 3 e 11.3, sem decisão ou consulta indisponível. Mesmo minuto confundido entre retenção semanal e espera efetiva.**
+
+- Grade 08–17, pausa 12–13. Batidas 08:00/12:00/13:40/18:00. Quatro dias de 480. Trabalho semanal 2.420, espera 20. Regra do descanso `(2420−20)/6 = 400`. Motor desconta 60 e responde **393,33**. Medida x_5. `N:117`, `S:118-124,161`, `C:4989`.
+- À noite, o mesmo defeito dá **403,809524** contra **411,428571**, conforme x_2 e x_5. Os 40 minutos indevidamente descontados valem 45,714286 legais. `S:27-28,123,161`.
+- A correção das duas linhas do noturno à espera está presente na cópia. O teste exige 20 de espera, todos noturnos. `H:176-177`, `test_v3_ajustes_semanais.py:158-161`. Execução independente [nao verificado]. [nao verificado]
+
+**E2 — 5, pausa indenizada com ponta recusada. Mesma raiz.**
+
+- CCT sem prorrogação. Grade 00:30–05:00, pausa 02:00–02:15, batidas 00:00/06:00. Quatro outros dias de 570, carga 2.520.
+- Regra: `330+270/7+2280−2520−60 = 68,571429` de extra semanal. Motor: **51,428571**, pois os 15 minutos de indenização são retirados da ponta e a retenção busca mais 15 noturnos dentro da grade. `H:26-34,170-174`, `S:31-40,96-114`. Caso x_3/x_4, conta manual.
+
+**E3 — 5 e 11.5, pausa indenizada com ponta sem decisão. Mesma raiz.**
+
+- x_3 informa 45 à espera, parte noturna indeterminada, com resposta proposta de zero noturno. Há uma divergência no caso escrito. Com o cadastro e as batidas de E2, a expressão da cópia produz `270−255−15+90 = 90` à espera. E, se a espera for efetivamente 45 com a retenção descrita em x_4, o recorte atual seleciona os 45 posteriores às 05:15 e responde zero noturno. `H:129-155,170-180`. A reprodução exata de 45/indeterminado [nao verificado].
+- O defeito permanece demonstrável pelo vizinho já presente nos testes. CCT sem prorrogação, grade 22–05, pausa 02–03, batidas 22:00/06:00. Espera 60, todos posteriores às 05h pela regra. O motor desloca a indenização para 05–06 e retém 04–05, atribuindo **60 noturnos à espera**. `H:26-34,170-177`, `test_v3_ajustes_semanais.py:121-125`. Conta manual [nao verificado] por execução. [nao verificado]
+
+**E4 — 11.1, entrada excluída do trabalhado desaparece da localização da espera. Mesma raiz.**
+
+- CCT sem prorrogação, grade 05–14, pausa 09–10. Batidas 04:00/09:00/10:00/14:00, sem decisão. Pela L-097, 480 trabalhados e 60 à espera, estes inteiramente na faixa noturna se autorizados. O motor conserva os 60 à espera, mas perde o trecho físico e responde parcela noturna indeterminada. `J:121-130`, `H:145-155,173-178`. Conta manual [nao verificado] por execução.
+
+**E5 — Espera fracionária na passagem do degrau de 120 minutos. Mesma família, falha adicional no leitor mensal.**
+
+- CCT, grade 08–17 com uma hora de pausa, saída 19:00:00,500 sem decisão. Regra: espera de 120 minutos a 50% e 0,5 segundo a 100%. O dia conserva ambos. O fechamento descarta a segunda quantidade pelo limiar de um segundo e deixa 120 minutos publicados à espera. L-110 exige que as partes somem o total. `L:138`, `C:4995`, `H:175-180`, `F:66-67`, `P:73`. Conta manual [nao verificado] por execução. [nao verificado]
+
+### Os 403,33 e 410 da recusa
+
+**Corretos no cenário fornecido**, com semana abaixo do limite e descanso conservado. A saída recusada continua trabalhada pela L-097, embora não seja HE.
+
+- Com atraso de 40 e saída 60 depois, `2420/6 = 403,33`.
+- Sem atraso e saída 60 depois, `2460/6 = 410`.
+
+O teste existente também fixa o equivalente noturno, incluindo hora recusada na base normal do horista. `L:117`, `C:4989`, `S:118-124,161`, `test_v3_ajustes_semanais.py:277-281`. A situação acima da carga semanal é a pergunta D5. [nao verificado]
+
+## B. A raiz
+
+Hoje o motor constrói representações diferentes do mesmo tempo:
+
+- `HE.cotas`, `HE.retidos` e `HE.esperas`. `H:12-15,170-180`.
+- `TrabalhoSemana.trechos`, `indenizados` e `tolerados`, mais `Noturno.pendentes`. `N:10-14,100-120`.
+- A semana volta a cruzar trabalho, cotas, indenizados e retidos. O descanso usa outra união. `S:31-40,118-124`.
+- O mês ainda aplica um filtro próprio às quantidades à espera. `F:59-67`.
+
+**Um conjunto único de trechos fecha a raiz dos cinco achados**, desde que cada trecho guarde jornada, início, fim, unidade, trabalho efetivo, condição noturna, origem, decisão, rubrica e elegibilidade semanal. Retenção semanal e espera líquida precisam ser atributos distintos. A seleção deve acontecer uma vez, preservando inclusive a entrada excluída do trabalhado. Proposta [nao verificado], fundamentada em `H:12-15,170-180`, `N:107-120`, `S:31-40`.
+
+As perguntas de lei continuam necessárias. A representação única permitirá aplicar as respostas sem repetir a classificação.
+
+## C. Duas opções para o Ronald
+
+| Opção | Tamanho estimado | Risco |
+|---|---|---|
+| **1. Corrigir a raiz — recomendada** | 180–280 linhas de produto, 220–340 de teste. Quatro arquivos principais H/N/S/F e quatro arquivos de teste. | Maior durante a construção. Menor risco de recorrência, porque todos os leitores recebem os mesmos trechos. | [nao verificado]
+| **2. Remendar as células erradas** | 25–45 linhas de produto, 70–120 de teste, nos mesmos quatro arquivos de produto. | Menor alteração imediata. Maior risco de outra divergência entre o dia, semana, descanso e mês. | [nao verificado]
+
+Estimativas [nao verificado]. A raiz elimina a construção independente de `retidos`, `pendentes` e a segunda escolha dos trechos indenizados. `Cotas` e os totais tornam-se projeções do conjunto único. `H:170-180`, `N:100-120`, `S:31-40`.
+
+A prova precisa cobrir as quatro decisões, as partes diurnas e noturnas, as duas unidades de tempo e a conservação das somas. L-095, L-110. `L:115,138`.
+
+## D. Perguntas de lei
+
+- **D1 —** No turno partido convencional, o excedente legal dentro da grade pode nascer como HE sem decisão administrativa? `H:137-144` permite. L-097 e `C:5003` exigem decisão, mas não explicitam essa particularidade da hora reduzida.
+- **D2 —** Minuto trabalhado e indenizado pela pausa, ou pago na dobra do feriado, compõe as horas normais do descanso do horista? L-031 e `C:4989,4999` resolvem indenização e fórmula, mas não essa classificação.
+- **D3 —** Folga trabalhada comum integra o reflexo das extras no descanso? E precisa publicar sua parcela noturna à espera separadamente? `A:299` garante adicional noturno, enquanto `C:3883,4989` exclui expressamente a dobra do feriado. Falta resposta expressa para FT.
+- **D4 —** Qual adicional rege o excedente exclusivamente semanal na CCT? `C:4995-5003` fixa o degrau diário e a unidade semanal, mas não a classe semanal convencional.
+- **D5 —** Minuto recusado e trabalhado que ultrapassa também a carga semanal entra na base do horista? A L-097 mantém o trabalho, e `C:4989` fala em horas normais. Falta resolver essa fronteira. `S:161` atualmente desconta o excedente bruto.
+
+**Limites da leitura:** ocorrência e impacto em produção [nao verificado]. Hash Git [nao verificado], pois a cópia não contém `.git`. Nenhum arquivo alterado, nenhum teste executado. Pelo item 2 de x_1, a peça deve permanecer guardada até a decisão do Ronald. [nao verificado]
 
 ## 02/01 11:44 · sessao 7dff4df9385a · O-PROJECOES · verificador · origem=Code
 
@@ -668,35 +814,4 @@ O código atual conserva o corpo da cobrança até a confirmação. `painel_gest
 - C não serve: o corte excepcional das telas abrangia as peças enumeradas, já registradas no ar. Extensão à volta atual [nao verificado]. `app/docs/CORTES.md:4932-4942`, `app/docs/BACKLOG.md:3125`.
 - Guardar a peça e pedir ao Ronald uma volta somente para este defeito, partindo das três linhas candidatas e exigindo a prova até a confirmação. `CLAUDE.md:277-281`.
 
-## 02/01 10:39 · sessao a9c75375e3c1 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e liberar o robô | onde: x_3_troca.txt:239-305
-
-**a) Regras vivas**
-
-- Banco expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2 tem registro compatível com o funcionamento da cópia por schema. `scripts/backup_all.sh:7,22`.
-- Pirâmide tem emenda expressa para este conserto. `x_1_aval.txt:10`, `app/docs/CORTES.md:4702,4715`.
-
-**b) Banco**
-
-- (a) O achado da sétima conferência foi resolvido. Preparo dentro da espera, nova conferência do contador imediatamente antes do ato e seis casos de ensaio. `x_3_troca.txt:258-293`, `x_5_ensaio.txt:1-7`.
-- (b) As duas cópias integrais são conferidas. `x_3_troca.txt:112-127`.
-- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:141-144,190-214,258-262`.
-- (d) Reversão após dois minutos sem resposta e conferência posterior contempladas. `x_3_troca.txt:291-329`.
-- **(e) Divergência nova:** se uma tentativa for recusada, a sonda continua coletando até a próxima tentativa. Uma falha de conexão nesse intervalo pode fazer a medição incluir minutos em que o banco funcionava, além de atribuir rotinas caídas antes do ato à troca. O aval exige os segundos efetivamente parados e as rotinas daquele instante. `x_3_troca.txt:147-167,239-251,277-281,304-305`, `x_1_aval.txt:7`.
-- Corrigir o intervalo das amostras para a tentativa aceita e usar esse mesmo intervalo na identificação das rotinas caídas.
-
-**c) Proibidos**
-
-- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou permite segunda troca. A janela de início está protegida. `x_3_troca.txt:141-144,285-293`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1663-1694`, `app/escala/alimentacao.py:158,354`.
-- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
-- Observação: nesta cópia, o passivo está em `app/core/juizes.py:501`.
-
-Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
-
-_3581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3582 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
