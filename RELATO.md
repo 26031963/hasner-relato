@@ -33832,3 +33832,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:19 Comboio c79 armado: mensagens e importação verdes no topo 8f5033a0df; suíte e conferência dos elos rodando; a bateria e o pouso esperam o c78 subir; os seis avisos prontos em c79/avisos_das_subidas.txt.
 - 01:19 colhido PIRAMIDE-DOS-JUIZES lote4_dossie/r.rc (01:16 rc=0): quatro lugares abertos; pedido escrito em construtor_lote4, a parte de mensageria/ é da sessão.
 - 01:19 Dossiês dos lotes 5, 6 e 7 da pirâmide pedidos ao Codex, sobre o topo do c79.
+- 01:24 colhido PILULA-UMA-MEDIDA construtor_posto1/r.rc (01:22 rc=0): gaveta do posto construída, 79 de produto e 140 de teste, nos dois tetos exatos; dois commits em refs/rescaldo/posto1; T6 (resposta velha da semana) ficou de fora por teto e vai à lista da obra; prova r_posto1 com 13 defeitos largada.
+- 01:24 PUXADA PIRAMIDE-DOS-JUIZES lote 3, Holerites -> vaga 2, às 01:23.
+- 01:24 GESTAO-DE-CAMPO-CELULAR: leitura final opus de Validar APROVADA (laudo_validar.md), bloqueia 0, fila 8; faltam para subir a prova fechar, o tempo das duas telas e as fotos.
+- 01:26 colhido PIRAMIDE-DOS-JUIZES lote7_dossie/r.rc (01:24 rc=0): dossiê dos crons lido; quem constrói é o opus.
+- 01:26 Lote 1 da pirâmide medido em produção, só leitura: férias nos próximos 30 dias de 0 para 2; sem ausência no mês de 553 para 557; os outros valores iguais. Leitura final opus pedida.

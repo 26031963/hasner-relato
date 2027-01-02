@@ -1,7 +1,334 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:24** · publicado em **02/01/2027 01:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:26** · publicado em **02/01/2027 01:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:26 · sessao 83ef626691c8 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: construir as tres curas do lote 5 | onde: app/pautas/views.py:58, app/escala/services/fase_na_tela.py:25, app/core/services/aplicacao_convencao.py:61
+
+Os três lugares continuam abertos. O lote cabe no teto estimado de 30 linhas de produto e 50 de teste. A execução dos testes e a existência de construtor concorrente estão [nao verificado]. [nao verificado]
+
+## 1. Mapa dos três lugares
+
+| Ficha | Conta repetida | Autoridade | Situação |
+|---|---|---|---|
+| PA10 | `app/pautas/views.py:58` | `app/pautas/services.py:322-339` | Aberto |
+| NE2 | `app/escala/services/fase_na_tela.py:25` | `app/escala/models.py:1232-1243` | Aberto |
+| NK31 | `app/core/services/aplicacao_convencao.py:51-64` | `app/core/regua_cct.py:279-294` | Aberto |
+
+### PA10 — Cancelar pauta
+
+A view oferece o botão pela condição `not p.feito_em`. O escritor verifica autoria, recusa pauta feita e trata pauta já cancelada como sucesso idempotente. (`app/pautas/views.py:58`, `app/pautas/services.py:329-339`)
+
+A equivalência de hoje decorre do universo da lista, que contém somente pautas próprias e não canceladas. (`app/pautas/services.py:368-372`)
+
+**Cura:** extrair `recusa_cancelamento(pauta, user)` no próprio service. O escritor usa a recusa para levantar a exceção existente e a view usa sua resposta para preencher `pode_cancelar`. Preservar as duas mensagens de recusa e a idempotência. (`app/pautas/services.py:329-339`)
+
+**Já curados:**
+
+- O template consome `pode_cancelar`. (`app/templates/core/_copiloto.html:433-440`)
+- O POST chama o escritor. (`app/pautas/views.py:118-124`)
+- Os dois comandos de reversão chamam `cancelar`. Seus filtros prévios servem também à contagem do relatório. (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:282-296`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:54-65`)
+
+### NE2 — Teto do início do turno
+
+A tela repete literalmente o cálculo do juiz.
+
+`max(hoje, data_inicio) if data_inicio else hoje`
+
+A cópia está em `app/escala/services/fase_na_tela.py:25` e a autoridade em `app/escala/models.py:1236`.
+
+**Cura:** mover o cálculo para o método estático `EscalaColaborador.teto_da_ancora(hoje, data_inicio=None)`, imediatamente ao lado de `recusa_ancora_futura`. A recusa e `ancora_da_marcacao` passam a chamá-lo. (`app/escala/models.py:1208-1243`, `app/escala/services/fase_na_tela.py:23-37`)
+
+**Já curados:**
+
+- A porta do vínculo pergunta a `recusa_ancora_futura`. (`app/colaboradores/services/vinculo.py:178-181`)
+- O comando de correção retroativa faz a mesma pergunta. (`app/colaboradores/management/commands/corrigir_escala_retroativa.py:185-188`)
+- O vínculo pelo chat passa pela porta do vínculo. (`app/colaboradores/services/troca_pelo_chat.py:58,72-75`)
+
+### NK31 — Empate de convenções
+
+`empates()` agrupa todas as aplicações ativas por empresa e praça. O juiz descarta primeiro as convenções sem vigência completa ou fora do intervalo de datas. (`app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:279-282`)
+
+**Cura:** extrair `cct_vigente(sindicato, referencia)` em `regua_cct.py`, com o predicado existente. O juiz e `empates(hoje)` usam essa função pura. A view passa `timezone.localdate()`. (`app/core/regua_cct.py:279-282`, `app/core/views_config.py:377-390`)
+
+O filtro de aplicações ativas permanece. O agrupamento continua incluindo a hipótese de praça vazia, que representa o nível da empresa. (`app/core/regua_cct.py:240-249`, `app/core/services/aplicacao_convencao.py:61-64`, `app/core/models.py:125-128`)
+
+**Já curados:**
+
+- O alerta e os badges consomem `n_empates` e `pks_empate`. (`app/templates/core/config/aplicacoes.html:67-84`)
+- A régua já respeita a vigência, a precedência da praça e a queda no piso legal em caso de empate. (`app/core/regua_cct.py:279-294`)
+
+## 2. Models, motor e migration
+
+| Ficha | Arquivos necessários |
+|---|---|
+| PA10 | Service e view. (`app/pautas/services.py:322`, `app/pautas/views.py:58`) |
+| NE2 | `models.py` e service da tela. O método estático fica ao lado da autoridade existente. (`app/escala/models.py:1208`, `app/escala/services/fase_na_tela.py:23`) |
+| NK31 | Régua CCT, service e view. (`app/core/regua_cct.py:279`, `app/core/services/aplicacao_convencao.py:51`, `app/core/views_config.py:381`) |
+
+Zero campos novos, zero migrations, zero alterações no motor. O NE2 exige apenas uma alteração de método Python em `models.py`. Os três consertos extraem condições existentes. (`app/escala/models.py:1208-1243`, `app/pautas/services.py:329-334`, `app/core/regua_cct.py:279-282`)
+
+## 3. Testes existentes e selos [nao verificado]
+
+| Ficha | Teste ou selo | Efeito esperado | [nao verificado]
+|---|---|---|
+| PA10 | `app/pautas/tests/test_selo_p2b_render.py:47-62` | Preservar oferta para pauta aberta e retirada da oferta para pauta feita. |
+| PA10 | `app/pautas/tests/test_selo_p2b_vivas.py:110-193` | Preservar autoria, recusas, idempotência e contadores. |
+| PA10 | `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:147-184` | Preservar clique real. |
+| NE2 | `app/escala/tests/test_ancora_no_futuro.py:29-64` | Preservar hoje, futuro agendado, ausência de âncora e recusas. |
+| NE2 | `app/colaboradores/tests/test_fase_12x36_tela.py:99-105` | Preservar fase e teto da marcação. |
+| NE2 | `app/ponto/tests/test_cadastro_futuro_c5e.py:344,363` | Preservar a leitura de relógio existente na recusa. |
+| NK31 | `app/core/tests/test_regua_pela_empresa.py:203-275` | Preservar vigência, especificidade e empate da régua. |
+| NK31 | `app/core/tests/test_regua_pela_empresa.py:324-397` | Preservar os quatro papéis autorizados sobre aplicações de convenção. |
+
+**Testes existentes que precisam de ajuste:** os três casos de alerta do NK31 têm fixtures com vigência até 31/01/2028. Fixar o relógio para uma data dentro dessa vigência. [nao verificado]
+
+- `app/core/tests/test_o223_porta_humana_da_aplicacao.py:140-166`
+- `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:91-101`
+- `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:104-129`
+
+Em 02/01/2027, suas respostas esperadas permanecem válidas. Execução [nao verificado].
+
+**Guarda da pirâmide:** a cópia ainda contém o passivo FE05, pertencente ao lote 2. Nenhuma das três fichas consta nesse passivo. Conferir a guarda no dia da construção. (`app/core/juizes.py:2127-2131`, `app/core/tests/test_piramide_dos_juizes.py:166-172`)
+
+## 4. Medida
+
+| Ficha | Dado fornecido em 31/12 | Mudança esperada |
+|---|---|---|
+| PA10 | Sem diferença possível no universo oferecido. `x_2_lista_3112.md:52` | Zero botões diferentes. |
+| NE2 | Sem diferença possível para as mesmas datas válidas. `x_2_lista_3112.md:51` | Zero datas diferentes. |
+| NK31 | Zero diferenças, universo zero. `x_2_lista_3112.md:30` | Desaparece o falso empate quando houver convenção fora da vigência. |
+
+O aval registra zero colaboradores afetados na folha, zero minutos e nenhuma competência. A quantidade absoluta de pautas, vínculos e pessoas atualmente alcançadas pelas três telas está [nao verificado]. (`x_1_aval.txt:3`)
+
+### Consultas de leitura para produção
+
+**PA10.** Rodar após a extração da função pura. Mede exatamente as pautas oferecidas na aba, incluindo seu limite de 50. (`app/pautas/views.py:27-66`, `app/pautas/services.py:352-372`)
+
+```python
+from django.contrib.auth import get_user_model
+from pautas import services as sv
+
+total = antes = depois = divergentes = 0
+autores = set()
+
+for u in get_user_model().objects.filter(is_staff=True).iterator():
+    for p in sv.listar_por_aba(u, 'pra_mim')['enviadas'][:50]:
+        velho = not p.feito_em
+        novo = not sv.recusa_cancelamento(p, u)
+        total += 1
+        antes += velho
+        depois += novo
+        if velho != novo:
+            divergentes += 1
+            autores.add(u.pk)
+
+print(total, antes, depois, divergentes, len(autores))
+```
+
+Saída agregada de pautas e autores. Colaboradores associados às âncoras [nao verificado].
+
+**NE2.** Mede os vínculos ativos dos ciclos atendidos pela tela, pelas duas fases possíveis. Consulta os respondedores reais da tela e da recusa. (`app/escala/services/fase_na_tela.py:20-37`, `app/escala/models.py:1208-1243`)
+
+```python
+from datetime import timedelta
+from django.utils import timezone
+from escala.models import EscalaColaborador as E
+from escala.services.fase_na_tela import ancora_da_marcacao
+
+hoje = timezone.localdate()
+pessoas, dif = set(), set()
+
+qs = E.objects.filter(
+    ativa=True, tipo_escala__tipo_ciclo__in=('12x36', '24x48')
+).values_list('colaborador_id', 'data_inicio')
+
+for cid, inicio in qs.iterator():
+    pessoas.add(cid)
+    for clique in (hoje, hoje + timedelta(days=1)):
+        a = ancora_da_marcacao(clique, hoje, inicio)
+        if (E.recusa_ancora_futura(a, hoje, inicio)
+                or not E.recusa_ancora_futura(
+                    a + timedelta(days=2), hoje, inicio)):
+            dif.add(cid)
+
+print(len(pessoas), len(dif))
+```
+
+Propostas efetivamente escolhidas pelos usuários da tela [nao verificado].
+
+**NK31.** Antes da cura, consultar o contador antigo e passar cada aplicação isoladamente pelo juiz real, com a mesma data. Mede níveis, badges e pessoas associadas aos níveis que mudam. (`app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:272-294,387-393`, `app/escala/alimentacao.py:340-351`)
+
+```python
+from django.utils import timezone
+from core.services.aplicacao_convencao import empates
+from core.regua_cct import _aplicacao_vigente
+from colaboradores.models import Colaborador
+from escala.alimentacao import vinculos_do_dia_carregado
+
+hoje = timezone.localdate()
+antes = empates()
+validas = {
+    k: [l for l in ls if _aplicacao_vigente(
+        k[0], k[1], hoje, aplicacoes=[l])[0] is not None]
+    for k, ls in antes.items()
+}
+depois = {k: ls for k, ls in validas.items() if len(ls) > 1}
+mudam = {
+    k for k, ls in antes.items()
+    if {l.pk for l in ls} != {l.pk for l in depois.get(k, [])}
+}
+
+pessoas = list(Colaborador.objects.filter(
+    situacao='ativo').values_list('pk', 'empresa_id'))
+vinculos = vinculos_do_dia_carregado(
+    [pk for pk, _ in pessoas], hoje)
+
+alcancadas = {
+    pk for pk, emp in pessoas
+    if (emp, None) in mudam
+    or (emp, getattr(getattr(vinculos[pk], 'posto', None),
+                     'praca_id', None)) in mudam
+}
+
+print(len(antes), len(depois),
+      sum(map(len, antes.values())),
+      sum(map(len, depois.values())),
+      len(mudam), len(alcancadas))
+```
+
+Após a cura, conferir o resultado de `empates(hoje)`. As três consultas são propostas de execução, com saída sem nomes nem CPF. Resultados [nao verificado].
+
+## 5. Perguntas de lei
+
+**Nenhuma pendente para este lote.**
+
+- PA10 está respondido por L2 e L4, que mandam a tela consultar a mesma regra da ação. (`app/docs/LEIS-UI.md:23-29,39-49`)
+- NE2 está respondido pela L-112 e pelo limite escrito na autoridade, incluindo vínculo futuro agendado. (`app/docs/LEIS.md:162`, `app/escala/models.py:1221-1236`)
+- NK31 está respondido pela L-034, pelo critério de vigência do juiz e pelo aval que entrega hoje como referência. (`app/docs/LEIS.md:84`, `app/core/regua_cct.py:279-294`, `x_1_aval.txt:10`)
+
+A pergunta sobre vigência histórica da própria aplicação de convenção pertence a outra obra. (`app/docs/BACKLOG.md:1865`, `app/docs/RELATO.md:17810`)
+
+---
+
+## 6. BRIEF PRONTO PARA O CONSTRUTOR
+
+**OBRA:** PIRAMIDE-DOS-JUIZES — lote 5  
+**PAPEL:** construtor  
+**RECORTE:** PA10, NE2, NK31. Duas voltas. RED antes, mutantes, verificador Codex, guarda da pirâmide, suíte do comboio e opus final com APROVA-DIFF. (`x_1_aval.txt:10,17-20`) [nao verificado]
+
+### leitores:
+
+```text
+app/pautas/views.py:58 — oferta de cancelar no JSON da aba.
+app/pautas/views.py:16 — direito de acesso staff.
+app/templates/core/_copiloto.html:433 — botão consome pode_cancelar.
+app/pautas/services.py:368 — universo de pautas próprias.
+app/pautas/context_processors.py:28 — leitura do contador.
+app/api/views_mensageria.py:1327 — robô recebe pautas recebidas.
+mensageria/nucleo/ferramentas.py:2235 — consumo do robô.
+app/escala/services/fase_na_tela.py:31 — teto da marcação.
+app/escala/services/fase_na_tela.py:72 — sugestão de fase.
+app/escala/services/fase_na_tela.py:86 — segunda chamada da sugestão.
+app/colaboradores/views_fase.py:38 — direito de ver cadastro.
+app/colaboradores/views_fase.py:60 — dia entregue à tela.
+app/templates/colaboradores/partials/_fase_12x36.html:20 — início do turno.
+app/colaboradores/mixins.py:348 — direitos de cadastro e escala.
+app/api/views_mensageria.py:1687 — consulta da fase gravada.
+app/core/views_config.py:377 — listagem e direito de acesso.
+app/colaboradores/mixins.py:324 — direitos de convenções.
+app/templates/core/config/hub.html:46 — entrada da tela.
+app/templates/core/config/aplicacoes.html:67 — contador de empates.
+app/templates/core/config/aplicacoes.html:84 — badge de cada linha.
+app/core/regua_cct.py:433 — seleção da convenção pela régua.
+app/core/regua_cct.py:541 — consumo pelo motor CCT.
+app/ponto/calculador/cadastro.py:51 — consumo pelo calculador.
+app/folha/export.py:441 — parâmetro convencional da exportação.
+```
+
+Consumo adicional pelo aplicativo nativo e uso efetivo de cada tela em produção [nao verificado].
+
+### escritores:
+
+```text
+app/pautas/services.py:176 — criação e autoria da pauta.
+app/pautas/services.py:274 — marcar feita pelo destinatário.
+app/pautas/services.py:297 — marcar feita pelo sistema.
+app/pautas/services.py:322 — cancelar e gravar trilha.
+app/pautas/views.py:118 — POST de cancelamento.
+app/colaboradores/services/vinculo.py:178 — guarda da porta do vínculo.
+app/colaboradores/views.py:516 — entrada da vinculação.
+app/colaboradores/management/commands/corrigir_escala_retroativa.py:185 — correção retroativa.
+app/core/services/aplicacao_convencao.py:101 — cadastro de aplicação.
+app/core/services/aplicacao_convencao.py:138 — desativação.
+app/core/views_config.py:394 — entrada do formulário.
+app/core/views_config.py:275 — edição da vigência do sindicato.
+app/core/management/commands/semear_aplicacao_convencao.py:102 — delegação à porta.
+```
+
+### decisoes:
+
+- PA10 — pauta própria, aberta e não cancelada oferece Cancelar e permite o ato. (`app/pautas/services.py:329-339`)
+- PA10 — pauta feita ou de outro autor recebe a recusa correspondente do service. (`app/pautas/services.py:329-332`)
+- PA10 — repetir o cancelamento autorizado preserva o carimbo e a trilha anteriores. (`app/pautas/services.py:333-339`)
+- NE2 — em 02/01/2027, vínculo iniciado antes de hoje admite âncora até 02/01. (`app/escala/models.py:1232-1243`)
+- NE2 — vínculo agendado para 05/01 admite âncora em 05/01 e recusa 06/01. (`app/escala/models.py:1221-1236`)
+- NK31 — uma CCT vigente e outra vencida em 30/11/2026, na mesma praça, produzem zero empates em 02/01/2027. (`app/core/regua_cct.py:279-294`)
+- NK31 — duas aplicações ativas e vigentes do mesmo nível produzem um empate e dois badges. (`app/core/regua_cct.py:283-294`, `app/core/views_config.py:385-389`)
+- NK31 — início ou fim ausente, vigência vencida ou futura excluem a linha do empate. Os extremos do intervalo são inclusivos. (`app/core/regua_cct.py:279-282`)
+
+### RED primeiro
+
+Todos os testes a seguir são propostas. A evidência do vermelho ainda deve ser produzida pelo construtor [nao verificado]. [nao verificado]
+
+1. **PA10:** em `app/pautas/tests/test_selo_p2b_render.py:47`, forçar recusa pela função compartilhada em pauta própria aberta e exigir `pode_cancelar=False`, POST 403 e carimbo ainda vazio.
+2. **NE2:** em `app/escala/tests/test_ancora_no_futuro.py:29`, substituir o teto compartilhado por uma data sentinela dois dias após hoje e exigir que marcação e recusa a respeitem, em dois subcasos.
+3. **NK31:** em `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:91`, fixar hoje e verificar vencida, futura, início ausente, fim ausente, vigência no limite e terceiro registro vencido.
+4. **NK31:** substituir o predicado compartilhado por recusa de vigência e exigir zero empates tanto na tela quanto no juiz, conferindo também a entrega da data pela view. (`app/core/regua_cct.py:279`, `app/core/views_config.py:381`)
+
+Nos testes de ligação com funções ainda inexistentes, usar `patch` com `create=True` para que o vermelho demonstre a resposta antiga. [nao verificado]
+
+### Defeitos a plantar
+
+| Defeito | Teste que deve pegar | [nao verificado]
+|---|---|
+| PA10 volta a calcular `not feito_em` na view | RED 1 |
+| PA10 escritor ignora a recusa comum | RED 1 |
+| PA10 perde autoria ou recusa de pauta feita | `app/pautas/tests/test_selo_p2b_vivas.py:147-163` |
+| NE2 tela ou recusa volta a calcular o teto | RED 2, separadamente |
+| NE2 teto vira sempre hoje ou passa a ser exclusivo | `app/escala/tests/test_ancora_no_futuro.py:29-54` |
+| NK31 volta a contar vencidas ou admite data ausente | RED 3 |
+| NK31 usa limites exclusivos ou marca a terceira linha vencida | RED 3 |
+| NK31 copia o predicado ou ignora a data entregue | RED 4 |
+| NK31 predicado volta a consultar a tabela de aplicações | `app/core/tests/test_regua_pela_empresa.py:324-340` |
+
+### Estimativa de linhas que entram
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/pautas/services.py:322` | 9 | |
+| `app/pautas/views.py:58` | 1 | |
+| `app/escala/models.py:1208` | 5 | |
+| `app/escala/services/fase_na_tela.py:23` | 2 | |
+| `app/core/regua_cct.py:252` | 6 | |
+| `app/core/services/aplicacao_convencao.py:51` | 4 | |
+| `app/core/views_config.py:381` | 2 | |
+| `app/docs/BACKLOG.md:1830` | 1 | |
+| `app/pautas/tests/test_selo_p2b_render.py:47` | | 10 |
+| `app/escala/tests/test_ancora_no_futuro.py:29` | | 9 |
+| `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:91` | | 26 |
+| `app/core/tests/test_o223_porta_humana_da_aplicacao.py:140` | | 3 |
+| **Total estimado** | **30/30** | **48/50** |
+
+Contagem efetiva do diff [nao verificado].
+
+**Pronto para pouso:** fechar EMPATES-SEM-VIGENCIA no BACKLOG, registrar os três destinos no mapa, emitir o AVISO com a medida e obter a leitura final do opus. (`app/docs/BACKLOG.md:1830`, `x_1_aval.txt:10,17-20`)
+
+**LEI-AKITA:** origem=três contas repetidas; testemunha=cancelar, recusa_ancora_futura e _aplicacao_vigente; RED=quatro casos acima; quem-mais-le=censo acima; juizes novos=0; padrao=Single Source of Truth. (`CLAUDE.md:62-69`, `app/docs/GLOSSARIO.md:11`)
+
+A leitura foi realizada na cópia disponível. Os anexos foram tratados como dado fornecido no pedido. A confirmação independente do hash, o banco, os logs e a execução da suíte estão [nao verificado]. [nao verificado]
 
 ## 02/01 01:24 · sessao 991ca1bf6ee9 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1448,61 +1775,4 @@ Diff entregue na cópia, sem commit. Sintaxe conferida e `git diff --check` limp
 
 RED, mutantes, suíte e caso de origem no navegador [nao verificado]. [nao verificado]
 
-## 02/01 00:53 · sessao 339f9daa9de5 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/inteligencia/tests/test_piramide_lote1.py:37
-
-Lote 1 construído na cópia, dentro dos dois tetos. Certificação pendente.
-
-### Decisões implementadas
-
-| Decisão | Implementação |
-|---|---|
-| L-1 | Data final efetiva no campo, texto, painel, detalhe e PDF. `app/templates/inteligencia/index.html:33`, `:37`, `:255` |
-| L-2 | Períodos não personalizados terminam hoje. `app/inteligencia/views.py:65` |
-| L-3 | Datas inválidas, futuras e intervalos invertidos tratados. `app/inteligencia/views.py:65`, `:73` |
-| L-4 | Sem ausência consulta o mesmo universo nos dois leitores. `app/inteligencia/views.py:129`, `:254` |
-| L-5 | VT pelo método `custo_mensal`, aceitando zero dias úteis. `app/colaboradores/models.py:979`, `app/colaboradores/views.py:2494`, `app/inteligencia/views.py:180`, `:464` |
-| L-6 | VA por função comum, com total em Decimal. `app/inteligencia/views.py:83`, `:181`, `:478` |
-| L-7 | Jornada e extras pelas funções comuns. `app/inteligencia/views.py:90`, `:96`, `:397`, `:533` |
-| L-8 | Férias conta agendamentos não cancelados, incluindo ambas as pontas. `app/inteligencia/views.py:77`, `:136`, `:297` |
-| L-9 | Pendência removida. Registro conferido estaticamente de 105 para 104, com folga anterior de uma entrada nomeada. `app/core/juizes.py:991`, `app/core/tests/test_contract_juiz_tela.py:90` |
-| L-10 | Funções comuns internas à Inteligência. Zero juízes novos. `app/inteligencia/views.py:73` |
-
-### Teto
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 65 | 65 |
-| Testes | 100 | 100 | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, incluindo separadamente as 99 linhas do novo `app/inteligencia/tests/test_piramide_lote1.py` e uma linha do selo do registro.
-
-### Oito defeitos a plantar
-
-Testes em `app/inteligencia/tests/test_piramide_lote1.py`.
-
-| Mutante | Teste que deve matá-lo | [nao verificado]
-|---|---|
-| M1 — Restaurar hoje em `FILTROS`. | `test_MORDE_periodo`, linha 50 |
-| M2 — Aceitar término antigo em Mês atual. | `test_MORDE_fim_so_personalizado`, linha 63 |
-| M3 — Restaurar multiplicação float no cartão VT. | `test_MORDE_beneficios`, linha 71 |
-| M4 — Restaurar multiplicação própria no detalhe VT. | `test_MORDE_leitores_comuns`, linha 80 |
-| M5 — Restaurar cálculo próprio no detalhe VA. | `test_MORDE_leitores_comuns`, linha 80 |
-| M6 — Restaurar agregação própria no PDF. | `test_MORDE_leitores_comuns`, linha 80 |
-| M7 — Trocar `gt=10` por `gte=10`. | `test_MORDE_leitores_comuns`, linha 85 |
-| M8 — Contar períodos aquisitivos distintos nas férias. | `test_MORDE_ferias_limites_e_fracoes`, linha 41 |
-
-O teste de crescimento de consultas está na linha 89. [nao verificado]
-
-**CASO-DE-ORIGEM:** em 05/01/2027, férias agendadas para 20/01/2027 devem produzir contador 1 e uma linha com o nome da pessoa. `app/inteligencia/tests/test_piramide_lote1.py:37`.
-
-**LEI-AKITA:** origem=app/inteligencia/views.py, testemunha=LinhaTransporte.custo_mensal, AgendamentoFerias e ponto.janelas, RED=app/inteligencia/tests/test_piramide_lote1.py, quem-mais-le=tela de linhas de transporte e PDF da Inteligência, juizes novos=0, padrao=Single Source of Truth.
-
-**Reversão da baixa:** a pendência volta se o contador de férias divergir do universo do detalhe.
-
-**AVISO AO RONALD:** o caso de origem prevê a correção de zero para um em dados de teste. Impacto em produção [nao verificado]. [nao verificado]
-
-Sintaxe Python conferida por AST e diff sem erros de whitespace. RED executado, mutantes, suíte e contagem efetiva de consultas [nao verificado]. A sessão certifica esses portões. [nao verificado]
-
-_3323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3324 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
