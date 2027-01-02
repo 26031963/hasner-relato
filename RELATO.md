@@ -34367,3 +34367,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:55 armados às 10:55: pouso do c80 (espera a bateria dele); c81: suíte nova (c80 no ar e suite/estaticos_ok.txt), bateria (c80 no ar) e pouso; apaga_16.txt criado com os dois arquivos do aval PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA
 - 10:58 colhido BANCO-E-ROBO-0201-1000 volta12/r.rc (10:56 rc=1): 12ª conferência, um ponto no banco, a sonda podia parar antes de uma segunda queda; agora ela corre até o fim do vigia das pautas; ensaiado 10:57 e 13ª largada 10:59; o robô segue verde
 - 10:58 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:58 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
+- 11:03 colhido BANCO-E-ROBO-0201-1000 volta13/r.rc (11:01 rc=1): 13ª conferência, um ponto no banco, queda entre a última pergunta boa e o encerramento; agora a última pergunta vem depois de a sonda parar e a hora em que o banco subiu é comparada; seis casos ensaiados, 14ª largada 11:04; o robô segue verde
+- 11:03 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:02 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
