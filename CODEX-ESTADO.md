@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:51** · publicado em **02/01/2027 00:51** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:52** · publicado em **02/01/2027 00:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:52 · sessao a42dd14bc6a8 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 1 | proximo: repetir a sonda com arquivos de acesso disponíveis | onde: app/core/urls.py:44
+
+**1. Números da sonda**
+- Zero arquivos lidos, zero linhas examinadas e zero acessos registrados. [dado fornecido]
+- Chrome, Safari, Firefox, Edge e demais navegadores: zero acessos observados em qualquer versão, inclusive abaixo dos limites indicados. [dado fornecido]
+- Período coberto e dias sem acesso: [nao verificado]. A sonda não examinou nenhum arquivo.
+- A ausência de acessos observados não prova que não existe TV antiga. [nao verificado]
+
+**2. Rota e guarda**
+- Exige usuário autenticado, ativo, superusuário ou com permissão `rbac_ver_painel_situacional`. app/core/views.py:776-780; app/colaboradores/mixins.py:348-366.
+- Supervisão, DP e TI recebem essa permissão por padrão. Permissões efetivas em produção [nao verificado]. app/colaboradores/mixins.py:395-426.
+- Encontrei uma única rota para a tela, com filtro opcional de empresa. app/core/urls.py:44; app/core/views.py:789-795.
+
+**3. Compatibilidade**
+- A sintaxe mais recente é `?.` (ES2020). Chrome 80, Safari 13.1, Firefox 74 e Edge 80, conforme os limites fornecidos. app/static/js/hasner-ui.js:66.
+- Também existem `const`, funções de seta e template literals (ES2015), além das APIs `closest` e `NodeList.forEach`. app/static/js/hasner-ui.js:6-15,44,55-66.
+
+**4. Divergência importante**
+- Nesta cópia, o painel ainda é independente de `hasner-ui.js` e interpola texto diretamente no HTML. A correção descrita não consta da cópia examinada. app/templates/core/painel_tv.html:192-242.
+- Se o arquivo falhar, a versão examinada não perde funcionalidades por essa dependência. Desacoplá-la custa zero linhas. app/templates/core/painel_tv.html:1-345.
+- Na versão corrigida, caso dependa apenas de `hxEsc`, bastariam aproximadamente seis linhas de função local e a retirada da importação. [nao verificado]. Referência: app/static/js/hasner-ui.js:81-88.
+- O próprio painel já usa `padStart` e `NodeList.forEach`, outro limite de compatibilidade para TVs antigas. app/templates/core/painel_tv.html:269,289,328-330.
+
+**5. O que a medida não enxerga**
+- TVs desligadas, navegadores instalados, acessos fora da amostra, falhas de JavaScript e sucesso da renderização. [nao verificado].
+
+## 02/01 00:52 · sessao d6b9c7bbc4a4 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: repetir sonda com logs e conferir revisão implantada | onde: app/templates/core/painel_tv.html:141
+
+**1. Números**
+
+- Arquivos lidos: 0. Acessos registrados: 0. Versões desconhecidas: 0. (Dado raspado fornecido.)
+- Chrome, Safari, Firefox e Edge abaixo dos limites indicados: 0 observados. (Dado raspado fornecido.)
+- Período coberto e dias sem acesso: [nao verificado].
+- Não houve acesso registrado. A ausência de acesso não prova que não existe TV antiga, especialmente porque nenhum arquivo foi lido. (Dado raspado fornecido.)
+
+**2. Rota e guarda**
+
+- Exige usuário autenticado, ativo, superusuário ou com permissão `ver_painel_situacional`. Supervisão, DP e TI recebem essa permissão por padrão. `app/core/views.py:776-780`, `app/colaboradores/mixins.py:348-426`.
+- Nenhuma segunda rota encontrada para a mesma tela. `app/core/urls.py:44`, `app/core/views.py:903`.
+
+**3. JavaScript**
+
+- A sintaxe mais recente é `?.` (ES2020). Chrome 80, Safari 13.1, Firefox 74 e Edge 80. `app/static/js/hasner-ui.js:66` (versões fornecidas, confirmação independente [nao verificado]).
+- Também usa `const`, funções seta, interpolação de strings, `closest` e `forEach`. São recursos anteriores. `app/static/js/hasner-ui.js:6-15,44-66`.
+
+**4. Dependência e custo**
+
+- A cópia examinada diverge da premissa. O painel tem JavaScript próprio e ainda não importa `hasner-ui.js`. Sua falha não afetaria esta versão. `app/templates/core/painel_tv.html:1-345`.
+- Custo para manter a independência ao aplicar o escape: aproximadamente 6 linhas de função local e 4 interpolações alteradas. `app/static/js/hasner-ui.js:81-86`, `app/templates/core/painel_tv.html:220-236`.
+- O painel também usa `padStart` e CSS Grid, cuja compatibilidade precisa ser considerada. `app/templates/core/painel_tv.html:34,328-330`.
+
+**5. Limites da medida**
+
+- TVs desligadas, navegadores reais, telas que renderizaram vazias, falhas de JavaScript e cobertura dos logs: [nao verificado].
+
+## 02/01 00:52 · sessao f81398eb261f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: prova r_uniformes4 e conferir numstat | onde: app/colaboradores/views_uniformes.py:117
+
+**1. Cura confirmada.** Com supervisor escolhido, a abertura automática exige simultaneamente visibilidade e pertencimento ao supervisor. Lista e Histórico compartilham essa regra. `views_uniformes.py:117`, `urls.py:10-13`.
+
+Sem supervisor, o comando de abertura sai independentemente da existência do pedido. A gaveta exige o recorte autorizado e devolve 404 quando não encontra o pedido. `views_uniformes.py:117`, `services/uniformes.py:235`.
+
+**2. Aberturas preservadas.** O recorte não restringe estado. Pedidos abertos, entregues e recusados continuam acessíveis para quem pode vê-los. `services/uniformes.py:60-67`.
+
+Pedir novo, Pedir repetido, Separar, Entregar e Recusar preservam a volta e a escolha do supervisor. `views_uniformes.py:34-38`, `:140-161`.
+
+**3. Consultas.** Para uma conta estável, a exigência já foi satisfeita ao entrar na página. O pior caso acrescenta quatro consultas, uma de Campo e três de perfil para gestor regional ou supervisor de posto. Supervisão acrescenta três, superusuário uma, escolha vazia nenhuma. `views_uniformes.py:48-51`, `mixins.py:150`, `:213`, `:252-265`, `:340-346`. Medição executada [nao verificado].
+
+**4. Teste vermelho pela leitura.** O pedido `sem` perde a visibilidade após a mudança de empresa do colaborador. A linha antiga ainda produziria `abrir_url` preenchida, contrariando a igualdade esperada com `''`. `tests/test_uniformes.py:225-250`.
+
+A junção do preparo preserva as cinco variáveis e suas inicializações. Nenhuma conferência desapareceu. `tests/test_uniformes.py:58-59`, `:250`.
+
+**5. Tetos.** Contagem do anexo x_4_peca.patch:1: produto **40/40**, teste **70/70**. O `git diff --numstat HEAD~1` falhou porque a cópia não contém `.git`. Confirmação independente [nao verificado]. [nao verificado]
+
+**Fila anterior**
+
+- `q=` ou `pedido=` vazio ainda suspende a escolha guardada. `views_uniformes.py:52`.
+- Navegação completa por mouse e teclado e futura peça 3 [nao verificado].
+
+Resultado da prova `r_uniformes4` [nao verificado].
 
 ## 02/01 00:51 · sessao d52c415c6c7c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1119,391 +1205,4 @@ RESUMO: [nao verificado] | fila [nao verificado] | proximo: verificar a cópia e
 
 A leitura independente da cópia ainda não foi realizada. O material fornecido permite identificar a intenção das correções, mas a aprovação da obra permanece [nao verificado].
 
-## 02/01 00:20 · sessao 941e481754f9 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 1 | proximo: conferir a prova dos cinco defeitos na pista | onde: app/core/tests/test_modelo_da_casa.py:44
-
-**1. Lista:** as dez coincidem com o aval, inclusive os nomes e acentos. `x_3_aval.txt:6` (anexo), `app/docs/LEIS-UI.md:222`.
-
-**2. Provas externas conferidas individualmente:**
-
-- `test_base_grande` — moldura a 1920×950. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,186`
-- `test_base_menor` — mesma moldura a 1366×650. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,187`
-- `test_app_grande` — moldura na casca app. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,188`
-- `test_app_menor` — moldura na casca app menor. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,189`
-- Colaboradores — título, campos e linhas de 28px. `app/colaboradores/tests/test_lista_no_modelo.py:36-44,87`
-- Gaveta da ficha — arredondamento, fundo e moldura. `app/colaboradores/tests/test_gaveta_da_ficha.py:35-41,93,127`
-- Ficha completa — título de 18px e tabelas de 28px. `app/colaboradores/tests/test_ficha_no_modelo.py:29-32,50,66`
-- Postos — título, campos e linhas de 28px. `app/colaboradores/tests/test_postos_no_modelo.py:43-47,70,100`
-- Configurações — título, moldura e botões. `app/core/tests/test_configuracoes_no_modelo.py:18-24,29,46`
-- Chamado aberto — título, faixas, cores e largura. `app/chamados/tests/test_chamado_no_modelo.py:88,110,121-125`
-
-Todas são testes descobríveis, com conferências efetivas de aparência pelo código. Execução [nao verificado]. [nao verificado]
-
-**3. Colaboradores:** mantém a chamada no arquivo próprio, sem duplicação pelo selo. `app/colaboradores/tests/test_lista_no_modelo.py:87`, `app/core/tests/test_modelo_da_casa.py:131`.
-
-**4. Renomear ou apagar um método citado:** derruba a trava. Apagar o arquivo também falha na importação. `app/core/tests/test_modelo_da_casa.py:52-56,131`.
-
-**5. Importações:** a classe fica em variável local, sem acrescentar testes à suíte. A descoberta antecede a execução. `app/core/tests/test_modelo_da_casa.py:54-55`, `app/core/runner_quarentena.py:112-115`. Ordem efetiva [nao verificado].
-
-**6. Teto:** pelo patch fornecido, 1 linha de produto e 40 de teste. Cabe exatamente. `app/docs/LEIS-UI.md:222`, `app/core/tests/test_modelo_da_casa.py:3-213`. Numstat e hash [nao verificado], pois a cópia não contém o repositório Git.
-
-**Fila 1:** esvaziar o corpo de um teste mantendo seu nome escaparia da guarda de descoberta. Os corpos atuais contêm conferências. `app/core/tests/test_modelo_da_casa.py:55`.
-
-Os cinco defeitos plantados têm conferências correspondentes no código. Resultado da pista [nao verificado].
-
-## 02/01 00:19 · sessao eda4cc245bb0 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a releitura e o tratamento de falhas | onde: app/ponto/services/geofence.py:454
-
-**Bloqueios**
-
-- **B1 — Erro engolido.** O evento inteiro está dentro de `engolir`. Se falhar no quinto chamado, os quatro anteriores ficam encerrados, o quinto sofre rollback e os seguintes deixam de ser examinados. A central recebe sucesso. É comportamento herdado, mas alcança o caminho desta peça. `app/ponto/signals.py:337-348`, `app/core/observ.py:86-91`, `app/colaboradores/views.py:1071-1077`.
-- **B2 — Divergência sem aplicar.** Carregue um chamado aberto cuja premissa morreu, encerre-o no banco e passe a instância antiga aos dois modos. O dry-run ainda o conta. O apply relê e descarta. A releitura do chamado precisa atender aos dois modos. O teste atual cobre somente dados estáveis. `app/ponto/services/geofence.py:450-467`, `app/ponto/tests/test_reconciliar_geofence.py:154-158`.
-
-**D-1 a D-9**
-
-| Decisão | Código e proteção |
-|---|---|
-| D-1 | Cumpre. Posto da própria batida e juiz existente. `app/ponto/services/geofence.py:440-461`, `app/ponto/models.py:103-105`. Teste: `app/ponto/tests/test_reconciliar_geofence.py:128-145`. |
-| D-2 | Cumpre. Retiradas excluídas e universo vazio preservado. `app/ponto/services/geofence.py:439-456`. Teste: `app/ponto/tests/test_reconciliar_geofence.py:147-158`. |
-| D-3 | Cumpre. Posto da ficha e precisão desconhecida. `app/ponto/services/geofence.py:440-441`. Teste legado: `app/ponto/tests/test_reconciliar_geofence.py:76-96`. |
-| D-4 | Cumpre. Qualquer posto sem pino impede encerramento. `app/ponto/services/geofence.py:456-459`. Teste: `app/ponto/tests/test_reconciliar_geofence.py:152-158`. |
-| D-5 | Cumpre no caminho atual. Trava ordenada, releitura, recusa de posto novo e encerramento sob trava. `app/ponto/services/geofence.py:449-470`. Testes: `app/chamados/tests/test_resolver_atos.py:533-572`, `:579-603`. |
-| D-6 | Bloqueia pelo B2. Julgamento compartilhado, porém releitura exclusiva do apply. `app/ponto/services/geofence.py:450-467`. |
-| D-7 | Cumpre. Uma seleção com subconsulta e conferência das ocorrências vinculadas. `app/ponto/signals.py:343-347`, `app/ponto/services/geofence.py:458`. Teste: `app/ponto/tests/test_reconciliar_geofence.py:133-145`. |
-| D-8 | Preserva retorno, recusa e trilha. `app/ponto/services/geofence.py:465-478`. Testes: `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524`, `app/ponto/tests/test_reconciliar_geofence.py:145`. A auditoria continua best-effort. `app/core/observ.py:94-110`, `:156-162`. |
-| D-9 | Cumpre. Evento da cerca ligado ao posto. `app/ponto/signals.py:331-348`. Teste específico da ausência de evento na transferência [nao verificado]. |
-
-**Ordem das travas**
-
-- Postos por PK, depois pessoa, disputa, chamado e pergunta. `app/ponto/services/geofence.py:451-453`, `app/chamados/models.py:3329-3363`.
-- Os outros caminhos encontrados seguem posto primeiro. `app/chamados/services/acoes_chamado.py:55-72`, `app/colaboradores/services/feriado_do_posto.py:348-373`, `app/colaboradores/services/estrutura.py:317-322`. Caminho inverso encontrado [nao verificado].
-- Nas duas edições concorrentes, a revisão começa após liberar a transação do cadastro. Postos comuns são travados na mesma ordem e cada chamado libera suas travas ao terminar. Nesse caminho, não identifiquei espera circular. `app/ponto/signals.py:348`, `app/ponto/services/geofence.py:448-478`.
-
-**Quarta pessoa, evento e peça 2**
-
-- A quarta pessoa escreve a resposta da **regra**. Sua batida fica aproximadamente 1.323 m do posto efetivo, com raio de 200 m e precisão de 10 m. O esperado é `aberto`. `app/ponto/tests/test_reconciliar_geofence.py:121-142`, `app/ponto/services/geofence.py:91-129`.
-- O sexto caso também protege contra substituição alheia às ocorrências do chamado. `app/ponto/tests/test_reconciliar_geofence.py:134-145`.
-- A peça 2 convive com a trava prévia do posto se usar `atualizar_posto` e deixar a revisão para o commit externo. `app/colaboradores/services/estrutura.py:156-177`, `app/ponto/signals.py:348`.
-- O comando normal e `--alarme` chamam sem aplicar, sem escrita nem trava explícita de linha. A divergência está no B2. `app/ponto/management/commands/reconciliar_geofence.py:25-43`, `app/ponto/services/geofence.py:449-467`.
-- O acerto da sessão abre transação também no dry-run. Dentro de outra transação, cria savepoint. O teste agora prende `chegou` e `ch` a cada volta. `app/ponto/services/geofence.py:449`, `app/chamados/tests/test_resolver_atos.py:587-593`.
-
-**Fila**
-
-1. Medir espera da tela. A revisão é síncrona após o commit, com até sete consultas por chamado antes da retratação, além das escritas. Tempo real [nao verificado]. `app/ponto/signals.py:337-348`, `app/ponto/services/geofence.py:435-468`.
-2. Aplicação dentro de transação externa conserva travas entre chamados e pode perder a ordem global entre postos. Manter o evento após o commit na peça 2. `app/ponto/services/geofence.py:448-453`, `app/chamados/services/acoes_chamado.py:62-65`.
-3. A previsão com pino em memória precisa de parâmetro próprio. As batidas ligadas carregam os postos do banco. Reaproveitar o julgamento existente. `app/ponto/services/geofence.py:435-441`, `:460-462`.
-4. Completar proteção direta da auditoria, da ausência de evento na transferência e da concorrência envolvendo múltiplos postos. Testes específicos [nao verificado]. [nao verificado]
-
-**Teto e placar**
-
-- Produto 35 + 5 = **40/40**. Teste 50 + 40 = **90/90**. Contagem das adições do `x_1_peca.patch` fornecido. Numstat local e HEAD [nao verificado]. [nao verificado]
-- Os dez defeitos plantados foram pegos conforme `x_5_placar.txt:1-10`. Nenhum escape registrado naquele placar. Reexecução [nao verificado].
-
-## 02/01 00:16 · sessao 059b60c75606 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: construir lote 1 com RED antes | onde: app/inteligencia/views.py:115
-
-## 1. Mapa dos lugares
-
-Os oito lugares autorizados continuam abertos. O IN08 3/4 permanece curado.
-
-| Lugar | Situação atual | Autoridade de destino |
-|---|---|---|
-| IN06 1/1 | O JavaScript substitui a data final por hoje. `app/templates/inteligencia/index.html:255` | `_filtros`, `app/inteligencia/views.py:48` |
-| IN07 1/4 | Cartão multiplica passagem, viagens e dias úteis em float. `app/inteligencia/views.py:168` | `LinhaTransporte.custo_mensal`, `app/colaboradores/models.py:980` |
-| IN07 2/4 | Detalhe repete a multiplicação. `app/inteligencia/views.py:475` | Mesmo método |
-| IN07 3/4 | Cartão calcula VA por empresa. `app/inteligencia/views.py:170` | Função comum da Inteligência |
-| IN07 4/4 | Detalhe repete o cálculo do VA. `app/inteligencia/views.py:487` | Mesma função |
-| IN08 1/4 | Painel agrega os fechamentos. `app/inteligencia/views.py:129` | Função comum de totais |
-| IN08 2/4 | Detalhe repete o predicado de extras superiores a dez horas. `app/inteligencia/views.py:403` | Consulta comum ao cartão |
-| IN08 4/4 | PDF repete três agregações do painel. `app/inteligencia/views.py:553` | Mesma função de totais |
-| IN08 3/4 | **Curado.** Detalhe de DSR consulta a competência oficial. `app/inteligencia/views.py:417` | `app/ponto/janelas.py:117` |
-
-O defeito de origem permanece nos três filtros de férias. `app/inteligencia/views.py:108`, `:291`, `:301`.
-
-A cópia contém o código consultado. A confirmação independente do hash é [nao verificado], pois ela não contém metadados Git. Os dois anexos foram lidos a partir do texto fornecido.
-
-## 2. IN06 — Data final
-
-| Etapa | Hoje | Depois |
-|---|---|---|
-| Formulário | GET com `data_inicio` e `data_fim`. Campo final renderiza hoje. | Renderiza a data final efetiva. `app/templates/inteligencia/index.html:17`, `:33` |
-| `_filtros` | Interpreta `data_fim` em qualquer período. | Interpreta somente no personalizado. `app/inteligencia/views.py:48` |
-| Painel | Consulta ausências com as duas datas, porém o contexto omite `data_fim`. | Entrega também `data_fim` ao template. `app/inteligencia/views.py:88`, `:183` |
-| Texto do período | Mostra sempre hoje como término. | Mostra o término efetivo. `app/templates/inteligencia/index.html:37` |
-| Detalhe | `FILTROS` envia hoje no personalizado. | Envia as duas datas efetivas. `app/templates/inteligencia/index.html:255`, `:272` |
-| PDF | Recebe o mesmo `FILTROS` incorreto. | Recebe as duas datas efetivas. `app/templates/inteligencia/index.html:256` |
-
-O PDF já filtra ausências por ambas as datas e escreve ambas no subtítulo. `app/inteligencia/views.py:532`, `:597`.
-
-**Casos de borda**
-
-- Data final vazia ou inválida termina em hoje. Data futura é limitada a hoje. `app/inteligencia/views.py:61–66`.
-- Data inicial personalizada vazia ou inválida começa no primeiro dia do mês. `app/inteligencia/views.py:55–58`.
-- Data final anterior à inicial permanece invertida, produzindo zero ausências no recorte delimitado. `app/inteligencia/views.py:67`, `:88`, `:256`, `:532`.
-- Mês atual começa no primeiro dia do mês. Últimos 90 dias começa em hoje menos 90 dias. Ambos devem terminar em hoje, inclusive se chegaram datas antigas pelo formulário. `app/inteligencia/views.py:52–67`, `x_1_aval.txt:6` (anexo).
-
-**Achado adicional:** o cartão e o detalhe de Sem ausência no período consideram apenas o limite inicial. É outra conta, comum aos dois leitores, que permanece fora dos oito lugares enumerados. `app/inteligencia/views.py:101`, `:249`.
-
-## 3. IN07 — Benefícios
-
-### VT
-
-Assinatura proposta: `def custo_mensal(self, dias_uteis=None)`.
-
-Retirar `@property`, calcular os dias somente quando o argumento for `None` e manter o retorno Decimal. Zero informado é válido e deve produzir custo zero. `app/colaboradores/models.py:979–985`.
-
-Os outros leitores encontrados são:
-
-- `app/colaboradores/views.py:2487` — soma da tela de linhas de transporte.
-- `app/templates/colaboradores/linhas_transporte.html:59` — valor individual.
-
-A tela de linhas de transporte pode calcular os dias uma vez, chamar o método para cada linha em memória e entregar o valor já calculado ao template.
-
-Os dias úteis já vêm da mesma função nos dois leitores da Inteligência e no próprio modelo. Segunda a sexta, descontados feriados nacionais quando não há município. O mês é o civil de hoje. `app/inteligencia/views.py:163–164`, `:466–467`, `app/colaboradores/models.py:983–985`, `:1152–1163`, `app/core/feriados.py:57`.
-
-Caso da lista: R$ 0,10 × 3 × 22 resulta em Decimal **6,60**. Hoje, a multiplicação em float resulta em `6.600000000000001`. O cartão mostra reais inteiros e o detalhe mostra duas casas. `app/inteligencia/views.py:168`, `:475`, `:481`, `app/templates/inteligencia/index.html:207`.
-
-### VA
-
-Uma função `_custos_va(hoje, empresa_id)` pode devolver configuração, quantidade de ativos e custo Decimal. A contagem deve vir de `Count` condicionado a `situacao='ativo'`, usando a relação `empresa__colaboradores`, com empresa carregada na mesma consulta. `app/colaboradores/models.py:323`, `:988–1007`, `app/inteligencia/views.py:170–176`, `:487–505`.
-
-Somar VT e VA em Decimal, inclusive os vazios:
-
-| VT | VA | Total |
-|---:|---:|---:|
-| 6,60 | 200,00 | 206,60 |
-| 0 | 200,00 | 200,00 |
-| 6,60 | 0 | 6,60 |
-| 0 | 0 | 0 |
-
-Casos propostos pela regra de composição do cartão. `app/inteligencia/views.py:177`, `app/docs/LEIS.md:138`.
-
-## 4. IN08 — Jornada
-
-O painel agrega quatro campos gravados: inconsistências, turnos abertos, horas extras e semanas de DSR perdido. O PDF agrega três deles e atualmente exibe somente inconsistências. `app/inteligencia/views.py:132–141`, `:553`, `:602–606`.
-
-Os dois já consultam a competência corrente de cada empresa pelo juiz de janela. `app/inteligencia/views.py:129`, `:536`, `app/ponto/janelas.py:117–133`.
-
-Unir:
-
-- `_totais_jornada(qs_fech)` — quatro somas com zero para conjunto vazio, usadas pelo painel e pelo PDF.
-- `_extras_acima_10h(qs_fech)` — queryset filtrado por `horas_extras__gt=10`, cujo `count()` abastece o cartão e cujas linhas abastecem o detalhe.
-
-Hoje o predicado de extras é igual nos dois leitores, ambos estritamente acima de dez. `app/inteligencia/views.py:142`, `:403–414`.
-
-O PDF conserva seus elementos atuais e passa a obter o total exibido da função comum. `app/inteligencia/views.py:602–606`.
-
-## 5. Férias em 30 dias
-
-| Filtro atual | Defeito |
-|---|---|
-| Cartão, `app/inteligencia/views.py:108–115` | Busca `aprovado` e conta períodos aquisitivos distintos. |
-| Detalhe externo, `app/inteligencia/views.py:291–298` | Repete a seleção de períodos. |
-| Detalhe interno, `app/inteligencia/views.py:301–305` | Repete o filtro e consulta os agendamentos de cada período. |
-
-Os quatro estados válidos são `agendado`, `em_gozo`, `concluido` e `cancelado`. O literal `aprovado` não pertence ao catálogo. `app/ferias/models.py:298–321`.
-
-Uma função comum deve consultar diretamente `AgendamentoFerias`, pela data de início, excluindo `AgendamentoFerias.CANCELADO`. O cartão conta os agendamentos e o detalhe lê os mesmos agendamentos, com colaborador e empresa carregados juntos. A L1 exige a mesma unidade entre contador e lista. `app/ferias/models.py:307–315`, `app/docs/LEIS-UI.md:12–20`.
-
-Caso de origem, em dados de teste: [nao verificado]
-
-| Hoje | Início | Estado | Entra |
-|---|---|---|---|
-| 05/01/2027 | 04/01/2027 | em_gozo | Não |
-| 05/01/2027 | 05/01/2027 | em_gozo | Sim |
-| 05/01/2027 | 20/01/2027 | agendado | Sim |
-| 05/01/2027 | 04/02/2027 | concluido | Sim |
-| 05/01/2027 | 05/02/2027 | agendado | Não |
-| 05/01/2027 | 20/01/2027 | cancelado | Não |
-
-Resultado esperado desse conjunto: **3 agendamentos e 3 linhas**, independentemente da situação gravada dos três não cancelados. `x_1_aval.txt:6` (anexo), `app/ferias/models.py:298–303`.
-
-Para a pessoa isolada do caso de origem, resultado esperado: **1 no cartão e uma linha com seu nome**, em 05/01/2027. `x_1_aval.txt:4` (anexo).
-
-Existem duas funções de férias próximas, com outros universos:
-
-- `comecam_entre` admite somente agendado e em gozo. `app/ferias/services.py:46`, `:243–252`.
-- `ferias_na_janela` admite agendamentos não cancelados que tocam o intervalo, inclusive os iniciados anteriormente. `app/ferias/services.py:49–56`.
-
-O recorte específico autorizado cabe na função comum da Inteligência.
-
-### Baixa da pendência
-
-Sai a entrada inteira de duas linhas de `app/core/juizes.py:992–993`, família `tela`, grupo 5, e sua publicação derivada TELA-76. `app/docs/BACKLOG.md:3239`, `bin/gerar_backlog.py:145–155`.
-
-Contagem estática do registro nesta cópia: **105 → 104** entradas. O contador deriva do tamanho da lista. `app/core/juizes.py:778–1080`, `:1519–1521`.
-
-O selo que acusa a impressão desaparecida é `test_MORDE_pendente_curado_sai_da_lista`, em `app/core/tests/test_contract_juiz_tela.py:34–38`.
-
-O teto atual é 106. Ao baixar, conferir o tamanho real, ajustar o teto a 104 e nomear a folga anterior de uma entrada, conforme as instruções do próprio teste. `app/core/tests/test_contract_juiz_tela.py:56–104`.
-
-O `PASSIVO_RECALCULO_PIRAMIDE` contém FE05, destinado ao lote 2. `app/core/juizes.py:2127–2131`.
-
-## 6. Leitores, testes e documentos existentes [nao verificado]
-
-| Arquivo | Relação com o lote |
-|---|---|
-| `app/inteligencia/urls.py:6–9` | Entradas do painel, detalhes e PDF. |
-| `app/core/tests/test_setas_voltar_origem.py:262` | Preservação dos filtros personalizados no retorno à Inteligência. |
-| `app/inteligencia/tests/test_intel_juiz.py:64` | Exercita o painel inteiro. |
-| `app/colaboradores/tests/test_dia_util_pelo_feriado.py:26` | Calendário nacional e municipal. |
-| `app/ponto/tests/test_contract_juiz_feriado.py:82` | Exige consulta ao juiz de feriados. |
-| `app/ponto/tests/test_selo_turnos_abertos_gravados.py:16` | Protege leitores do fechamento gravado. |
-| `app/ponto/tests/test_aus_f6_vencidas_pelo_juiz.py:37` | Protege férias vencidas nos três leitores. |
-| `app/core/tests/test_medida_turno_do_par.py:365` | Classifica a leitura do relógio em `LinhaTransporte.custo_mensal`. |
-| `app/core/tests/test_piramide_dos_juizes.py:166` | Guarda dos recálculos por lugar. |
-| `app/docs/TICKETS.md:970` | Registra a unificação da conta de dias úteis. |
-| `app/docs/PENDENTES_RONALD.json:1328` | Registra efeito informativo do calendário de VT. |
-
-**Testes que podem cair:** o selo de impressão desaparecida cai se a baixa de férias faltar. A classificação do relógio precisa de conferência caso a implementação altere a chamada de data atual. Mantendo-a dentro do ramo sem `dias_uteis`, preserva-se a leitura de hoje. `app/core/tests/test_contract_juiz_tela.py:34`, `app/core/tests/test_medida_turno_do_par.py:647`.
-
-Nenhuma execução de teste foi feita nesta leitura. Resultado efetivo da suíte [nao verificado]. [nao verificado]
-
-## 7. Consultas
-
-Contagem estática das consultas diretamente identificáveis. Total HTTP com autenticação, middleware e template base [nao verificado].
-
-| Caminho | Hoje | Proposta |
-|---|---:|---:|
-| VT cartão | 2 | 2 |
-| VT detalhe | 2 | 2 |
-| VA cartão, V configurações | 1 + 2V | 1 |
-| VA detalhe, V configurações | 2 + V | 1 |
-| Férias cartão | 1 | 1 |
-| Férias detalhe, P períodos encontrados | 1 + P | 1 |
-| Jornada cartão, E empresas | 3 + E | 3 |
-| Jornada detalhe de extras | 2 + E | 2 |
-| Jornada no PDF | 2 + E | 2 |
-
-Fontes: `app/inteligencia/views.py:108–142`, `:163–176`, `:291–305`, `:403–406`, `:466–496`, `:536–553`.
-
-Há ainda duas economias de carregamento necessárias para tornar fixo o número da tela:
-
-- Carregar o dia de corte junto da empresa e entregar o objeto a `janela_atual`, evitando consultar novamente cada empresa. `app/ponto/janelas.py:48–64`, `:127–133`.
-- Carregar o colaborador junto dos alertas. Hoje o template pode consultar um colaborador por alerta. `app/inteligencia/views.py:148`, `app/templates/inteligencia/index.html:61–62`.
-
-Com essas duas pequenas alterações, o painel passa de **27 + E + 2V + A para 27 consultas identificáveis**, sendo A os alertas com colaborador acessado. Estimativa estática a confirmar no teste, incluindo as consultas descritas acima. `app/inteligencia/views.py:77–216`.
-
-O ranking do PDF continua com seu leitor oficial de ausências, cujo custo completo depende dos registros. `app/folha/export.py:181–192`.
-
----
-
-# 8. BRIEF — Pedido pronto ao construtor
-
-**OBRA:** PIRAMIDE-DOS-JUIZES, lote 1.
-
-Executar RED, cura, oito defeitos plantados, verificador e suíte. Teto de 65 linhas de produto e 100 de teste adicionadas, conforme `x_1_aval.txt:17–19` (anexo). Padrão: fonte única, sem autoridade nova no registro. `CLAUDE.md:14–16`, `app/docs/GLOSSARIO.md:11–12`.
-
-### leitores:
-
-```text
-app/inteligencia/views.py:77 — painel e filtros.
-app/inteligencia/views.py:224 — detalhe e filtros.
-app/inteligencia/views.py:291 — detalhe de férias.
-app/inteligencia/views.py:403 — detalhe de extras.
-app/inteligencia/views.py:460 — detalhes financeiros.
-app/inteligencia/views.py:511 — PDF.
-app/templates/inteligencia/index.html:33 — campo final.
-app/templates/inteligencia/index.html:117 — contador de férias.
-app/templates/inteligencia/index.html:180 — cartões de jornada.
-app/templates/inteligencia/index.html:207 — cartões de benefícios.
-app/templates/inteligencia/index.html:255 — parâmetros do detalhe e PDF.
-app/colaboradores/views.py:2487 — total individual de VT.
-app/templates/colaboradores/linhas_transporte.html:59 — custo individual de VT.
-app/ponto/janelas.py:117 — universo da competência.
-app/core/juizes.py:992 — pendência do caso de origem.
-app/core/views.py:440 — outro leitor do juiz de competência.
-app/ferias/services.py:243 — consulta de início com universo próprio.
-app/core/tests/test_contract_juiz_tela.py:34 — selo da pendência.
-```
-
-### escritores:
-
-```text
-app/colaboradores/services/beneficios.py:36 — criação de linha de VT.
-app/colaboradores/services/beneficios.py:41 — desativação de linha de VT.
-app/colaboradores/services/beneficios.py:47 — configuração de VA.
-app/colaboradores/services/colaborador.py:126 — gravação cadastral, inclusive situação.
-app/colaboradores/services/estrutura.py:90 — alteração do corte empresarial.
-app/core/views_config.py:43 — cadastro de feriados.
-app/ferias/services.py:273 — agendamento de férias.
-app/ferias/services.py:679 — cancelamento administrativo.
-app/ferias/services.py:758 — remarcação.
-app/ferias/services.py:765 — aprovação de solicitação.
-app/ferias/services.py:957 — alinhamento de status.
-app/ponto/services/ausencia.py:391 — registro de ausência.
-app/ponto/services/fechamento.py:1235 — gravação de horas extras.
-app/ponto/services/fechamento.py:1292 — gravação de turnos abertos.
-app/ponto/services/fechamento.py:1380 — gravação de inconsistências e DSR perdido.
-```
-
-O lote altera leitores e carregamento de dados. Os escritores de negócio acima estão fora do patch, pelo proibido do aval. `x_1_aval.txt:19` (anexo).
-
-### decisoes:
-
-Identificadores locais do brief, conforme a certificação por casos da L-110. `app/docs/LEIS.md:138`.
-
-- **L-1** — Personalizado de 01/12 a 10/12, ausência em 15/12, resulta em zero no painel, detalhe de faltosos e PDF. `app/inteligencia/views.py:88`, `:256`, `:532`.
-- **L-2** — Ao voltar de 01/12 a 10/12 para Mês atual, em 31/12, o término passa a 31/12 e a ausência do dia 15 entra uma vez. `app/inteligencia/views.py:48–67`.
-- **L-3** — Data final vazia ou inválida termina em hoje, data futura é limitada a hoje e intervalo invertido conserva zero ausências delimitadas. `app/inteligencia/views.py:61–67`.
-- **L-4** — Passagem Decimal 0,10, três viagens e 22 dias úteis resulta em 6,60 nos dois leitores, com zero dias resultando em 0. `app/colaboradores/models.py:980–985`.
-- **L-5** — VA de 100 para dois ativos resulta em 200, e adicionar VT de 6,60 resulta em 206,60, inclusive quando qualquer parcela está vazia. `app/colaboradores/models.py:993`, `app/inteligencia/views.py:175–177`.
-- **L-6** — Dois fechamentos correntes com inconsistências 2 e 3, abertos 1 e 4, extras 10 e 12, DSR 0 e 2 resultam em totais 5, 5, 22 e 2. `app/inteligencia/views.py:132–141`.
-- **L-7** — Extras de 9,99h, 10h e 10,01h produzem contador 1 e uma única linha no detalhe. `app/inteligencia/views.py:142`, `:403`.
-- **L-8** — Em 05/01/2027, férias agendadas para 20/01 produzem contador 1 e uma linha nominal, com os limites 05/01 e 04/02 incluídos. `x_1_aval.txt:4–6` (anexo).
-- **L-9** — Duas frações válidas do mesmo período aquisitivo produzem contador 2 e duas linhas. `app/docs/LEIS-UI.md:12–20`, `app/ferias/models.py:311–315`.
-
-### Testes vermelhos propostos [nao verificado]
-
-- T1 — Conferir campo, texto, `FILTROS` renderizado, detalhe e conteúdo do PDF com a data final personalizada. `app/templates/inteligencia/index.html:33`, `:37`, `:255`.
-- T2 — Reenviar a data final antiga com `periodo=mes` e `periodo=trimestre`, exigindo término em hoje. `app/inteligencia/views.py:61`.
-- T3 — Exigir custo VT Decimal, argumento de dias úteis respeitado e consulta de feriados feita uma vez, mesmo com várias linhas. `app/inteligencia/views.py:168`, `:475`.
-- T4 — Exigir que cartão e detalhe chamem o método de VT, além de conferir o valor formatado. `app/colaboradores/models.py:980`.
-- T5 — Exigir função comum de VA, empresa sem ativos, exclusão de inativos e soma dos benefícios com cada parcela vazia. `app/inteligencia/views.py:170–177`, `:487–505`.
-- T6 — Conferir totais pela competência oficial de empresas com cortes distintos e comprovar que painel e PDF chamam a mesma função. `app/ponto/janelas.py:117`, `app/inteligencia/views.py:553`.
-- T7 — Conferir a fronteira estrita de 10h e o mesmo queryset nos dois leitores. `app/inteligencia/views.py:142`, `:403`.
-- T8 — Conferir o caso de origem, ambas as pontas, cancelado, outra empresa e duas frações do mesmo período, incluindo o limite de uma consulta no detalhe. `app/inteligencia/views.py:108–115`, `:291–305`.
-
-Os testes de identidade da função comum são necessários nos lugares em que a conta antiga já dava o resultado esperado. `CLAUDE.md:14–25`. [nao verificado]
-
-### Oito defeitos a plantar
-
-| Defeito | Teste que deve pegar | [nao verificado]
-|---|---|
-| M1 — Reintroduzir hoje no `FILTROS`. `app/templates/inteligencia/index.html:255` | T1 |
-| M2 — Aceitar a data final antiga em Mês atual. `app/inteligencia/views.py:61` | T2 |
-| M3 — Voltar à multiplicação float no cartão de VT. `app/inteligencia/views.py:168` | T3 |
-| M4 — Voltar à multiplicação própria no detalhe de VT. `app/inteligencia/views.py:475` | T4 |
-| M5 — Reintroduzir a conta própria no detalhe de VA. `app/inteligencia/views.py:495–496` | T5 |
-| M6 — Reintroduzir agregação própria no PDF. `app/inteligencia/views.py:553` | T6 |
-| M7 — Trocar `gt=10` por `gte=10`. `app/inteligencia/views.py:403` | T7 |
-| M8 — Voltar a contar períodos aquisitivos distintos nas férias. `app/inteligencia/views.py:115` | T8 |
-
-### Estimativa de linhas adicionadas
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/inteligencia/views.py` | 46 | |
-| `app/inteligencia/index.html` em `app/templates/` | 3 | |
-| `app/colaboradores/models.py` | 5 | |
-| `app/colaboradores/views.py` | 5 | |
-| `app/templates/colaboradores/linhas_transporte.html` | 1 | |
-| `app/ponto/janelas.py` | 2 | |
-| `app/core/juizes.py` — baixa e ponteiro | 2 | |
-| `app/inteligencia/tests/test_piramide_lote1.py` — proposto | | 94 |
-| `app/core/tests/test_contract_juiz_tela.py` | | 3 |
-| **Total estimado** | **64/65** | **97/100** |
-
-Estimativa de implementação, diff ainda [nao verificado].
-
-## 9. Perguntas de lei e conferência do aval
-
-- **Intervalo invertido:** o aval determina o transporte da data final, mas não especifica recusa ou correção automática quando ela precede a inicial. Preservar a resposta existente de intervalo vazio nesta fatia. Qualquer mudança desse comportamento pede decisão própria. Lei lida: `app/docs/LEIS.md:138`, `app/inteligencia/views.py:61–67`.
-- **Sem ausência no período:** há autorização para ampliar o IN06 a esse contador, que ignora a ponta 
-
-[truncado em 20000 de 20774 caracteres]
-
-_3299 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3302 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
