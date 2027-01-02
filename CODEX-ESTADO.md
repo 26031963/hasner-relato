@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:56** · publicado em **02/01/2027 09:56** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:56** · publicado em **02/01/2027 09:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:56 · sessao c012c8f489c5 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/templates/chamados/painel_gestao.html:308
+
+Diff entregue na cópia.
+
+**V-1 — Cura construída.** O pedido da lista leva uma única ocorrência do supervisor, com o valor do campo. `painel_gestao.html:310-314`.
+
+- Mutante: trocar `document.getElementById('f-supervisor')?.value` pelo supervisor de `#filtros-efetivos`.
+
+**V-2 — Cura construída.** A marca acompanha a escolha pendente até o swap da lista. `painel_gestao.html:315-325`.
+
+- Mutante: retirar `if (escolhaSupervisorPendente) e.detail.headers['X-Supervisor-Escolha'] = '1';`.
+- Mutante do controle: retirar `escolhaSupervisorPendente = false;` do `afterSwap`.
+
+**V-3 — RED escrito.** Cobre a ida, o X, a página 2, o supervisor fora da lista e o controle sem escolha pendente. Confere prévia, envio e destinatários dos lotes. `test_supervisor_grudado.py:155-174`.
+
+- Mutante: trocar `supervisor_id: filtros.supervisor_id || ''` por `supervisor_id: ''`. `painel_gestao.html:72`.
+- Arquivar em lote tem somente a porta de envio. A prévia pedida está ausente no código da base. `views_arquivar.py:114-169`. O teste exercita o POST existente. [nao verificado]
+
+**V-4 — F2 continua aberto.** Resolver navega diretamente, sem outro pedido da lista. Não há cura desta regra para plantar mutante. `painel_gestao.html:610-628`.
+
+**Teto por linhas que entram**
+
+| | Anterior | Acrescentadas | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 152 | 7 | 159 | 160 |
+| Teste | 263 | 22 | 285 | 285 | [nao verificado]
+
+`git diff --check` e AST Python conferidos. RED no navegador, mutantes e suíte **[nao verificado]**, conforme o rito de certificação reservado ao Code. [nao verificado]
 
 ## 02/01 09:56 · sessao 11fa9f341dad · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -624,74 +655,4 @@ RESUMO: achado | proximo: construir uma fatia com RED no navegador | onde: agend
 
 **0.** Cura de comportamento da interface pelas portas existentes. `CLAUDE.md:197-204,273-280`.
 
-## 02/01 07:30 · sessao 41d194204124 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
-
-RESUMO: achado | proximo: construtor c79 | onde: app/templates/inteligencia/index.html:313
-
-### A. ENTRADA-DE-OBRA
-
-1. **Já faz?** Parcialmente. Existe escape único, mas faltam aplicações nas duas telas indicadas. `app/static/js/hasner-ui.js:81`.
-2. **Quanto afeta?** Pela sonda fornecida, 0 de 1.318 valores cadastrais examinados contêm sinal de marcação. Dias, minutos e impacto financeiro [nao verificado].
-3. **Saída existente?** Sim, reutilizar `hxEsc` e `textContent`. `app/static/js/hasner-ui.js:81`, `CLAUDE.md:269`.
-4. **Juiz em obra?** A correção de apresentação dispensa juiz novo. Dependência de outra obra viva [nao verificado]. `CLAUDE.md:273`.
-5. **Apetite.** Manter o teto do anexo x_1, 45 linhas de produto, 90 de teste, uma fatia, duas voltas. [nao verificado]
-
-### B. Conferência do saldo
-
-- **(1) Real.** Os dois botões chamam `abrirMapaGeo`. Colaborador e posto vêm do cadastro vinculado. `app/templates/chamados/fio_colaborador.html:120,130,318,328`; `app/chamados/views.py:825`.
-- **(2) Real.** Abertura, busca, paginação e modal financeiro convergem em `renderizarModal`. `app/templates/inteligencia/index.html:282,296,327,328,370`.
-- Cadastro de origem da Inteligência inclui colaborador, empresa, posto e descrição de transporte. `app/inteligencia/views.py:242,314,469`.
-- Responsáveis pela gravação são os editores autorizados dos respectivos cadastros, conforme anexo x_1. Permissões efetivas [nao verificado].
-- **(3) Real.** O `?.` antecede a definição de `hxEsc`, e a TV importa esse arquivo. `app/static/js/hasner-ui.js:66,87`; `app/templates/core/painel_tv.html:7`. Execução em Chrome 57 [nao verificado].
-- **(4) Divergência do saldo.** Nesta cópia, o desenho está na linha 339 e o agendamento na 343. Antecipá-lo é melhoria de recuperação diante de falha durante a inicialização. `app/templates/core/painel_tv.html:339-343`.
-- **(5) Real.** O teste desenha artificialmente o posto após a carga. `app/core/tests/test_smoke_texto_cru.py:17,47-48`.
-
-### C. Censo das tabelas montadas por script
-
-Seis modelos encontrados na busca por construção de `tr`, `td` e `insertCell`.
-
-**Números ou texto fixo**
-
-- `app/templates/escala/folga_calendario_editar.html:173-180` — semanas, dias e seleção.
-- `app/templates/escala/wizard_tipo_escala.html:247,413-429` — dias fixos e semanas numeradas.
-
-**Texto variável**
-
-- `app/templates/escala/plano_folgas.html:168-185` — diferenças e usuário, com `textContent`.
-- `app/templates/core/config/usuarios_ad.html:360-371` — empresa e setor escapados, famílias fixas definidas em `app/core/views_usuarios.py:138`.
-- `app/templates/relatorios/espelho_lote.html:100-103` — colaborador e empresa com `hxEsc`.
-- `app/templates/inteligencia/index.html:303-320` — cabeçalho escapado, células pendentes.
-
-Censo além das construções explícitas de tabela [nao verificado].
-
-### D. Mapa da cura
-
-- `app/templates/chamados/fio_colaborador.html:318,328` — aplicar `hxEsc` aos textos apresentados no subtítulo e no balão.
-- `app/templates/inteligencia/index.html:313` — normalizar a célula com `hxEsc` uma vez, preservando o travessão e o link construído pela tela.
-- `[nao verificado]` Marcação deliberada não foi encontrada nos produtores examinados. As 18 tabelas KPI e duas financeiras retornam dados, números, datas e valores formatados. `app/inteligencia/views.py:242-420,465-487`.
-- `app/static/js/hasner-ui.js:66` — substituir encadeamento opcional por verificação convencional de existência.
-- `app/templates/core/painel_tv.html:343` — antecipar o agendamento para antes da linha 339.
-- `app/core/tests/test_contract_template_bem_formado.py:127,200` — declarar o alcance da guarda. Ela reconhece padrões textuais por linha, sem demonstrar o fluxo completo dos valores.
-
-### E. Testes e custo [nao verificado]
-
-Estimativas de linhas adicionais [nao verificado].
-
-| Caso | Molde existente | Linhas |
-|---|---|---:|
-| Mapa, ambos os nomes literais | `app/core/tests/test_smoke_texto_cru.py:17,32` | 25 |
-| Modal, células com e sem link | Mesmo molde | 15 |
-| Compatibilidade sintática da TV | `app/core/tests/test_contract_template_bem_formado.py:224` | 8 |
-| TV com posto gravado antes do GET, sem redesenho artificial | `app/core/tests/test_smoke_chromium.py:248` | 18 |
-| Inicialização e agendamento da recarga | `app/core/tests/test_smoke_texto_cru.py:47` | 8 |
-| Alcance documentado da guarda | `app/core/tests/test_contract_template_bem_formado.py:206` | 4 |
-
-**Total estimado:** 12 linhas de produto e 78 de teste [nao verificado]. Cabe no teto do anexo x_1. [nao verificado]
-
-Arquivos simultaneamente alterados por outra obra viva [nao verificado]. Testes executados [nao verificado]. [nao verificado]
-
-### F. Perguntas de lei
-
-**0.** A regra de apresentação já está escrita em `app/core/tests/test_contract_template_bem_formado.py:115` e o rito em `CLAUDE.md:197-206`.
-
-_3548 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
