@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:54** · publicado em **02/01/2027 01:54** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:58** · publicado em **02/01/2027 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:58 · sessao 247c2adb547b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, quatro mutantes e verificação opus | onde: app/ferias/services.py:697
+
+### Decisões entregues
+
+- **L-3:** `vivo.pode_excluir` consultado após a trava. Estado vazio impede exclusão. A contagem serve à mensagem, cujo texto foi preservado. `app/ferias/services.py:892-898`.
+- **L-5:** o agendamento travado responde a `pode_corrigir_concluida` antes de qualquer devolução de saldo. A view apresenta a frase exigida e preserva a mensagem de já cancelado. `app/ferias/services.py:696-701`, `app/ferias/views.py:450-453`.
+- **L-7:** zero alterações em `app/ferias/models.py`. Zero juízes novos.
+- **L-10:** cenas compartilhadas, com as conferências preservadas conforme o mapa abaixo.
+
+### Tetos
+
+Conferidos por `git diff --numstat 2c78f38b0f36a17784d940f1885f9a79bc93f87d`.
+
+| Categoria | Primeira volta | Total | Teto |
+|---|---:|---:|---:|
+| Produto | 18 | 32 | 40 |
+| Testes | 90 | 90 | 90 | [nao verificado]
+
+### Conferências transferidas
+
+Linhas anteriores referem-se à BASE.
+
+| Arquivo | Linhas anteriores | Destino atual |
+|---|---:|---|
+| `test_ferias_em_gozo_pelo_juiz.py` | 76, 80, 83–85, 92–95 | 76–86. Cena única, mesmos candidatos e congelamento. |
+| Mesmo arquivo | 89–90, 96 | 87. Lista, KPI e total do PDF na mesma asserção. |
+| Mesmo arquivo | 97–98 | 88–89. Conferência dos nomes no PDF. |
+| `test_hj090_volta7.py` | 311–320 | 310–320, 324, 327–328. Cenário, relógio, autenticação e captura de consultas. |
+| Mesmo arquivo | 321–327 | 321–323, 329–334. Presença na véspera, ausência no início e igualdade das consultas. |
+| Mesmo arquivo | 11, 329–342 | 310–323. Titular, DP, subtestes, presença e ausência dos controles. |
+| Mesmo arquivo | 344–351 | 325–332. Conteúdo do saldo com e sem período, dias e agendamento. |
+| `test_hj090_um_juiz.py` | 86, 90–91 | 87, 91. Estado, observação, saldo e ausências após a simulação. |
+
+A redução líquida dos testes da lista/PDF e do saldo liberou 26 linhas, utilizadas em `test_hj090_um_juiz.py`. [nao verificado]
+
+### Quatro defeitos a plantar
+
+| Onde | Trecho literal atual | Troca | Teste que deve falhar | [nao verificado]
+|---|---|---|---|
+| `services.py:893-894` | `if not vivo.pode_excluir:` seguido da contagem por `exclude(status='cancelado')` | Restaurar a contagem `filter(status__in=['agendado', 'em_gozo', 'concluido'])` seguida de `if ativos:` | `test_hj090_um_juiz.py:396`, pela exclusão indevida do ciclo com estado vazio. |
+| `services.py:697-700` | Bloco `if permitir_concluido and not vivo.pode_corrigir_concluida:` até `raise erro` | Apagar o bloco | `test_hj090_um_juiz.py:418`, pela alteração indevida do agendamento remarcado. |
+| `services.py:697` | `not vivo.pode_corrigir_concluida` | `not ag.pode_corrigir_concluida` | `test_hj090_um_juiz.py:418`, pela decisão sobre a foto anterior à trava. |
+| `views.py:453` | `return _resp(str(_rec), 'erro')` | `return _resp('Este agendamento ja estava cancelado: o saldo nao foi alterado.', 'erro')` | `test_hj090_um_juiz.py:418`, pela mensagem incorreta. |
+
+**Caso de origem:** o teste de `app/ferias/test_hj090_um_juiz.py:418` cobre 02/01/2027, HTMX e POST comum, saldo, datas, 14 ausências e trilha preservados.
+
+Execução dos RED, mutantes e suíte: **[nao verificado]**, conforme o rito solicitado. Sintaxe dos cinco arquivos alterados e `git diff --check` conferidos. Diff entregue na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=app/ferias/services.py, testemunha=PeriodoAquisitivo.pode_excluir e AgendamentoFerias.pode_corrigir_concluida, RED=app/ferias/test_hj090_um_juiz.py, quem-mais-le=tela e simulação do DP, juizes novos=0, padrao=Single Source of Truth
 
 ## 02/01 01:54 · sessao 9f409550f7e4 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1793,342 +1845,4 @@ RESUMO: bloqueia 2 | fila 5 | proximo: corrigir foco e rolagem dos avisos | onde
 
 Execução dos testes, navegador e produção [nao verificado]. [nao verificado]
 
-## 02/01 01:27 · sessao c7d53611b653 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: construir lote 6 com os cinco lugares | onde: app/ponto/management/commands/gerar_celulas.py:128
-
-## 1. Os cinco lugares
-
-Os cinco continuam refazendo a conta. Nenhum deles está curado nesta cópia. Os anexos foram conferidos pelo texto fornecido. A identidade Git da cópia está [nao verificado], pois ela não contém `.git`.
-
-| Lugar | Conta de hoje | Juiz que deve responder |
-|---|---|---|
-| AP28 — Faltas de hoje | `app/ponto/services/faltas_de_hoje.py:55` | `app/ponto/services/adesao.py:32` |
-| AP28 — Deslogados | `app/ponto/services/deslogados.py:161` | `app/ponto/services/adesao.py:32` |
-| H15 — Extra antes | `app/ponto/management/commands/gerar_celulas.py:128` | `app/escala/models.py:378` |
-| H15 — Extra depois | `app/ponto/management/commands/gerar_celulas.py:129` | `app/escala/models.py:378` |
-| NK25 — Descrição da rubrica | `app/folha/pdf_export.py:86` | `app/folha/rubricas.py:11` |
-
-### AP28 — Faltas de hoje
-
-Hoje, para cada pessoa que chega ao filtro de adesão, acontece uma consulta:
-
-```python
-_B.objects.filter(
-    colaborador=c, retratada_em__isnull=True
-).exists()
-```
-
-Depois, materializar o universo de `colaboradores_em_operacao()` uma vez, consultar `ids_com_adesao(ids=[c.pk for c in colabs])` antes do laço e perguntar `c.pk in adesao`. `app/ponto/services/faltas_de_hoje.py:33-56`
-
-### AP28 — Deslogados
-
-Hoje ocorre a mesma consulta individual. O universo da segunda fase já está carregado no dicionário `em_op`. Depois, basta `ids_com_adesao(ids=em_op)` antes do laço. `app/ponto/services/deslogados.py:153-162`
-
-Em ambos:
-
-- Adesão é ter alguma batida viva na vida inteira, inclusive anterior à competência. `app/ponto/services/adesao.py:32-49`
-- Para N pessoas que chegam à pergunta, as consultas de adesão passam de N para uma consulta em conjunto, podendo ser zero no recorte vazio. `app/ponto/services/adesao.py:47-49`
-- A consulta da última batida dos deslogados continua necessária para informar sua data. `app/ponto/services/deslogados.py:174-185`
-- As demais perguntas sobre cobertura, trabalho, batidas apuráveis e chamados conservam seus predicados. `app/ponto/services/faltas_de_hoje.py:57-69`, `app/ponto/services/deslogados.py:163-186`
-
-### H15 — As duas pontas da extra
-
-A troca inteira cabe em uma linha de produto:
-
-```python
-_ex_a, _ex_d = te.extra_declarada_do_dia(data)
-```
-
-O `te` é o `TipoEscala` do vínculo. O juiz retorna exatamente a conversão dos dois campos que hoje o produtor lê diretamente. `app/ponto/management/commands/gerar_celulas.py:85,128-131`, `app/escala/models.py:392`
-
-**A diferença entre os dois juízes é decisiva.**
-
-Exemplo pela L-020. A célula existente declara zero, e o cadastro da escala passa a declarar 30 minutos antes e 120 depois.
-
-- O papel do dia existente responde `(0, 0)`, pelo DNA congelado. `app/escala/models.py:1504-1509`
-- O produtor de uma célula nova responde `(30, 120)`, pelo template. `app/escala/models.py:378-392`
-
-Usar o juiz do vínculo no produtor faria a célula antiga alimentar a criação do novo desenho, podendo congelar novamente a declaração anterior. `app/escala/models.py:1480-1509`
-
-**Prova pelo código, escala por escala:**
-
-| Ciclo | Equivalência antes/depois |
-|---|---|
-| 12x36 | Mesmos dois campos, mesma conversão |
-| 24x48 | Mesmos dois campos, mesma conversão |
-| 5x2 | Mesmos dois campos, mesma conversão |
-| 6x1 | Mesmos dois campos, mesma conversão |
-| Semanal | Mesmos dois campos, mesma conversão |
-| Personalizado | Mesmos dois campos, mesma conversão |
-| Intermitente | Mesmos dois campos, mesma conversão |
-
-Os sete ciclos usam a mesma implementação, sem ramificação por ciclo ou data. `app/escala/models.py:82-100,378-392`
-
-A igualdade do DNA decorre ainda destas condições:
-
-- Trabalho com extra declarada grava as duas pontas.
-- Trabalho sem extra e dia de folga ficam sem a chave `extra_declarada`.
-- Dia sem vínculo conserva sua resposta própria.
-- A versão do DNA continua 2.
-
-`app/ponto/management/commands/gerar_celulas.py:16,80-84,128-134`
-
-A prova sobre cada escala efetivamente cadastrada em produção permanece [nao verificado]. Deve entrar na conferência da sombra.
-
-### NK25 — Descrição ambígua
-
-Hoje o catálogo é colocado num dicionário de código normalizado para descrição. Cada entrada posterior sobrescreve a anterior. O catálogo está ordenado por código e descrição, e essa ordem acaba escolhendo o texto. `app/folha/pdf_export.py:86-93`, `app/folha/models.py:381-383`
-
-O juiz `_catalogo_inequivoco` só aceita uma descrição distinta. O código 270 com descrições DIARIAS e BONIFICACAO já possui teste dessa regra no cadastro. `app/folha/rubricas.py:11-14`, `app/folha/tests/test_r2a_helper_vinculo.py:22-43`
-
-Conserto proposto:
-
-- Alimentar o juiz existente com as entradas do catálogo já carregadas em conjunto.
-- Se houver mais de uma descrição distinta para o código, mostrar **`(codigo com mais de uma descricao no catalogo)`**.
-- Duas entradas com a mesma descrição continuam inequívocas.
-- Preservar a normalização dos zeros, a prioridade da empresa sobre o cadastro global, o tipo e a unidade.
-- Se uma FK antiga apontar para uma descrição de código que agora ficou ambíguo, mostrar a ambiguidade. A regra escrita permite a FK quando o código é inequívoco.
-
-`app/folha/rubricas.py:11-30`, `app/folha/models.py:59-65,366-383`, `app/folha/pdf_export.py:82-101`
-
-Uma cura em `traduzir_texto` alcança o PDF histórico, o PDF de validação, a prévia da rescisão e seu acervo. O valor vem da linha do TXT e permanece igual. `app/folha/pdf_export.py:63-73,112-126,191`, `app/folha/validacao_pdf.py:76`, `app/folha/views_rescisao.py:170,180`
-
-## 2. Limites da alteração
-
-**Zero linhas em models.py, motor e migrations.** Os dois juízes de escala, o de adesão e o de catálogo já existem. `app/escala/models.py:378,1480`, `app/ponto/services/adesao.py:32`, `app/folha/rubricas.py:11`
-
-NK25 pode usar um argumento opcional no juiz de catálogo para receber os candidatos carregados. A chamada existente do escritor conserva a consulta e a seleção atuais, inclusive a derivação de tipo. `app/folha/rubricas.py:11-30`
-
-A cura de H15 fica no produtor do desenho. Nenhuma regeneração extraordinária, recalculadora ou escrita no gravado faz parte do lote. `CLAUDE.md:122-145`, `x_1_aval.txt:22` (anexo).
-
-**Achado de sequência:** a cópia ainda contém FE05 em `PASSIVO_RECALCULO_PIRAMIDE`. Esvaziar essa lista pertence ao lote 2. Conferir sua conclusão antes do pouso final do lote 6. `app/core/juizes.py:2127-2131`, `x_1_aval.txt:7` (anexo).
-
-Há outros trabalhos registrados para AP28 e H15 no BACKLOG. Construtor concorrente efetivamente aberto [nao verificado]. `app/docs/BACKLOG.md:1979,2902`
-
-## 3. Testes que cairiam hoje [nao verificado]
-
-Pela leitura, há dois suportes de teste que precisarão ensinar o objeto falso a responder à nova chamada de H15. [nao verificado]
-
-| Arquivo | Motivo |
-|---|---|
-| `app/escala/tests/test_t2_lampadas.py:19-24` | O `SimpleNamespace` representa o template e ainda não implementa `extra_declarada_do_dia`. |
-| `app/ponto/tests/test_cadastro_futuro_sem_banco.py:254-264` | A classe falsa `Tipo` também carece do método. É compartilhada pelos testes de cadastro futuro. |
-
-Os testes T2 das chaves, duas pausas e folga passam por esse falso. `app/escala/tests/test_t2_lampadas.py:31,36,59`
-
-A família de cadastro futuro carrega o produtor real em memória. A correção cabe no falso compartilhado. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:395-398`
-
-Os testes atuais de comportamento de AP28 e de conservação do PDF devem conservar suas expectativas. `app/ponto/tests/test_faltas_de_hoje_adesao.py:35-39`, `app/ponto/tests/test_lista_viva_dos_deslogados.py:128-165`, `app/folha/tests/test_pdf_export_conservacao.py:238-261`
-
-Execução efetiva dos testes [nao verificado]. [nao verificado]
-
-## 4. Medida de produção
-
-| Lugar | Diferença esperada | Pessoas efetivamente medidas |
-|---|---|---|
-| AP28 faltas | Zero no resultado. Redução de N consultas de adesão para uma | Universo [nao verificado] |
-| AP28 deslogados | Zero na lista e na pauta. Mesma redução de consultas | Universo [nao verificado] |
-| H15 antes/depois | Zero minutos e zero diferença no DNA para o mesmo cadastro | Universo [nao verificado] |
-| NK25 | Muda o texto nas rubricas ambíguas. Zero alteração de quantidade | [nao verificado] |
-
-O anexo classifica AP28 e H15 como equivalentes. NK25 ficou sem medida por falta de TXT utilizável e pela ausência das prévias na sonda. `x_2_lista_3112.md:29,47-50` (anexo).
-
-### Consultas de leitura para a conferência
-
-**AP28.** Medir a diferença de conjuntos pela consulta antiga e pelo juiz real, no mesmo recorte. `app/ponto/services/adesao.py:32-49`, `app/colaboradores/queries.py:55-71`
-
-```python
-from colaboradores.queries import colaboradores_em_operacao
-from ponto.models import Batida
-from ponto.services.adesao import ids_com_adesao
-
-ids = set(colaboradores_em_operacao().values_list('pk', flat=True))
-
-antes = {
-    i for i in ids
-    if Batida.objects.filter(
-        colaborador_id=i, retratada_em__isnull=True
-    ).exists()
-}
-depois = ids_com_adesao(ids=ids)
-
-print(len(ids), len(antes), len(depois), len(antes ^ depois))
-```
-
-Para medir os dois consumidores completos, chamar `faltas_de_hoje_sem_cobranca(agora=agora)` e `deslogados.apurar(hoje=agora.date())` nas duas versões, com relógio e fotografia iguais. Contar as consultas de adesão, comparar os itens e publicar apenas os totais e a quantidade de diferenças. `app/ponto/services/faltas_de_hoje.py:13`, `app/ponto/services/deslogados.py:125`
-
-**H15.** Examinar todos os tipos com vínculo ativo, apresentando a quantidade de escalas por ciclo e a quantidade de respostas divergentes. `app/escala/models.py:1133-1136,392`
-
-```python
-from escala.models import TipoEscala
-
-for te in TipoEscala.objects.filter(escalas__ativa=True).distinct():
-    antes = (
-        int(te.he_extra_antes_min or 0),
-        int(te.he_extra_depois_min or 0),
-    )
-    depois = te.extra_declarada_do_dia()
-    print(te.pk, te.tipo_ciclo, int(antes != depois))
-```
-
-Na sombra, comparar também o dicionário inteiro produzido por `montar_dna` nas duas versões, nos dias de cada vínculo ativo. O selo existente `medir_stale` já trabalha com essa igualdade integral. `app/ponto/management/commands/tripwire_celulas.py:12-35`
-
-**NK25.** Consultar os TXT disponíveis de dezembro e janeiro da mesma fotografia.
-
-```python
-from django.db.models import Q
-from folha.models import ExportacaoDominio
-from folha.pdf_export import traduzir_conteudo
-
-registros = ExportacaoDominio.objects.filter(
-    Q(ano=2026, mes=12) | Q(ano=2027, mes=1)
-).exclude(conteudo='')
-
-for reg in registros.iterator():
-    t = traduzir_conteudo(reg)
-    # Comparar as descrições e os valores nas duas versões.
-    # Publicar somente totais por competência e empresa.
-```
-
-Contar linhas com descrição alterada, códigos de pessoa atingidos e diferenças de `valor_bruto`, `valor_exibido`, `tipo`, datas e `soma_por_rubrica`. Para contar pessoas reais, usar os participantes gravados do arquivo. Onde a identificação for ausente ou ambígua, registrar a quantidade indeterminada. `app/folha/pdf_export.py:112-126`, `app/folha/models.py:248-258`
-
-Para as prévias, consultar os colaboradores com data de demissão e chamar `veredito_rescisao` com a data de início da empresa. Traduzir as linhas devolvidas pela montagem, incluindo o caminho de correção utilizado pela gaveta. Contar pessoas distintas com mudança de descrição. `app/folha/views_rescisao.py:121-122,145-180`, `app/folha/services/rescisao_veredito.py:112-118,213-224`
-
-**Folha aberta.** Comparar as leituras antes/depois com `simular_folha.instantaneo(hoje=dia_da_competencia, lido=True)` e `comparar`. Repetir para cada competência aberta e empresa pertinente. Publicar somente contagens e diferenças agregadas. `app/folha/management/commands/simular_folha.py:95-157,163-169`
-
-Todas essas sondas estão propostas. Resultados de execução [nao verificado].
-
-## 5. Perguntas de lei
-
-Nenhuma pergunta nova identificada.
-
-- A origem do desenho e sua irretroatividade estão respondidas pela L-020. `app/docs/LEIS.md:71`
-- A autoridade comum dos leitores está na LEI-AKITA 2 e nas L1/L2 de UI. `CLAUDE.md:13-15`, `app/docs/LEIS-UI.md:12-29`
-- A ambiguidade do catálogo está respondida pela regra do cadastro. `app/folha/rubricas.py:1-14`
-- A conservação do TXT e da prévia está respondida pelo corte da rescisão. `app/docs/CORTES.md:2844`
-- Os casos pela regra certificam a cura. A comparação anterior/posterior mede impacto, conforme L-110. `app/docs/LEIS.md:138`
-
----
-
-## 6. BRIEF PARA O CONSTRUTOR
-
-**OBRA: PIRAMIDE-DOS-JUIZES — lote 6.** Cinco lugares, duas voltas, 25 linhas de produto e 60 de teste. RED antes, mutantes, verificador, guarda, suíte do comboio e opus final com APROVA-DIFF. `x_1_aval.txt:11,20-23` (anexo). [nao verificado]
-
-```text
-leitores:
-app/ponto/services/faltas_de_hoje.py:55 — AP28, filtro de faltas
-app/ponto/services/deslogados.py:161 — AP28, filtro de deslogados
-app/ponto/management/commands/faltas_de_hoje_sem_cobranca.py:15 — contador do placar
-app/ponto/management/commands/lavrar_deslogados.py:38 — lista e métrica
-app/ponto/services/pautas_dos_deslogados.py:62 — pauta da supervisão
-app/colaboradores/services/situacional.py:169 — adesão no painel, já pelo juiz
-app/escala/services/furos_diarios.py:233 — adesão no período
-app/api/views_mensageria.py:1254 — adesão na API do robô
-app/ponto/management/commands/gerar_celulas.py:128 — H15, as duas pontas
-app/ponto/motor_calculo_v2.py:1916 — extra na apuração
-app/ponto/calculador/pausa_janela.py:75 — extra no calculador
-app/ponto/services/espelho.py:760 — extra no espelho
-app/colaboradores/services/calendario.py:649 — extra no calendário
-app/api/views.py:1355 — espelho servido ao aplicativo
-app/relatorios/pdf_espelho.py:180 — papel do espelho
-app/ponto/management/commands/tripwire_celulas.py:29 — comparação do DNA
-app/ponto/services/vigia_cadastro_futuro.py:88 — vigia do desenho
-app/folha/pdf_export.py:86 — NK25, tradução
-app/folha/pdf_export.py:247 — descrição no resumo do PDF
-app/folha/pdf_export.py:268 — descrição por pessoa
-app/folha/validacao_pdf.py:126 — PDF de validação
-app/folha/views_rescisao.py:170 — acervo da rescisão
-app/folha/views_rescisao.py:180 — prévia da rescisão
-app/core/tests/test_piramide_dos_juizes.py:166 — guarda de recálculo
-
-escritores:
-app/ponto/registro_batida.py:171 — registro da batida
-app/ponto/registro_batida.py:399 — retratação
-app/ponto/registro_batida.py:409 — restauração
-app/ponto/management/commands/lavrar_deslogados.py:68 — gravação da métrica
-app/ponto/services/pautas_dos_deslogados.py:77 — abertura e fecho das pautas
-app/escala/services/cadastro_tipo.py:263 — cadastro das extras
-app/ponto/portas/celula.py:786 — DNA da edição
-app/ponto/portas/celula.py:1697 — DNA da geração
-app/folha/catalogo_rubricas.py:39 — importação do catálogo
-app/folha/rubricas.py:27 — vínculo de evento com rubrica
-app/folha/views.py:365 — registro do TXT mensal
-app/folha/services/rescisao_emissao.py:97 — registro do TXT da rescisão
-```
-
-O placar de faltas também é lido por `bin/placar_code.sh:414-416`. A descrição de NK25 aparece no template `app/templates/folha/_rescisao_txt_linhas.html:3`. Consumidores externos ao código da cópia [nao verificado].
-
-### decisoes:
-
-- Uma pessoa com apenas batida retratada tem dívida de adesão e fica fora das faltas e dos deslogados. `app/ponto/services/adesao.py:42`
-- Uma batida viva antiga comprova adesão, inclusive fora da competência atual. `app/ponto/services/adesao.py:37-49`
-- Cada consumidor consulta o conjunto de adesão uma vez por chamada. `app/ponto/services/adesao.py:34-40`
-- A célula nova congela as duas extras do template, inclusive quando existe célula antiga com outra declaração. `app/escala/models.py:378-392`
-- Folga e escala sem extra ficam sem a chave adicional do DNA. `app/ponto/management/commands/gerar_celulas.py:130-131`
-- Código com duas descrições distintas mostra a ambiguidade, conservando tipo, quantidade e datas do TXT. `app/folha/rubricas.py:11-14`, `app/folha/pdf_export.py:112-126`
-- Duas entradas de catálogo com descrição igual continuam inequívocas. `app/folha/rubricas.py:13-14`
-
-### REDs a escrever
-
-Um por frase, aproveitando as fixtures existentes.
-
-1. Faltas de hoje consulta o juiz exatamente uma vez para duas ou mais pessoas e exclui a batida somente retratada. `app/ponto/tests/test_faltas_de_hoje_adesao.py:35`
-2. Deslogados consulta o juiz exatamente uma vez, inclui quem parou de bater e exclui quem só tem batida retratada. `app/ponto/tests/test_lista_viva_dos_deslogados.py:128`
-3. Com DNA antigo sem extra e template declarando 30 antes e 120 depois, `montar_dna` consulta `TipoEscala` exatamente uma vez e produz `{'antes': 30, 'depois': 120}`. `app/ponto/tests/test_o146_extra_declarada_da_escala.py:402`
-4. O mesmo código normalizado com duas descrições distintas produz o aviso, conserva a quantidade e continua ambíguo mesmo com FK anterior. `app/folha/tests/test_pdf_export_conservacao.py:238`
-5. A prévia real da rescisão mostra a ambiguidade e conserva a linha e quantidade esperadas. `app/folha/tests/test_rescisao_gaveta_txt.py:62`
-
-Evidência RED ainda [nao verificado].
-
-### Defeitos a plantar
-
-| Defeito | Teste que pega | [nao verificado]
-|---|---|
-| Voltar ao `exists()` individual | RED 1 e RED 2 |
-| Chamar o juiz dentro do laço | RED 1 e RED 2 |
-| Aceitar batida retratada | RED 1 e RED 2 |
-| Ler a extra pelo vínculo ou diretamente pelos campos | RED 3 |
-| Trocar antes por depois | RED 3 |
-| Introduzir chave extra zerada | Teste existente em `app/ponto/tests/test_o146_extra_declarada_da_escala.py:402` |
-| Escolher a primeira ou última descrição | RED 4 e RED 5 |
-| Considerar duplicata de descrição igual como ambiguidade | Controle no RED 4 |
-| Alterar tipo ou quantidade | RED 4, RED 5 e conservação em `app/folha/tests/test_pdf_export_conservacao.py:85-107` |
-
-### Estimativa de linhas que entram
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/ponto/services/faltas_de_hoje.py:33` | 5 | |
-| `app/ponto/services/deslogados.py:153` | 3 | |
-| `app/ponto/management/commands/gerar_celulas.py:128` | 1 | |
-| `app/folha/rubricas.py:11` | 7 | |
-| `app/folha/pdf_export.py:86` | 8 | |
-| `app/ponto/tests/test_faltas_de_hoje_adesao.py:35` | | 10 |
-| `app/ponto/tests/test_lista_viva_dos_deslogados.py:128` | | 10 |
-| `app/ponto/tests/test_o146_extra_declarada_da_escala.py:402` | | 10 |
-| `app/escala/tests/test_t2_lampadas.py:19` | | 1 |
-| `app/ponto/tests/test_cadastro_futuro_sem_banco.py:264` | | 1 |
-| `app/folha/tests/test_pdf_export_conservacao.py:238` | | 18 |
-| `app/folha/tests/test_rescisao_gaveta_txt.py:62` | | 8 |
-| **Total estimado** | **24/25** | **58/60** |
-
-Estimativa sem diff construído [nao verificado].
-
-### Pronto para pousar
-
-- Cinco destinos registrados no mapa.
-- REDs pelo motivo certo e defeitos plantados detectados.
-- Guarda verde e suíte do comboio verde. [nao verificado]
-- DNA inteiro equivalente em todas as escalas ativas na sombra.
-- Zero diferença de folha nas competências abertas.
-- Aviso ao Ronald com número de pessoas, minutos e descrições afetadas.
-- Leitura final no opus com APROVA-DIFF.
-
-`x_1_aval.txt:20-23` (anexo), `CLAUDE.md:22-65,161-179`.
-
-**LEI-AKITA:** origem=cinco lugares da tabela inicial, testemunha=juízes existentes, RED=cinco casos acima, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico. `CLAUDE.md:67-75`, `app/docs/GLOSSARIO.md:12`
-
-Leitura concluída. Nenhum arquivo alterado.
-
-_3345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
