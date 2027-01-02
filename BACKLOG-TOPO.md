@@ -24,8 +24,8 @@ lista — ela e o que esta EM PE._
 | **O13** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O14** | FECHADA 01/01 15:31 | espera aval |
 | **O15** | LISTA AO DP 01/01 15:31 | **FECHADA: esta VIVA em prod, confirmado |
-| **O16** | PORTAS-SEM-CAUSA-CONHECIDA | **FECHADA: conferido hoje, a classe DESA |
-| **O17** | TRAVA-A-VAZIA-8H | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O16** | 06:47 02/01 lote 88 | **FECHADA: conferido hoje, a classe DESA |
+| **O17** | 06:47 02/01 lote 88 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O18** | PARADAS-NAO-SAO-PARADAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O19** | FECHADA 01/01 15:31 | espera `!` |
 | **O20** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -48,8 +48,8 @@ lista — ela e o que esta EM PE._
 | **O37** | UMA-FOLGA-NAO-APAGA-A-FASE-DO-12X36 | espera `!` |
 | **O38** | FECHADA 01/01 15:40 | espera corte |
 | **O39** | ESPERA PALAVRA 01/01 15:22 | **FRENTE DA FILA** |
-| **O40** | K8-COMPETENCIA-NAO-E-MES-CIVIL | **tripwire no ar; a fronteira FM x Perio |
-| **O41** | GEOFENCE-VALIDAR-SEM-VOLTA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O40** | 06:47 02/01 lote 86 | **tripwire no ar; a fronteira FM x Perio |
+| **O41** | 06:47 02/01 lote 86 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O42** | ESTEIRA-SECA-25-09 + ADENDO | **8 de 10 feitos; 1 e 2 em cura** |
 | **O43** | RASTRO-ADMIN | **livre** |
 | **O44** | ARQUIVO-SIMPLES v2 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -58,7 +58,7 @@ lista — ela e o que esta EM PE._
 | **O47** | FECHADA 01/01 15:40 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O48** | ESPERA PALAVRA 01/01 15:40 | espera corte |
 | **O49** | FATIA DA O280 01/01 15:22 | espera `!` |
-| **O50** | VINCULO-FIM-ANTES-DO-INICIO | espera `!` |
+| **O50** | 06:47 02/01 lote 86 | espera `!` |
 | **O51** | 14:11 01/01 lote 30 | nao comecado |
 | **O52** | 14:11 01/01 lote 30 | espera aval |
 | **O53** | FATIA DA O280 01/01 15:40 | espera aval |
@@ -74,7 +74,7 @@ lista — ela e o que esta EM PE._
 | **O63** | FECHADA 01/01 15:41 | espera corte |
 | **O64** | col369: `inconsistencias` 10 em prod x 14 na sombra | espera `!` |
 | **O65** | FECHADA 01/01 15:41 | PAREI |
-| **O66** | BECO-FIO-FECHADO-CELULA-ABERTA | espera `!` |
+| **O66** | 06:47 02/01 lote 86 | espera `!` |
 | **O67** | CASO [nome] -> QUATRO CLASSES DE FROTA | **livre** -- entra junto da O66 |
 | **O68** | APOSENTAR O PLANO B NO DINHEIRO | espera `!` |
 | **O69** | FECHADA 01/01 15:41 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -89,13 +89,13 @@ lista — ela e o que esta EM PE._
 | **O78** | FECHADA 01/01 15:41 | **FECHADA: o selo EXISTE** -- `ponto/tes |
 | **O79** | SELO DO VOCABULARIO falta x furo | **livre** |
 | **O80** | FECHADA 27/09 10:1x | **livre, prioridade** |
-| **O81** | ATA-SEM-LAMPADA | espera corte |
+| **O81** | 06:47 02/01 lote 86 | espera corte |
 | **O81** | FECHADA 01/01 15:41 | espera corte |
 | **O82** | PORTAO-DA-SOMBRA-CEGO-ENTRE-00-E-04 | espera aval |
 | **O83** | LISTA AO DP 01/01 15:41 | espera corte |
 | **O84** | FECHADA 27/09 ~14:5x | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O85** | FECHADA 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O86** | O PAREADOR NAO FECHA TENDO `S` NA MAO | espera corte |
+| **O86** | 06:47 02/01 lote 86 | espera corte |
 | **O87** | ESPERA ! 01/01 15:41 | espera `!` |
 | **O88** | LISTA AO DP 01/01 15:41 | espera corte |
 | **O89** | FECHADA 01/01 15:41 | espera `!` |
@@ -142,7 +142,7 @@ lista — ela e o que esta EM PE._
 | **O131** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O132** | A MEDIDA QUE AGENDA O CRON NAO SE DEFENDE DE SI | espera `!` |
 | **O133** | CLEAR-NO-MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O134** | ESPINHA-ANTES-DA-UI | espera corte |
+| **O134** | 06:47 02/01 lote 88 | espera corte |
 | **O135** | TETO-20: a matriz desconta familia sem campo editavel | espera `!` |
 | **O136** | O DISPATCH SO PERGUNTA NUM SENTIDO | espera `!` |
 | **O137** | ESMERIL-NO-RASTRO | espera aval |
@@ -151,7 +151,7 @@ lista — ela e o que esta EM PE._
 | **O140** | 01/01 15:30 | espera `!` |
 | **O141** | 04:00 02/01 lote 75 | espera corte |
 | **O142** | `turnos_do_colab` RESPONDE DIFERENTE CONFORME A JANELA, e os 33 dia-colab sao isso | espera corte |
-| **O143** | DIA COM BATIDA REAL E SEM VINCULO QUE O CUBRA E DONO CADASTRO, nao ESTRUTURA | **NO AR** 14/12 02:23 em dfbbb4289: list |
+| **O143** | 06:47 02/01 lote 86 | **NO AR** 14/12 02:23 em dfbbb4289: list |
 | **O144** | O DIA QUE CONTA PARA OS 15 DA EMPRESA E O DECORRIDO, NAS DUAS TELAS | ABERTA. Falta provar o irmao `absenteism |
 | **O145** | HE-INVISIVEL | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O146** | HE-FIXA-DA-ESCALA-E-CADASTRO | espera corte |
@@ -166,7 +166,7 @@ lista — ela e o que esta EM PE._
 | **O155** | ESPERA PALAVRA 01/01 15:40 | espera aval |
 | **O156** | FECHADA 01/01 15:40 | espera corte |
 | **O157** | ART.130 LE O CATALOGO, NAO UM LITERAL | fila 1, atras do item em curso. Toca DIR |
-| **O158** | ORDEM-VIVA-TOPO E AUTORIDADE | espera corte |
+| **O158** | 06:47 02/01 lote 88 | espera corte |
 | **O159** | FECHADA 01/01 15:40 | espera `!` |
 | **O160** | 04:00 02/01 lote 75 | tail -3 && bin/deploy.sh` -- o pipe entr |
 | **O161** | a linha do tipo PAI nao tem Editar nem Copiar | **fila 2 (UI), raia `wt-ui`** -- registr |
@@ -190,14 +190,14 @@ lista — ela e o que esta EM PE._
 | **O179** | A FORMA INVERSA DO `cadastro_zero`: PREVISTO ALTO E TRABALHADAS ZERO | ABERTA, nao medida ate a causa. Dono ain |
 | **O180** | 2.986 CELULAS VIVEM ALEM DO `data_fim` DA PROPRIA GERADORA, EM 102 COLABORADORES | espera `!` |
 | **O181** | FECHADA 01/01 15:40 | FECHADA 13/12 18:03 sem obra: a trilha g |
-| **O182** | O COMANDO CANONICO DA SEC.3 NAO PASSA PELA TRAVA QUE A PROPRIA SEC.3 EXIGE | em voo |
+| **O182** | 06:47 02/01 lote 88 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O183** | O CAMPO `urgencia` DECLARA 4 VALORES E O BANCO TEM 6 -- 494 LINHAS, 468 VIVAS | espera `!` |
-| **O184** | `minutos_previstos_periodo` E CODIGO MORTO COM CERTIDAO, e a docstring dele ENSINA ERRADO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O185** | A `janela_auth` DIFFA CONTRA O QUE EU VOU EMPURRAR, NAO CONTRA O QUE ESTA NO AR | espera `!` |
-| **O186** | LEI-PROTEGE-SITIO: a lei escrita passa a MORDER no diff | espera corte |
+| **O184** | 06:47 02/01 lote 87 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O185** | 06:47 02/01 lote 88 | **ABERTA, e FATIA PROPRIA por ordem do a |
+| **O186** | 06:47 02/01 lote 88 | espera corte |
 | **O187** | MAPA-QUEM-LE: o MAPA lista, por campo de ata/fechamento, quem LE | espera corte |
 | **O188** | SELO-DE-PENDENTE-POR-CHAMADA: o selo de PENDENTES casa FRASE LITERAL, e renomear passa por | **REGISTRADO, NAO CONSTRUIR** -- fila 2, |
-| **O189** | MEDE-OS-73-DE-ATA-ZERO | espera corte |
+| **O189** | 06:47 02/01 lote 86 | espera corte |
 | **O190** | 04:00 02/01 lote 75 | fila 2, depois do pouso do `cert-ast` |
 | **O191** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O192** | A COPIA E DOS DOIS PROJETOS, OS TRES `--tmpfs` SAO DE UM | **ABERTA, e PERTENCE AO POUSO DO `cert-a |
@@ -205,10 +205,10 @@ lista — ela e o que esta EM PE._
 | **O194** | ESPERA PALAVRA 01/01 15:41 | espera aval |
 | **O195** | FECHADA 01/01 15:41 | espera `!` |
 | **O196** | FECHADA | **registrado, nao construido** -- a orde |
-| **O197** | FUTURO-NAO-E-EM-ABERTO | espera `!` |
+| **O197** | 06:47 02/01 lote 86 | espera `!` |
 | **O198** | FECHADA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O200** | PINO-GEO-LE-O-JUIZ | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O201** | A REGRA 2 DO CONTRATO NAO PODE PASSAR A VARRER COMENTARIO | **fila 2** -- e INSTRUMENTO (selo), e a  |
+| **O201** | 06:47 02/01 lote 87 | **fila 2** -- e INSTRUMENTO (selo), e a  |
 | **O202** | O TERCEIRO CALCULO DE GEO -- OS PINGS | **fila 2**. O aval dos 4 BOs o declarou  |
 | **O203** | O SELO DA COLUNA PROTEGE FICA CEGO QUANDO A CELULA E ESVAZIADA NO MESMO COMMIT | **fila 2** -- INSTRUMENTO (portao do pus |
 | **O204** | HORA-DO-APARELHO-LIDA-COMO-DATA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -254,7 +254,7 @@ lista — ela e o que esta EM PE._
 | **O245** | DIAGRAMA-VIVO-EXPLICA | **registrada 10/10 11:4x, nada construid |
 | **O246** | LISTA AO DP 01/01 15:51 | espera corte |
 | **O247** | FECHADA 01/01 15:51 | espera corte |
-| **O248** | JUIZ-DIA-ENCERRADO | espera corte |
+| **O248** | 06:47 02/01 lote 87 | espera corte |
 | **O249** | 04:00 02/01 lote 75 | espera aval |
 | **O250** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O251** | BO-PREVIA-E-CAMPO-SEM-TELA | **RED antes em cada um; nenhuma lei nova |
@@ -270,8 +270,8 @@ lista — ela e o que esta EM PE._
 | **O261** | FECHADA 01/01 15:51 | espera `!` |
 | **O262** | FECHADA 01/01 15:50 | espera `!` |
 | **O263** | 04:00 02/01 lote 75 | espera `!` |
-| **O264** | INTERMITENTE-EM-FERIADO | espera `!` |
-| **O265** | FOTO-PELO-DIA-ENCERRADO | espera corte |
+| **O264** | 06:47 02/01 lote 87 | espera `!` |
+| **O265** | 06:47 02/01 lote 87 | espera corte |
 | **O266** | FECHADA 01/01 15:50 | espera corte |
 | **O267** | FECHADA 01/01 15:50 | espera corte |
 | **O268** | FECHADA 01/01 15:50 | espera corte |
@@ -284,7 +284,7 @@ lista — ela e o que esta EM PE._
 | **O275** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O276** | ESPERA PALAVRA 01/01 15:50 | PAREI |
 | **O277** | 01/01 08:58 | espera corte |
-| **O278** | HOOK-ESTADO-E-A-COLUNA | espera aval |
+| **O278** | 06:47 02/01 lote 88 | espera aval |
 | **O279** | 16:00 01/01 ENTRADA-DE-OBRA | PAREI |
 | **O281** | CENSO-14-15/10 bloco A | espera corte |
 | **O282** | 15:59 01/01 ENTRADA-DE-OBRA | **aberta, NAO comecada** -- registrada n |
