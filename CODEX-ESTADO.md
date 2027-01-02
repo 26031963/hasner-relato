@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:29** · publicado em **02/01/2027 10:29** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:32** · publicado em **02/01/2027 10:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:32 · sessao 238f3bf8783f · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: B — guardar com AVISO e registrar os casos antes da fatia 13 | onde: app/ponto/calculador/he_diaria.py:173
+
+**1. Os fatos**
+
+- Caso 1: base 440, ponta 60, saldo −40, espera calculada 20, retenção 60. Conta confirmada. `app/ponto/calculador/he_diaria.py:143–174`.
+- x_1 erra ao afirmar que a espera noturna devolve 60. `sobra(20−60)` devolve −40, verdadeiro na condição. A resposta é `None`, exatamente como x_7 informa. O mês recebe dúvida na parcela noturna. `app/ponto/calculador/pontualidade.py:73`, `app/ponto/calculador/he_diaria.py:177`, `app/ponto/calculador/fechamento.py:64–65`.
+- A L-097 manda manter os 60 minutos da ponta pendentes. Os 20 representam o excedente líquido. A legitimidade dos 20 como quantidade da rubrica à espera precisa de prova própria. [nao verificado]. `app/docs/LEIS.md:117`.
+- Caso 2: excedente semanal = 330+270/7+2.280−2.520 = 128,571429. A regra dos trechos físicos dá 128,571429−60 = **68,571429**. `app/docs/CORTES.md:4997–5003`.
+- Hoje saem 15 indenizados, 45 da ponta livre e outros 15×8/7 retidos. Restam **51,428571**, como em x_7. O defeito precede esta volta. `app/ponto/calculador/he_diaria.py:169–174`, `app/ponto/calculador/ajustes_semanais.py:31–39`.
+
+**2. Mesma classe? Sim.**
+
+- x_2: «minutos recusados voltem pela semana». x_1: «ponta já descontada pela indenização provoca retenção de outros minutos». Ambos erram a destinação dos trechos físicos entre dia e semana, em sentidos opostos. `app/ponto/calculador/he_diaria.py:171–174`. Laudos fornecidos no enunciado [nao verificado na árvore].
+- O defeito da espera noturna é adicional. `app/ponto/calculador/he_diaria.py:176–178`.
+
+**3. A cura candidata reprova**
+
+- Caso 1 permanece em `None`, pois a troca conserva a condição de `sobra` que produz a dúvida. `app/ponto/calculador/he_diaria.py:177`.
+- Caso 2 passa a 68,571429, mas a troca libera minutos no teste existente de pausa indenizada e espera distintas. `app/ponto/tests/test_v3_ajustes_semanais.py:121–125`.
+- Nesse teste, excedente 120, indenização 60 e espera 60. A cura deixa retenção zero e libera 60 na semana, contra o zero exigido pelo teste. É a regressão apontada em x_7. [nao verificado]
+- Pausa maior que a ponta: nesse mesmo teste, saída às 05:30. Indenização 60, ponta 30. A cura zera a retenção e libera 25,714286 minutos semanais, por conta manual. `app/ponto/calculador/he_diaria.py:26–34,171–174`, `app/ponto/tests/test_v3_ajustes_semanais.py:121–125`.
+- Cota declarada: seus trechos pertencem à base. A retirada da cota protege a autorização, mas a regressão da indenização continua possível. `app/ponto/calculador/he_diaria.py:136–170`.
+- Hora reduzida: a subtração candidata usa a unidade legal correta. No partido do laudo, 60×8/7 = 68,571429 retidos. `app/ponto/calculador/he_diaria.py:137–141,173`.
+- Feriado recusado pode reproduzir o caso 2: ponta 60 e saldo adicional 15. A cura sequer alcança esse retorno. Folga recusada retém todo o trabalho. `app/ponto/calculador/he_diaria.py:101–119`.
+- Duas jornadas: cálculo separado por jornada e soma posterior. A regressão pode nascer em qualquer uma delas. `app/ponto/calculador/noturno.py:93–120`.
+- Entrada excluída: a subtração dos minutos já retirados permanece correta. `app/ponto/calculador/pausa_janela.py:121–126`, `app/ponto/calculador/he_diaria.py:173`.
+
+**4. Custo**
+
+- Troca ensaiada: 2 linhas de produto substituídas, 0 de teste, insuficientes. Ainda exige acertar a condição de espera noturna e resolver a divergência entre o caso 2 e o teste existente. Custo exato da cura completa [nao verificado]. [nao verificado]
+- Testes necessários: espera noturna com atraso no dia e no mês, indenização menor, igual e maior que a ponta, cota declarada, hora reduzida, feriado, folga, duas jornadas e entrada excluída. Preservar a asserção de `app/ponto/tests/test_v3_ajustes_semanais.py:125`.
+
+**5. DECIDIDO PELA LEI — B | contestável**
+
+- Impacto pago informado: zero colaboradores, zero minutos, nenhuma competência. Ocorrência desses casos na produção [nao verificado]. `app/docs/CORTES.md:4985–4987`.
+- O aval fornecido determina guardar com AVISO. O teto de voltas acabou. A ENTRADA-DE-OBRA manda usar a saída existente, e a MENOS-E-MAIS impede ampliar o mecanismo por casuísmo. `CLAUDE.md:179–184,250–281`.
+- Guardar a peça sem pouso e acrescentar os casos à O280-FILA, para resolução antes da troca do motor. `app/docs/BACKLOG.md:3616`.
 
 ## 02/01 10:29 · sessao 494bb53e1a5a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -688,20 +728,4 @@ RESUMO: vermelho | divergencias 2 | proximo: corrigir roteiro e reconferir | ond
 - Comboio c78, publicação do AVISO em caso de queda, estado real do banco e identidade dos arquivos aprovados [nao verificado].
 - Anexos conferidos pelo texto fornecido. Arquivos físicos e registro do novo aval na cópia [nao verificado].
 
-## 02/01 09:35 · sessao d05e5a0d8150 · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: aprovar a peça | onde: app/folha/tests/test_gestao_folha.py:1025
-
-1. Sim. Uma consulta extra por linha produziria 49 consultas de diferença entre 1 e 50 pessoas. Cairia `self.assertEqual(*medidas)` em `app/folha/tests/test_gestao_folha.py:1052`. A comparação de 1 com 5.000 linhas também permanece na linha 1062.
-
-2. A carga permanece igual. Datas das pessoas, início das escalas, competência, lavra e quantidade de linhas são preservados (`app/colaboradores/models.py:327-331`, `app/folha/tests/test_gestao_folha.py:657-671`, `:1027-1034`).
-
-3. O `setUp` já fixava `timezone.now` no mesmo `LAVRADO`, com limpeza por `addCleanup`. O novo decorador vale apenas para R14. Não há conflito aparente (`app/folha/tests/test_gestao_folha.py:629-633`, `:1025`). A restauração do relógio foi conferida por leitura. Execução do teste seguinte [nao verificado].
-
-4. Fila para o mesmo risco dos 30 segundos (`app/pautas/context_processors.py:13-33`):
-   - `CustoTest.test_consultas_nao_crescem_por_pessoa` (`app/folha/tests/test_gestao_folha.py:615-623`).
-   - `RecolherTest.test_A2_R9_sql_e_tempo_por_estado` (`app/folha/tests/test_gestao_folha.py:1327-1332`).
-
-5. Sim. A mensagem corresponde à única linha acrescentada e ao resultado da prova apresentada. Duas falhas sem a cura e quatro sucessos com ela, nas duas imagens (anexos `x_1_diff.txt:5-28`, `x_2_prova.txt:1-7`). A identificação individual das duas consultas extras [nao verificado].
-
-_3559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
