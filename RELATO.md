@@ -33623,3 +33623,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:10 colhido ENTRADA-LOTE70-0101 r.rc (23:08 rc=0): nenhuma obra nova; saídas passadas ao BACKLOG com a marca (lote 70)
 - 23:10 colhido PILULA-UMA-MEDIDA r_casa6/r.rc (23:09 rc=0): a linha da observação provada em ensaio, sem construtor; espera a letra do Ronald, porque a volta única acabou
 - 23:10 colhido PILULA-UMA-MEDIDA verif_verdade2/r.rc (23:08 rc=0): a gaveta da ficha, 0 seguram, 7 na fila; entra no c78; o aviso da subida cita o último acesso
+- 23:13 DESPACHO PILULA-UMA-MEDIDA: leituras finais do nome com apóstrofo (elo 1, toca modelo de tela em ponto/) e da gaveta da ficha (elo 5, toca bin/) -> opus verificador, duas
+- 23:13 DESPACHO O280: triagem_f9k, a 9b depois da resposta da lei -> Codex
+- 23:13 colhido O280 verif_f11a4/r.rc (23:10 rc=0): a 11a segura em 14 pontos, todos em caso de borda do fechamento do mês; triagem ponto a ponto em triagem_f11a4, com a conta do teto
+- 23:13 colhido O280 r_horista1/r.rc (23:10 rc=1): cinco dos seis defeitos pegos; o que faltou era erro meu de escrita no defeito, refeito em r_horista1b
+- 23:13 colhido PILULA-UMA-MEDIDA r_tela5/r.rc (23:12 rc=0): o nome com apóstrofo, 13 de 13
+- 23:13 DESPACHO O280: triagem_f11a4 -> Codex
+- 23:15 colhido O280 leitura final das fatias 9a, 10 e 9b (final/laudo_k7.md): aprovada, 0 seguram, 8 na fila; os dois acertos de mensagem já estavam no elo
+- 23:15 colhido PILULA-UMA-MEDIDA verif_tela4/r.rc (23:14 rc=0): o nome com apóstrofo, 0 seguram, 2 na fila
+- 23:15 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c78 rodada a, quatro elos (nome com apóstrofo, portas do livro, motor 9a+10+9b, gaveta da ficha): suíte inteira na pista3, conferência dos elos e selo da mensagem
+- 23:16 colhido O280 triagem_f9k/r.rc (23:15 rc=0): segue; a resposta da lei se sustenta, 77,14 e 12,86 certos, os dois casos escritos
+- 23:16 DESPACHO ENTRADA-LOTE71-0101: 16 linhas do BACKLOG de 11/12 em diante -> Codex leitura

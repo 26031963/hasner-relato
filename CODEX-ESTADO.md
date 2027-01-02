@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:14** · publicado em **01/01/2027 23:14** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:15** · publicado em **01/01/2027 23:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:15 · sessao f55623b40c89 · O280 · verificador · origem=Code
+
+TRIAGEM: segue | onde: app/ponto/calculador/ajustes_semanais.py:141
+
+**1. A leitura da lei se sustenta.**
+
+- Extra diária comum em relógio, conforme `app/docs/CORTES.md:4638` e `app/ponto/calculador/he_diaria.py:120-129`.
+- Extra semanal em minutos legais, conforme `app/docs/CORTES.md:4997`.
+- Reflexo de um sexto do total semanal, conforme `app/docs/CORTES.md:4989` e `app/docs/LEIS.md:912`.
+- A soma nas unidades pagas decorre da leitura conjunta dessas regras. A citação literal de D-5 e D-9 no contrato está [nao verificado].
+
+**2. Mensalista: conta certa.**
+
+- Trabalho legal: 2.580 + 180/7 = 2.605,714286. Extra semanal: 2.605,714286 − 2.520 − 68,571429 = 17,142857. (`ajustes_semanais.py:27-40,86-105`)
+- Base: 60 + 17,142857 = **77,142857**. Reflexo: base ÷ 6 = **12,857143**. (`ajustes_semanais.py:118-156`)
+
+**3. Os dois casos estão escritos com gabarito.** (`x_4_casos.md:26-27`)
+
+- A cura do horista produz (2.468,571429 − 68,571429)/6 = **400**, preservando a base do mensalista, conforme o patch fornecido (`x_6_cura_ensaiada_na_11a.patch:12-17,35`). Execução do ensaio [nao verificado].
+
+**4. Nenhum bloqueio restante comprovado nesta triagem.**
+
+- O único chamador fora dos testes publica o resultado no comando de comparação (`app/ponto/management/commands/diff_calculador.py:114-117`). O PRINCIPIO admite encaminhar esse saldo à bateria (`CLAUDE.md:166-174,269-271`).
+- O horista tem cura prevista antes da fatia 13 e zero casos informados na sonda (`x_4_casos.md:22-27`). Incidência histórica [nao verificado].
 
 ## 01/01 23:14 · sessao 33d0fe4c07a9 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -761,34 +786,4 @@ Cinco mutantes previstos, retirando `escapejs` dos pontos alterados em cada arqu
 
 Diff entregue na cópia, sem commit. Execução do RED, mutantes e suíte [nao verificado], conforme reservado à sessão. [nao verificado]
 
-## 01/01 22:54 · sessao fa24c17c6626 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-TRIAGEM: bloqueia 3 | onde: app/colaboradores/services/detalhe.py:50
-
-**1. Conta sem username — FILA.**
-
-- Sonda fornecida: 1.030 fichas com conta, nenhuma com username vazio ou só espaços. Das 1.068 contas, nenhuma com username vazio.
-- Admissão exige CPF e edição valida sua troca antes de atualizar o login. `app/colaboradores/services/cadastro.py:65-75`, `app/colaboradores/views.py:1377-1403,1574-1588,1630`
-- Gestão de usuários recusa nome vazio, Contas e setores gera código e o admin usa os formulários de usuário do Django. `app/core/views_usuarios.py:290-311`, `app/colaboradores/services/contas_setores.py:124,419`, `app/core/admin.py:131-161`
-- Bootstrap de tenant repassa o nome ao `create_superuser` sem retirar espaços. Aceitação pelo Django [nao verificado]. Não liga essa conta à ficha. `app/tenants/bootstrap.py:35-39`
-- Nenhum produtor de username vazio ligado à ficha encontrado. `CLAUDE.md:168-171`
-
-**2. Batida fora da janela — SEGURA.**
-
-- Sonda fornecida: 153.513 batidas, nenhuma antes de 2000 ou a partir de 2100.
-- Aplicativo aceita até 48 horas de atraso. Fora disso, grava a hora do servidor. `app/api/hora_do_aparelho.py:63,141-154`
-- Existe porta produtora: regularização externa aceita a data informada e, após confirmação, cria ou corrige a batida sem limite de ano. `app/chamados/views_regularizacao.py:91-133,221`, `app/chamados/services/regularizacao_ext.py:61-70,157,184-189`
-- O escritor também não impõe limite de ano. `app/ponto/registro_batida.py:205-232`
-- A janela antiga representava “de sempre”. Na base medida, nenhum total da ficha muda. A alteração pode mudar o total em caso alcançável pela regularização. `app/colaboradores/services/detalhe.py:46-52`, `app/ponto/turnos.py:3137-3157`
-
-**3. Os cinco pontos da fila anterior.**
-
-- **SEGURA:** Último acesso reaparece, contrariando o “Nada mais muda” do aval. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`
-- **FILA:** censo. Conferi em memória, com o mesmo contador, 129 antes e 128 depois. A peça retira exatamente uma leitura. A divergência restante já existia na base de 141. Origem histórica [nao verificado]. `bin/esmeril_batida_censo.py:228-271`, `bin/esmeril_batida_censo_de_hoje.txt:4,66`
-- **FILA:** existe teste ORM do texto Instalado. Prova visual específica e canais simultâneos continuam pendentes. `app/colaboradores/tests/test_gaveta_da_ficha.py:94-114`
-- **SEGURA:** o aval exige registrar a quantidade de pessoas afetadas pelo Vincular. A divergência está provada, mas a quantidade segue [nao verificado]. `app/colaboradores/views.py:120-122`
-- **FILA:** metadados Git [nao verificado].
-
-A classificação segue o PRINCIPIO, especialmente regressão, entrega obrigatória e prova por porta de produção. `CLAUDE.md:166-173`
-
-_3235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
