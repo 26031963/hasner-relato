@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:09** · publicado em **01/01/2027 21:09** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:11** · publicado em **01/01/2027 21:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:11 · sessao 84f6eac1809d · - · - · origem=Ronald (tmux)
+
+- **2804 — JA FAZ**, exclui corretamente RC2 das mortes. O placar contabiliza RC2 como ALARME, porém ainda não inclui na lista A5, saldo registrado separadamente. `app/core/services/crons_quebrados.py:16,46`, `app/core/management/commands/pipeline_placar.py:78-82,133-149`, `app/docs/BACKLOG.md:2810`.
+- **2805 — FECHAR**, há teste ORM que exige RC2 com pendência deixada pelo evento. O teste específico de encerrados permanece em dublê. `app/ponto/tests/test_varredura_cluster_evento.py:65-85`, `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:388-396`.
+- **2806 — FECHAR**, rótulo ainda PONTO, deveria ESTRUTURA pela L-099. Dano do rótulo [nao medido]. `app/ponto/services/cluster_espurio.py:150,232`, `app/docs/LEIS.md:124`.
+- **2809 — FECHAR**, o serviço relê sob trava, verifica a permanência no universo e grava trilha na mesma transação. Prova concorrente [nao verificado]. `app/ponto/services/cluster_espurio.py:273-304`.
+- **2815 — FECHAR**, fragilidade de teste persiste, `assertIn` aceita 10 quando espera 1. Dano produtivo [nao medido]. A alteração de produção cruzaria o leitor do livro `vigiar_fio_morto.py`. `app/chamados/tests/test_selo_emissor_fio_mudo.py:245-274`, `app/chamados/management/commands/vigiar_fio_morto.py:77,209`.
+
+Nenhuma abertura proposta, teto zero voltas pela ausência de dano medido. `CLAUDE.md:263-283`. Consultas e referências adicionais enviadas ao agente principal.
 
 ## 01/01 21:09 · sessao 87df84c9a5c8 · AEJ-GERADOR · verificador · origem=Code
 
@@ -834,10 +844,4 @@ Troca aplicada integralmente. Os dez hashes dos arquivos modificados coincidem c
 
 PERGUNTAS DE LEI: 0
 
-## 01/01 20:49 · sessao 350c3a128803 · - · - · origem=Ronald (tmux)
-
-- 2776 — **JA FAZ** para modal, relatório, feeds e contador. Os leitores de nulidade ainda divergem do juiz para coordenadas zero. O código de vínculo exige zero como evidência em teste. A reavaliação de GPS cruza obra guardada e depende da palavra do Ronald. `app/docs/CORTES.md:873,4156`, `app/docs/BACKLOG.md:3038`, `app/ponto/tests/test_bo0611_05_vinculo_geo_parcial.py:135`.
-- 2777 — **LISTA AO DP** e aviso simples. A precisão e o instante da captura ficam fora da sincronização. Medida de 19/12 registra 57 pessoas, oito sem GPS e cinco sem precisão. Dias e dano efetivo [nao verificado]. `app/docs/BACKLOG.md:2776`, `app/docs/CORTES.md:2079`, `app/static/pwa.js:117,161`.
-- Consultas de leitura e referências detalhadas encaminhadas à consolidação. Não houve acesso à produção nem execução de testes. [nao verificado]
-
-_3176 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
