@@ -20363,6 +20363,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 12:13:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ffffde0945 (639 car., na trilha privada)
+
 **02/01 12:02:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7212b88f4b (2914 car., na trilha privada)
 
 **02/01 11:43:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c784d1b1cd (697 car., na trilha privada)
@@ -34423,3 +34425,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:03 colhido SOMBRA-MEMORIA-COMPARTILHADA verif_troca/r.rc (12:01 rc=0): quinta revisão com quatro pontos, todos no fecho da conta das rotinas caídas e em ficar diferente do que era; tratados no roteiro, ensaio em seguida
 - 12:03 colhido PIRAMIDE-DOS-JUIZES r_feriado2/r.rc (12:01 rc=0): feriado no robô verde e os cinco defeitos pegos
 - 12:04 superado O280 recontagem_4/r.rc (12:04 rc=3): a cópia não tinha a pasta staticfiles; refeita em recontagem_5
+- 12:07 colhido O280 porta_tolerancia/r.rc (12:05 rc=0): nenhuma das quatro leis manda contar a pausa na tolerância das pontas; segue para a fatia pequena
+- 12:07 colhido O280 recontagem_5/r.rc (12:05 rc=0): as 32 sobras hoje são 8 de 7 pessoas em 11/2026 e 8 de 5 pessoas em 12/2026; B5 zero e B8 zero; deixam de segurar a troca e saem como dúvida para o DP
+- 12:07 colhido V3-PORTA-DA-TROCA-V2-0201-1210 r.rc (12:05 rc=1): vermelha por uma ordem de passos, as dúvidas de lei vêm antes do construtor; roteiro corrigido e refeita
+- 12:11 colhido V3-PORTA-DA-TROCA-V2-0201-1210 r.rc (12:09 rc=0): conferência verde, com recibo
+- 12:11 colhido SOMBRA-MEMORIA-COMPARTILHADA verif_troca/r.rc (12:07 rc=0): sexta revisão com quatro pontos, a mesma conta da anterior; pelo LACO, leitura decide antes da volta nova
+- 12:11 colhido O280 porta_casos/r.rc (12:07 rc=0): dos 13 casos, 9 são do motor velho e 4 do novo; uma pergunta de lei, os 60 de fábrica
+- 12:11 colhido O280 porta_volta/r.rc (12:10 rc=0): contrato da volta no mesmo dia pronto, com uma pergunta
+- 12:11 colhido PIRAMIDE-DOS-JUIZES verif_feriado_robo/r.rc (12:10 rc=0): feriado no robô liberado, zero bloqueio; mudam de causa 144 dos 147 chamados, de 89 pessoas, e o total 6.273 não muda
+- 12:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor9/r.rc (12:10 rc=1): prova anterior; refeita em r_supervisor13
+- 12:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor12/r.rc (12:10 rc=1): faltava só o texto do erro esperado no navegador; refeita em r_supervisor13
