@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:39** · publicado em **02/01/2027 00:39** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:48** · publicado em **02/01/2027 00:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:48 · sessao 8d2b9e86a864 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: bloqueio verdadeiro, cura cabe no teto | proximo: reduzir | onde: app/colaboradores/views_uniformes.py:117
+
+**1. Mesma classe? Sim.** Abertura automática fora do recorte.
+
+- x_2: “a gaveta exibe B”, apesar da escolha de A (x_2_leitura_anterior.md:5).
+- x_1: “A consulta nova ignora o recorte autorizado” (x_1_leitura_da_volta.md:17).
+
+**2. O ponto é verdadeiro.** A conta de Supervisão recebe `ver_postos` por padrão, mas vê somente as empresas dos seus setores ativos (app/colaboradores/mixins.py:217, :395; app/colaboradores/signals.py:30).
+Entra pela pílula do Painel Situacional (app/colaboradores/views.py:3056; app/colaboradores/services/uniformes.py:263). Campo é barrado (app/colaboradores/services/uniformes.py:38).
+Antes, o comando saía para qualquer número. Agora revela a existência do pedido e sua pertinência ao supervisor escolhido (app/colaboradores/views_uniformes.py:117; app/templates/colaboradores/uniformes/lista.html:48).
+Contas efetivamente atingidas em produção [nao verificado].
+
+**3. Quanto afeta?** Revela existência e pertinência. A gaveta, os atos e a foto continuam protegidos pelo recorte autorizado (app/colaboradores/services/uniformes.py:93, :147, :235; app/colaboradores/views_uniformes.py:260).
+Colaboradores atingidos e minutos por competência em produção [nao verificado].
+
+**4. Cabe no teto? Sim.**
+
+- A troca proposta cura o ponto e preserva toda abertura autorizada, inclusive de pedidos encerrados (app/colaboradores/services/uniformes.py:60, :235).
+- A busca do pedido continua sendo uma consulta. Na Supervisão, acrescenta três consultas à versão atual, uma de Campo e duas de perfil. Para superusuário, acrescenta uma. Sem supervisor escolhido, nenhuma (app/colaboradores/mixins.py:150, :213, :252, :340). Medição executada [nao verificado].
+- O import continua usado em `PedidoUniforme.MOTIVOS` (app/colaboradores/views_uniformes.py:193).
+- Teste: substituir literalmente a linha app/colaboradores/tests/test_uniformes.py:251 por:
+
+```python
+self.assertEqual((self.client.get(reverse('colaboradores:uniformes_gaveta', args=[pk])).status_code, self.client.get(reverse('colaboradores:uniformes'), {'pedido': pk, 'supervisor_id': 'sem'}).context['abrir_url']), (404, ''))
+```
+
+Preserva a conferência anterior e acrescenta a da abertura, mantendo 40/40 e 70/70 segundo a contagem fornecida (x_1_leitura_da_volta.md:23). Execução [nao verificado].
+
+**5. DECIDIDO PELA LEI CLAUDE.md:231 — reduzir | contestável.** A troca elimina a revelação indevida dentro do teto autorizado (app/colaboradores/views_uniformes.py:117; x_3_aval.txt:2). A prova cabe na linha existente, sem ampliar permissões (app/colaboradores/tests/test_uniformes.py:251).
+
+## 02/01 00:47 · sessao 97ab131ae791 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: pousar lote (1) | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:7
+
+1. Sim. As quatro perguntas e os cinco destinos correspondem integralmente ao aval (`ADR 0004:15-26`, `x_2_aval.txt:5`).
+2. Nenhuma regra, passo, portão ou meta adicional (`ADR 0004:9-29`).
+3. Sim. `tranca_viva` devolve as trancas vigentes e `competencia_trancada` devolve um booleano (`app/ponto/services/fechamento.py:1855-1869`).
+4. Sem contradição com o restante do ADR (`ADR 0004:48-76`).
+5. Teto respeitado: 24 linhas acrescentadas, de 30 permitidas (`x_1_secao.patch:5`, `x_2_aval.txt:15`).
+
+Fila 1: o corte citado em `ADR 0004:11` não foi localizado em `app/docs/CORTES.md`. O aval fornecido confirma seu conteúdo (`x_2_aval.txt:1-5`). Registro do corte [nao verificado].
 
 ## 02/01 00:39 · sessao 3c9a0a79c605 · PIRAMIDE-DOS-JUIZES · sonda · origem=Code
 
@@ -1445,90 +1489,4 @@ Corretos. Lote impedido cede a vaga ao seguinte. Respeitam-se a alternância, os
 Observação 4: preservar os consumidores atuais da propriedade `custo_mensal` ao permitir dias úteis previamente calculados. `app/colaboradores/views.py:2487`.
 Observação 5: anexos locais ausentes. Conferência feita pelos textos fornecidos. Estado efetivo da produção, construtores abertos e registro dos avais recentes [nao verificado].
 
-## 02/01 00:10 · sessao dacf60baf390 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/core/tests/test_modelo_da_casa.py:44
-
-**Construção entregue na cópia.**
-
-- **L-1.** Dez telas na linha da L13. `app/docs/LEIS-UI.md:222`
-- **L-2.** Quatro provas locais executadas e dez referências externas conferidas pelo carregador. `app/core/tests/test_modelo_da_casa.py:23-57,127-131`
-- **L-3.** Retirada a chamada duplicada de Colaboradores. `app/core/tests/test_modelo_da_casa.py:30,127-131`
-- **L-4.** Rejeição de lista vazia, nome repetido, nome sem prova e referência inexistente. `app/core/tests/test_modelo_da_casa.py:48-56`
-- **L-5.** Importação dos módulos externos por `import_module` durante os testes. `app/core/tests/test_modelo_da_casa.py:54`
-- **L-6.** Medidas preservadas. `app/core/tests/test_modelo_da_casa.py:90-125`
-
-**RED-CERTO — resultados esperados [nao verificado por execução]**
-
-| Teste | Motivo do RED na BASE | Mutante | [nao verificado]
-|---|---|---|
-| `test_dez_telas_aprovadas` | Lista vazia | Esvaziar a lista da L13 |
-| `test_prova_inexistente` | Referência inexistente aceita | Retirar a conferência pelo `TestLoader` |
-| `test_guarda_da_lei` | Nome repetido aceito | Retirar a comparação dos comprimentos |
-
-`app/core/tests/test_modelo_da_casa.py:201-213`
-
-**Cinco defeitos a plantar [nao verificado por execução]**
-
-| Defeito | Teste que deve pegar | [nao verificado]
-|---|---|
-| Acrescentar `"Sem prova"` | `test_dez_telas_aprovadas:211` |
-| Repetir `"Central"` | `test_guarda_da_lei:204` |
-| Apontar Postos para método inexistente | `test_prova_inexistente:207` |
-| Aumentar linha de Postos para 30px | `app/colaboradores/tests/test_postos_no_modelo.py:47` |
-| Retirar arredondamento da gaveta de Ausências | `app/ponto/tests/test_smoke_gaveta_ausencia.py:29` |
-
-Os três primeiros testes pertencem a `app/core/tests/test_modelo_da_casa.py`.
-
-**Teto conferido por `git diff --numstat HEAD`.**
-
-| Arquivo | Entram | Teto |
-|---|---:|---:|
-| `app/docs/LEIS-UI.md` | 1 | 10 |
-| `app/core/tests/test_modelo_da_casa.py` | 40 | 40 |
-
-Conferência estática das dez telas e 14 referências concluída. Diff entregue sem commit. Suíte, RED e mutantes [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0.
-
-## 02/01 00:05 · sessao 4f103959e0a6 · TEXTO-CRU-EM-COMANDO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar RED-CERTO e APROVA-DIFF | onde: app/templates/ponto/fila_justificativas.html:68
-
-**Troca aplicada integralmente.** Os 13 hashes dos arquivos resultantes coincidem com os do anexo `x_1_troca.patch`. HEAD permanece na BASE solicitada. [nao verificado]
-
-### Decisões
-
-- **T-1:** escape na saída com `hxEsc`. Gravadores preservados. `app/templates/core/dashboard2.html:261`, `app/chamados/services/regularizacao_ext.py:71`, `app/colaboradores/views.py:1587`.
-- **T-2:** aplicado `urlencode`. `app/templates/ponto/fila_justificativas.html:68`.
-- **T-3:** guarda ampliada por forma, sem lista de exceções. `app/core/tests/test_contract_template_bem_formado.py:129`.
-- **T-4:** foto abre por `this.src`. `app/templates/core/dashboard2.html:249`.
-- **T-5:** aparência no navegador [nao verificado].
-- **T-6:** TV carrega `hxEsc` antes da montagem inicial. Calendário usa `Number(t.tamanho)` durante a carga. `app/templates/core/painel_tv.html:7`, `app/templates/escala/folga_calendario_editar.html:114`.
-
-Concordo com a troca proposta.
-
-### RED e mutantes
-
-| Teste | Mutante a aplicar | [nao verificado]
-|---|---|
-| Dashboard, `test_smoke_texto_cru.py:39` | Retirar `hxEsc` da observação. |
-| Turnos, `test_smoke_texto_cru.py:44` | Retirar `hxEsc` do nome. |
-| TV, `test_smoke_texto_cru.py:47` | Retirar `hxEsc` de `exib`. |
-| Status, `test_smoke_texto_cru.py:50` | Retirar `urlencode`. |
-| Guarda, `test_contract_template_bem_formado.py:205` | Suprimir a detecção de campos após textos entre aspas. |
-
-Sintaxe Python conferida. Execução dos RED, mutantes e suíte [nao verificado], conforme atribuição à sessão. [nao verificado]
-
-### Teto
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 36 | 45 |
-| Testes | 80 | 90 | [nao verificado]
-
-Contagem conferida por `git diff --numstat HEAD`, somando as 53 linhas do novo `app/core/tests/test_smoke_texto_cru.py:1`.
-
-Diff entregue na cópia, pendente de certificação.
-
-_3294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
