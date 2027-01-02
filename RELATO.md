@@ -20411,6 +20411,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 15:32:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8572da7297 (8249 car., na trilha privada)
+
 **02/01 15:21:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9adca7b8d5 (1223 car., na trilha privada)
 
 **02/01 14:47:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f18872095 (5949 car., na trilha privada)
@@ -34625,3 +34627,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:23 colhido O280 r_f11l/r.rc (15:18 rc=0): a 11a com o conserto verde, os onze defeitos pegos; a leitura do Codex corre
 - 15:23 O280: a medida do dinheiro da 11a foi parada por mim às 15:20, porque a sombra seguraria a bateria do c81 por mais de uma hora; volta depois do pouso do c82
 - 15:23 DESPACHO AEJ-GERADOR: desenho da volta 2 de 2, os três pontos do laudo -> Codex leitura | construção -> Codex construtor | prova e leitura final -> sessão e opus
+- 15:28 colhido O280 verif_f11l/r.rc (15:25 rc=0): a leitura segura 1 na 11a. O conserto de ontem fez a fração de segundo da semana inteira virar pendência, e antes valia zero. Nenhum caso gravado conhecido; cura de 2 linhas, a 1ª das 3 do MOTOR-NOVO-NAO-PARA-0201-1440, item (3)
+- 15:28 DESPACHO O280: a cura da 11a (construtor_f11n) -> Codex construtor | prova e leitura final -> sessão e opus
+- 15:28 O280: a 11b em commit (bcfc218580), 45 linhas de programa e 80 de teste, seis checagens verdes; o ruff pegou um nome de laço num teste, que se acerta ao refazer a 11b sobre a 11a curada; a prova com os sete defeitos corre nas pistas
+- 15:31 colhido AEJ-GERADOR desenho_v2/r.rc (15:28 rc=0): o desenho cabe, com uma ressalva minha. Ele pedia dois comandos por toque, e o AEJ-NUMERO-E-CODIGO-0101-1605, item (4), permite uma consulta. Ensaiei em produção, só leitura, o limite de tempo e a leitura num comando só: conta 1, corta em 20 ms e a conexão segue (logs/AEJ-GERADOR/ensaio_um_comando)
+- 15:31 DECIDIDO PELA LEI AEJ-NUMERO-E-CODIGO-0101-1605, item (4): a consulta do marco vai num comando só, com o limite dentro, depois do toque gravado | contestável
+- 15:31 CENTRAL-DE-ACAO-LISTA-F5: c82 na rodada c, sete peças sobre o topo novo do c81, programa igual elo a elo, armada às 15:30 atrás do c81; elos, mensagens e 19 documentos do c81 verdes, bateria com a VM reservada
+- 15:31 RETOMA-VAGA e COLHE-AUTO do Ronald (15:31): atendidos; o comboio tem a vez na VM, e os construtores armados largam quando a bateria acabar
+- 15:33 colhido O280 construtor_f11n/r.rc (15:31 rc=0): a cura da 11a, 2 linhas de programa e 28 de teste, no teto; commit 8a4e79859f, e a 11b refeita por cima dela, 78c4296b63, com o programa igual; as duas provas correm nas pistas, e a leitura do Codex sai atrás da prova
+- 15:33 superado O280 r_f11m: a prova da 11b sobre a 11a de antes dá lugar à r_f11p, a mesma lista sobre a 11a curada
