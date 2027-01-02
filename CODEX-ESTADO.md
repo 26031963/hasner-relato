@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 04:54** · publicado em **02/01/2027 04:54** (UTC-3)
+> Ultima resposta processada: **02/01/2027 04:55** · publicado em **02/01/2027 04:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 04:55 · sessao 6e0d80165680 · - · - · origem=Ronald (tmux)
+
+- **3426 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3424`, absorvida pela fechada em `:1972`. A lavra inclui todo furo (`app/ponto/services/dia_pago.py:297-301,364-365`). Em 20/10 09:4x, 28 dias/24 pessoas. Em 26/10 21:4x, a sombra confirmou 16/16 vínculos encerrados na data correta e nenhum defeito estrutural (`app/docs/RELATO-ARQUIVO.md:49940-49943`). Corte de 26/10 preserva setembro (`app/docs/PROMPTS.md:1489`). Teto zero.
+- **3436 — ESPERA !.** Linha atual `app/docs/BACKLOG.md:3434`. Quatro arquivos órfãos de 509.496 bytes em 18/10 07:06. Recusas novas limpam o arquivo recém-gravado (`app/ponto/services/ausencia.py:349-369,718-751`). O corte de 20/10 mantém os quatro nomeados e aguarda autorização após exportação de 21/10 (`app/docs/PROMPTS.md:1298,1300`). Localização do corte em CORTES.md [nao verificado]. Pessoas e dias dos órfãos não recuperáveis pelo vínculo `Ausencia.documento` (`app/ponto/models.py:808-812`). Teto zero até `!`.
+- **3438 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3436`. A causa da corrente vazia foi isolada (`app/config/crons.py:62-100`), e o dano passou a ter leitor independente de frescor (`app/folha/retrato_folha.py:1627-1644,1747-1754`, `app/folha/views_retrato.py:222-227`). Contador específico de corrente vazia permanece ausente [nao verificado]. Novas ocorrências [nao medido]. Corte de dezembro conserva o alarme (`app/docs/CORTES.md:2553-2564`). Teto zero.
+- **3440 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3438`, absorvida em `:1888`, pouso a391c6e4 em 25/10 10:19, 11 pessoas, 671 células, 330 dias ausentes → zero. Ambos escritores consultam a vigência (`app/ponto/portas/celula.py:307,1648-1664,1686-1690`), cujo juiz é `app/escala/alimentacao.py:221-243`, formalizado em `app/docs/CORTES.md:794`. Teto zero.
+
+Sondas somente leitura e referências dos modelos encaminhadas ao agente principal. Dezembro/janeiro [nao medido].
+
+## 02/01 04:54 · sessao 593efa43a0a4 · - · - · origem=Ronald (tmux)
+
+- **754 — JÁ FAZ.** Matriz usa datas publicadas pelo retentor (`app/folha/views.py:710,728`). Preview conta dias (`app/folha/views.py:524`). Caso de teste com falta da saída às 17h de 05/10 e discordância em 07/10, dois dias publicados (`app/folha/tests/test_raiox_dias_deriva.py:124`). Pouso registrado em 13/12 (`app/docs/BACKLOG.md:754`).
+- **756 — JÁ FAZ.** Juiz centralizado inclusive em lote (`app/colaboradores/services/desligamento.py:29`), leitores efetivos nas portas da API (`app/api/views_core.py:183,411`) e resumo (`app/inteligencia/resumo.py:63`). Pouso em 03/12. Quantidade de casos em produção [nao verificado] (`app/docs/BACKLOG.md:756`).
+- **757 — FECHAR.** Zero desligados retidos em 13/12 (`app/docs/BACKLOG.md:757`). Contador ainda restrito a furo de espelho (`app/folha/fora_da_folha.py:162–187`). A lei manda encaminhar dias sem decisão como informativo ao DP (`app/folha/export.py:1447–1477`).
+- **758 — FECHAR.** Zero mudanças na virada em 13/12 (`app/docs/BACKLOG.md:758`). Resíduo confirmado de dois relógios (`app/folha/fora_da_folha.py:143–145,341–357`). A correção remanescente já pertence à RC1-6-EXPORT-FILTRO-NO-JUIZ (`app/docs/BACKLOG.md:755`).
+
+Consultas propostas e respectivas referências aos modelos já enviadas ao agente principal. Nenhuma consulta executada.
+
+## 02/01 04:54 · sessao a2e125d2c92b · - · - · origem=Ronald (tmux)
+
+- 751 — LISTA AO DP. Retirada e devolução de dia com rejeição legada ainda pode recriar aprovação. 18 candidatos, nenhuma sequência provada em 13/12. Preservação exige palavra do Ronald. `app/ponto/services/ausencia.py:1666–1678,1735–1748`, `app/docs/BACKLOG.md:751`.
+- 777 — JA FAZ. Pedido válido sem comprovante entra em `aguardando_documento`; texto do PWA ainda diz obrigatório. `app/ponto/services/ausencia.py:649–663,1112–1130`, `app/templates/ponto/submeter_ausencia.html:50–52`.
+- 778 — FECHAR. Mensageria ainda usa lista com status gravado, gestão usa juiz correto. 0 vencidos entre 28 períodos em 12/12. Reabre com 10 pessoas. `app/api/views_mensageria.py:921`, `app/ferias/services.py:256–268`, `app/ferias/views.py:37–39`, `app/docs/BACKLOG.md:778`.
+- 779 — JA FAZ para texto e uma fração ≥14. ESPERA PALAVRA para mínimo de 5 nas demais, cura guardada, 0 irregularidades em 40 pessoas medidas em 13/12. `app/ferias/models.py:265–275,364–385`, `app/templates/ferias/agendar.html:10`, `app/docs/CORTES.md:892`, `app/docs/BACKLOG.md:806–807`.
+
+Sondas e exemplos hipotéticos detalhados foram enviados à consolidação. Toda medida nova em 12/2026 e 01/2027 permanece [nao verificado].
 
 ## 02/01 04:54 · sessao 0aaa690ef8e6 · AEJ-GERADOR · verificador · origem=Code
 
@@ -838,31 +865,4 @@ As sondas ORM de leitura, modelos e distinção entre datas de início e dias co
 
 Sondas detalhadas e medidas históricas encaminhadas ao agente principal. Produção 12/2026 e 01/2027 [nao medido].
 
-## 02/01 03:54 · sessao 1c7530f29dfa · - · - · origem=Ronald (tmux)
-
-- **FERI-09 — FECHAR.** Cópia viva em `app/colaboradores/views.py:602-606`. POST inválido `0`, em 02/01 às 10h, grava corte 2. O juiz devolveria 21, logo 02/01 seria competência 01/2027 em vez de 02/2027 (`app/ponto/janelas.py:48-75`). A tela só aceita 1–28 (`app/templates/colaboradores/empresa_form.html:53-55`). A porta protege competências entregues (`app/colaboradores/services/estrutura.py:30-61,88-105`). Cura já descrita em 24/09 (`app/docs/RELATO-ARQUIVO.md:16280`). Impacto [nao medido], POST original não é recuperável depois do clamp. Triagem `Colaborador.objects.filter(empresa__dia_inicio_competencia=0)` (`app/colaboradores/models.py:46,323`). Teto 0. Cruza PIRÂMIDE e arquivo da PILULA (`app/core/juizes.py:518`, `app/docs/CORTES.md:5130`, `app/colaboradores/views.py:1513`).
-- **FERI-10 — JA FAZ.** O SLA segue o juiz e o cron também (`app/ponto/views.py:1748-1760`, `app/ponto/management/commands/alertar_justificativas_sla.py:10,18-20`). O trecho restante conta outro indicador, Backlog +7d (`app/ponto/views.py:1765-1768`, `app/templates/ponto/fila_justificativas.html:52-55`). Justificativa de esquecimento de entrada de 31/12 às 10h, em 02/01 às 10h, tem SLA estourado=1 e backlog=0, ambos corretos (`app/ponto/catalogo/justificativas.py:21-41`). Cura de 23/09 deixou expressamente o backlog como pendência TT3 (`app/docs/RELATO-ARQUIVO.md:16362`). Impacto [nao medido]. Sonda `Justificativa.objects.filter(status='pendente').select_related('colaborador__empresa')`, estratificando pela `janela_atual(j.data_turno,j.colaborador.empresa)[1]`, contando pessoas e pares pessoa-data em cada conjunto de prazo e backlog (`app/ponto/models.py:162-205`). Teto 0.
-- **FERI-11 — FATIA DE PIRÂMIDE / ESPERA PALAVRA.** Ainda vivo e decide sozinho, `app/ponto/management/commands/escalonar_chamados_supervisao.py:24-26,33,166-180`. F9 segue SEM_JUIZ (`app/core/juizes.py:378,520`). Cura documentada em 24/09: hora local e feriados nacionais pelo juiz `eh_feriado`, sem município (`app/docs/RELATO-ARQUIVO.md:16279`, `app/core/feriados.py:101-105`). Cura física no lote 3 [nao verificado]. Em 25/12 às 10h local, 240 minutos de atraso, hoje N4=1, cura=0 se feriado nacional cadastrado. Em 28/12 às 16h local, se não feriado, hoje N4=0, cura=1, pois UTC=19h (`app/config/settings/base.py:95-97`). Impacto [nao medido]. Sonda `ChamadoColaborador.objects.filter(area='supervisao',modulo_origem='disputa_supervisao',contexto_json__has_key='escalado_n4_comercial').select_related('colaborador__empresa')`; converter o carimbo com `timezone.localtime(datetime.fromisoformat(...))`, selecionar competência por `janela_atual`, contar pessoas e pares pessoa-data cujo carimbo não satisfaz `weekday()<5 and 8<=hour<18 and not eh_feriado(date())` (`app/chamados/models.py:52-83`). Atrasos sem carimbo histórico não são integralmente verificáveis. Corte PIRAMIDE-VOLTA-3112-0750 mantém P4 fechada e exige palavra para consertos (`app/docs/CORTES.md:4693-4714`), emenda só retira data do reset da P3 (`app/docs/CORTES.md:4828`). Pergunta: autoriza integrar a cura já descrita de janela comercial à PIRÂMIDE? Teto 0 até palavra.
-
-## 02/01 03:54 · sessao 2431615d7cda · - · - · origem=Ronald (tmux)
-
-- **O131 — JA FAZ.** Carregador único, singular e lote, com seleção pelo vínculo do dia. `app/escala/alimentacao.py:111-195`, `app/ponto/turnos.py:2557-2584`. 
-- **O191 — JA FAZ.** Palavra sem número e zero declarado. O caso col250 de 29/09 foi posteriormente corrigido na geometria para 240 minutos. `app/ponto/services/dia_decidido.py:232-241`, `app/escala/utils.py:2230-2248`, `app/escala/tests/test_montador_realizado_pela_autoridade.py:175-205`.
-- **O207 — JA FAZ.** Terceira opção declarada, idempotência e fechamento de sobreposição pela porta existente. A tranca deixou de barrar o ato de cadastro, permanecendo o piso e a guarda da regeneração lavrada. `app/colaboradores/views_fase.py:79-98`, `app/colaboradores/services/vinculo.py:75-98`, `:149-166`, `:263-304`, `app/ponto/portas/celula.py:255-258`.
-
-Teto zero para os três. Medições atuais de produção [nao verificado]. Consultas e referências detalhadas encaminhadas ao agente principal.
-
-## 02/01 03:54 · sessao dc18eafd30fe · - · - · origem=Ronald (tmux)
-
-- **O166 — JA FAZ.** L-101 e corte do papel prazo (`app/docs/LEIS.md:129`, `app/docs/CORTES.md:743`). Dívida histórica 27, tupla atual vazia (`app/config/crons.py:2193-2258`). Sonda `len(juizes_por_varredura())` (`:2520`), pessoas/dias inaplicáveis. Prazo de arquivo de 30 dias é carimbo futuro (`app/chamados/catalogo/motor.py:84`, `app/chamados/services/arquivo.py:118`).
-- **O168(1) — FECHAR.** Guarda ainda específica de pais `disputa_supervisao` (`app/chamados/models.py:755-765`), sem dano novo provado. Sonda de pais de outras categorias com `perguntas_que_seguram_csf(ch)` (`app/ponto/supra_juiz.py:785`) e disputa vinculada.
-- **O168(2) — LISTA AO DP.** Guarda mantém `ignorar_tranca=True` (`app/ponto/supra_juiz.py:759`). Quatro casos históricos, lista vazia em 20/12 pelo anexo. Sonda real `competencia_trancada.medir(empresa_id,mes,ano)['decidir_pelo_dp']` (`app/chamados/services/competencia_trancada.py:66-139`).
-- **O168(3) — JA FAZ.** L-130 exige instante e texto (`app/docs/LEIS.md:153`), juiz `app/chamados/juizes.py:1772`, validadores `app/chamados/services/validacao.py:785,1046`. Sonda de `PerguntaDisputa` com `respondida_em__isnull=True`, `not texto_vazio(p.resposta_colab)` e `data_evento` no mês (`app/chamados/models.py:3047-3077`).
-- **O168(4) — LISTA AO DP.** Fix A permanece (`app/chamados/reconciliador.py:657-663`). 345 julgadas em 13/11, nominal col566 29/11 #42052/justificativa #3938 no anexo. Aviso antes do ato. Sonda chamados vivos de `FURO_MODULES` com célula do fato, `pode_executar_csf(...)` e `pendentes_do_vinculo([ch])` (`app/chamados/reconciliador.py:1813-1846`, `app/ponto/services/justificativa.py:501-531`). Horário [nao verificado].
-- **O168(5–8) — FECHAR.** Função removida (`app/chamados/juizes.py:3041`, L-111); referência documental antiga (`app/docs/CORTES.md:880`), leitor atual (`app/colaboradores/services/desligamento.py:310`); aval item4 no relato (`app/docs/RELATO-ARQUIVO.md:46406`), linha própria em CORTES [nao verificado]; autoridade do veredito registrada (`app/core/juizes.py:319`) e citada em `app/docs/JUIZES.md:118`.
-- **O170 — absorvida.** C1 admin somente leitura (`app/core/admin.py:72-79`, `app/ponto/admin.py:38`, `app/escala/admin.py:32`, `app/colaboradores/admin.py:58,73`). C2 atomic e trava por pessoa (`app/chamados/models.py:930-1005`); 04/10, quatro grupos e 13 chamados em até 1s. C3 cartório antes do reconciliador (`app/ponto/signals.py:169,246-257`). C4 outbox (`app/escala/models.py:2149-2175`, `app/chamados/reconciliador.py:1654`), corte `app/docs/CORTES.md:858`. Sonda pendências `EventoCelula.objects.filter(data__range=(a,b),processado_em__isnull=True).values_list('colaborador_id','data').distinct()`. Os 12 ganchos foram absorvidos na migração de varredura (`app/docs/BACKLOG.md:1644,1725`, `app/config/crons.py:2193-2258`), ordem literal individual [nao verificado].
-- **O249 — JA FAZ.** Corte corrigido 12/10 (`app/docs/CORTES.md:758`), juiz declarado (`app/core/juizes.py:248-253`), ambas as portas delegam (`app/ponto/management/commands/detectar_par_relampago.py:178,245`). Retratação automática aposentada (`:215-218`), lista do admin reconfere pelo juiz (`app/ponto/services/par_relampago_na_lista.py:229-255`). Sonda `pares_relampago(c,b,(b-a).days)` com `par_completo(...,com_dia=True)` e união com `varrer_pares_embutidos(c,b,(b-a).days,agora=agora)` (`detectar_par_relampago.py:18,153-192`), distinguindo pessoas/dias. Número atual e horário [nao verificado].
-
-Nenhuma obra independente desses itens abre. Teto zero voltas, cruzamentos de eventual cura com PIRAMIDE-DOS-JUIZES em `app/core/juizes.py`, `app/chamados/juizes.py`, `app/ponto/turnos.py` e AEJ/turnos. Corte de arquivo 18/12 determina retorno dos sem prova apenas com caso real (`app/docs/CORTES.md:1094`).
-
-_3401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3404 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
