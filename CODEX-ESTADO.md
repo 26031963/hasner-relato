@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:59** · publicado em **02/01/2027 13:00** (UTC-3)
+> Ultima resposta processada: **02/01/2027 13:49** · publicado em **02/01/2027 13:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 13:49 · sessao 6a1b6107766e · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutante e suíte | onde: app/ponto/calculador/he_diaria.py:121
+
+**Construção entregue na cópia, sem commit.** [nao verificado]
+
+- R-1. Decisão por unanimidade dos blocos, preservada a prioridade da consulta indisponível. `app/ponto/calculador/he_diaria.py:121`
+- R-2. Captura de `decisao` corrigida. `app/ponto/tests/test_o280_fechamento.py:280`
+- R-3. `indenizavel=True` nas duas chamadas solicitadas. `app/ponto/tests/test_o280_fechamento.py:252,262`
+- RED cobre as três combinações, exigindo 60 minutos à espera e nenhuma cota paga. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:140`
+
+**Defeito a plantar** em `he_diaria.py:125`.
+
+Trecho literal:
+```python
+return decisao if all(r.decisao == decisao for r in rs) else None
+```
+
+Trocar por:
+```python
+return decisao
+```
+
+**Teto conferido por `git diff --numstat`**
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | 4 | 4 |
+| Testes | 12 | 12 | [nao verificado]
+
+Sintaxe dos três arquivos e `git diff --check` conferidos. RED na BASE, morte do mutante e suíte [nao verificado]. [nao verificado]
+
+Perguntas de lei = 0.
 
 ## 02/01 12:59 · sessao 5a5ec817547e · O280 · construtor · origem=Code
 
@@ -804,96 +838,4 @@ RESUMO: respondidas 1 | sem lei 4 | proximo: construir a raiz e devolver as quat
 
 Originais das convenções em `app/docs/cct` indisponíveis. Conferência convencional limitada ao catálogo de `app/docs/LEIS.md:968-1065`. Incidência em produção e execução dos testes [nao verificado].
 
-## 02/01 12:11 · sessao d6d58fc3d46a · O280 · leitura · origem=Code
-
-RESUMO: achado 4 do novo, 9 do velho | proximo: decidir a origem dos 60 min e fechar d/e | onde: app/ponto/tests/test_o280_bateria_da_lei.py:3764
-
-## 1. Os 13 casos de falha esperada
-
-Contei **13 decoradores executáveis**. Há 15 ocorrências de `unittest.expectedFailure`, duas delas explicativas, nas linhas 50 e 1351. O pino cobra a resposta da lei e tem um gêmeo que caracteriza o defeito. `app/ponto/tests/test_o280_bateria_da_lei.py:50-65`
-
-Referências abreviadas: **B** = `app/ponto/tests/test_o280_bateria_da_lei.py`, **C/** = `app/ponto/calculador/`, **T/** = `app/ponto/tests/`.
-
-`rodar` chama `motor_calculo_v2.get_motor().calcular_mes()`; `v3` e `v3c` chamam o velho e depois `periodo.reler()`. A porta independente mais recente é `fechar_mes_v3`. B:145-172,1307-1314,3704-3719,4924-4946; C/fechamento.py:120-141.
-
-Veredictos abaixo por leitura. Execução dos testes e números individuais na produção [nao verificado]. [nao verificado]
-
-| Teste | Resposta da regra | Quem falha | Novo independente | Destino | [nao verificado]
-|---|---|---|---|---|
-| `test_F2b_PINADO_o_intervalo_de_15_min_da_faixa_4h_6h_e_suprimido` | 15 min de piso, respeitado o cadastro | VELHO, `rodar` | Faixa implementada, origem do 60 pendente | sai na 13. B:1420; C/intrajornada.py:30-37 |
-| `test_F10h_INTERVALO_a_pausa_entre_pares_nao_e_suprimida` | Trabalho 660, intra 0, dobra 660 | VELHO, `rodar` | Sim, se reconhecida a mesma jornada | sai na 13. B:1748; C/intrajornada.py:26-29; C/he_diaria.py:110 |
-| `test_F10h_PINADO_a_cauda_do_feriado_leva_a_prorrogacao_da_jornada` | Noturno 480/548,57, dobra 660, HE noturna 480 | VELHO, `rodar` | Prorrogação pela jornada implementada | sai na 13. B:1762; C/noturno.py:16-38 |
-| `test_F7g_PINADO_a_prorrogacao_e_da_jornada_nao_do_turno_pareado` | Trabalho 660, noturno 480/548,57 | VELHO, `rodar` | Sim, por identidade da jornada; pode haver dois blocos | sai na 13. B:1997; C/noturno.py:63-76 |
-| `test_F7c_PINADO_o_mesmo_dia_no_12x36_paga_a_pausa_como_trabalho` | Trabalho 270, pausa 60, HE 0 | VELHO, `rodar` | Sim, caso equivalente escrito | sai na 13. B:2169,3722-3744; T/test_v3_intrajornada_julgada.py:121-122 |
-| `test_A6_PINADO_o_par_alem_do_teto_do_dia_NAO_fecha` | Pino antigo cobra zero aberto; lei vigente manda 1.020 min fechados com aviso | VELHO, `rodar` | Sim, pela lei vigente | sai na 13, corrigindo a expectativa. B:2373,6576; app/docs/CORTES.md:1042 |
-| `test_C6c_PINADO_a_lei_pede_que_o_dia_pague_660` | 660 trabalhados, turno fechado pela saída posicional | VELHO, `rodar` | Fecho posicional disponível; fixture exata [nao verificado] | sai na 13. B:3422; C/dia_e_pares.py:34-40; app/ponto/turnos.py:1067-1075 |
-| `test_v3_F2b_PINADO_a_faixa_de_4h_6h_espera_a_DECISAO_DE_CADASTRO` | 15 ou maior cadastro | NOVO, `v3/reler` | Aritmética pronta; definição do cadastro pendente | do novo. B:3764; T/test_v3_intrajornada_julgada.py:76-88 |
-| `test_v3_F7e_PINADO_o_descanso_que_HOUVE_nao_se_indeniza` | Trabalho 630, descanso 30, intra 30, HE 120 | NOVO, `v3/reler` | Gozo e indenização corrigidos; HE exata [nao verificado] | do novo. B:3962; T/test_v3_he_diaria_dos_julgados.py:121-125 |
-| `test_v3_B_I28_PINADO_o_minuto_fora_do_marco_nao_gera_HE` | HE50 zero | NOVO, `v3c/reler` | Recorte dos dois pares pelo dia correto implementado | do novo. B:5457,6754; C/pausa_janela.py:109-120 |
-| `test_v3_B_B27_PINADO_a_ordem_da_lista_nao_muda_o_dia` | As 24 ordens dão 540 min e um mesmo dia | NOVO, `v3c/reler` | Sim, ordena a entrada; há teste de inversão | do novo. B:5558,6659-6660; C/dia_e_pares.py:22-27 |
-| `test_FN2_os_diurnos_que_saem_sao_os_do_DIA_antes_do_noturno_de_qualquer_par` | Trabalho 530, intra 420, HE100 e HE100 noturna 110 | VELHO, `rodar` | Desconto diurno primeiro implementado; fixture integral [nao verificado] | sai na 13. B:6432; C/he_diaria.py:26-34,110 |
-| `test_FD6_12x36_o_suprimido_maior_que_o_par_sai_da_dobra_do_DIA` | Trabalho 520, intra 420, dobra 100 | VELHO, `rodar` | Desconto sobre a jornada implementado; fixture integral [nao verificado] | sai na 13. B:6461; C/he_diaria.py:110 |
-
-## 2. Lei dos quatro casos do novo
-
-- **F2b:** INTRA-4H-A-6H-INDENIZA, de 13/10, já manda `max(cadastro, piso)` e tolerância de 10 minutos. A fatia 6 tem testes de 360 minutos com cadastro zero → 15, cadastro 60 → 60. `app/docs/PROMPTS.md:1221`; `app/docs/BACKLOG.md:1775`; T/test_v3_intrajornada_julgada.py:76-88.
-- **F7e:** L-031/L-032 e o corte das seis horas respondem à continuidade da jornada e ao descanso efetivamente gozado. `app/docs/LEIS.md:79-82`; `app/docs/CORTES.md:3640`.
-- **I28:** L-097 responde HE zero fora do marco sem autorização; L-085 determina o dia da jornada. `app/docs/LEIS.md:117,119`.
-- **B27:** propriedade P3, independência da ordem das batidas. B:5559-5585; `CLAUDE.md:39-45`.
-
-**Uma pergunta de lei, atingindo um dos quatro casos do novo e seu gêmeo velho.** Os 60 minutos que vieram automaticamente do modelo devem contar como cadastro para O270, ou somente uma duração efetivamente declarada pelo responsável? B:3768-3785; `app/docs/BACKLOG.md:1775`.
-
-Onde nasce o 60:
-
-- Modelo: `TipoEscala.intervalo_duracao_min`, `default=60`. `app/escala/models.py:168`.
-- Migration: adicionou o campo com esse mesmo default. `app/escala/migrations/0018_escala_universal_intervalo.py:13-17`.
-- Formulário: criar com campo vazio grava 60, editar vazio conserva o valor, digitar zero declara zero. `app/templates/escala/wizard_tipo_escala.html:96-100`.
-- Escritor: só substitui a duração quando recebe dígitos. Portanto 60 digitado e 60 herdado chegam ao mesmo campo com o mesmo valor. `app/escala/services/cadastro_tipo.py:243-251`.
-
-Uma janela fixa tem marcos que comprovam a duração. Para duração sem horário, seria necessário registro explícito da origem ou confirmação pelo administrador. A identificação retrospectiva de todos os 60 digitados está [nao verificado]. `app/ponto/juiz_batida.py:152-160`; `app/escala/services/cadastro_tipo.py:329-338,401-425`.
-
-**Outra atualização já decidida:** F7g e F10h têm resposta expressa de Ronald desde 07/11, com prorrogação na mesma jornada. `app/docs/PROMPTS.md:1937`.
-
-## 3. Justificativa aprovada — fatia 10
-
-**Resolve parcialmente. Ainda entra na fatia pequena.**
-
-A lei manda abonar `max(0, previsto − trabalho do dia)`, inclusive no esqueci-saída aprovado sem saída informada. `app/docs/CORTES.md:922`.
-
-- B09: 480 previstos − 120 trabalhados = **360 abonados**, falta e descontos zero. T/test_v3_lavratura_dia.py:66-71.
-- Col428, 25/09: 660 − 589 = **71 abonados**. A fórmula existe no novo; reprodução integral [nao verificado]. T/test_v3_justificativa_ate_previsto.py:84-99,113-118; C/lavratura_dia.py:60-87.
-- Col789, 11/10: 440 − 0 = **440 abonados**. O novo ainda deixa abono indeterminado quando a saída está aberta. Seu teste B09 aberto afirma expressamente `trabalho=None, abono=None`. T/test_v3_justificativa_ate_previsto.py:60-82,102-111; T/test_v3_lavratura_dia.py:71.
-
-Falta aproveitar a dispensa efetivamente aprovada na ata e somar os pares confirmados para calcular o saldo abonável, inclusive quando não existe par fechado. Preservar o tratamento pendente/rejeitado e as demais dúvidas. C/pontualidade.py:51-57,126-153; C/lavratura_dia.py:59-87; `app/escala/services/leitor_celula.py:134-145`.
-
-Estimativa **8–15 linhas de produto e 15–25 de teste** [nao verificado]. A soma mensal já consome o abono diário. C/fechamento.py:58,114.
-
-## 4. Segunda pausa
-
-**O defeito está localizado.**
-
-- `app/escala/utils.py:2395-2425` lê apenas `hii/hfi` da primeira pausa. As portas antigas do novo ainda usam essa função. C/periodo.py:515-522; C/alimentacao.py:643.
-- O cadastro da porta nova já conhece todas as pausas e calcula a duração declarada pelo bruto menos previsto. C/cadastro.py:73-83.
-- O defeito remanescente está no `any(batidas)`, que impede examinar a pausa ausente, e na fonte única `batida`, que esconde essa ausência. C/pausa_janela.py:77-94,107-108.
-- A intrajornada acaba tratando a diferença inteira como supressão indenizável mesmo com a escala desmarcada. C/intrajornada.py:48-60. Ambas as pendências estão registradas em `app/docs/BACKLOG.md:3597`.
-
-**Menor desenho:** usar os papéis da ata já julgados para identificar qual pausa ocorreu, distinguindo pausa curta de pausa ausente. Havendo segunda pausa faltante e flag False, emitir dúvida específica e reter a diferença de indenização e HE. Com flag True, manter a conta do suprimido. Reutilizar a autoridade atual, sem alterar `escala/utils.py`. `app/ponto/juiz_batida.py:225-274,321-392`; C/intrajornada.py:74-95; `app/docs/LEIS.md:79-80`.
-
-Casos de teste propostos, usando o cadastro existente de 08–19, pausas 12–13 e 16–16:15, previsto 585. B:1219-1225,6731. [nao verificado]
-
-| Caso | Resposta pela L-031 |
-|---|---|
-| Ambas batidas | Trabalho 585, intra 0, HE 0 |
-| Só primeira, marcada | Trabalho 600, intra 15, HE 0 |
-| Só segunda, marcada | Trabalho 645, intra 60, HE 0 |
-| Uma ausente, desmarcada | Dúvida sobre a pausa ausente, sem afirmar pagamento por ela |
-| Uma batida curta e outra ausente | Distinguir a supressão conhecida da ausência em dúvida |
-| Uma pausa única de 60, batida de 60/20/50 | Indeniza respectivamente 0/40/0, qualquer flag |
-
-Lastro dos casos: `app/docs/LEIS.md:79-80`; T/test_v3_intrajornada_julgada.py:90-119; C/intrajornada.py:89-95.
-
-Estimativa **18–30 linhas de produto e 35–55 de teste** [nao verificado]. Com a justificativa, subtotal de 26–45 e 50–80 linhas [nao verificado], ainda sujeito ao item (3)c dentro do teto conjunto do aval x_1. [nao verificado]
-
-Col221 é o caso indicado no anexo x_1(3)e. Horários, dias atingidos e minutos individuais [nao verificado].
-
-_3621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
