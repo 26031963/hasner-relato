@@ -34005,3 +34005,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:17 colhido PIRAMIDE-DOS-JUIZES r_juiz2b/r.rc (03:13 rc=1): datas da ausência, um teste com dublê caiu na segunda corrida; em acerto.
 - 03:17 DESPACHO PIRAMIDE-DOS-JUIZES: lista certa dos juízes -> Codex construtor, armado; datas da ausência, leitura -> Codex, armada. As duas largam quando a bateria do c78 soltar a VM.
 - 03:17 O c80 ganha os três mapas gerados no lote 1, que a prévia acusou; a prova da prévia também acusa um arquivo de tela novo fora da lista publicada, em leitura.
+- 03:24 colhido PORTA-SEM-LOGIN r1/r.rc (03:17 rc=0): portas de Férias provadas, sete defeitos pegos; entra no c81.
+- 03:24 colhido REGISTRO-DE-RECUSA-SEM-CPF r_registro3/r.rc (03:22 rc=0): registro sem CPF provado, oito defeitos pegos; entra no c80.
+- 03:24 colhido PIRAMIDE-DOS-JUIZES r_lote5/r.rc (03:22 rc=0): lote 5 provado, oito defeitos pegos; entra no c80.
+- 03:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_previa80b/r.rc (03:18 rc=1): a prévia do c80 acusou o mapa de juízes velho, curado no lote 1, e a página de Validar pedindo um arquivo de tela ainda não publicado.
+- 03:24 O arquivo de tela do Validar sobe sozinho no c80, e a página de Validar vai à frente do c81. Datas da ausência: o último dublê curado, prova nova em r_juiz2c.
+- 03:27 c80 armado (rodada a, oito elos, topo 36d15e0311): suíte na fila da pista3; elos e bateria depois do c78 e do c79. c81 montado em prévia, doze elos, com os avisos escritos.
+- 03:27 DESPACHO PIRAMIDE-DOS-JUIZES: corridas limpas dos lotes 4 e 6 na árvore junta -> pistas.
+- 03:28 colhido GESTAO-DE-CAMPO-CELULAR r_validar_js/r.rc (03:26 rc=0): o arquivo de tela do Validar está provado; entra no c80.
+- 03:28 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_a/akita/r.rc (03:27 rc=0): as mensagens do c80 passam no selo.
+- 03:28 Três medidas na sombra em fila, todas só leitura, depois das 04:45: lote 6, dias de ausência por pessoa, e a folha das competências abertas com e sem o c81 inteiro.
