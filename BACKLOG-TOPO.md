@@ -189,7 +189,7 @@ lista — ela e o que esta EM PE._
 | **O178** | A ROTA DE "CADASTRO" E "BATIDA" DA L-099 E UM SILENCIO, MEDIDO | espera aval |
 | **O179** | A FORMA INVERSA DO `cadastro_zero`: PREVISTO ALTO E TRABALHADAS ZERO | ABERTA, nao medida ate a causa. Dono ain |
 | **O180** | 2.986 CELULAS VIVEM ALEM DO `data_fim` DA PROPRIA GERADORA, EM 102 COLABORADORES | espera `!` |
-| **O181** | FECHADA 01/01 15:40 | FECHADA 13/12 18:03 sem obra: a trilha g |
+| **O181** | FECHADA 01/01 15:40 | **FECHADA 13/12 18:03** sem obra: a tril |
 | **O182** | 06:47 02/01 lote 88 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O183** | O CAMPO `urgencia` DECLARA 4 VALORES E O BANCO TEM 6 -- 494 LINHAS, 468 VIVAS | espera `!` |
 | **O184** | 06:47 02/01 lote 87 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
