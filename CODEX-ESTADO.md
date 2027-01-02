@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:58** · publicado em **02/01/2027 05:59** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:07** · publicado em **02/01/2027 06:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:07 · sessao 6a0d283f877b · - · - · origem=Ronald (tmux)
+
+| Linha | Saída | Motivo | Referência |
+|---|---|---|---|
+| 988 | ESPERA PALAVRA | Nove voltas, desenho interrompido por Ronald. | PROMPTS.md:1768; RELATO-ARQUIVO.md:48136 |
+| 1006 | ESPERA PALAVRA | Dossiê pronto, liberação de ordem ainda pendente. | RELATO.md:652; CORTES.md:2517-2529 |
+| 1024 | FECHAR | Instrumento antigo ausente, dano atual não comprovado. | BACKLOG.md:1024; RELATO-ARQUIVO.md:48021 |
+| 1025 | FECHAR | Contagem absorvida pelo censo da O121, encerrada. | CORTES.md:1239; BACKLOG.md:1419 |
+| 1031 | JA FAZ | Campo retirado, comentário atualizado e tela corrigida. | calendario.py:93-108; core/juizes.py:952-954 |
+
+- **988:** B3 atual conta reprovação e voltas por obra (`bin/disjuntor.py:151-152,1952-1966`). O detector por entidade não foi localizado. PDC-DESENHO registrado 31/10 22:02, sem prazo explícito (PROMPTS.md:1768). Pergunta: autoriza redesenhar o harness para explicitar a causa da morte do mutante, em uma volta? Impacto atual [nao medido].
+- **1006:** agregado atual tem chamadas e tokens por papel, sem tabela por obra (`bin/disjuntor.py:4526-4599,4805-4818`; `bin/codex_limite_estado.py:49-82,185-210`). Medida histórica 31/10: 0 disparos ANEXO-ENXUTO, 35 verificadores (BACKLOG.md:1006). Contrato V2 determina dia civil e pp sem calibração = sem medida (RELATO-ARQUIVO.md:48282). Corte de 26/12 manda devolver ao Ronald as travas exclusivamente de ordem (CORTES.md:2525-2529). Pergunta: autoriza soltar esta obra para o próximo lote de instrumentos, teto de uma volta?
+- **1024:** episódio histórico emp2, comp. 11, 22:00–22:04, hash acusou alteração legítima (BACKLOG.md:1024). Sonda: comparar fotos ordenadas de `FechamentoMensal.objects.filter(colaborador__empresa_id=e,mes=m,ano=a).values()` somente para triplas com `competencia_entregue(e,m,a)` (`ponto/models.py:424-435`; `folha/export.py:731-760`). Dias e pessoas afetados [nao medido].
+- **1025:** defeito do selo permanece em `ponto/tests/test_e3_status_lavrado.py:287-331`. Exemplo sintético 22/09 13h: mutante emitiria +1 EventoCelula, correto 0. A implementação atual está certa (portas/celula.py:1726,1788-1793,1940-1953), inclusive deixando a trilha de auditoria prevista. Sonda D5 dry por colaborador, janela real, contando `status_completaveis` de `julgar_colab(... apply_=False, completar_status=True)` (comando `lavrar_status_competencia.py:35-58`; cartorio.py:995-1013). Produção [nao medido]. O121 encerrada de vez em 24/12 (BACKLOG.md:1419-1422). 
+- **1031:** `eh_trabalho` removido em 03/11, item correlato fechado em 01/01 (BACKLOG.md:1021). TELA-66 passou a mencionar espelho (BACKLOG.md:3229). Mensagem de 95aa4fe1 [nao verificado]. Sonda AST por campo e leitores, sem consulta ORM aplicável. 
+
+Instrumentos 988/1006 sem consulta de pessoas/dias aplicável. Sonda mínima dos registros de desenho ou chamadas/sessões/triagem. Pouso próprio pela L-105 (LEIS.md:133), rito pétreo pelos arquivos de fábrica (CLAUDE.md:344-355; bin/codex_pergunta.sh:345), sem alteração de motor, gravado, escala, vínculo ou migration. Nenhuma dessas cinco abre obra independente.
 
 ## 02/01 05:58 · sessao 54d7a7945d5c · FILA-POR-CAUSA-EM-LOTE · verificador · origem=Code
 
@@ -732,66 +750,4 @@ Produto **11/25**. Teste **6/15**. [nao verificado]
 
 `bash -n` e `git diff --check` passaram nos arquivos alterados. Suíte, mutantes e suficiência em execução [nao verificado]. [nao verificado]
 
-## 02/01 05:19 · sessao 61fcd53946a5 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: liberar cerca, depois Validar | onde: app/ponto/tests/test_reconciliar_geofence.py:141
-
-**1. Preservação dos casos**
-
-Conferidos os dois diffs do x_3. Nenhuma conferência perdida.
-
-| Caso | Conferência preservada | Prova |
-|---|---|---|
-| Cerca, seis chamados | Seis abertos antes do commit, seis estados finais e trilha dos resolvidos | `app/ponto/tests/test_reconciliar_geofence.py:144-158` |
-| Batidas retiradas e posto sem pino | Três cenários, resultado da simulação e estado gravado | `app/ponto/tests/test_reconciliar_geofence.py:133-140` |
-| Validar, portas | Texto, 405, três respostas 404 por posto, aviso e latitude | `app/core/tests/test_gestao_campo.py:304-310` |
-| Comprovante falso | Duas adulterações, mensagem, registro integral e ausência de trilha | `app/core/tests/test_gestao_campo.py:311-315` |
-| Mudança de dono | Transferência durante a trava, 404, latitude e acesso posterior | `app/core/tests/test_gestao_campo.py:316-322` |
-| Correção pela central | Redirecionamento, chamada única da trava, ausência de trilha e botão | `app/core/tests/test_gestao_campo.py:323-328` |
-| Limite de distância | Mesmas duas latitudes, resultados esperados e redirecionamentos | `app/core/tests/test_gestao_campo.py:329-333` |
-| Dois toques | Dois POSTs, parâmetros adulterados, registro integral, trilha única com autor e valores, desaparecimento do botão | `app/core/tests/test_gestao_campo.py:770-781` |
-
-O redirecionamento extraído para `_post_validar` conserva os argumentos do assert original. `app/core/tests/test_gestao_campo.py:59`
-
-**2. Sonda da trava**
-
-- A thread executa a consulta dentro de seu próprio `atomic`, com `nowait=True`, `no_key=True` e o PK recebido. O `finally` fecha sua conexão. `app/ponto/tests/test_reconciliar_geofence.py:14-18`, `app/chamados/tests/test_resolver_lavrado.py:119-123`
-- Cada tentativa começa registrada como `None`. Somente a exceção preenche o código SQL. Ambas as portas exigem lista não vazia e conjunto exatamente igual a `{'55P03'}`. `app/ponto/tests/test_reconciliar_geofence.py:154`, `app/core/tests/test_gestao_campo.py:776`
-- A sonda ocorre durante a classificação da cerca e durante a leitura do lugar no Validar, após a aquisição da respectiva trava. `app/ponto/services/geofence.py:501-513`, `app/core/views_gestao_campo.py:178-182`
-
-Os quatro defeitos plantados foram detectados pelos respectivos testes testemunhas, conforme `x_4_prova.txt:4-5` e `x_4_prova.txt:9-10`. [nao verificado]
-
-**3. Isolamento**
-
-As duas classes são `TransactionTestCase` e explicitam a ausência de bloco atômico na entrada dos testes testemunhas. Na cerca, a revisão é disparada pelo `on_commit` real. `app/ponto/tests/test_reconciliar_geofence.py:121-154`, `app/ponto/signals.py:337-348`, `app/core/tests/test_gestao_campo.py:766-776`
-
-As montagens recriam os registros necessários, inclusive usuário sistema, permissão e setores. A limpeza segue o ciclo de vida de `TransactionTestCase`. Ambos os relógios usam o decorador `freeze_time`, com escopo da classe. `app/ponto/tests/test_reconciliar_geofence.py:22-77`, `app/ponto/tests/test_reconciliar_geofence.py:121-125`, `app/core/tests/test_gestao_campo.py:64-80`, `app/core/tests/test_gestao_campo.py:766-769`, `app/colaboradores/tests/test_ligacao_conta.py:35-42`
-
-**4. Independência dos comboios**
-
-A dependência agora aponta do Validar para a cerca. A cerca usa `_em_conexao` de chamados. O x_4 registra a cura isolada da cerca com 97 testes verdes. `app/ponto/tests/test_reconciliar_geofence.py:7-18`, `app/core/tests/test_gestao_campo.py:5`, `x_4_prova.txt:2-3`
-
-Existência histórica de cada import na base `3ba7f482f8` [nao verificado]. A cópia não contém metadados Git.
-
-**5. Selo**
-
-As duas portas satisfazem o critério textual do selo, cada uma no seu app. O declarado permanece 5. `bin/tests/test_atomicidade_da_porta.sh:106-121`, `app/ponto/tests/test_reconciliar_geofence.py:122-151`, `app/core/tests/test_gestao_campo.py:767-774`
-
-O RED fornecido no x_2 lista somente a cerca entre essas duas portas. A contagem final efetivamente emitida pelo selo [nao verificado].
-
-**6. Mensagens**
-
-As duas mensagens correspondem ao comportamento demonstrado, inclusive aquisição da trava, entrada fora da transação do teste e preservação dos resultados. A afirmação de alterações exclusivamente em testes é sustentada pelos diffs fornecidos no x_3. `app/ponto/tests/test_reconciliar_geofence.py:141-158`, `app/core/tests/test_gestao_campo.py:770-781`
-
-**7. Tetos**
-
-| Comboio | Entradas por arquivo, conforme x_3 | Total |
-|---|---|---:|
-| Cerca | `test_reconciliar_geofence.py` 50 + `test_resolver_atos.py` 40 | **90/90** |
-| Validar | `test_gestao_campo.py` 63 + `test_smoke_validar_posto.py` 53 + `test_lugar_da_equipe.py` 85 + `test_medida_turno_do_par.py` 1 | **202/210** |
-
-Recontagem independente contra os pais e comparação do uso de `;` com a volta 1 [nao verificado]. As linhas alteradas nos dois diffs respeitam 140 colunas.
-
-Nenhum bloqueio constatado.
-
-_3436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3437 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
