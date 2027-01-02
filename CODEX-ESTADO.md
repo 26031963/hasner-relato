@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:48** · publicado em **02/01/2027 09:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:52** · publicado em **02/01/2027 09:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:52 · sessao c5e128aea4d4 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: fechar D1 | onde: x_3_o_que_vai_rodar.txt:50-67
+
+**a) Regra viva.** A recriação está autorizada. Resta uma divergência com o cumprimento literal do aval (CLAUDE.md:31-32, app/docs/LEIS.md:62).
+
+**b) Cumprimento do aval**
+
+- D1 continua aberta. A porta pode vencer após 45 segundos, mas o roteiro permite até 20 minutos para a parada e só confere a validade da porta depois da recriação. Uma sonda pode entrar durante a troca (x_3:50-67, x_8:24-30).
+- A remoção dos marcadores antigos da própria porta também ficou sem conferência (x_3:34-36).
+- D2 fechada. O marcador antigo do vigia precisa desaparecer antes da execução (x_3:72-77).
+
+**c) Proteções**
+
+- Volume preservado, inclusive se o login falhar (x_3:52-53, x_5:82-88).
+- Produção recebe somente as leituras previstas pelo ensaio (bin/sombra.sh:335-336).
+- O ensaio inteiro depende do vigia verde (x_3:77-81). [nao verificado]
+
+**d) Recriação antes do merge.** Compatível com o código atual, que preserva o tamanho da memória compartilhada nos ajustes (bin/sombra_db.sh:98-99, bin/recursos.sh:181-183).
+
+[nao verificado] Anexos físicos, estado dos contêineres, prazo real da porta no kernel, lançador do c78, composição do c81 e publicação do AVISO.
 
 ## 02/01 09:48 · sessao 0e576d91de61 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -530,109 +552,4 @@ A sonda fornecida registra **0 ocorrências de sinais de marcação em 1.318 reg
 
 A conferência do código desta cópia, dos chamadores, das permissões de cadastro e dos testes permanece pendente. [nao verificado] [nao verificado]
 
-## 02/01 07:23 · sessao 66593ed667fc · ENTRADA-LOTE97-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma obra independente | onde: app/docs/CORTES.md:2589
-
-**ENTRADA-LOTE97-0201 — 02/01/2027**
-
-As 11 linhas continuam identificáveis no BACKLOG, com numeração deslocada na cópia. O hash não pôde ser confirmado, pois a cópia não contém `.git` [nao verificado]. O anexo foi lido pelo texto fornecido. Os logs não estavam disponíveis. Uma janela de leitura de um explorador excedeu o limite em 29 linhas.
-
-Pela ENTRADA-DE-OBRA, caso sem dano demonstrado não abre obra independente. Aplicam-se a origem, o juiz único, a medição real e o escritor único. `CLAUDE.md:255-283`, `LEIS.md:59-65`.
-
-## Leitura das 11 linhas
-
-**3089 — Gaveta do posto (HEAD 3084).** JA FAZ. Gaveta compartilhada, equipe, semana, busca e gravação atômica. A troca passou também a levar o vínculo ao posto novo a partir de amanhã. `app/colaboradores/views.py:715-850`, `app/colaboradores/services/vinculo.py:1238`. A: 25/12, 19:27, 216 postos e 553 pessoas conferidos, conforme BACKLOG:3084. Erro atual [nao verificado]. B: Q1.
-- Restam as extensões por período, desfazer, casos, histórico e celular. ESPERA PALAVRA, sem data de liberação. Cruzam a gaveta de Postos, PILULA-UMA-MEDIDA e GESTAO-DE-CAMPO-CELULAR. Teto original duas voltas, nenhuma nova. `CORTES.md:2082-2095,5113-5124`.
-- Os 71 casos anteriores de divergência ficha/escala têm tratamento próprio, com lista fechada e autorização `!` para gravar. Medida de 30/12, 22:08, 18 com diferença de feriado/localidade, dinheiro [nao medido]. `CORTES.md:4455-4467`.
-
-**3094 — Pílula HE (HEAD 3089).** JA FAZ. Pílula única, linhas por empresa/competência, travessão quando falta retrato. A: 25/12, 20:00, responde 1.686, soma correta 1.686. `BACKLOG.md:3089`, `app/templates/chamados/painel_gestao.html:126-137`, `app/ponto/services/gestao_he.py:502-562`. B: Q2.
-- Cabeçalho cortado já curado. Retirar a pílula pertence à F5 e espera palavra. Teto original uma volta. `BACKLOG.md:3091`, `CORTES.md:2110-2111,4055,4884`.
-
-**3097 — Resolver leitura (HEAD 3092).** JA FAZ, absorvida pela F4/F5. A: 25/12, 23:20, 2.449 para resolver e 3.596 para cobrar, iguais à Central. `BACKLOG.md:3092`, `app/chamados/services/resolver.py:42-103,208-220`. B: Q3. Cruza F5 e PIRAMIDE, pelos juízes de chamados e turnos.
-- A abertura para DP/Supervisão ainda espera a palavra para pousar. Teto dessa porta uma volta, nenhuma nova por esta entrada. `app/colaboradores/mixins.py:368-371`, `CORTES.md:3907-3919`.
-
-**3098 — Resolver gaveta (HEAD 3093).** JA FAZ as decisões pelas portas existentes e o avanço à próxima pessoa. `app/chamados/views_resolver.py:531-620,681-740`. A: permanecem dois pontos aceitos de HE. Exemplo hipotético, 16/12 às 10h, retrato muda de 122 para 137 minutos entre leitura e trava. A foto pode guardar 122, a leitura dentro da trava obteria 137. Ocorrência real [nao verificado]. Quando o dia desaparece, a recusa informa o dia e ainda falta o motivo específico. `app/chamados/services/resolver_he.py:101-165`.
-- Medida de 25/12, 23:30, 5.337 casos. Impacto dos dois pontos [nao medido]. A foto da decisão não determina o pagamento. B: Q3/Q4. Cruzam F5, `app/ponto/portas/he.py` e fechamento. ESPERA PALAVRA, zero novas voltas. `CORTES.md:2216,2585-2591`, `app/ponto/models.py:1357-1386`.
-
-**3101 — Tabela pronta F2 (HEAD 3096).** JA FAZ. Identidades, chave composta da HE, escritor único, reconstrução e leitura pela F4. A: 27/12, 17:39, 7.739 casos iguais à fonte viva. `BACKLOG.md:3096`, `app/chamados/models.py:5652-5708`, `app/chamados/services/lista_resolver_lavrada.py:138-205,420-475`. B: Q3. Cruza F5. Teto histórico duas voltas por fatia, migration `0063_lista_resolver.py` já entregue. `CORTES.md:2730-2743`.
-
-**3102 — Avisos F3 (HEAD 3097).** FECHAR. A: exemplo sintético, 29/12, batida externa às 10:05 resolve um caso. A tabela pode mostrar 1 até 10:14, quando passa a 0, conforme a regra aprovada. Atos da Resolver atualizam na hora. Após 25 minutos de atraso, leitura viva. `app/config/crons.py:434`, `app/chamados/services/resolver_lavrado.py:20-27,122-150`.
-- Encerrada em 29/12, 01:28, custo de 787 linhas. Demora efetivamente sofrida [nao medido]. B: Q3/Q6. Cruza F5. Zero voltas. Só reabre com reclamação real ou demora medida. Os dez dias identificados na leitura dos botões já tiveram saída LISTA AO DP. `CORTES.md:3675-3685,3712-3721`.
-
-**3112 — Supervisores (HEAD 3107).** JA FAZ, absorvida pelos três quadros e pela conta de campo própria. A: 26/12, 03:34, 216 postos conferidos, 211 sem supervisor. `BACKLOG.md:3107`, `app/templates/core/partials/_supervisores_quadros.html:31-59`, `app/colaboradores/services/estrutura.py:465-484`. B: Q5. Teto original duas voltas.
-- Gerência pelo endereço antigo no celular segue registrada. Cruza GESTAO-DE-CAMPO-CELULAR. ESPERA PALAVRA, sem data para construir. `CORTES.md:2166-2167,3983-3999`.
-
-**3115 — Página única (HEAD 3110).** JA FAZ. As abas saíram. Com gente e Em turno agora foram retirados por decisão posterior. A: a ausência dessas duas peças é autorizada. Erro atual [nao verificado]. Impacto original, 26/12, 216 postos e zero minutos. `CORTES.md:2376,3989-3999`. B: Q5.
-- Cobertura temporária de supervisor com devolução automática segue sem construir. ESPERA PALAVRA, sem prazo. Cruza gestão de campo, `app/core/views_supervisao_campo.py` e o escritor de supervisão. Teto novo [nao verificado]. `CORTES.md:2376`.
-
-**3116 — Página única F2 (HEAD 3111).** JA FAZ, absorvida pela F3. A: teste escrito para 23/12, 18h, duas transferências enquanto a leitura está presa. O Dia a dia recebe mais dois atos, como deve. `app/core/tests/test_smoke_supervisao_campo.py:690-728`. Produção [nao medido]. B: Q5/Q6. Teto original duas voltas mais uma, já encerrado. `CORTES.md:2780,3000,3997`.
-
-**3118 — Página única F4 (HEAD 3113).** JA FAZ os três pontos.
-- Férias: teste de 29/12, 12h local, três pessoas em férias aparecem sem Habilitar. `app/core/views_supervisao_campo.py:74-85`, `app/core/tests/test_supervisao_campo.py:804-828`.
-- Clique tardio: teste de 23/12, 18h, Vincular 1 deixa zero postos livres naquele lado e nenhum pedido indevido. Destinatário desaparecido deixa zero postos no quadro central e botões desabilitados. `app/core/tests/test_smoke_supervisao_campo.py:540-593`.
-- A fila posterior foi fechada em 01/01. Medida de 31/12, 12:43, um usuário em 30 dias, 57 cliques próximos, 35/36 postos com o dono gravado. Dano [nao medido]. B: Q5/Q6. Zero voltas novas. `BACKLOG.md:3615`.
-
-**3122 — Gaveta carrega uma vez (HEAD 3117).** JA FAZ. A: antes três GET, agora um por abertura/releitura, conforme teste escrito. Dia, hora e pessoas da ocorrência original [nao verificado]. Pouso 27/12, 14:05. `app/templates/core/_drawer_generico.html:32-57`, `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:141-214`, `BACKLOG.md:3117`. B: Q6.
-- Quatro sobras de manutenção registradas, sem dano provado. A espera visual comum também está registrada sem construir. Cruza PILULA-UMA-MEDIDA e F5 pela moldura compartilhada. Zero voltas novas. `BACKLOG.md:3118`, `CORTES.md:2721,5069`.
-
-## Sondas somente leitura — propostas, sem execução
-
-`N(P)` abaixo representa a contagem de pessoas distintas e pares pessoa/dia distintos. Janeiro fica limitado aos dados já existentes. Para competência de folha, usar `janela_competencia(empresa,mes,ano)`, cuja janela pode variar por empresa. `app/folha/export.py:51-55`.
-
-- **Q1 — Atos da gaveta.** Para cada mês civil `[a,b)`, `N(HistoricoVinculo.objects.filter(data__gte=a,data__lt=b,motivo__in=('vinculo','desvinculo')).values_list('colaborador_id','data'))`. Mede atos registrados, não falhas de tela. `app/colaboradores/models.py:550-586`, `app/colaboradores/views.py:840-878`.
-- **Q2 — HE.** `G = ponto.services.gestao_he`. Obter `G.pendentes_na_central(empresas_visiveis(),date(2027,1,2))['atalhos']`. Para cada recorte 12/2026 e 01/2027 com retrato, chamar `G.itens_sem_decisao(e,mes,ano,limite=int(e.limite_decisao_he_min or 0),so_acima=False,leitura_curta=True)`. Cada retorno é `colab:dia:minutos`. Aplicar `N` aos dois primeiros campos e somar minutos por competência. `app/ponto/services/gestao_he.py:412-466,490-562`, `app/colaboradores/models.py:83`, `app/colaboradores/queries.py:83-92`.
-- **Q3 — Resolver, tabela e divergências.** Usando `L = chamados.services.lista_resolver_lavrada`, `t=timezone.now()`, construir as duas leituras e comparar pela chave verdadeira.
-
-```python
-F = {L.chave_caso(r): r for lote in L.fonte_lista_resolver(agora=t)
-     for c in lote for r in [L._linha(c,t)]}
-V = {L.chave_caso(r): r for r in CasoResolverLavrado.objects.all()}
-K = {k for k in F.keys() | V.keys()
-     if k not in F or k not in V or any(L._campos_divergentes(F[k],V[k]))}
-```
-
-Para cada competência, aplicar `N` sobre `(r.colaborador_id,r.dia)` de `F` e sobre as linhas das chaves `K` em ambos os lados, filtrando `competencia_ano,competencia_mes`. Somar `minutos_he` de cada lado. Mede divergência presente. `app/chamados/models.py:5652-5679`, `app/chamados/services/lista_resolver_lavrada.py:138-205`.
-
-- **Q4 — Decisões HE expostas.** Para empresa e competência, `ini,fim=janela_fechamento(mes,ano,e)` e `N(DecisaoHE.objects.filter(origem='admin',colaborador__empresa=e,data__range=(ini,fim)).values_list('colaborador_id','data'))`. Considera a empresa atual. A corrida durante a trava não é recuperável desse modelo [nao medido]. `app/ponto/models.py:1380-1395`, `app/ponto/janelas.py:66`.
-- **Q5 — Supervisores.** Para cada mês, consultar `LogAuditoria.objects.filter(modelo='PostoSupervisor',criado_em__date__gte=a,criado_em__date__lt=b).values_list('valor_antes','valor_depois','criado_em__date')`. Aplicar `N` aos IDs `supervisor` dos dois JSON, excluindo nulos. Para férias, obter `S={c['dono'].pk for c in supervisores(postos_e_donos(),com_situacao=False)}` e, por dia `d`, consultar `ferias_na_janela(d,d,colaborador_ids=S).values_list('periodo_aquisitivo__colaborador_id',flat=True)`. Aplicar `N` aos pares `(id,d)`. Mede supervisores atuais e atos registrados. `app/core/models.py:349-371`, `app/colaboradores/services/estrutura.py:411-425`, `app/core/views_supervisao_campo.py:24-85`, `app/ferias/services.py:49-57`.
-- **Q6 — Corridas de interface.** Consulta histórica de GET, clique e estado do DOM indisponível no modelo de auditoria. Sonda mínima em navegador, registrar abertura, pessoa, dia exibido, hora e quantidade de GET/atos, contar pares afetados por mês. `app/core/models.py:349-375`. Resultado [nao medido].
-
-## Fecho
-
-| BACKLOG (anexo) | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| 3089 | Gaveta e lote | JA FAZ | Porta compartilhada e transação única | `colaboradores/views.py:796` |
-| 3089 | Extensões | ESPERA PALAVRA | Desenho depende de Ronald | `CORTES.md:2093` |
-| 3089 | Lista anterior de vínculos | ESPERA ! | Gravação dos 71 exige autorização | `CORTES.md:4460` |
-| 3094 | Pílula | JA FAZ | Uma conta e um total | `gestao_he.py:502` |
-| 3094 | Retirada | ESPERA PALAVRA | Limpeza condicionada à aprovação | `CORTES.md:4055` |
-| 3097 | Resolver | JA FAZ | Leitura absorvida pela F4 | `views_resolver.py:433` |
-| 3097 | Porta ampliada | ESPERA PALAVRA | Pouso condicionado ao teste de Ronald | `CORTES.md:3911` | [nao verificado]
-| 3098 | Decisões | JA FAZ | Usa as portas existentes | `views_resolver.py:681` |
-| 3098 | Dois pontos HE | ESPERA PALAVRA | Aceitos expressamente e registrados | `CORTES.md:2589` |
-| 3101 | Projeção | JA FAZ | Escritor e leitor implantados | `lista_resolver_lavrada.py:420` |
-| 3102 | Avisos externos | FECHAR | Relógio mantido por corte | `CORTES.md:3675` |
-| 3102 | Conferência dos botões | FATIA DE CENTRAL-DE-ACAO-LISTA-F5 | Pertence à dona dos atos | `CORTES.md:3681` |
-| 3112 | Quadros | JA FAZ | F3 substituiu o desenho | `CORTES.md:3983` |
-| 3112 | Celular | ESPERA PALAVRA | Extensão registrada | `CORTES.md:2166` |
-| 3115 | Página | JA FAZ | Desenho atual autorizado | `CORTES.md:3999` |
-| 3115 | Cobertura temporária | ESPERA PALAVRA | Registro sem construir | `CORTES.md:2376` |
-| 3116 | Dia a dia | JA FAZ | F3 absorveu a cura | `test_smoke_supervisao_campo.py:690` |
-| 3118 | Três defeitos | JA FAZ | Guardas e agendamento presentes | `test_smoke_supervisao_campo.py:540` |
-| 3118 | Fila posterior | FECHAR | Sem dano medido | `BACKLOG.md:3615` |
-| 3122 | Carregamento | JA FAZ | Processamento único | `_drawer_generico.html:52` |
-| 3122 | Espera visual | ESPERA PALAVRA | Registro sem construção | `CORTES.md:2721` |
-
-**Perguntas ao Ronald**, cada uma limitada ao respectivo corte:
-
-- Autoriza desenhar as extensões da gaveta do posto? `CORTES.md:2093`
-- Autoriza pousar a ampliação da porta Resolver e preparar a retirada da HE? `CORTES.md:3911-3913,4055`
-- Autoriza reabrir os dois pontos aceitos de HE? `CORTES.md:2589`
-- Autoriza a gestão dos supervisores pelo celular? `CORTES.md:2166`
-- Autoriza desenhar a cobertura temporária dos supervisores? `CORTES.md:2376`
-- Autoriza incluir a espera visual da gaveta comum? `CORTES.md:2721`
-
-**Nenhum pedido de construtor independente abre.** As sobras têm dona, corte de espera ou fechamento por ausência de dano demonstrado. `CLAUDE.md:255-283`.
-
-_3545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
