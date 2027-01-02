@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:21** · publicado em **02/01/2027 02:21** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:28** · publicado em **02/01/2027 02:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:28 · sessao 0ad258795812 · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a máscara e o 403 de chamados | onde: app/core/recusa_critica.py:86
+
+A cópia contém a máscara do x_3. A conferência independente do HEAD ficou [nao verificado], pois a cópia não possui metadados Git.
+
+### Decisões
+
+- C-1 — Cumprida. O usuário fornece somente PK ou `-`. `app/core/recusa_critica.py:78`
+- C-2 — Parcial. A máscara é única e cobre a linha inteira, mas tem lacunas e pode destruir identificadores. `app/core/recusa_critica.py:80-87`
+- C-3 — Cumprida. Conta antiga e nova agrupadas pelo PK. `app/core/recusa_critica.py:125-127`
+- C-4 — Descumprida. O `colab` cru admite formatos que escapam da máscara. `app/chamados/views.py:111`
+- C-5 — Cumprida. Nome comum preservado e mensagem da tela independente da máscara. `app/core/respostas.py:200-206`
+- C-6 — Cumprida. Campos, ordem e leitura histórica preservados. `app/core/recusa_critica.py:46-49,80-95`
+
+### Escritores e bloqueios
+
+- **B1. Chamados.** O 403 registra o valor antes da validação. CPF com espaços ou somente traço permanece reconhecível no registro. `app/chamados/views.py:109-114`
+- **B2. Envelopes.** Ambos recebem motivo textual. Resolver dia reproduz data inválida recebida, e admissão reproduz CEP inválido. Esses caminhos também deixam passar CPF nos formatos acima. `app/core/respostas.py:165,200` `app/ponto/views.py:3633` `app/colaboradores/views.py:1415-1419` `app/core/identifiers.py:113`
+- A admissão normaliza o CPF repetido para onze dígitos, cobertos pela máscara. Exceções podem trazer outros formatos. `app/colaboradores/views.py:1382,1439,1494`
+- Gaveta do posto registra lista de PKs, nome e posto. Texto dos nomes também passa pela máscara. `app/colaboradores/views.py:787-795`
+- Exportação registra ator por PK, data, empresa, competência, UUID e motivo textual. CPF em exceção fica sujeito à mesma lacuna. `app/folha/porta_export.py:1089-1101,1114`
+- Nos envelopes, `colab` normalmente é PK, `dia` é data, `tipo` é classificação e `objeto` vem dos argumentos da rota. `porta` vem do nome da rota, com caminho como alternativa. `app/core/respostas.py:163-166,198-201` `app/core/recusa_critica.py:58-67` `app/ponto/views.py:3656`
+
+### Máscara, conferência mental
+
+- Com pontos e traço, corrido isolado, ao fim da frase, entre parênteses, na URL, em `objeto`, junto a `_` e seguido de dois-pontos sem número adjacente, mascara. `app/core/recusa_critica.py:86`
+- Com espaços, somente traço ou corrido junto a letras, pode escapar. `app/core/recusa_critica.py:54-55,86`
+- Datas, horas, UUID, referências curtas de chamados e identificadores numéricos ligados por traços são preservados. `app/core/recusa_critica.py:86` `app/core/tests/test_contrato_recusa_critica.py:270-281`
+- **B3.** Uma lista de PKs perde qualquer elemento de onze dígitos isolado por vírgulas. O cadastro admite PKs `BigAutoField`. Isso contraria a preservação das listas em C-2. Ocorrência real [nao verificado]. `app/colaboradores/migrations/0001_initial.py:68` `app/colaboradores/views.py:794` `app/core/recusa_critica.py:86`
+
+### Leitores
+
+- ESTADO, `linha`, `linha_porta_export`, `resolver_dia_recusado` e a porta do robô aceitam o novo agrupamento. Nenhuma dependência do sufixo encontrada nesses consumidores. `bin/recusa_estado.py:45,52-54,68-77` `app/core/recusa_critica.py:130-142` `app/api/views_mensageria.py:1886-1889`
+- O robô repassa o dicionário. A busca em `bin/` e `mensageria/` encontrou o gerador do ESTADO como consumidor adicional. `mensageria/nucleo/ferramentas.py:1907-1920` `bin/gerar_estado.py:245-256`
+
+### Testes e entrega [nao verificado]
+
+- Login e admissão repetida ficam vermelhos na BASE pelo motivo correto. O CPF fictício de zeros é expressamente aceito pelo validador. `app/core/tests/test_contrato_recusa_critica.py:250-264` `app/colaboradores/models.py:9-23`
+- Os dois subcasos da máscara ficam vermelhos na BASE. A ausência de conta já funcionava e sua conferência protege contra regressão. Faltam os formatos que escapam. `app/core/tests/test_contrato_recusa_critica.py:269-281`
+- Agrupamento histórico fica vermelho na BASE, tanto na API quanto no selo do ESTADO. `app/core/tests/test_contrato_recusa_critica.py:293-307` `bin/tests/test_recusa_estado.sh:108-116,228-233`
+- As cinco expectativas externas mantêm suas demais conferências. `app/colaboradores/tests/test_gaveta_do_posto.py:278-280` `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1558-1559` `app/ponto/tests/test_aviso_abono_portas_f2.py:162-164` `app/folha/tests/test_porta_sem_beco.py:117-120` `app/folha/tests/test_he_retem_so_o_colab.py:327-330`
+- Pelo patch fornecido, produto **7/15** e testes **50/50**. Numstat independente, suíte e mutantes executados [nao verificado]. [nao verificado]
+
+### Fila
+
+1. Telefone de onze dígitos e referências numéricas longas podem ser mascarados indevidamente. `app/core/recusa_critica.py:86`
+2. `REGEN-EM-EXPORTADA` grava o username do autor no mesmo arquivo. `app/ponto/portas/regen_exportada.py:332-334` `app/config/settings/saas.py:181`
+3. Registro de ausência grava tipo recebido antes da validação, podendo conter CPF. `app/api/views.py:1742,1801-1804` `app/ponto/views.py:2691,2718-2723`
+4. A afirmação de que toda ação recusada gera registro é excessiva. Regularização ainda tem 403 direto. `app/colaboradores/views.py:3324-3325`
+5. Dois trechos literais dos mutantes descritos no x_4 correspondem à máscara anterior. `app/core/recusa_critica.py:86`
+
+**Mensagem do commit:** verdadeira quanto ao agrupamento, à origem única, à preservação das telas, às regras de negócio e às linhas antigas. Falsa quanto à cobertura de qualquer CPF e à universalidade do registro. O caso de origem tem testemunha adequada no código, mas sua execução e a situação da produção após a cura estão [nao verificado]. `app/core/recusa_critica.py:78-88,98-139` `app/core/respostas.py:165-206` `app/core/tests/test_contrato_recusa_critica.py:250-264`
+
+## 02/01 02:28 · sessao 193ed5583e58 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e mutantes | onde: app/folha/pdf_export.py:122
+
+Diff entregue na cópia, com os cinco lugares tratados.
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| F-1 | Uma consulta de adesão por recorte. `app/ponto/services/faltas_de_hoje.py:35`, `app/ponto/services/deslogados.py:156` |
+| F-2 | Batida viva antiga comprova adesão. Retratada fica fora. `app/ponto/services/adesao.py:42` |
+| F-3 | Extra declarada consultada diretamente ao `TipoEscala`. `app/ponto/management/commands/gerar_celulas.py:128` |
+| F-4 | Conversão equivalente nos sete ciclos, com a condição de inclusão da chave preservada. `app/escala/models.py:392`, `app/ponto/management/commands/gerar_celulas.py:129` |
+| F-5 | Catálogo julgado em conjunto, com aviso de ambiguidade e tratamento das descrições iguais. `app/folha/pdf_export.py:89`, `app/folha/rubricas.py:11` |
+| F-6 | Prioridade da empresa, zeros, tipo e valores preservados. FK antiga também recebe o aviso. `app/folha/pdf_export.py:99`, `app/folha/pdf_export.py:121` |
+| F-7 | Consulta e seleção do escritor de rubricas preservadas. `app/folha/rubricas.py:12`, `app/folha/rubricas.py:25` |
+| F-8 | Juízes novos, migrations e alterações no motor: zero. `git diff --numstat HEAD` |
+
+## Teto
+
+| Categoria | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 25 | 25 |
+| Testes | 60 | 60 | [nao verificado]
+
+Contagem conferida por `git diff --numstat HEAD`. Os 12 arquivos compilam em memória e `git diff --check` passou. Execução da suíte [nao verificado]. [nao verificado]
+
+## REDs para certificação
+
+| RED | Motivo previsto da falha na BASE | Teste | [nao verificado]
+|---|---|---|
+| R1 | Zero chamadas ao juiz de adesão | `app/ponto/tests/test_faltas_de_hoje_adesao.py:39` |
+| R2 | Zero chamadas ao juiz de adesão | `app/ponto/tests/test_lista_viva_dos_deslogados.py:131` |
+| R3 | Zero chamadas ao juiz da extra declarada | `app/ponto/tests/test_o146_extra_declarada_da_escala.py:403` |
+| R4 | Descrição escolhida em lugar do aviso | `app/folha/tests/test_pdf_export_conservacao.py:259` |
+| R5 | Aviso ausente na prévia | `app/folha/tests/test_rescisao_gaveta_txt.py:96` |
+
+Os cinco REDs têm funções de até 21 linhas. Execução e confirmação dos motivos [nao verificado].
+
+## Dez defeitos a plantar
+
+| # | Trecho atual → troca | Teste | [nao verificado]
+|---|---|---|
+| 1 | `if c.pk not in adesao:` → `if not _B.objects.filter(colaborador=c, retratada_em__isnull=True).exists():`, restaurando o import de `Batida as _B` e retirando a chamada coletiva | R1 |
+| 2 | `if cid not in adesao:` → `if not Batida.objects.filter(colaborador=c, retratada_em__isnull=True).exists():`, retirando a chamada coletiva | R2 |
+| 3 | `Batida.objects.filter(retratada_em__isnull=True)` → `Batida.objects.all()` | R1 e R2 |
+| 4 | `_ex_a, _ex_d = te.extra_declarada_do_dia(data)` → leitura direta dos dois campos `he_extra_antes_min` e `he_extra_depois_min` | R3 |
+| 5 | `te.extra_declarada_do_dia(data)` → `ec.extra_declarada_do_dia(data)` | R3 |
+| 6 | `_ex_a, _ex_d = te.extra_declarada_do_dia(data)` → `_ex_d, _ex_a = te.extra_declarada_do_dia(data)` | R3 |
+| 7 | `if trabalha is True and (_ex_a or _ex_d):` → `if trabalha is True:` | R3 |
+| 8 | `if len(descrs) != 1:` → `if not descrs:` | R4 e R5 |
+| 9 | `descrs = set(...)` → `descrs = list(...)`, mantendo o argumento literal | R4 |
+| 10 | `bruto = int(val)` → `bruto = int(val) + 1` | R4 e R5 |
+
+Mutantes descritos, execução [nao verificado].
+
+## Pendências de certificação
+
+- A lista de passivos da pirâmide já está vazia nesta base. `app/core/juizes.py:2125`
+- Igualdade integral do DNA na sombra, folha nas competências abertas e impacto em produção [nao verificado].
+
+**LEI-AKITA:** origem=AP28, H15, NK25; testemunha=`ids_com_adesao`, `TipoEscala.extra_declarada_do_dia`, `_catalogo_inequivoco`; RED=R1–R5 acima; quem-mais-le=pauta da supervisão, célula nova, PDF de validação e prévia da rescisão; juizes novos=0; padrao=Single Source of Truth.
+
+**Perguntas de lei: 0.**
 
 ## 02/01 02:21 · sessao f60bc6affa16 · PILULA-UMA-MEDIDA · sonda · origem=Code
 
@@ -1932,69 +2052,4 @@ As cinco funções podem sair do registro mantendo seus leitores e resultados. A
 
 Nenhum arquivo foi alterado. Os testes de execução não foram rodados, pois Django não está disponível na cópia. [nao verificado]
 
-## 02/01 01:48 · sessao f2726aeca714 · - · - · origem=Ronald (tmux)
-
-**Datas do chamado**
-
-- A data declarada é lida por `data_do_chamado`, em `app/chamados/catalogo/modulos.py:241-246`. Retorna o valor bruto da chave declarada no catálogo.
-- O dia do fato é decidido por `dia_do_fato`, em `app/chamados/juizes.py:92-144`. A prioridade é célula, chave declarada, `data_turno`, batida, disputa e carimbo fraco.
-- As duas perguntas são legítimas. Uma célula pode identificar o dia mesmo sem data declarada. Se ambas respondem datas diferentes, prevalece a célula para a pergunta sobre o fato. `app/chamados/juizes.py:104-144`.
-- O registro contém apenas a primeira, com pergunta ambígua. `app/core/juizes.py:111,301`.
-- A inclusão de `dia_do_fato` requer corte registrado. A frase exigida não foi encontrada na cópia. `app/docs/LEIS.md:69`, `bin/tests/test_juiz_novo_tem_corte.sh:40-76`.
-
-**Residência das funções**
-
-Preservar a definição do catálogo mantém os leitores atuais. Se for indispensável disponibilizar também o nome em `chamados/juizes.py`, pode-se exportá-lo dali por import do catálogo. O registro deve identificar a definição efetiva, pois a guarda não considera import uma definição. `app/core/management/commands/gerar_diagrama.py:1238-1250`.
-
-Mover a definição e importá-la de volta pelo catálogo cria dependência antecipada de Django e risco de circularidade entre `juizes.py` e `models.py`. `app/chamados/juizes.py:13-16`, `app/chamados/models.py:5618-5620`. Também quebra o dublê que extrai a definição por AST do catálogo. `app/chamados/tests/e3_v8_apoio.py:124-126`, `app/chamados/tests/e4_apoio.py:14-20`.
-
-**Medida**
-
-Consultar `ChamadoColaborador.objects.filter(status_local__in=VIVOS)` e chamar as duas funções reais. Normalizar a data declarada com `date.fromisoformat(str(raw)[:10])`. Contar iguais, diferentes, somente declarada, somente fato e ambas ausentes. Abrir a causa por célula, data de contexto, batida, disputa, carimbo fraco ou declaração inválida. Reportar apenas contagens e quantidade distinta de colaboradores, sem identificadores. `app/chamados/catalogo/motor.py:24`, `app/chamados/models.py:50-67`, `app/chamados/juizes.py:104-144`, `app/docs/LEIS.md:61`.
-
-Números de produção [nao verificado].
-
-**Obra concorrente**
-
-O documento registra uma cópia da CENTRAL-DE-ACAO-LISTA com `juizes.py` e `resolver_caso.py` alterados em `app/docs/RELATO.md:27357`. Ocupação atual [nao verificado].
-
-**Limitação da leitura**
-
-Uma janela inicial de 180 linhas de `app/chamados/juizes.py` excedeu a dieta solicitada. Não reli essa janela. Nenhum arquivo foi alterado.
-
-## 02/01 01:48 · sessao 612ac9a2ff52 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar RED, mutantes e suíte | onde: app/templates/colaboradores/calendario_partial.html:42
-
-Cura entregue na cópia, sem commit. [nao verificado]
-
-**Decisões**
-
-- **V-1 e V-2:** seis botões `type="button"`, sem `href`, com os atributos HTMX, classes e textos preservados. `app/templates/colaboradores/calendario_partial.html:42`
-- **V-3:** Mês com 30 dias, Competência com 31, uma batida em 08/09 e resumo completo com valores esperados explícitos. `app/colaboradores/tests/test_cal_competencia_nucleo.py:110`
-- **V-4:** textos das duas setas conferidos em Quinzena, Semana, Mês e Competência. `app/colaboradores/tests/test_smoke_calendario_periodo.py:67`
-- **V-5:** seletores adaptados. `app/colaboradores/tests/test_calendario_na_gaveta.py:98`, `app/colaboradores/tests/test_ui_cal_competencia.py:79`, `app/folha/tests/test_smoke_gestao_folha.py:761`
-- **V-6:** espera pela borda direita da gaveta incorporada. `app/colaboradores/tests/test_smoke_calendario_periodo.py:38`
-
-Nenhuma alteração fora da lista foi necessária. A ordem dos atributos de Competência preserva inclusive o trecho literal do mutante existente. `app/chamados/tests/e3_r3_c14_mutantes.py:31`, `app/templates/colaboradores/calendario_partial.html:63`
-
-**Tetos** — `git diff --numstat 19fbde40368a19c085a501707eda646cf5a7c11f`
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 71 | 120 |
-| Testes | 180 | 180 | [nao verificado]
-
-**Cinco defeitos a plantar**
-
-| Trecho literal e troca | Teste que deve matar | [nao verificado]
-|---|---|
-| Restaurar `<a href="…">Quinzena</a>` no controle da Quinzena. `calendario_partial.html:56` | `test_botao_do_meio_nao_abre_fragmento` |
-| Trocar `<button type="button" class="hx-btn"` por `<button class="hx-btn"` na seta anterior. `calendario_partial.html:42` | `test_caso_de_origem_por_mouse_e_teclado_nas_duas_cascas` |
-| Trocar `data_ini, data_fim = _comp_ini, _comp_fim` pela janela do mês civil. `calendario.py:437` | `test_mes_e_competencia_conservam_dias_e_numeros_da_janela` |
-| Trocar `'abertos': sum(1 for d in dias if d['status'] == 'aberto'),` por `'abertos': 0,`. `calendario.py:1121` | Mesmo teste de núcleo | [nao verificado]
-| Trocar `rotulo=f'{destino:%d/%m/%Y}'` por `rotulo=f'{destino:%m/%d/%Y}'`. `calendario.py:1064` | Teste de navegador, conferência dos textos das setas | [nao verificado]
-
-Inspeção estática e sintaxe Python conferidas. Execução da suíte, RED, mutantes e valores na base anterior pela sessão **[nao verificado]**. [nao verificado]
-
-_3357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
