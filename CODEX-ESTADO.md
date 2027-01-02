@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:28** · publicado em **02/01/2027 05:29** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:39** · publicado em **02/01/2027 05:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:39 · sessao 3eedc238b04d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar a suíte | onde: app/core/tests/test_medida_turno_do_par.py:430
+
+- **H-1:** registrado `ponto/management/commands/escalonar_chamados_supervisao.py::_em_janela_comercial` na ordem solicitada (430).
+- **H-2:** reunidos os argumentos `uf` e `municipio`, antes nas linhas 499–500 de `app/chamados/tests/test_porta_chamado_ciclo.py`. A linha resultante tem 140 colunas e a AST permaneceu idêntica.
+
+**Teto conferido contra o pai da BASE:**
+
+- Produto: 24/35 linhas.
+- Testes: 70/70 linhas (39 + 1 + 30). [nao verificado]
+
+**Mutante:** retirar a entrada da linha 430 reproduz o motivo do RED registrado em `x_1_queda.txt:1`, pela igualdade exigida em `app/core/tests/test_medida_turno_do_par.py:653`.
+
+Diff entregue na cópia, sem commit. Suíte e morte do mutante [nao verificado], conforme solicitado. [nao verificado]
 
 ## 02/01 05:28 · sessao 7c3735eca094 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
 
@@ -833,99 +849,4 @@ Consultas propostas e respectivas referências aos modelos já enviadas ao agent
 
 Sondas e exemplos hipotéticos detalhados foram enviados à consolidação. Toda medida nova em 12/2026 e 01/2027 permanece [nao verificado].
 
-## 02/01 04:54 · sessao 0aaa690ef8e6 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: resolver o começo da conta na virada da meia-noite | onde: app/ponto/livro_marcacao.py:66
-
-**1. Decisões do pedido**
-
-V-1, V-3, V-4 e V-5 foram cumpridas. V-2 tem uma falha na garantia de que a primeira chave representa o primeiro toque cronologicamente. Não há alteração nos gravadores no diff fornecido. `app/chamados/management/commands/vigiar_fio_morto.py:218`, `:304`, `:319`, `app/ponto/livro_marcacao.py:66`, `:76`, `app/ponto/tests/test_livro_da_marcacao.py:329`.
-
-**2. BLOQUEIO — um dia inteiro pode ficar sem conferência**
-
-O gravador captura `chegada` antes de construir a linha e entrar na transação de inserção. Duas requisições concorrentes podem ganhar chaves em ordem diferente da chegada. `app/ponto/livro_marcacao.py:24`, `:32`, `:38`.
-
-Contraexemplo por leitura:
-
-- A chega às 23h59 do dia 1 e demora a inserir.
-- B chega às 00h01 do dia 2 e recebe a primeira chave.
-- A recebe a segunda chave.
-- O começo calculado será dia 3, embora exista toque recebido no dia 1.
-- Uma batida sem toque no dia 2 será excluída da conta.
-
-A inversão pode produzir falso zero quando atravessa a meia-noite. Dentro do mesmo dia, ela não altera o começo. Pelo critério cronológico de chegada, escolher a primeira chave só pode manter ou adiar esse começo. `app/ponto/livro_marcacao.py:59`, `:66-76`.
-
-O próprio teste cria chegadas fora da ordem das chaves e confirma a escolha pela chave. Falta resolver a divergência entre essa escolha expressa em V-4 e a garantia cronológica de V-2. `app/ponto/tests/test_livro_da_marcacao.py:295-308`.
-
-Ocorrência em produção [nao verificado].
-
-**3. Livro vazio na primeira manhã**
-
-Se ontem houve cinco batidas com canal, por exemplo, o vigia imprime `VFM|BATIDA_SEM_TOQUE=5 (esperado 0); nao alarma`. Isso inclui eventuais batidas anteriores à subida. `app/ponto/livro_marcacao.py:66-76`, `app/chamados/management/commands/vigiar_fio_morto.py:220`.
-
-O ESTADO publica:
-
-> **FORA DO ESPERADO** (carimbo inteiro): `batida_sem_toque` mediu 5 e o carimbo espera 0
-
-O caminho é `bin/fio_estado.py:125`, `:192` → `bin/gerar_estado.py:242`, `:382` → `bin/relato.sh:53`.
-
-É o comportamento deliberado de V-3. O valor efetivo da primeira manhã está [nao verificado].
-
-**4. Alarme e falha da consulta**
-
-Nenhum alarme de negócio novo. O placar também continua comparando somente suas duas chaves específicas. `app/chamados/management/commands/vigiar_fio_morto.py:88-89`, `:225-226`, `app/core/management/commands/pipeline_placar.py:148-149`.
-
-Se a consulta levantar exceção, o vigia abortará antes do carimbo. O elo seguinte poderá ficar esperando o arquivo de fim e atingir seu prazo. Esse tratamento de falha já existia nas demais contas, inclusive na D4, imediatamente anterior à nova. `app/chamados/management/commands/vigiar_fio_morto.py:198-222`, `:293`, `bin/cron_run.sh:20-33`, `app/config/crons.py:1921`, `bin/encadeado.sh:92-97`.
-
-**5. FILA 1 — custo crescente**
-
-Em 365 dias, serão **401.500 toques**.
-
-- A primeira chegada é buscada pela chave primária, com uma linha de resultado. `app/ponto/livro_marcacao.py:66`, `app/ponto/migrations/0084_livro_da_marcacao.py:17`.
-- A contagem inteira executa cinco consultas. As duas que selecionam toques do dia podem percorrer a tabela inteira, totalizando até 803 mil linhas examinadas nessas duas passagens, pois o índice disponível começa por `colaborador_id`. `app/ponto/livro_marcacao.py:66`, `:77-98`, `app/ponto/models.py:137`.
-- Plano efetivo, duração e impacto no prazo do vigia [nao verificado].
-
-**6. Enxugamento dos testes** [nao verificado]
-
-| Teste retirado | Conferência preservada | [nao verificado]
-|---|---|
-| Férias nas duas APIs | `app/ponto/tests/test_livro_da_marcacao.py:95-114` |
-| Desligado e situação inválida | `app/ponto/tests/test_livro_da_marcacao.py:99-116` |
-| Tipo inválido | `app/ponto/tests/test_livro_da_marcacao.py:101-118` |
-| Corpo malfeito, ativo e férias | `app/ponto/tests/test_livro_da_marcacao.py:102-118` |
-| Contagem normal, tipo trocado, canal nulo e vazio | `app/ponto/tests/test_livro_da_marcacao.py:339-348` |
-
-As retiradas de `_modelo()` também preservam sua conferência pelo caminho de `_toques()`. `app/ponto/tests/test_livro_da_marcacao.py:62-70`, `:250`, `:289`.
-
-A retirada da simulação da migration está correta. A BASE consultava `applied`, independentemente da existência de toques. Com migration registrada, o subcaso de livro vazio exige `comeco=None` e falha. Sem migration registrada, o subcaso seguinte exige um começo definido e falha. O RED permanece por construção. `app/ponto/tests/test_livro_da_marcacao.py:90`, `:329-338`. Execução efetiva na BASE após a retirada [nao verificado].
-
-**FILA 2.** A prova x_5 registra a morte do mutante que escolhe o último toque, enquanto x_4 propunha ordenar por `chegada`. O teste distingue também essa segunda troca, mas sua execução específica está [nao verificado]. Os mutantes de alarme e importação no topo produziram erros, sem a demonstração da asserção específica que os derrubou. `app/ponto/tests/test_livro_da_marcacao.py:295-308`, `app/core/tests/test_fio_mudo_placar.py:165-175`.
-
-**7. Dados pessoais**
-
-Nas saídas novas, somente datas, totais e motivos agregados. Nenhum nome, CPF ou identificador de colaborador. `app/ponto/livro_marcacao.py:89-98`, `app/chamados/management/commands/vigiar_fio_morto.py:220-222`, `:319`.
-
-O carimbo anterior já contém identificadores de colaboradores e datas no bloco `alcance`. Isso precede a peça. `app/chamados/services/vigia_fio.py:635`, `app/chamados/management/commands/vigiar_fio_morto.py:322`.
-
-**8. FILA 3 — mensagem do commit** [nao verificado]
-
-A frase «as contas vão para o estado da casa» é imprecisa. A segunda conta fica no stdout e no bloco informativo do carimbo. O ESTADO publica somente a primeira quando diverge de zero. `app/chamados/management/commands/vigiar_fio_morto.py:221`, `:319`, `bin/fio_estado.py:125`, `:192`.
-
-O aviso de sete dias previsto no aval permanece uma obrigação posterior à subida [nao verificado].
-
-**9. Tetos**
-
-A contagem da sessão é compatível com o diff fornecido.
-
-| Categoria | Conta | Total |
-|---|---:|---:|
-| Produto | 199 − 2 + 8 | **205/240** |
-| Teste | 370 − 20 + 19 | **369/370** | [nao verificado]
-
-Fontes das mudanças: `app/ponto/livro_marcacao.py:66`, `app/chamados/management/commands/vigiar_fio_morto.py:218`, `app/ponto/tests/test_livro_da_marcacao.py:348`, `app/chamados/tests/test_e4a2_c5_memoria.py:146`, `app/chamados/tests/test_o261_vigia_fio.py:1000`, `app/core/tests/test_fio_mudo_placar.py:165`.
-
-A cópia não contém o histórico Git acessível. A recontagem independente contra o estado anterior ao livro está [nao verificado].
-
-Uma janela de leitura do vigia excedeu o limite da dieta, abrangendo as linhas 75 a 233. Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
-
-_3420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
