@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:55** · publicado em **01/01/2027 20:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:00** · publicado em **01/01/2027 21:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:00 · sessao 9882ee82164b · - · - · origem=Ronald (tmux)
+
+- **2800 — FECHAR.** O erro de trilha permanece em `app/ponto/portas/celula.py:1605-1610`. A sombra registrou zero voltas em 13/12, e a condição de reabertura é o primeiro uso (`app/docs/BACKLOG.md:2799`).
+- **2801 — FECHAR.** A IDA continua abrindo a guarda pelo motivo e mandando relavrar após o processamento pela porta (`app/ponto/management/commands/aplicar_col900.py:234-255`). Impacto [nao medido].
+- **2802 — FECHAR.** A gravação do ANTES precede a fotografia durável (`app/ponto/management/commands/aplicar_col900.py:79-90`). O teste existente verifica a parada antes da porta (`app/ponto/tests/test_reverter_exportada_sem_banco.py:248`). Impacto [nao medido].
+- **2813 — FECHAR.** A janela global ainda existe (`app/chamados/management/commands/disparar_perguntas_competencia.py:90-93`). A sombra registrou zero omitidos e excedentes em 13/12 (`app/docs/BACKLOG.md:2812`). O contador cruza o livro dos toques em `app/chamados/management/commands/vigiar_fio_morto.py:209`.
+
+Consultas, exemplos e referências completos enviados à consolidação. Nenhum corte específico de espera por palavra foi encontrado para os itens 2801/2802 [nao verificado].
 
 ## 01/01 20:55 · sessao f5beb609f40f · O280 · verificador · origem=Code
 
@@ -839,12 +848,4 @@ Cortes: E4-EXPAND-CONTRACT de 09/11 consta em `PROMPTS.md:2034`, não localizado
 
 Sondas exatas e campos conferidos foram encaminhados ao agente principal. Nenhuma medida nova de produção foi executada.
 
-## 01/01 20:37 · sessao 1df34139fc02 · - · - · origem=Ronald (tmux)
-
-- 2698 JA FAZ. Arquivada em 18/12. A porta lê o dia publicado pelo juiz tanto na comparação com DiaPago quanto na classificação de HE. Medida de pessoas e dias [nao medido]. app/docs/BACKLOG.md:2697, app/folha/porta_export.py:101-125,321-356.
-- 2703 ESPERA PALAVRA. A grade possui portão, dependência e destrava, mas falta a coluna específica. Registro de 15/11 diz sem construir. Autoriza construir a classificação cruza espinha? app/docs/BACKLOG.md:2702, bin/placar_grade.py:33-48,443-457.
-- 2706 D04 ainda erra. Contadores de equipe leem a projeção e contam uma pergunta validada duas vezes como uma atividade. Sem ocorrência medida, FECHAR entrada até sonda. app/chamados/services/painel.py:289-314, app/chamados/services/verbos.py:252-283.
-- 2706 D05 parcialmente pousado. Fases e aguarda_admin conservados. Campo aditivo explicitamente identificável de exigibilidade ausente. Cruza ESMERIL-V2 em app/api/views.py:2522-2537. app/chamados/services/tarefa_do_dia.py:513-540.
-- 2707 JA FAZ para sinais registrados e decisões humanas. A recusa pré-registro permanece e já tem dona DIA-CHAO-S148-APP. ESPERA PALAVRA pelo corte AEJ que proíbe tocar a batida e exige aval novo de construção. app/ponto/registro_batida.py:220-229, app/config/crons.py:682, app/docs/BACKLOG.md:1961, app/docs/CORTES.md:4961-4969.
-
-_3164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3165 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
