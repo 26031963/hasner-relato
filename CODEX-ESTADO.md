@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:27** · publicado em **01/01/2027 23:28** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:33** · publicado em **01/01/2027 23:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:33 · sessao 1369119a9166 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: peça 2 cabe na estrutura existente; a cura da peça 1 é pré-requisito | proximo: RED da leitura em lote e da validação sob trava | onde: app/ponto/services/geofence.py:417
+
+## 1. Lugar da equipe — contrato de entrada
+
+- Função proposta em `geofence.py`, recebe os postos já carregados e `agora`, devolve um resultado por posto. Uma chamada atende lista, detalhe e validação. Anexo x_1_aval.txt:10-12.
+- Consulta `Batida` com `agora - 30 dias <= timestamp <= agora`, `retratada_em__isnull=True`, `gps_accuracy__gte=0`, `gps_accuracy__lte=100`, posição completa conforme `tem_gps`. app/ponto/models.py:63-70; app/ponto/services/geofence.py:126.
+- Universo, em uma consulta com dois ramos unidos por OR:
+  - `posto_efetivo_id__in=ids`: substituição realizada no posto consultado, inclusive por pessoa de outra equipe.
+  - `posto_efetivo__isnull=True`, `ordem_substituicao__isnull=True`, `colaborador__posto_id__in=ids`, `colaborador__situacao='ativo'`, sem histórico recente dos três motivos. app/ponto/models.py:87-106; app/colaboradores/models.py:324-325.
+- A exclusão usa `NOT EXISTS` de `HistoricoVinculo` pelo colaborador, `data` no intervalo local correspondente e `motivo__in=('transferencia','vinculo','desvinculo')`. Os três motivos existem nos escritores. app/colaboradores/views.py:451,846,879.
+- O histórico serve exclusivamente para excluir. A substituição registrada no posto permanece elegível mesmo quando a pessoa mudou de vínculo. Anexo x_1_aval.txt:10.
+- Agrupar pelo posto efetivo ou pelo posto da ficha, contar pessoas distintas e dias distintos por `timezone.localtime(timestamp).date()`. Calcular medianas separadas dos dois campos. app/ponto/models.py:106; app/core/views_gestao_campo.py:222.
+- Previsão de **uma consulta adicional**, independentemente do número de postos, usando `Exists` e `values_list`. Plano SQL real [nao verificado].
+- Índices existentes: `batida_timestamp_idx` e unicidade colaborador/timestamp. Um índice composto no histórico por colaborador, data e motivo ajudaria futuramente. O aval proíbe migration nesta peça. app/ponto/models.py:111-114; app/colaboradores/models.py:572-580; anexo x_1_aval.txt:26.
+
+## 2. Tabela de decisão e limites
+
+Sejam N as batidas elegíveis, D os dias, C as batidas dentro do raio em torno da mediana, F as batidas fora do raio do pino atual e R o resultado de `raio_do_posto`. app/ponto/services/geofence.py:86,199; anexo x_1_aval.txt:10-11.
+
+| Caso | Entrada | Resposta e texto proposto |
+|---|---|---|
+| a | N≥10, D≥3, 10C≥7N, pino existente, distância>R | Dois pontos, distância, pessoas e batidas. “A equipe bate a X m do local cadastrado.” Validar. |
+| b | N≥10, D≥3, 10C≥7N, sem pino | Um ponto. “O posto está sem local cadastrado.” Validar. |
+| c | N≥10, D≥3, 10C<7N e (sem pino ou 2F>N) | “A equipe bate em lugares diferentes.” |
+| d | Demais combinações | Quadro ausente. |
+
+Fonte de todas as transições: anexo x_1_aval.txt:11.
+- Igualdade no raio conta dentro. Exatamente 10 batidas, três dias e 70% satisfazem os mínimos. Maioria significa estritamente mais da metade. Anexo x_1_aval.txt:10-11.
+- Uma pessoa distinta: destacar “Estas batidas são de uma só pessoa”. Marca na lista para a) e b). Anexo x_1_aval.txt:11.
+- `calcular_distancia` devolve metros inteiros truncados. Os limites devem usar essa mesma função, inclusive os 50 m. app/ponto/services/geofence.py:86-92.
+
+## 3. Mapa no celular
+
+- O mapa Leaflet do registro de ponto já usa CSS e JS locais, dois pontos e círculo. app/templates/ponto/bater_ponto_v2.html:6,138,231-251.
+- O fio já ajusta o enquadramento aos dois pontos com `fitBounds`. app/templates/chamados/fio_colaborador.html:321-333.
+- Outra engine existente, Google Maps, é carregada nas duas cascas e usa uma gaveta de 600 px. app/templates/base.html:88; app/templates/base_app.html:80; app/static/js/geo-colab-map.js:21,36.
+- Caminho proposto: Leaflet local, mapa dentro do cartão, largura 100%, altura aproximada de 220 px, marcadores identificados e `fitBounds`. Texto permanente com os mesmos fatos do mapa. app/templates/core/gestao_campo.html:13-17; app/templates/chamados/fio_colaborador.html:323-333.
+- Recursos externos: imagens dos mapas OpenStreetMap. O Leaflet já está no estático. A política CSP efetiva em produção nas duas cascas é [nao verificado]. app/config/settings/base.py:54-67; app/templates/base.html:89; app/templates/base_app.html:81.
+- A página usará posições das batidas existentes. Anexo x_1_aval.txt:14.
+
+## 4. O ato
+
+- Nova rota proposta `webview/gestao-campo/posto/<pk>/validar/`, exclusivamente POST, com CSRF. Endereços atuais conservam seu contrato de leitura. app/core/urls.py:26-32; app/config/settings/base.py:59.
+- Entrada: PK da rota e um comprovante assinado do lugar exibido, vinculado ao posto. O lugar exibido serve para comparação. Anexo x_1_aval.txt:12; implementação [nao verificado].
+- Verificar `gestao_campo_liberada`, recorte atual, abrir transação, travar o posto com `select_for_update(no_key=True)` e repetir o recorte após a trava. A porta de atribuição de supervisores usa essa mesma trava. app/core/views_gestao_campo.py:44; app/colaboradores/services/estrutura.py:317,454.
+- Refazer a conta. Se deixou de ser a)/b) ou o lugar mudou mais de 50 m, recusar e pedir nova leitura. Exatamente 50 m é permitido. Anexo x_1_aval.txt:12.
+- Chamar `atualizar_posto(posto, ator=request.user, latitude=..., longitude=...)`. A porta grava precisamente as chaves recebidas por `update_fields`. app/colaboradores/services/estrutura.py:157-177.
+- Trilha própria usando `evento`, com ator, antes e depois, `estrito=True`, na mesma transação. O horário já é campo automático. app/core/observ.py:94-153; app/core/models.py:371.
+- Dois toques concorrentes: o segundo espera a trava, relê o pino já corrigido e encontra caso d). Uma gravação e uma trilha. Anexo x_1_aval.txt:12.
+- Os campos têm sete casas decimais, `max_digits=10`. A mediana deve ser normalizada à precisão persistida antes da apresentação e da conta. Isso mantém a comparação consistente após gravar. app/colaboradores/models.py:265-266.
+- Após commit, o sinal reavalia chamados GPS vivos. Na cópia atual, seleciona apenas colaboradores da ficha do posto e julga todas as ocorrências contra ela. A peça 1 precisa corrigir esse universo. app/ponto/signals.py:330-346; app/ponto/services/geofence.py:432-445.
+- Outro sinal existente revalida disputas abertas de posto desativado quando o posto está ativo. app/colaboradores/signals.py:49-83.
+- A central pode salvar posteriormente um formulário antigo com o pino anterior. Saldo expressamente aceito. app/colaboradores/views.py:1048-1071; anexo x_1_aval.txt:12.
+
+## 5. Confirmação e portas
+
+- Usar a confirmação da casa, “Este lugar é mesmo o posto?”, com Confirmar e Cancelar. Nas duas cascas o componente já existe. app/templates/core/_dialogo.html:119-141; app/templates/base.html:395; app/templates/base_app.html:145.
+- Após confirmar, feedback durante o processamento e retorno ao detalhe por redirect. Mensagens propostas: “Local do posto atualizado” ou “O lugar mudou. Confira novamente”. app/docs/LEIS-UI.md:56; app/templates/base.html:328; app/templates/base_app.html:92.
+- Posto alheio, inexistente, inativo ou perdido: 404 no GET do detalhe e no GET/POST direto do endereço novo, com requisição autenticada e CSRF válido. POST antigo continua 405. app/core/views_gestao_campo.py:143-152; anexo x_1_aval.txt:13.
+
+## 6. MEDIR
+
+- Universo informado: 24 postos previstos, 79 colaboradores. Anexo x_1_aval.txt:3.
+- Postos a)/b): **[nao verificado]**. Postos c): **[nao verificado]**. Total de quadros a)+b)+c): **[nao verificado]**. Chamados que encerrariam: **[nao verificado]**.
+- A sonda deve usar a função da peça 2 em lote, dentro de transação de leitura, e comparar a reavaliação dos chamados com o pino atual e com os pinos propostos simultaneamente. Contar chamados distintos que perderiam a premissa. app/core/views_gestao_campo.py:111-118; app/ponto/services/geofence.py:417.
+- A função real é `reavaliar_chamados_geofence(chamados, aplicar=False)`: hoje lê `ch.colaborador.posto`, que pode receber o pino em memória. Após a peça 1, garantir que a leitura em seco aceite os postos propostos por identidade, inclusive substituições. app/ponto/services/geofence.py:417-445.
+- Perder premissa e efetivamente encerrar são contagens distintas. Conferir `retencao_da_retratacao` e `reconciliaria()`, ambas leituras. A equivalência integral com a cerca transacional de competência permanece [nao verificado]. app/chamados/reconciliador.py:442,593-604; app/chamados/models.py:712.
+- Saída agregada apenas. O comando atual imprime identificação individual, portanto sua saída bruta é inadequada ao AVISO. app/ponto/management/commands/reconciliar_geofence.py:34-39.
+
+## 7. CENSO
+
+**LEITORES**
+- Lista e detalhe: app/core/views_gestao_campo.py:127,143; app/core/views_supervisao_campo.py:24,44; app/templates/core/gestao_campo.html:13,33.
+- Dono e equipe: app/colaboradores/services/estrutura.py:242,454.
+- Cerca e consumidores: app/ponto/services/geofence.py:254,417; app/ponto/signals.py:341; app/ponto/management/commands/reconciliar_geofence.py:25.
+- Demais leitores do juiz: app/api/views.py:2374; app/api/views_core.py:943; app/ponto/views.py:3239; app/chamados/services/acoes_chamado.py:345; app/colaboradores/views.py:2834.
+
+**ESCRITORES**
+- Edição do pino: app/colaboradores/services/estrutura.py:157; chamada da central em app/colaboradores/views.py:1071. Admin somente leitura em app/colaboradores/admin.py:58.
+- Dono do posto: app/colaboradores/services/estrutura.py:273,279,295.
+- Histórico de vínculo: app/colaboradores/services/historico_vinculo.py:7,20.
+- Registro da substituição: app/api/views.py:595; app/api/views_core.py:573; app/ponto/services/triagem_batida.py:702.
+- Trilha e encerramento: app/core/observ.py:94; app/chamados/reconciliador.py:562.
+
+**PROVAS**
+- Leitura, ausência de escrita SQL, contagem estável, sigilo e navegação a 375 px: app/core/tests/test_gestao_campo.py:235,448,613,673.
+- Reavaliação seca, fechamento, chamado ainda fora e sinal: app/ponto/tests/test_reconciliar_geofence.py:68,91,99.
+- Selos do juiz, raio, porta de cadastro e diálogo: app/ponto/tests/test_contract_geofence_juiz_unico.py:44,55; app/core/tests/test_selo_raio_de_um_sitio.py:89; app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52; app/core/tests/test_contract_l8_dialogo.py:86.
+- Duas cascas e mapa existente: app/colaboradores/tests/test_geo_painel.py:40.
+
+**TESTES QUE CAEM** [nao verificado]
+- O teste atual recusa escrita nas rotas antigas, exige SQL constante e impõe teto de 14 consultas na lista e 15 no detalhe. Uma consulta adicional pode estourar esse teto. Execução [nao verificado]. app/core/tests/test_gestao_campo.py:245-274.
+- Com a rota de escrita independente, o teste de somente leitura continua compatível. Os selos mordem uma segunda porta de cadastro, raio duplicado ou confirmação nativa. app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52; app/core/tests/test_selo_raio_de_um_sitio.py:89; app/core/tests/test_contract_l8_dialogo.py:86.
+
+Padrões realizados: Single Writer Principle, Clock Injection, evento após commit e idempotência do ato. app/docs/GLOSSARIO.md:12,15,19,30.
+
+## 8. RED e oito defeitos para plantar
+
+- Matriz RED: os quatro casos da tabela, limites 9/10 batidas, 2/3 dias, 60%/70%, dentro/no raio/fora, 50/51 m, uma pessoa, cancelamento, sucesso e desaparecimento do botão. Anexo x_1_aval.txt:10-12.
+- Defeitos plantados, cada qual com teste que deve falhar: (1) posto alheio, (2) troca de dono entre abertura e toque, (3) dois toques, (4) recém-transferido contaminando mediana, (5) substituição atribuída ao posto errado, (6) retirada incluída, (7) raio ou endereço gravado junto, (8) limite de 50 m ignorado. Anexo x_1_aval.txt:23. [nao verificado]
+- Caso de origem obrigatório: três chamados encerrados com trilha, quarto chamado ainda vivo e botão ausente, nas duas cascas a 375 px. Anexo x_1_aval.txt:4,27.
+
+**Orçamento estimado** [nao verificado]:
+- Produto: `geofence.py` 62, `views_gestao_campo.py` 55, `urls.py` 1, `gestao_campo.html` 34, JS do mapa 25. Total **177/190**.
+- Testes: serviço 85, `test_gestao_campo.py` 115. Total **200/210**. Duas voltas. Anexo x_1_aval.txt:25. [nao verificado]
+
+## 9. PERGUNTAS
+
+Zero perguntas de lei. A construção tem contrato suficiente. Permanecem pendentes os números da sonda, a confirmação da CSP em produção e os resultados dos testes [nao verificado]. [nao verificado]
+
+## 01/01 23:33 · sessao 912a56bbf689 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: quatro pontos de escape incorreto confirmados por leitura | proximo: corrigir na saida e provar no navegador | onde: app/templates/ponto/fila_justificativas.html:68
+
+## 1. Os quatro achados
+
+- **A — Fila de justificativas.** O `status` vem do endereço e chega ao contexto sem normalização. Entra diretamente em código JavaScript dentro de um atributo HTML. O escape automático do Django protege o HTML, mas o navegador decodifica as entidades do atributo. app/ponto/views.py:1723-1774, app/templates/ponto/fila_justificativas.html:68.
+- **B1 — Turnos abertos.** O `escapejs` protege a passagem inicial do nome para JavaScript. Depois, o nome volta a ser interpretado como HTML pelo `innerHTML`. app/templates/ponto/turnos_abertos.html:78, app/templates/ponto/turnos_abertos.html:128-132.
+- **B2 — Dashboard.** O nome sai do banco pelo JSON e entra diretamente na montagem de HTML da gaveta. app/core/views.py:1025-1054, app/templates/core/dashboard2.html:277-284.
+- **B3 — Espelho em lote.** A busca mostra o nome corretamente com `textContent`, mas a tabela de selecionados usa `innerHTML`. app/relatorios/views.py:853-863, app/templates/relatorios/espelho_lote.html:101-102,152.
+
+Nos três casos B, o navegador pode interpretar como marcação um texto que deveria permanecer literal. A própria casa documenta esse defeito. app/static/js/hasner-ui.js:73-88.
+
+A execução efetiva de JavaScript e a prova no navegador ficam [nao verificado].
+
+## 2. Permissões e cadastro
+
+| Tela | Exigência | Fonte |
+|---|---|---|
+| Justificativas | `ver_justificativas` | app/ponto/views.py:1718-1721 |
+| Turnos abertos | Login e `ver_painel_situacional` | app/ponto/views.py:385-388 |
+| Dashboard | Login e `ver_dashboard_gestao` | app/core/views.py:144,186,992 |
+| Espelho em lote | Login e `ver_relatorios` | app/relatorios/views.py:23-26,1214-1226 |
+
+O juiz comum também recusa usuários anônimos e inativos. app/colaboradores/mixins.py:348-356.
+
+A autorização não resolve o escape incorreto de A. O comportamento de um link externo preparado fica [nao verificado].
+
+**Gravação do nome**
+
+- Admissão e edição exigem `editar_cadastro`. app/colaboradores/views.py:1357-1359,1513-1515.
+- O campo aceita até 200 caracteres, sem validador específico para sinal de menor. app/colaboradores/models.py:322.
+- A validação de tamanho confere comprimento. app/core/validacao.py:46-59.
+- O Django admin de colaboradores é somente leitura. app/colaboradores/admin.py:73, app/core/admin.py:66-79.
+- A confirmação de contato pelo próprio colaborador grava telefone e e-mail. app/core/views.py:1137-1158.
+- O importador localizado grava telefone e e-mail. app/colaboradores/management/commands/importar_telefones_nexti.py:110-113.
+
+Outras portas próprias ou importadores que gravem o nome [nao verificado].
+
+## 3. Outros pontos para revisão preventiva
+
+A varredura textual encontrou outros lugares que merecem a mesma conferência de escape. A exploração deles [nao verificado].
+
+| Arquivo | Linha |
+|---|---:|
+| app/templates/core/painel_operacional.html | 370 |
+| app/templates/core/painel_tv.html | 220-233 |
+| app/templates/relatorios/historico_chamados.html | 170-173 |
+| app/templates/inteligencia/index.html | 255 |
+
+## 4. Conserto e prova
+
+A casa já possui **`hxEsc()`**, usado inclusive na busca do espelho avulso. app/static/js/hasner-ui.js:81-88, app/templates/relatorios/espelho_pdf_avulso.html:132.
+
+- **A:** codificar o parâmetro de URL e aplicar `escapejs` no contexto JavaScript. app/templates/ponto/fila_justificativas.html:68.
+- **B:** aplicar `hxEsc()` aos valores textuais inseridos no HTML ou usar `textContent`. app/templates/ponto/turnos_abertos.html:130, app/templates/core/dashboard2.html:280, app/templates/relatorios/espelho_lote.html:101.
+
+**Teste vermelho proposto.** Aproveitar a guarda existente de valores crus em HTML e acrescentar prova de navegador com texto literal contendo caracteres especiais. app/core/tests/test_contract_template_bem_formado.py:180-184, app/core/tests/test_smoke_chromium.py:92-135.
+
+Quatro regressões que a prova deve detectar em ambiente isolado:
+
+1. Perda da codificação do filtro.
+2. Perda da preservação literal do nome em Turnos.
+3. Perda da preservação literal do nome no Dashboard.
+4. Perda da preservação literal do nome no Espelho.
+
+Resultado vermelho e mutantes executados [nao verificado].
+
+**Estimativa inicial:** até 20 linhas de produto e 80 de teste [nao verificado]. [nao verificado]
+
+Os dois modelos em `templates/ponto/` exigem mão única e leitura final com `APROVA-DIFF`. A classificação considera qualquer segmento `ponto/` ou `folha/` no caminho. CLAUDE.md:163-165,357-358, bin/mao_unica.py:26,233-241.
+
+## 5. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| Já faz? | A casa tem a função de escape e a guarda, mas os quatro pontos escaparam. app/static/js/hasner-ui.js:73-88, app/core/tests/test_contract_template_bem_formado.py:180-184. |
+| Quanto afeta? | Quatro telas confirmadas por leitura. Pessoas, dias, minutos e competências afetadas [nao verificado]. |
+| Cabe em saída existente? | Sim, reutilizar a função e a guarda existentes. app/core/tests/test_contract_template_bem_formado.py:115-126. |
+| Depende de juiz em obra viva? | Nenhuma alteração de juiz é necessária para a correção proposta. CLAUDE.md:273-275. |
+| Teto | Proposta de uma fatia, duas voltas, 20 linhas de produto e 80 de teste [nao verificado]. | [nao verificado]
+
+**Recomendação:** registrar o achado antigo e tratar a correção em uma fatia pequena de segurança, conforme o destino previsto para achados fora do marco. CLAUDE.md:172-174.
+
+Nenhum arquivo foi criado, editado ou apagado. A revisão ficou restrita à leitura. O hash Git da cópia [nao verificado].
 
 ## 01/01 23:27 · sessao bc31c19e95da · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -795,40 +993,4 @@ Aviso da subida deve mencionar o reaparecimento de Último acesso. `app/template
 
 Instrumentos têm unidades de chamadas, obras, arquivos e recusas. Colabs/dias de produção [nao medido]; a sonda pertinente para cada instrumento é o seu contador de eventos na janela, sem consulta de modelo de folha, conforme os caminhos acima. Avais originais de 26/11 e 07/12 registrados em `app/docs/PROMPTS.md:3019,3619–3623`; literal correspondente em CORTES [nao verificado]. Nenhuma obra nova sugerida.
 
-## 01/01 23:06 · sessao 21cd6812980f · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-TRIAGEM: bloqueia 1 | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
-
-**1. MESMA CLASSE? Sim.**
-
-- x_4: “perde esses espaços na recusa”. `x_4_leitura_e_triagem_anteriores.md:7`.
-- x_1: “o navegador descarta essa primeira quebra”. `x_1_leitura.md:6`.
-
-**2. O FATO.** Na recusa, desaparece somente a primeira quebra inicial da observação. Reprodução no navegador [nao verificado]. `app/templates/colaboradores/partials/_form_regularizar.html:12`.
-Ao registrar, o `.strip()` já retiraria todas as quebras e espaços das pontas. O gravado permanece igual. Há perda do digitado na devolução do formulário. `app/colaboradores/views.py:3323,3337,3340`, `app/chamados/services/regularizacao_ext.py:253`.
-
-**3. SEGURA.** Entrega obrigatória do aval descumprida: “o que digitou ainda la”. É o mesmo fundamento da triagem anterior. Nenhum outro motivo de bloqueio demonstrado para esse achado. `x_2_aval.txt:13`, `CLAUDE.md:166-171`.
-
-**4. TROCA.** Sim. Inserir uma quebra imediatamente após `box-sizing:border-box;">`, seguida de `{{ motivo }}</textarea>`, sem indentação adicional. `app/templates/colaboradores/partials/_form_regularizar.html:12`.
-No teste, iniciar o motivo com `\n` na linha 32 e exigir `">\n\n  selfie travou no posto  </textarea>` na linha 102. Manter a conferência do gravado na linha 46. `app/chamados/tests/test_regularizacao_criar_view.py`.
-**Teto: produto 40/40, testes 61/70.** A observação inicialmente vazia continua vazia, pois o navegador consome a quebra acrescentada. Execução [nao verificado]. `x_3_peca.patch`, `x_2_aval.txt:21`. [nao verificado]
-
-**5. FILA.** Nenhum dos seis estabelece outro bloqueio nesta triagem (`x_1_leitura.md:19-24`, `CLAUDE.md:166-174`).
-
-- Permissão depende de decisão do dono. `x_2_aval.txt:22`.
-- Consumidor do diagnóstico e prova visual são conferências pendentes do Pronto [nao verificado].
-- Hora sem dia conserva a regra anterior. `app/colaboradores/views.py:3327-3329`.
-- Retorno ao parcial pelas entradas normais [nao verificado].
-- Numstat real e mensagem do commit [nao verificado]. [nao verificado]
-
-## 01/01 23:05 · sessao 8a0a12fa72f2 · - · - · origem=Ronald (tmux)
-
-- **3012 AVAL-DO-CHAT — JA FAZ.** Pousado em 11/12 às 08:18, merge `0844e7bab`. Ordem e escopo passam pela lei viva, preservados corte Ronald e `!`. CLAUDE.md:208-216,232-245; app/docs/RELATO.md:8551; app/docs/LEIS.md:140.
-- **3013 LAÇO — JA FAZ.** Mesma entrega. Em 11/12 às 07:51, ORÁCULO teve dois bloqueios em cada laudo e disparou leitura, suspendendo novo construtor. Agora contempla também repetição da classe e testes da suíte. CLAUDE.md:217-245; app/docs/RELATO.md:8519; app/docs/CORTES.md:1148-1153.
-- **3014 TUDO-ANDA — FECHAR.** Em 11/12 às 07:57, havia duas vagas ocupadas de quatro. Às 08:05, as vagas livres receberam SAÍDA e ORÁCULO. Hoje são dois construtores por corte posterior. app/docs/RELATO.md:8529,8538; .claude/skills/fila-e-dossie/SKILL.md:16-24; app/docs/CORTES.md:1092,1475,2672; bin/codex_vagas.conf:1.
-- **3016 JUIZ-VE-AVAIS — JA FAZ.** Em 11/12, recibo das 20:10 ficou sem colher até 22:43. O código atual lista o recibo com rc 3, inclusive em subdiretório de versão. Pousou em 12/12 às 07:33; efeito registrado às 08:28. app/docs/RELATO.md:9106,9236,9261; bin/rc_sem_colher.py:504-532,904,926; bin/tests/test_rc_sem_colher.sh:1173-1177.
-- **3017 VOLTA-DO-MEIO — JA FAZ.** Em 12/12 às 00:50, a primeira volta da FOLHA levou 1.004 segundos e encontrou nove B023 e um selo vermelho. Pousada às 07:39, merge `6d4b3f393`. Regra vigente contempla impacto e import tardio. app/docs/RELATO.md:9185,9237; CLAUDE.md:150-154; bin/volta_intermediaria.sh:54-108; app/docs/CORTES.md:1027,2501-2512.
-
-Para os cinco, teto de abertura zero, nenhum arquivo das obras de produto indicadas em comum nos caminhos examinados. Instrumentos da fábrica não têm consulta de colabs/dias. Impacto atual [nao medido], sondas mínimas por despachos, pares de laudos, minutos de vaga ociosa, recibos não colhidos e recortes sem volta. Execução atual [nao verificado].
-
-_3247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3249 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
