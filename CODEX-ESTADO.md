@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 22:58** · publicado em **01/01/2027 22:59** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:02** · publicado em **01/01/2027 23:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:02 · sessao a93877d72d89 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão certificar REDs, mutantes e suíte | onde: app/colaboradores/views.py:3340
+
+Troca aplicada. Os hashes dos seis arquivos resultantes coincidem integralmente com `x_1_troca.patch`. Nenhuma divergência de linha identificada. [nao verificado]
+
+### Decisões
+
+- **R-1:** página com `base_tpl` e formulário compartilhado. `app/templates/colaboradores/regularizar.html:1`
+- **R-2:** retorno pela autoridade existente, preservando o envelope. `app/colaboradores/views.py:3320`
+- **R-3:** sucesso com nome, dias e confirmação pendente. `app/colaboradores/views.py:3343`
+- **R-4:** observação integral na recusa e aparada na gravação. `app/colaboradores/views.py:3323`, `:3340`
+- **R-5:** data ou hora inválida tratada antes da gravação. `app/colaboradores/views.py:3331`
+- **R-6:** permissão 403 preservada. `app/colaboradores/views.py:3317`
+
+### Teto conferido
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `colaboradores/views.py` | 22 |
+| `colaboradores/services/drawer.py` | 1 |
+| `_form_regularizar.html` | 8 |
+| `regularizar.html` | 8 |
+| **Produto** | **39/40** |
+| `test_regularizacao_criar_view.py` | 59 |
+| `test_selo_volta_ao_contexto.py` | 2 |
+| **Testes** | **61/70** | [nao verificado]
+
+### Mutantes a certificar
+
+- Servir novamente o parcial isolado ou redirecionar ao Painel. `app/chamados/tests/test_regularizacao_criar_view.py:74`, `:77`
+- Descartar os valores na recusa ou retirar o tratamento de `ValueError`. `app/chamados/tests/test_regularizacao_criar_view.py:98-109`
+- Aparar a observação na recusa. `app/chamados/tests/test_regularizacao_criar_view.py:102`
+- Gravar a observação com os espaços das pontas. `app/chamados/tests/test_regularizacao_criar_view.py:46`
+
+`git diff --check HEAD` passou. Suíte, RED executado, mutantes e prova no navegador ficam para certificação da sessão [nao verificado]. Entrega na cópia, sem commit. [nao verificado]
 
 ## 01/01 22:58 · sessao 76656159b7b5 · O280 · verificador · origem=Code
 
@@ -683,109 +720,4 @@ A conferência do código e da lei viva ficou pendente. Os registros fornecidos 
 
 Nenhuma abertura de obra foi confirmada pela leitura do código. [nao verificado]
 
-## 01/01 21:45 · sessao 1e11c9405cd9 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir RED, mutantes e suíte, e encaminhar ao opus final | onde: app/ponto/calculador/ajustes_semanais.py:158
-
-## 1. Entrega
-
-Apliquei integralmente o **x_4_troca.patch**, na BASE `31d15ffa114f84235bd050e89ce1f7c9eb7b171d`, sem alterações adicionais.
-
-Os seis hashes resultantes coincidem com os do anexo.
-
-| Arquivo | Linhas inseridas | Hash |
-|---|---:|---|
-| ajustes_semanais.py:7 | 62 | `b322c70547` |
-| cadastro.py:15 | 4 | `41868c641a` |
-| diff_calculador.py:30 | 8 | `87e7119350` |
-| test_v3_ajustes_semanais.py:8 | 61 | `0461407051` |
-| test_v3_cadastro_por_dia.py:120 | 3 | `813f2188e6` |
-| test_s5b_porta_unica.py:68 | 2 | `2735804507` |
-
-**Teto conferido por `git diff --numstat HEAD`.**
-
-- Produto: **74/75**.
-- Testes: **66/66**. [nao verificado]
-- Seis arquivos com sintaxe Python validada por AST.
-- Novos `except`: **0**.
-- Novos `fallback`: **0**.
-- `git diff --check HEAD` sem apontamentos.
-- HEAD permanece na BASE, sem commit. [nao verificado]
-
-Suíte, RED executado, mutantes executados e igualdade dos pagamentos [nao verificado]. [nao verificado]
-
-## 2. Conferência das decisões
-
-| Decisão | Leitura estática | Onde |
-|---|---|---|
-| D-1 | Uma resposta de nove campos por semana, preservando ordem e competência. | ajustes_semanais.py:16,128–134,160–161 |
-| D-2 | Domingo seleciona a fórmula. Cadastro indisponível produz dúvida com causa. | ajustes_semanais.py:137–146 |
-| D-3 | Norma nova com divisor seis. Origem: 120/6 = 20. | ajustes_semanais.py:150–156 |
-| D-4 | Fórmula antiga por dias trabalhados e repousos reconhecidos. Feriado editado ambíguo deixa reflexo indeterminado. | cadastro.py:69; ajustes_semanais.py:151–156 |
-| D-5 | Cotas comuns mais HE semanal autorizada. Folga e dobra excluídas. Ressalvas de composição destinadas à fatia 11. | ajustes_semanais.py:116–144 |
-| D-6 | Falta decidida produz uma perda semanal, com reflexo zero. | ajustes_semanais.py:135–148 |
-| D-7 | Dúvida preserva base conhecida. Falta decidida prevalece sobre a dúvida. | ajustes_semanais.py:138–148 |
-| D-8 | SDF e ciclos excluídos. Ressalva na causa do SDF misto. | ajustes_semanais.py:19–24,132–134 |
-| D-9 | Horista com perda decidida recebe zero, inclusive com cadastro ausente, um repouso ou vínculo misto. Horas normais passam por `sobra` e limite inferior zero. | ajustes_semanais.py:147–159 |
-| D-10 | Semana vazia, julgada e sem falta conserva o descanso com reflexo zero. | ajustes_semanais.py:145–156 |
-| D-11 | Comando publica um registro adicional por semana, identificado pelo ID. Selo inclui a porta nova. | diff_calculador.py:114–121; test_s5b_porta_unica.py:68,98 |
-| D-12 | Corrigida a conta das horas normais. Permanecem as comparações diretas da família encaminhada à fatia 11. | ajustes_semanais.py:119,141,144,158; pontualidade.py:73 |
-
-## 3. RED e mutantes
-
-Na BASE, os três novos testes semanais encontram primeiro a ausência do campo `repouso` em `CadastroDia`, exigido pelo `_replace` da montagem do cenário. O motivo é verificável estaticamente em `cadastro.py:15` e `test_v3_ajustes_semanais.py:47`. [nao verificado]
-
-As mordidas específicas esperadas são as seguintes.
-
-| Caso | Gabarito | Mutante a plantar |
-|---|---|---|
-| Origem, ambos os regimes | 20 e 48 | Trocar `vezes, divisor = [True], 6` por `[True], 5`. |
-| F12 | Base 150, reflexo 60 | Remover `if q.origem not in ('folga','feriado')`. |
-| Falta e suspensão | Perdido, reflexo zero | Remover `if True in faltas.values()` da seleção de `descanso`. |
-| Abono | Conservado, reflexo 20 | Incluir o dia abonado entre os trabalhados do divisor antigo. |
-| Turno aberto | Base conhecida 120, reflexo nulo | Retirar `None in faltas.values()` da dúvida. |
-| Atraso de seis minutos | Conservado | Fazer a perda considerar também atraso positivo. |
-| Extra diária e semanal | 180/6 = 30 | Trocar `base = decidida+semanal` por `base = decidida`. |
-| HE sem decisão | Base zero, reflexo pendente 20 | Somar `espera` à base decidida. |
-| SDF e 12x36 | Campos nulos e causa | Suprimir a exclusão em `if _fora_da_semana(cs)`. |
-| Horista | 2.400/6 = 400 | Trocar o divisor seis por cinco. |
-| Horista com perda | Zero nos seis arranjos | Trocar `0 if True in tipos else None` por `None`. |
-| Resto e negativo do horista | Zero | Trocar `max(0,sobra(s.trabalho,max(s.excedente,base+espera)))` pela subtração direta. |
-
-Locais dos gabaritos: `test_v3_ajustes_semanais.py:199–232`. Locais das regras: `ajustes_semanais.py:118–159`. Execução dos mutantes [nao verificado].
-
-**Demais selos e propriedades**
-
-- Cadastro — na BASE, a leitura de `.repouso` encontra campo inexistente. Mutante: substituir a expressão de `repouso` por `trabalha is False`, eliminando a distinção dos feriados. `test_v3_cadastro_por_dia.py:120–122; cadastro.py:69`.
-- Porta única — na BASE, falta a chamada exigida pelo conjunto `permitidas`. Mutante: remover `descanso_e_reflexo(...)` do comando. `test_s5b_porta_unica.py:68–91; diff_calculador.py:116`.
-- Idempotência e ordem dos dias — comparação da segunda execução com mapas invertidos. `test_v3_ajustes_semanais.py:53–54`.
-- Consultas — o caminho do teste está dentro de `assertNumQueries(0)`. `test_v3_lavratura_dia.py:25–43`. [nao verificado]
-
-## 4. Ressalvas e defeitos adicionais a plantar
-
-Mantive a troca literal, conforme solicitado. Discordo de considerar integralmente encerradas estas verificações.
-
-| Caso sem prova suficiente | Trecho literal → troca do mutante |
-|---|---|
-| Domingo com cadastro diferente da segunda | `cs[-1].parametros` → `cs[0].parametros`. O cenário atual uniformiza o cadastro. `ajustes_semanais.py:137; test_v3_ajustes_semanais.py:47`. |
-| Ordem de várias semanas | `for s in semanas:` → `for s in reversed(semanas):`. O teste atual recebe uma semana. `ajustes_semanais.py:129; test_v3_ajustes_semanais.py:196`. | [nao verificado]
-| Competência na virada | `Descanso(*s[:3],` → `Descanso(*s[:2], (s.segunda.month,s.segunda.year),`. O gabarito atual compara os campos financeiros. `ajustes_semanais.py:160; test_v3_ajustes_semanais.py:197`. |
-| Entrega dos fatos pelo comando | `descanso_e_reflexo(semanas,cadastro,noturno,lavrados)` → `descanso_e_reflexo(semanas,cadastro,noturno,{})`. O teste recompõe os fatos reais depois de interceptar a chamada. `diff_calculador.py:116; test_v3_ajustes_semanais.py:51–53`. | [nao verificado]
-| Escala 24x48 | `c.ciclo in TipoEscala.CICLICOS` → `c.ciclo == '12x36'`. Falta o caso explícito 24x48. `ajustes_semanais.py:21; test_v3_ajustes_semanais.py:227`. |
-| Apelido por atribuição anotada | `a=h.{porta}` → `a: object=h.{porta}` no cenário do selo. O reconhecedor trata `ast.Assign`. `test_s5b_porta_unica.py:99,703–706`. |
-
-A sobrevivência efetiva dos mutantes propostos está [nao verificado].
-
-**Divergências remanescentes**
-
-- SDF misto recebe a causa `SDF: parcela fixa`. Os valores saem nulos, mas a causa não identifica a mistura. `ajustes_semanais.py:24`.
-- D-12 conserva as comparações diretas de restos em `ajustes_semanais.py:119,141,144`, já destinadas à fatia 11.
-- B13, B14 e B15 têm cenários equivalentes com base de 120 minutos. Os gabaritos literais de 60 minutos solicitados não aparecem nos testes acrescentados. `test_v3_ajustes_semanais.py:201–211`. [nao verificado]
-
-A execução dos 33 defeitos plantados informados no brief permanece sob certificação da sessão [nao verificado].
-
-**LEI-AKITA:** origem=app/ponto/calculador/ajustes_semanais.py:124, testemunha=semana e falta julgadas, RED=test_v3_ajustes_semanais.py:199–232, quem-mais-le=diff_calculador.py:116, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0.
-
-_3222 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
