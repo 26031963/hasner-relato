@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 04:03** · publicado em **02/01/2027 04:03** (UTC-3)
+> Ultima resposta processada: **02/01/2027 04:54** · publicado em **02/01/2027 04:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 04:54 · sessao 0aaa690ef8e6 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: resolver o começo da conta na virada da meia-noite | onde: app/ponto/livro_marcacao.py:66
+
+**1. Decisões do pedido**
+
+V-1, V-3, V-4 e V-5 foram cumpridas. V-2 tem uma falha na garantia de que a primeira chave representa o primeiro toque cronologicamente. Não há alteração nos gravadores no diff fornecido. `app/chamados/management/commands/vigiar_fio_morto.py:218`, `:304`, `:319`, `app/ponto/livro_marcacao.py:66`, `:76`, `app/ponto/tests/test_livro_da_marcacao.py:329`.
+
+**2. BLOQUEIO — um dia inteiro pode ficar sem conferência**
+
+O gravador captura `chegada` antes de construir a linha e entrar na transação de inserção. Duas requisições concorrentes podem ganhar chaves em ordem diferente da chegada. `app/ponto/livro_marcacao.py:24`, `:32`, `:38`.
+
+Contraexemplo por leitura:
+
+- A chega às 23h59 do dia 1 e demora a inserir.
+- B chega às 00h01 do dia 2 e recebe a primeira chave.
+- A recebe a segunda chave.
+- O começo calculado será dia 3, embora exista toque recebido no dia 1.
+- Uma batida sem toque no dia 2 será excluída da conta.
+
+A inversão pode produzir falso zero quando atravessa a meia-noite. Dentro do mesmo dia, ela não altera o começo. Pelo critério cronológico de chegada, escolher a primeira chave só pode manter ou adiar esse começo. `app/ponto/livro_marcacao.py:59`, `:66-76`.
+
+O próprio teste cria chegadas fora da ordem das chaves e confirma a escolha pela chave. Falta resolver a divergência entre essa escolha expressa em V-4 e a garantia cronológica de V-2. `app/ponto/tests/test_livro_da_marcacao.py:295-308`.
+
+Ocorrência em produção [nao verificado].
+
+**3. Livro vazio na primeira manhã**
+
+Se ontem houve cinco batidas com canal, por exemplo, o vigia imprime `VFM|BATIDA_SEM_TOQUE=5 (esperado 0); nao alarma`. Isso inclui eventuais batidas anteriores à subida. `app/ponto/livro_marcacao.py:66-76`, `app/chamados/management/commands/vigiar_fio_morto.py:220`.
+
+O ESTADO publica:
+
+> **FORA DO ESPERADO** (carimbo inteiro): `batida_sem_toque` mediu 5 e o carimbo espera 0
+
+O caminho é `bin/fio_estado.py:125`, `:192` → `bin/gerar_estado.py:242`, `:382` → `bin/relato.sh:53`.
+
+É o comportamento deliberado de V-3. O valor efetivo da primeira manhã está [nao verificado].
+
+**4. Alarme e falha da consulta**
+
+Nenhum alarme de negócio novo. O placar também continua comparando somente suas duas chaves específicas. `app/chamados/management/commands/vigiar_fio_morto.py:88-89`, `:225-226`, `app/core/management/commands/pipeline_placar.py:148-149`.
+
+Se a consulta levantar exceção, o vigia abortará antes do carimbo. O elo seguinte poderá ficar esperando o arquivo de fim e atingir seu prazo. Esse tratamento de falha já existia nas demais contas, inclusive na D4, imediatamente anterior à nova. `app/chamados/management/commands/vigiar_fio_morto.py:198-222`, `:293`, `bin/cron_run.sh:20-33`, `app/config/crons.py:1921`, `bin/encadeado.sh:92-97`.
+
+**5. FILA 1 — custo crescente**
+
+Em 365 dias, serão **401.500 toques**.
+
+- A primeira chegada é buscada pela chave primária, com uma linha de resultado. `app/ponto/livro_marcacao.py:66`, `app/ponto/migrations/0084_livro_da_marcacao.py:17`.
+- A contagem inteira executa cinco consultas. As duas que selecionam toques do dia podem percorrer a tabela inteira, totalizando até 803 mil linhas examinadas nessas duas passagens, pois o índice disponível começa por `colaborador_id`. `app/ponto/livro_marcacao.py:66`, `:77-98`, `app/ponto/models.py:137`.
+- Plano efetivo, duração e impacto no prazo do vigia [nao verificado].
+
+**6. Enxugamento dos testes** [nao verificado]
+
+| Teste retirado | Conferência preservada | [nao verificado]
+|---|---|
+| Férias nas duas APIs | `app/ponto/tests/test_livro_da_marcacao.py:95-114` |
+| Desligado e situação inválida | `app/ponto/tests/test_livro_da_marcacao.py:99-116` |
+| Tipo inválido | `app/ponto/tests/test_livro_da_marcacao.py:101-118` |
+| Corpo malfeito, ativo e férias | `app/ponto/tests/test_livro_da_marcacao.py:102-118` |
+| Contagem normal, tipo trocado, canal nulo e vazio | `app/ponto/tests/test_livro_da_marcacao.py:339-348` |
+
+As retiradas de `_modelo()` também preservam sua conferência pelo caminho de `_toques()`. `app/ponto/tests/test_livro_da_marcacao.py:62-70`, `:250`, `:289`.
+
+A retirada da simulação da migration está correta. A BASE consultava `applied`, independentemente da existência de toques. Com migration registrada, o subcaso de livro vazio exige `comeco=None` e falha. Sem migration registrada, o subcaso seguinte exige um começo definido e falha. O RED permanece por construção. `app/ponto/tests/test_livro_da_marcacao.py:90`, `:329-338`. Execução efetiva na BASE após a retirada [nao verificado].
+
+**FILA 2.** A prova x_5 registra a morte do mutante que escolhe o último toque, enquanto x_4 propunha ordenar por `chegada`. O teste distingue também essa segunda troca, mas sua execução específica está [nao verificado]. Os mutantes de alarme e importação no topo produziram erros, sem a demonstração da asserção específica que os derrubou. `app/ponto/tests/test_livro_da_marcacao.py:295-308`, `app/core/tests/test_fio_mudo_placar.py:165-175`.
+
+**7. Dados pessoais**
+
+Nas saídas novas, somente datas, totais e motivos agregados. Nenhum nome, CPF ou identificador de colaborador. `app/ponto/livro_marcacao.py:89-98`, `app/chamados/management/commands/vigiar_fio_morto.py:220-222`, `:319`.
+
+O carimbo anterior já contém identificadores de colaboradores e datas no bloco `alcance`. Isso precede a peça. `app/chamados/services/vigia_fio.py:635`, `app/chamados/management/commands/vigiar_fio_morto.py:322`.
+
+**8. FILA 3 — mensagem do commit** [nao verificado]
+
+A frase «as contas vão para o estado da casa» é imprecisa. A segunda conta fica no stdout e no bloco informativo do carimbo. O ESTADO publica somente a primeira quando diverge de zero. `app/chamados/management/commands/vigiar_fio_morto.py:221`, `:319`, `bin/fio_estado.py:125`, `:192`.
+
+O aviso de sete dias previsto no aval permanece uma obrigação posterior à subida [nao verificado].
+
+**9. Tetos**
+
+A contagem da sessão é compatível com o diff fornecido.
+
+| Categoria | Conta | Total |
+|---|---:|---:|
+| Produto | 199 − 2 + 8 | **205/240** |
+| Teste | 370 − 20 + 19 | **369/370** | [nao verificado]
+
+Fontes das mudanças: `app/ponto/livro_marcacao.py:66`, `app/chamados/management/commands/vigiar_fio_morto.py:218`, `app/ponto/tests/test_livro_da_marcacao.py:348`, `app/chamados/tests/test_e4a2_c5_memoria.py:146`, `app/chamados/tests/test_o261_vigia_fio.py:1000`, `app/core/tests/test_fio_mudo_placar.py:165`.
+
+A cópia não contém o histórico Git acessível. A recontagem independente contra o estado anterior ao livro está [nao verificado].
+
+Uma janela de leitura do vigia excedeu o limite da dieta, abrangendo as linhas 75 a 233. Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
+
+## 02/01 04:53 · sessao d4bf24bad630 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: sessão registrar o corte e conferir a trava | onde: bin/tests/test_juiz_novo_tem_corte.sh:81
+
+1. **Decisões do x_1.** L-1 a L-6 cumpridas. L-7 está pendente. O corte foi autorizado no x_2 e consta no código, mas a busca literal no CORTES.md e no CORTES.json não o encontrou. A trava exige esse registro para permitir o pouso. Cabe à sessão completar a documentação. `app/core/juizes.py:361`, `bin/tests/test_juiz_novo_tem_corte.sh:47`, `bin/tests/test_juiz_novo_tem_corte.sh:81`.
+
+2. **As cinco retiradas.** Três participam de decisões operacionais relevantes.
+
+   - `abono_oferecido_no_dia` condiciona a autorização de gravar uma ausência aprovada. `app/ponto/services/veredito_celula.py:552`, `app/ponto/services/veredito_celula.py:654`.
+   - `lembrete_fim_turno` condiciona a abertura de chamado e justificativa no marco crítico. `app/ponto/management/commands/processar_alertas_turno.py:118`, `app/ponto/management/commands/processar_alertas_turno.py:316`.
+   - `turno_aberto_ha` alimenta a decisão de escalada e nascimento de chamado. `app/ponto/management/commands/processar_alertas_avancados.py:63`, `app/ponto/management/commands/processar_alertas_avancados.py:129`.
+
+   As retiradas foram expressamente autorizadas. Pelo diff do x_3, os leitores operacionais permanecem intactos. Os consumidores da lista geral encontrados são estruturais. A classificação de mão única depende das famílias de fechamento, célula, exportação e holerite, e nenhum dos cinco pertencia a elas. `bin/mao_unica.py:27`, `bin/mao_unica.py:145`, `app/core/mapa/contrato.py:158`.
+
+3. **Veto humano.** Corpo preservado pelo diff do x_3. As cinco ligações existem.
+
+   | Ligação | Prova |
+   |---|---|
+   | K9 | `app/ponto/services/fechamento.py:2078` |
+   | K10 | `app/ponto/services/fechamento.py:2094`, `app/ponto/services/fechamento.py:1905`, `app/ponto/services/fechamento.py:1925` |
+   | F6 | `app/ponto/services/fechamento.py:2111` |
+   | Janela da competência | `app/ponto/services/fechamento.py:2021`, `app/ponto/services/dia_pago.py:800` |
+   | Tranca | `app/ponto/services/fechamento.py:2085` |
+
+   Nenhuma ligação faltante identificada. O selo confere declarações contra as arestas efetivas. `app/core/juizes.py:2072`, `app/core/tests/test_piramide_dos_juizes.py:77`.
+
+4. **Tranca.** Resposta equivalente em todos os estados examinados.
+
+   | Estado | Resposta | Consultas por função |
+   |---|---|---:|
+   | Sem empresa | Aberta | 0 |
+   | Trancada | Trancada | 1 |
+   | Reaberta | Aberta | 1 |
+   | Trancada novamente | Trancada | 1 |
+
+   A nova tranca limpa `reaberto_em`, exatamente o campo consultado pela autoridade comum. `app/ponto/services/fechamento.py:1797`, `app/ponto/services/fechamento.py:1825`, `app/ponto/services/fechamento.py:1849`. Execução específica da segunda tranca no x_5 [nao verificado].
+
+5. **Limites.** Nenhum ampliado. O limite de F6 caiu de 22 para 11 sítios, de 27 para 14 chamadas. O texto novo corresponde ao ramo que consulta F6 diretamente. Os demais caminhos atravessam o veto agora declarado. `app/core/juizes.py:1911`, `app/core/juizes.py:2078`, `app/core/juizes.py:2178`, `app/chamados/services/materializacao.py:960`. O censo fornecido no x_4 registra 221 → 216 composições, 33 → 32 limites, 254 → 248 arestas e zero ciclos.
+
+6. **Datas.** As perguntas estão corretas. A data declarada vem da chave do catálogo. O dia do fato prioriza a célula e admite outros degraus. Nenhum leitor foi alterado no diff fornecido. `app/core/juizes.py:111`, `app/chamados/catalogo/modulos.py:241`, `app/chamados/juizes.py:92`.
+
+7. **Testes.** O x_5 comprova quedas pelos motivos esperados para consulta duplicada, carimbo errado, camada, retorno dos dois juízes plantados, composição e perguntas antigas. Os controles de `cobranca_orfa` e divisão de auxiliar estão preservados. `app/ponto/tests/test_marco_da_competencia.py:54`, `app/core/tests/test_piramide_dos_juizes.py:52`, `app/core/tests/test_piramide_dos_juizes.py:90`, `app/core/tests/test_piramide_dos_juizes.py:347`. RED efetivamente executado contra a BASE [nao verificado].
+
+8. **Fila 1 — mensagem do commit.** É falsa a generalização de que as cinco funções respondem apenas para uma tela ou aviso. Particularmente, a oferta de abono condiciona a gravação no servidor. Corrigir a descrição, preservando a retirada autorizada. `app/ponto/services/veredito_celula.py:548`.
+
+9. **Tetos.** Pelo numstat do x_3, produto **31/60**, teste **60/60**, excluídos os mapas gerados. Conferência independente do numstat [nao verificado]. [nao verificado]
+
+Impacto efetivo em produção [nao verificado].
 
 ## 02/01 04:03 · sessao 9a0f0bbd438f · ENTRADA-LOTE76-0201 · leitura · origem=Code
 
@@ -721,21 +865,4 @@ Teto zero para os três. Medições atuais de produção [nao verificado]. Consu
 
 Nenhuma obra independente desses itens abre. Teto zero voltas, cruzamentos de eventual cura com PIRAMIDE-DOS-JUIZES em `app/core/juizes.py`, `app/chamados/juizes.py`, `app/ponto/turnos.py` e AEJ/turnos. Corte de arquivo 18/12 determina retorno dos sem prova apenas com caso real (`app/docs/CORTES.md:1094`).
 
-## 02/01 03:54 · sessao 05906d2f004f · - · - · origem=Ronald (tmux)
-
-- **835 — FECHAR.** Risco plausível de cookie de mensagem sobreviver ao logout, sem reprodução em produção. `app/core/views.py:86-91`, `app/core/respostas.py:184`, `app/templates/base.html:328`. Auditoria registra IP, usuário e hora, sem identificação de navegador (`app/core/models.py:349-373`).
-- **1259 — JA FAZ.** POST de anexo próprio pendente existente (`app/api/urls.py:83`, `app/api/views.py:3052-3110`). PWA ainda pode devolver HTTP 200 para exceção genérica (`app/ponto/views.py:2774`, `app/core/respostas.py:204`); falha atual e impacto [nao verificado].
-- **1322(1) — JA FAZ no histórico e lista.** A gaveta Dados mantém decisão parcial por extensão (`app/templates/ponto/partials/painel_ausencia.html:110`), sobra que espera palavra para AUSENCIAS-UI (`app/docs/CORTES.md:4180`).
-- **1322(2) — ESPERA PALAVRA.** HEIC renomeado, sem conversão (`app/ponto/services/ausencia.py:893-927`). Dependência de rebuild registrada (`app/docs/BACKLOG.md:1322`).
-- **1326(1–5) — ESPERA PALAVRA**, corte QUADRO-DAS-TELAS de 30/12 (`app/docs/CORTES.md:4180`). Os cinco comportamentos atuais estão em `app/chamados/views_regularizacao.py:26-136`, `app/templates/chamados/regularizacao_editar.html:43-73`, `app/chamados/services/regularizacao_ext.py:61-64`, `:117-126`, `:184-189`, `app/chamados/models.py:5501`. Sonda e exemplos enviados à consolidação.
-- **O59 — JA FAZ na emissão e histórico.** Período correto, PDF gravado e recuperável (`app/folha/services/rescisao.py:14-18`, `:89-106`, `app/folha/views_rescisao.py:359-383`). Ficha corrente continua lendo cálculo da competência atual (`app/colaboradores/services/ficha.py:200-210`), dossiê da ficha corrida [nao verificado]. Hash depende do parecer jurídico O58 (`app/docs/BACKLOG.md:1542-1543`).
-
-## 02/01 03:50 · sessao 9102e87f45de · ENTRADA-LOTE76-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
-
-A leitura da cópia não foi realizada. Os estados, medidas históricas e referências fornecidos no anexo precisam ser confrontados com o código do commit indicado. [nao verificado]
-
-As consultas de produção e as decisões de entrada de obra permanecem [nao verificado].
-
-_3399 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
