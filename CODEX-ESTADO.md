@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:25** · publicado em **02/01/2027 12:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:27** · publicado em **02/01/2027 12:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:27 · sessao f5640ec8112e · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: decidido A | proximo: registrar na lista e seguir para leitura final | onde: app/templates/chamados/painel_gestao.html:634
+
+**1. MESMA CLASSE? NÃO.**
+- x_1: «O envio conserva o recorte de Todos e pode cobrar B». Confirmação com destinatários divergentes da lista. `painel_gestao.html:69-90` (versão anterior, x_5).
+- x_2: «Ao clicar Resolver, abre A pela sessão». Divergência de filtro entre duas telas, cada uma com seu próprio recorte. `app/core/filtro.py:79-81`, `painel_gestao.html:325,634`.
+- O LACO é devido pelo mesmo arquivo e pela contagem de bloqueios. `CLAUDE.md:216-226`.
+
+**2. IMPACTO**
+- Pelo gesto descrito, 0 colaboradores com dados alterados, 0 minutos, nenhuma competência. Muda a sessão e a navegação de um operador. `app/core/filtro.py:79-81`, `painel_gestao.html:634`.
+- Exige escolher A, perder a resposta após o servidor gravar a sessão e clicar Resolver. Frequência e população em produção [nao verificado].
+- Na Central, os lotes seguem B após a falha. Prévia divergente tem confirmação impedida. `painel_gestao.html:72,89,105,312,325`.
+- Cobrança, validação e arquivamento podem alcançar outras páginas do mesmo supervisor. `views_cobrar.py:165-178,467-473`, `views_arquivar.py:135-155`.
+- Na Resolver, campo, aviso, lista e atos concordam em A. Cobrança abrange o recorte antes da paginação; validação parte das marcações da página. `views_resolver.py:451-480,355-374,405-419,523`, `resolver.html:55-56`, `_vendo_so.html:1-3`.
+
+**3. REGRESSÃO DESTA VOLTA? NÃO.**
+- Antes, pela versão reconstruída do x_5: campo A, lista e aviso B, Resolver A. A leitura direta de `a4eec18c43` falhou por ausência do repositório Git [nao verificado].
+- Agora: campo, lista e aviso B, Resolver A. A volta melhora a coerência interna da Central. A sessão continua com o comportamento anterior. `painel_gestao.html:323-325,357,624-634`, `app/core/filtro.py:79-81`.
+
+**4. PRONTO DO DONO**
+- x_6, lista lenta e outro filtro: cumprido no código e contemplado pelo teste dos três lotes em A. `painel_gestao.html:317-321`, `test_supervisor_grudado.py:166-175`. [nao verificado]
+- x_3, abertura antecipada de Cobrar e Validar: cumprido, incluindo confirmação. `painel_gestao.html:17,72,89,105,312`.
+- Lista que falha: campo restaurado, aviso e pendência encerrada, conforme S-2. `painel_gestao.html:323-326`.
+- Campo trocado com caixa aberta: confirmação divergente impedida, conforme S-3. `painel_gestao.html:89,312`.
+- O teste contempla origem, troca, atraso, rede e erro 500. `test_supervisor_grudado.py:194-206`. Execução verde e RED na base [nao verificado]. [nao verificado]
+- A passagem à Resolver pertence à família de navegação já remetida à lista. x_4 S-4 preserva expressamente a sessão. `painel_gestao.html:624-634`. Ordem efetiva do comboio [nao verificado].
+
+**5. PRINCÍPIO — CLAUDE.md:166-174**
+- Dinheiro errado, competência exportada, corrupção ou mistura silenciosa: nenhum desses efeitos no gesto.
+- Irreversibilidade: ausente. É possível escolher novamente o supervisor. `app/core/filtro.py:79-81`.
+- Regressão: a divergência entre sessão e lista já existia.
+- Bug no caminho da fatia ou PRONTO descumprido: o escopo lavrado cobre os lotes e a falha da lista na Central. `painel_gestao.html:89,312,325`.
+- Dúvida sobre o efeito do achado: resolvida pelo caminho do código. Os resultados de execução ainda dependem dos portões. `CLAUDE.md:169-178`.
+
+**6. DECIDIDO PELA LEI PRINCÍPIO + LACO-MEDE-IMPACTO: A | contestavel**. `CLAUDE.md:166-174,250-253`.
+
+**Frase para a lista:** Após perda da resposta de troca do supervisor já gravado na sessão, a Central restaura B, mas a Resolver abre A com seu próprio recorte coerente. Unificar a passagem entre telas. `app/templates/chamados/painel_gestao.html:325,634`.
+
+**7. Fila nova 1:** sim, substituir somente `app/chamados/tests/test_central_rapida.py:263` por:
+
+```python
+        lidos = set(re.findall(r"(?:filtros\.|supervisor_id:\s*new URLSearchParams\(supervisorDaCentral\(\)\)\.get\(')([\w_]+)", r.content.decode().split('function cobrarMassa(){')[1].split('var m = ')[0]))
+```
+
+Aperta a prova dentro do corpo da cobrança, antes de `var m`, sem aumentar o teto. `painel_gestao.html:71-73`, `test_central_rapida.py:263-266`.
 
 ## 02/01 12:25 · sessao 4053ee4159d0 · O280 · leitura · origem=Code
 
@@ -725,20 +772,4 @@ RESUMO: verde | divergencias 0 | observacoes 10 | proximo: concluir a leitura do
 
 **Referências:** nenhuma renomeação demonstrada. Mapa, tolerância e indenização de 4 a 6 horas confirmados. (app/docs/CORTES.md:3944; app/docs/PROMPTS.md:3636,1221). Peça f11g, logs recentes e avais de janeiro na cópia [nao verificado].
 
-## 02/01 12:09 · sessao eb9fe2dd405f · - · - · origem=Ronald (tmux)
-
-**Item (3) d) — fatia 10 responde parcialmente.**
-
-A regra escrita manda a justificativa aprovada abonar `max(0, previsto − todo trabalho do dia)`, inclusive quando falta a saída informada, sem perda de DSR. `app/docs/CORTES.md:922`
-
-- B09, com trabalho determinado, já responde: 480 − 120 = **360 minutos abonados**, sem falta, desconto de pontualidade ou furo. `app/ponto/tests/test_v3_lavratura_dia.py:66-71,115-118`
-- Col428, 25/09: 660 − 589 = **71 minutos**. A fórmula nova existe, mas a reprodução integral desse caso no novo está [nao verificado]. `app/ponto/tests/test_v3_justificativa_ate_previsto.py:84-99,113-118`
-- Col789, 11/10: 440 − 0 = **440 minutos**. A entrada sem saída continua aberta, e o caso B09 aberto afirma expressamente abono `None`. `app/ponto/tests/test_v3_justificativa_ate_previsto.py:60-82,102-111`; `app/ponto/tests/test_v3_lavratura_dia.py:71`
-
-O defeito restante está em `app/ponto/calculador/noturno.py:51-52,70-72` e `app/ponto/calculador/lavratura_dia.py:60,87`. Trabalho indeterminado deixa o saldo abonável indeterminado, apesar da aprovação.
-
-Proposta para a fatia pequena: aproveitar a dispensa já julgada na ata (`app/escala/services/leitor_celula.py:134-145`) e o trabalho conhecido dos pares fechados (`app/ponto/calculador/pontualidade.py:126-153`). Abonar somente o saldo quando a saída faltante estiver efetivamente dispensada. Preservar dúvida nas demais situações. Estimativa de 8–15 linhas de produto e 15–25 de teste [nao verificado].
-
-A soma mensal já consome o abono do dia. `app/ponto/calculador/fechamento.py:27,58,114`. O DSR não recebe falta descoberta no aberto aprovado, mas pode permanecer indeterminado pelo trabalho semanal desconhecido. `app/ponto/calculador/lavratura_dia.py:111`; `app/ponto/calculador/ajustes_semanais.py:138-149`.
-
-_3615 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
