@@ -1,7 +1,183 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 14:05** · publicado em **02/01/2027 14:05** (UTC-3)
+> Ultima resposta processada: **02/01/2027 14:07** · publicado em **02/01/2027 14:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 14:07 · sessao 4b3b25eb8151 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a sonda e decidir pela incidencia real | onde: app/ponto/calculador/fechamento.py:94
+
+**A. Mesma classe? Sim.**
+
+- Anterior: “O fechamento descarta também a espera conhecida da outra jornada.” `x_2_leitura_anterior.md:11`.
+- Atual: “O filtro individual elimina os 0,571429 segundos noturnos”. `x_1_leitura_desta_volta.md:7`.
+- Em ambos, o mês perde uma parcela conhecida da espera. Dispara o LAÇO por classe. `CLAUDE.md:222-226`.
+
+**B. É real? Sim, em memória.**
+
+Reexecutei as funções reais de apuração semanal e publicação, com trechos montados em Python puro. `app/ponto/calculador/ajustes_semanais.py:26-112`, `app/ponto/calculador/fechamento.py:81-98`.
+
+| Parcela | Segundos |
+|---|---:|
+| Excedente semanal | 1 + 4/7 |
+| HE50 publicada à espera | 1 + 4/7 | [nao verificado]
+| Noturna à espera na semana | 4/7 |
+| Noturna à espera publicada | 0 | [nao verificado]
+
+A rubrica noturna fica `(0,0,0,'respondida')`, perdendo também a pendência. `app/ponto/calculador/fechamento.py:37-40,94,113`.
+
+Há indício de preexistência, pois a leitura anterior já documentava as parcelas semanais separadas e o corte pelo total diário. `x_2_leitura_anterior.md:20,25`. A origem histórica exata da linha 94 permanece [nao verificado].
+
+**C. A família e os avais**
+
+- **É da família.** A parcela eliminada tem 4/7 de segundo. A objeção de que o excedente inteiro supera um segundo é respondida literalmente por “seja qual for a soma ou o efeito”. `x_3_aval_do_um_segundo.txt:6`.
+- **O x_4 preservou o item (2) de x_3 para a 11.** A emenda identifica expressamente somente a frase relativa à abertura da 13. `x_4_aval_da_porta.txt:20`.
+- Tentei derrubar essa interpretação pelo item (5), que manda guardar defeito remanescente da mesma família, e pela propriedade de conservar a soma mensal. A exceção específica de incidência real continua expressamente vigente. O teste de conservação diária de meio segundo está presente. `x_4_aval_da_porta.txt:17,20`, `app/ponto/tests/test_o280_fechamento.py:223-232`.
+
+**D. Outros cortes**
+
+Todos os chamadores de `_rubrica` que fornecem espera diretamente estão na semana. `app/ponto/calculador/fechamento.py:35-40,93-95`.
+
+- Linha 93, `extra_50`: corta a espera semanal inferior a um segundo mesmo quando o excedente distribuído supera esse limite, caso haja decisões diferentes.
+- Linha 94, `extra_50_noturna`: corta o subtotal noturno independentemente da HE50 inteira.
+- Linha 95, `reflexo`: corta a espera do reflexo independentemente da HE que lhe deu origem. No caso acima, com divisor seis, perde também `11/42` segundo de reflexo. `app/ponto/calculador/ajustes_semanais.py:130-152`.
+
+O dia conserva as oito rubricas da lista quando a espera principal total supera o corte. A soma mensal simplesmente agrega os valores publicados. `app/ponto/calculador/fechamento.py:44-46,59-69,114`.
+
+**E. Sonda**
+
+Usa a janela de cada empresa, incluindo a semana que cruza a competência, e separa as supressões legais dos isentos. O controle utiliza o mesmo detector dos dados reais. `app/ponto/calculador/fechamento.py:77,81-103,120-151`, `app/ponto/turnos.py:3104-3134`.
+
+```python
+import datetime as dt
+from collections import defaultdict
+from django.utils import timezone
+from colaboradores.models import Empresa, Colaborador
+from core.constants import isento_ponto
+from escala.services.semana_do_posto import limites_da_semana
+from ponto.turnos import batidas_apuraveis
+from ponto.calculador import fechamento as f
+from ponto.calculador.ajustes_semanais import Semana, Trecho, Descanso
+from ponto.janelas import janela_fechamento
+
+agora = timezone.make_aware(dt.datetime(2027, 1, 2, 14, 0))
+td = dt.timedelta
+
+def instante(d):
+    return timezone.make_aware(dt.datetime.combine(d, dt.time.min))
+
+def partes(s):
+    ts = [t for t in s.trechos
+          if t.decisao not in ('autorizado', 'nao')]
+    return ts, sum(t.minutos for t in ts), sum(t.noturnos for t in ts)
+
+def perdas(r, fontes):
+    saida = []
+    for k, espera, total in fontes:
+        p = r.get(k)
+        if p is None or espera is None or espera <= 0 or p.espera != 0:
+            continue
+        saida.append((k, espera*60, p.espera*60,
+                      None if total is None else total*60,
+                      None if p.valor is None else p.valor*60, p.estado))
+    return saida
+
+def julga_semana(s, descanso, rubricas):
+    _, espera, noite = partes(s)
+    total = sum(t.minutos for t in s.trechos)
+    return perdas(rubricas, (
+        ('extra_50_noturna', noite, espera),
+        ('extra_50', espera if f.sobra(total) else 0, total),
+        ('reflexo', descanso.reflexo_pendente, None),
+    ))
+
+# Controle positivo sobre a função real de publicação semanal.
+seg = dt.date(2026, 12, 21)
+dom = seg + td(days=6)
+sab = seg + td(days=5)
+z = instante(sab) + td(hours=22)
+n = (0.5*8/7)/60
+e = 1/60 + n
+ts = (Trecho(sab, z, z+td(seconds=.5), n, n, None, 50),
+      Trecho(sab, z-td(seconds=1), z, 1/60, 0, None, 50))
+s = Semana(seg, dom, (12, 2026), 2520, 2520+e, 0, e,
+           0, e, ts, 'falta decisão da HE semanal', 50, 0)
+d = Descanso(seg, dom, (12, 2026), 'conservado', 0, 0, e/6, None, s.causa)
+controle = julga_semana(s, d, f._semana(s, d, {}))
+print('CONTROLE OK' if any(x[0]=='extra_50_noturna' for x in controle)
+      else 'CONTROLE FALHOU', controle)
+
+for mes, ano in ((11, 2026), (12, 2026), (1, 2027)):
+    pessoas_vistas = set()
+    semanas = com_espera = com_noite = 0
+    minimo = None
+    achados = defaultdict(list)
+    for emp in Empresa.objects.order_by('pk'):
+        ini, fim = janela_fechamento(mes, ano, emp, corte_minimo=1)
+        seg, _ = limites_da_semana(ini)
+        marcas = batidas_apuraveis(None, ini=instante(seg-td(days=2)),
+                                   fim=agora).filter(timestamp__lt=instante(fim+td(days=4)))
+        pessoas = list(Colaborador.objects.filter(
+            empresa=emp, pk__in=marcas.values('colaborador_id')
+        ).select_related('empresa').order_by('pk'))
+        if not pessoas:
+            continue
+        isentos = {p.pk for p in pessoas if isento_ponto(p)}
+        for cid, m in f.fechar_mes_v3(emp, pessoas, mes, ano, agora=agora).items():
+            pessoas_vistas.add(cid)
+            for s, descanso in zip(m.semanas, m.descansos):
+                ts, espera, noite = partes(s)
+                semanas += 1
+                com_espera += bool(ts)
+                com_noite += noite > 0
+                if noite > 0:
+                    minimo = noite*60 if minimo is None else min(minimo, noite*60)
+                for hit in julga_semana(s, descanso, m.ajuste.get(s.domingo, {})):
+                    tipo = 'NOITE' if hit[0]=='extra_50_noturna' else 'SEMANA'
+                    achados[tipo].append((cid, s.domingo, *hit))
+            for dia, r in m.dias.items():
+                n = m.lavrados[dia]['noturno_detalhe']
+                if cid in isentos or not n or not n.trechos:
+                    continue
+                es = f.valores_dos_trechos(n.trechos, 'espera')
+                total = sum(es[k] for k in ('he50_min', 'he100_min', 'folga_trabalhada_min'))
+                if f.sobra(total):
+                    for hit in perdas(r, ((k, es[v], total) for k, v in f.DAS_COTAS.items())):
+                        achados['DIA'].append((cid, dia, *hit))
+    print(mes, ano, 'UNIVERSO', len(pessoas_vistas), semanas, com_espera, com_noite)
+    print('MENOR NOTURNA A ESPERA (s)', minimo)
+    print('col, data, rubrica, espera s, publicada s, total fonte s, valor s, estado') [nao verificado]
+    afetados = set()
+    minutos = defaultdict(float)
+    for tipo in ('NOITE', 'SEMANA', 'DIA'):
+        linhas = achados[tipo]
+        print(tipo, len(linhas), 'casos', len({x[0] for x in linhas}), 'pessoas')
+        for linha in sorted(linhas):
+            print(*linha)
+            afetados.add(linha[0])
+            minutos[linha[2]] += linha[3]/60
+    print('AFETADOS', len(afetados), 'minutos por rubrica', dict(minutos))
+print('FIM')
+```
+
+`None` no total-fonte do reflexo indica que a espera original da semana inteira não está exposta diretamente no mês. `app/ponto/calculador/ajustes_semanais.py:152`, `app/ponto/calculador/fechamento.py:117`. Execução em produção [nao verificado].
+
+**F. Linha para a fila**
+
+O280 — CLT, 6x1, carga 2520, redução 8/7, seg grade 08–17:01, ter–sex 08–17, pausa 12–13, sáb 20–22:01, dom descanso. Batidas seg 08:00:00/12:00:00/13:00:00/17:00:01, ter–sex conforme grade, sáb 20:00:00/22:00:00,5. Sem decisão. HE50 espera 11/7 s, dos quais 4/7 s noturnos; conservar ambos. `app/ponto/calculador/fechamento.py:94`. Cadastro proposto ponta a ponta [nao verificado].
+
+Menor troca literal para esse caso, em `app/ponto/calculador/fechamento.py:94`:
+
+- Sai `None if certa is None else noite[0]`.
+- Entra `None if certa is None or (noite[1] and sobra(s.pendente or 0)) else noite[0]`.
+- Acrescentar `decisao='falta decisão da HE semanal' if certa is not None else None` à chamada, preservando o estado da pendência.
+
+**G. DECIDIDO PELA LEI | contestável**
+
+- **Apareceu:** segura a 11a. Guarda a peça e volta ao Ronald com pessoas, competências e minutos por rubrica. As duas voltas estão esgotadas. `x_3_aval_do_um_segundo.txt:6`, `x_4_aval_da_porta.txt:17`, `CLAUDE.md:230-233`.
+- **Não apareceu:** verde quanto a este achado, registra o caso na fila e no mapa da O280, encerra o LAÇO e segue aos demais portões da 11a. `x_3_aval_do_um_segundo.txt:6`, `x_4_aval_da_porta.txt:5,20`, `CLAUDE.md:234-235`. [nao verificado]
+
+Incidência nas três competências [nao verificado].
 
 ## 02/01 14:05 · sessao 427225cb504e · AEJ-GERADOR · construtor · origem=Code
 
@@ -1004,12 +1180,4 @@ Filas conferidas nas linhas 1785, 3597 e 3616 de `app/docs/BACKLOG.md`. Os resul
 
 A execução da bateria permanece [nao verificado]. O histórico Git está indisponível nesta cópia [nao verificado]. Nenhum arquivo foi modificado.
 
-## 02/01 12:20 · sessao 38f1ff0cf564 · - · - · origem=Ronald (tmux)
-
-- Obras com registro próprio no BACKLOG: O284 (1793), O287 (1796), O300 (1809), O304 (1813), O316 (1825), O-DIA-PAGO S5 (1305), V3-RETOMA e suas filas (1133–1146), V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO (1787), V3-AUTORIDADE2-DIVERGE (2118), V3-ALIMENTACAO-VAZIA (2119), DEGRAU-HE-100-CADASTRO (1056), VAO-DA-JORNADA-JUIZ (2446), DIA-DA-BATIDA-JUIZ-UNICO (1951), gestão HE (1468,1470,1483) e APOSENTA-ORACULO (2981).
-- Fechados desde 29/12: V3-LAVRAR-ATRASO-CREDITO (BACKLOG:1044), V3-NOTURNO-RECORTE-LONGO (BACKLOG:1142), caminho independente de dia e pares (`dia_e_pares.py:20–69`), alimentação de cadastro (`cadastro.py:27–86`), janela de HE (`pausa_janela.py:61–130`), extra declarada com atraso compensando (`he_diaria.py:132–168`), lavratura sem pares e crédito (`lavratura_dia.py:45–87`, salvo justificativa com turno aberto).
-- Saldo do banco de horas e média mensal 12x36 seguem sem resposta (`fechamento.py:115–117`, `CORTES.md:4999–5002`). I19 segue na conferência de lastro do esmeril (`RELATO-ARQUIVO.md:392,762–765`). I25 fica para a troca, com 51 testes mapeados e 33 guardas vivas (`RELATO-ARQUIVO.md:1234–1238`). [nao verificado]
-- O DIFF normal permanece no caminho anterior (`diff_calculador.py:80–102`), enquanto a porta nova está separada (`diff_calculador.py:25,76–82`). A fatia 12 deve provar as rubricas e os leitores pela nova autoridade.
-- A aprovação dos testes e o histórico Git estão [nao verificado]. A cópia não contém metadados Git. Nenhum arquivo alterado. [nao verificado]
-
-_3629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
