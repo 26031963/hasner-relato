@@ -1,7 +1,131 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:32** · publicado em **02/01/2027 02:32** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:34** · publicado em **02/01/2027 02:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:34 · sessao f4a697e5637a · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a perda de cobertura do CPF pontuado | onde: app/core/recusa_critica.py:86
+
+### Bloqueios
+
+- **B1 — Chamados.** Fechou para CPF isolado. Porém, CPF pontuado colado a uma letra escapava da nova máscara, enquanto a expressão da BASE o cobria. O 403 continua gravando a entrada crua. `app/chamados/views.py:111` `app/core/recusa_critica.py:86`
+- **B2 — Envelopes.** A mesma regressão alcança a data inválida do Resolver dia e o CEP inválido da admissão. Ambos reproduzem a entrada recebida. `app/ponto/views.py:3633` `app/colaboradores/views.py:1419` `app/core/identifiers.py:113`
+
+### Decisões e máscara
+
+- V-1 e V-2 cumpridas literalmente. CPF isolado, pontuado, corrido, com traços, espaços, `_` ou separadores misturados entre os grupos 3-3-3-2 é mascarado. `app/core/recusa_critica.py:85-87`
+- `colab`, `porta`, `objeto`, `dia`, `tipo` e `motivo` recebem essa mesma proteção. Espaços viram `_` nos campos sem espaço. `usuario` recebe somente PK ou `-`. `app/core/recusa_critica.py:53-87`
+- Separadores repetidos, agrupamentos diferentes e CPF colado a letras ainda podem escapar. `app/core/recusa_critica.py:86`
+- V-3 aceita o mascaramento de onze dígitos isolados. Concordo com a decisão sobre B3. A inexistência de contas desse tamanho em produção está [nao verificado]. `app/colaboradores/migrations/0001_initial.py:68`
+- V-4 cumprida. Os novos casos entram na tabela existente. `app/core/tests/test_contrato_recusa_critica.py:270-281`
+
+### Textos comuns
+
+- Telefone `43 99999-0000`, valor `123.456.789,00`, datas, horas e listas separadas por vírgulas permanecem intactos. `app/core/tests/test_contrato_recusa_critica.py:270-281`
+- As competências das recusas da folha e dos alertas de ausência permanecem intactas. `app/folha/views.py:252` `app/ponto/views.py:2662-2663`
+- A lista de PKs e os nomes da gaveta do posto continuam preservados, ressalvada a decisão dos onze dígitos. `app/colaboradores/views.py:787-794`
+- CEP comum permanece intacto. A recusa por tamanho do endereço ou telefone informa somente o campo e o comprimento. `app/colaboradores/views.py:1415-1427` `app/core/validacao.py:62-69`
+- Hora com milésimos do próprio registro fica fora da máscara. Ocorrência no motivo de uma recusa [nao verificado]. `app/config/settings/saas.py:122` `app/core/recusa_critica.py:88`
+
+### Testes, leitores e entrega [nao verificado]
+
+- Os dois casos novos ficam vermelhos na BASE, pela expressão antiga do x_5. As conferências anteriores permanecem. `app/core/tests/test_contrato_recusa_critica.py:270-281`
+- ESTADO e robô continuam lendo o contador único, com a conta histórica agrupada por PK. `bin/recusa_estado.py:52` `app/api/views_mensageria.py:1886-1889` `app/core/recusa_critica.py:125-127`
+- Mensagem do commit verdadeira quanto ao login, agrupamento, telas, motivo da recusa e preservação das linhas antigas. Falsa quanto à cobertura integral do CPF. `app/core/recusa_critica.py:78-127` `app/core/respostas.py:165-206`
+- Caso de origem coberto pelo teste. Execução [nao verificado]. `app/core/tests/test_contrato_recusa_critica.py:250-264`
+- Pelo x_4, produto **7/15**, testes **50/50**. Pelo x_5, produto **2/2**, testes **3/8**. HEAD e numstat independentes [nao verificado], pois a cópia não dispõe de metadados Git. [nao verificado]
+
+### Fila
+
+1. Telefone corrido de onze dígitos pode ser mascarado. `app/core/recusa_critica.py:86`
+2. REGEN grava o login do autor no mesmo arquivo. `app/ponto/portas/regen_exportada.py:332-334`
+3. Upload de ausência registra o tipo cru antes da validação. `app/api/views.py:1801-1804` `app/ponto/views.py:2718-2723`
+4. Regularização ainda possui recusa fora do envelope. `app/colaboradores/views.py:3324-3325`
+
+## 02/01 02:34 · sessao 8e789b0137b9 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/chamados/tests/test_fila_validar_lote.py:464
+
+**Volta 1 entregue na cópia, dentro do teto.** Os sete arquivos alterados passaram pela análise sintática AST e pelo `git diff --check`. RED, mutantes e suíte aguardam certificação pela sessão [nao verificado]. [nao verificado]
+
+### Decisões implementadas
+
+| Decisão | Implementação |
+|---|---|
+| R-1 | Uma consulta a `fila_validar_classificada`. `app/api/views_mensageria.py:556` |
+| R-2 | Ordenação de apresentação preservada, com detalhes legados e contagens canônicas. `app/api/views_mensageria.py:557-561` |
+| R-3 | Bloco `lote` produzido pelo próprio juiz. `app/chamados/services/validacao.py:1614-1617` |
+| R-4 | Os detalhes adicionais são condicionados ao pedido da API. `app/chamados/services/validacao.py:1584-1599` |
+| R-5 | Opções avaliadas pela guarda da resposta, usando ID ou valor normalizado. `app/api/views.py:2520-2531` |
+| R-6 | Cinco testes, cada um com opção aceita e recusada. `app/api/tests/test_hx_api_chamado_vivo.py:81-97` |
+| R-7 | Pendência `codigo_folha` pelo juiz cadastral, com ordenação e corte de 20. `app/api/views_mensageria.py:1284-1293` |
+| R-8 | Zero juízes novos. Autoridades reutilizadas nos três arquivos de produto acima. |
+
+### Contrato do lote
+
+Exemplo ilustrativo do JSON produzido em `app/chamados/services/validacao.py:1614-1617`.
+
+```json
+{
+  "lote": {
+    "refs": [1, 2],
+    "elegiveis": 2,
+    "chamados": 1,
+    "rotulo": "2 perguntas em 1 chamado",
+    "lote_parcial": false,
+    "na_fila": "4 perguntas em 2 chamados",
+    "rotulos_fora": {
+      "b_conversa": "1 pergunta em 1 chamado",
+      "d_sem_dado": "1 pergunta em 1 chamado"
+    },
+    "sem_classificacao": 1
+  }
+}
+```
+
+### Oito defeitos a plantar
+
+| Mutante | Teste que deve pegá-lo | [nao verificado]
+|---|---|
+| Selecionar as 200 referências pela ordem de apresentação. | `test_fila_validar_lote.py:464` |
+| Contar todas as 201 elegíveis antes do corte. | `test_fila_validar_lote.py:464` |
+| Reintroduzir o classificador geral na API. | `test_api_mensageria_validar.py:102` |
+| Filtrar OUTRO_MOTIVO somente em dicionário. | `test_hx_api_chamado_vivo.py:85` |
+| Julgar posto e escala pelo valor em lugar do ID. | `test_hx_api_chamado_vivo.py:88,92` |
+| Devolver todas as opções de escolha. | `test_hx_api_chamado_vivo.py:81` |
+| Devolver todas as opções de data e hora. | `test_hx_api_chamado_vivo.py:96` |
+| Considerar código vazio somente quando nulo ou `""`. | `test_api_mensageria_pend_cadastro.py:94` |
+
+Na fixture das 200 respostas de hora, a leitura do código indica redução de 400 para 200 chamadas ao delta. Os controles adicionais verificam a preservação dos detalhes legados. Medição executada [nao verificado]. `app/api/tests/test_api_mensageria_validar.py:102-117`.
+
+### Teto
+
+Contagem pelo `git diff --numstat HEAD`.
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/chamados/services/validacao.py` | 11 |
+| `app/api/views_mensageria.py` | 10 |
+| `app/api/views.py` | 7 |
+| **Produto** | **28/28** |
+| `app/chamados/tests/test_fila_validar_lote.py` | 7 |
+| `app/api/tests/test_api_mensageria_validar.py` | 19 |
+| `app/api/tests/test_hx_api_chamado_vivo.py` | 26 |
+| `app/api/tests/test_api_mensageria_pend_cadastro.py` | 10 |
+| **Testes** | **62/62** | [nao verificado]
+
+### AVISO AO RONALD
+
+O caso de origem está contemplado pelo teste das 201 perguntas, exigindo as mesmas 200 referências e o mesmo rótulo da Central. `app/chamados/tests/test_fila_validar_lote.py:464-503`.
+
+Pelos dados fornecidos, AP20 apresentou zero diferenças em 267 e 279 comparações. AP28 apresentou zero diferenças em dois casos. Fonte informada no dossiê, `x_2_lista_3112.md:35,38`; conferência independente [nao verificado].
+
+Uma atualização do dossiê já consta nesta BASE. O passivo de recálculo da pirâmide está vazio. `app/core/juizes.py:2125`.
+
+A integração das ferramentas do robô permanece a cargo da sessão. `mensageria/nucleo/ferramentas.py:176,1526`.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 02/01 02:32 · sessao 55df6c6d7c73 · PORTA-SEM-LOGIN · censo · origem=Code
 
@@ -855,573 +979,4 @@ RESUMO: bloqueia 1 | fila 2 | proximo: sanar o registro de CPF | onde: app/core/
 
 **Verificação final:** a suíte inteira após as cinco curas permanece [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
-## 02/01 01:54 · sessao 534a35222622 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: verde | proximo: construir o lote 4, na vez do aval | onde: app/chamados/juizes.py:1940
-
-O C17 pode ser aposentado. Seu único chamador de produção é o instrumento `diff_e3_sombra`. Os leitores de negócio já consultam a tarefa do dia. A retirada autorizada é compatível com a L-111. `app/chamados/management/commands/diff_e3_sombra.py:144`; `app/docs/LEIS.md:139`.
-
-Conferi também a retirada das ligações da pirâmide, simulada exclusivamente em memória. O saldo de arestas ficou zerado. O defeito plantado no juiz substituto foi detectado. `app/core/management/commands/gerar_diagrama.py:1048`.
-
-Os dois anexos foram lidos pelo texto fornecido. Eles estão ausentes da cópia em disco. A identificação do hash pelo Git ficou [nao verificado].
-
-## 1. Onde estão as duas respostas
-
-| Lugar | Situação |
-|---|---|
-| `app/chamados/juizes.py:1940` | C17, porta antiga. Aposentar o corpo inteiro. |
-| `app/chamados/services/tarefa_do_dia.py:826` | Conta vigente da porta, do dono e dos verbos. |
-| `app/chamados/services/tarefa_do_dia.py:1238` | Projeção pública `porta_da_tarefa`. Fica. |
-| `app/core/juizes.py:313` | Registro da autoridade antiga. Sai. |
-| `app/core/juizes.py:315` | Registro da autoridade vigente, `tarefa_do_dia`. Fica. |
-| `app/chamados/management/commands/diff_e3_sombra.py:144` | Único chamador da porta antiga. Sai o arquivo inteiro. |
-| `app/config/crons.py:917` | Registro do instrumento de uma vez. Sai pela sessão. |
-
-### Casos em que as respostas divergem
-
-Estas são diferenças entre os dois juízes existentes na cópia, anteriores à aposentadoria.
-
-| Caso | C17 | Resposta certa da tarefa |
-|---|---|---|
-| Chamado A na fila e pergunta pendente sob B | `porta_fila`, fila A, fio colab | `porta_app`, fila vazia, verbos de A e B, fio colab. `app/chamados/tests/test_e3_portas_tarefa.py:56` |
-| Pergunta pendente no aplicativo, com âncora fora da fila | Pode ficar sem porta | `porta_app`, colab. L-129 e LU-07. `app/docs/LEIS.md:151`; `app/chamados/services/tarefa_do_dia.py:864` |
-| Pergunta respondida sob âncora viva, registrada ou silenciada | Pode ficar sem porta | Admin, `porta_acao`, validar quando há modal. LU-03. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:274` |
-| Pergunta devida pelo colab enquanto o painel apresenta validar | Fio determinado pelo verbo do painel | Colab, enquanto a resposta for exigível pelo aplicativo. `app/docs/LEIS.md:151`; `app/chamados/tests/test_e3_portas_v6_sem_banco.py:16` |
-| Residual `cobrar`, sem pergunta exigível | Colab | Sem dono por esse residual. `app/chamados/services/tarefa_do_dia.py:868` |
-| Residual `historico` ou verbo `None` | Porta residual, fio chamado | Sem porta por esse residual. LU-02. `app/docs/CORTES.md:900`; `app/chamados/tests/test_e3_portas_tarefa.py:588` |
-| Chamado sem FK de célula, ligado pelo dia forte | C17 depende da célula | Porta do dia forte quando o chamado estiver na fila. `app/chamados/services/tarefa_do_dia.py:840`; `app/chamados/tests/test_e3_portas_tarefa.py:601` |
-| Ação direta do DP oferecida pelo Resolver dia | Sem porta | Admin, `porta_acao`, `resolver_dia`. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:314` |
-| Desconhecimento da tarefa, sem rota | C17 carece desse estado | Envelope `nao_sei=True`, rota `None`. `app/chamados/services/tarefa_do_dia.py:1238` |
-
-### Casos já curados ou concordantes
-
-- Fila com residual `decidir`, sem pergunta, publica `porta_fila`, admin e ação `decidir`. LU-01. `app/chamados/tests/test_e3_portas_tarefa.py:47`; `app/docs/CORTES.md:899`.
-- Isento com residual `decidir` conserva a porta e o fio admin, sem criar ação de instância. `app/chamados/tests/test_e3_portas_tarefa.py:73`.
-- Pergunta respondida sob âncora terminal, sem modal, fica sem porta. `app/chamados/tests/test_o261e_f5b_juiz_porta.py:137`.
-- Os verbos continuam vindo da partição do painel. `app/chamados/services/tarefa_do_dia.py:846`.
-
-A aposentadoria conserva todas essas respostas vigentes. `x_1_aval.txt:8`, anexo fornecido.
-
-## 2. Registro, motor e gravação
-
-Em `app/core/juizes.py`, retirar:
-
-- Constante `_C17`, linha 138.
-- Registro, linha 313.
-- Classificação na camada 2, linha 1593.
-- Nove composições, linhas 1756–1773.
-- Três limites, linhas 2419–2474.
-
-A simulação dessas retiradas, juntamente com a exclusão dos dois respondedores antigos, produziu saldo de arestas `([], [], set())`. `app/core/management/commands/gerar_diagrama.py:1004,1048`.
-
-**O novo alvo do defeito da pirâmide** é `escala/services/regeneracao.py::cobranca_orfa`, que possui limite inscrito para `ponto/juiz_batida.py::periodos_do_dia`. `app/core/juizes.py:2140`.
-
-Plantei em memória uma chamada direta a `periodos_do_dia()` dentro de `cobranca_orfa`. A guarda respondeu:
-
-```text
-limite mudou de sitios
-escala/services/regeneracao.py::cobranca_orfa
-ponto/juiz_batida.py::periodos_do_dia
-```
-
-Resultado conferido pelo corpo real da guarda. `app/core/tests/test_piramide_dos_juizes.py:121`; `app/core/management/commands/gerar_diagrama.py:1063`.
-
-O lote dispensa alterações em `models.py`, motor, migrations e escritores. A operação consiste em retirar um respondedor de leitura, seu comparador e as respectivas dependências de teste. `app/chamados/juizes.py:1971`; `x_1_aval.txt:16`, anexo.
-
-## 3. Quem mais lê
-
-### Produção
-
-| Leitor | Autoridade que já consulta |
-|---|---|
-| Folha, lista de retidos e detalhe individual | `porta_da_tarefa`. `app/folha/fora_da_folha.py:74,265,361` |
-| Retrato e botões da folha | `porta_da_tarefa`. `app/folha/retrato_folha.py:1267` |
-| Publicação dos destinos da retenção | `porta_da_tarefa`. `app/folha/portas_retencao.py:305` |
-| Pauta dos discordantes | `_fio_do_dia`, que lê a tarefa. `app/ponto/services/pautas_dos_discordantes.py:87` |
-| Vigia do fio morto | Rota e fio da tarefa. `app/chamados/services/vigia_fio.py:646` |
-| Furo sem canal | Rota e desconhecimento da tarefa. `app/chamados/services/furo_sem_canal.py:98` |
-| Cadastro x Realidade, beco C11 | Presença da porta publicada pela tarefa. `app/escala/services/cadastro_realidade.py:558` |
-| Aplicativo, API e questionários | Consulta do app e exigências da tarefa. `app/api/views.py:2506,2518` |
-| Gestão de campo | Exigências das perguntas e fio dos verbos. `app/core/views_gestao_campo.py:95,105,232,247` |
-| Robô de cobrança e aviso de pendência | `consulta_do_app()['pendentes']`. `app/chamados/services/cobranca.py:48`; `app/chamados/services/aviso_pendencia.py:9` |
-| Comandos da manhã | `lavrar_furo_sem_canal`, `lavrar_retrato_folha` e `vigiar_fio_morto`. `app/config/crons.py:596,1796,1883` |
-| Pautas sob ordem | `dias_sem_fio`. `app/ponto/management/commands/pautas_discordantes.py:71` |
-| Backfill E4b | Censo de alcance e tarefa do dia. `app/chamados/management/commands/backfill_fio_morto_e4b.py:81,90` |
-
-**Funções que ficam**
-
-- `alimentar_portas`, utilizada por Cadastro x Realidade e pelo vigia. `app/escala/services/cadastro_realidade.py:546`; `app/chamados/services/vigia_fio.py:609`.
-- `fio_pelos_verbos`, utilizada pela tarefa e pela gestão de campo. `app/chamados/services/tarefa_do_dia.py:870,899`; `app/core/views_gestao_campo.py:105`.
-- `alimentar_fila`, utilizada pela carga da tarefa. `app/chamados/services/tarefa_do_dia.py:765`.
-
-### Testes que usam diretamente a porta antiga [nao verificado]
-
-| Teste ou preparação da cena | Destino | [nao verificado]
-|---|---|
-| `app/ponto/tests/test_cxr_tela_le_o_motor.py:354,379` | Retirar a asserção antiga de `_beco`. A prova equivalente pela tarefa, incluindo ausência de desconhecimento, já está na linha 388. Preservar os três testes C11 das linhas 411, 422 e 431. |
-| `app/escala/tests/test_f3_beco1_folga_na_lista.py:74` | Retirar a chamada antiga. A ausência de porta da tarefa já é comprovada na linha 81. |
-| `app/escala/tests/test_f3_beco1_folga_na_lista.py:237` | Perguntar à projeção da tarefa ou aproveitar sua asserção equivalente na linha 251. O residual `decidir` tem porta. |
-| `app/escala/tests/test_f3_beco1_folga_na_lista.py:258` | Retirar a asserção antiga da linha 281. A tarefa responde admin, validar, `porta_acao`. |
-| `app/chamados/tests/test_e3_leitores_c17_chamadores.py:94` | `_so_fila` passa a perguntar à projeção vigente. As oito verificações dos leitores ficam. |
-| `app/chamados/tests/test_e3_leitores_c17_chamadores.py:188` | Manter o selo dos leitores e adaptar o `mock.patch` da linha 194 com `create=True`. |
-| `app/core/tests/test_piramide_dos_juizes.py:121` | Transferir o defeito para `cobranca_orfa`, conforme ensaio acima. |
-
-### Inventário do teste original da porta [nao verificado]
-
-Todos os itens seguintes estão em `app/chamados/tests/test_o261e_f5b_juiz_porta.py`.
-
-| Linha e teste | Destino | [nao verificado]
-|---|---|
-| 94, `_juiz` | Passar a ler a projeção de `tarefa_do_dia(self.c, DIA, AGORA)`. |
-| 133, Ricardo sem porta no C17 | Sai. |
-| 137, Ricardo na folha | Fica. Retirar asserção duplicada da porta antiga. |
-| 144, Ricardo na folha e vigia | Fica. Preservar as testemunhas de leitura da tarefa. |
-| 158, A/B | Muda. `porta_app`, fila vazia, verbos A/B conservados, colab. |
-| 171, somente fila | Muda. Manter expectativa literal de admin, ação decidir e chamado correspondente, pela tarefa. |
-| 183, silenciado | Sai a caracterização exclusiva da porta antiga. As regras vigentes estão em `app/chamados/tests/test_e3_portas_tarefa.py:106,493`. |
-| 206, respondida sob âncora na fila | Muda. Preservar admin e validar. A fila da porta vigente contém a âncora do dono. `app/chamados/tests/test_e3_portas_tarefa.py:308`. |
-| 215, registrado | Pergunta à tarefa. Sem porta quando o Resolver dia inexiste. |
-| 221, alimentação em lote do C17 | Sai. |
-| 250, auxiliar do verbo do painel, usado pelos testes 266 e 270 | Muda. Comparar os verbos da tarefa aos do painel e conservar a expectativa de `porta_acao`, fila vazia, admin. | [nao verificado]
-| 274, âncora arquivada | Retirar a asserção de ausência da porta antiga. Manter admin pelo modal vigente. |
-| 293, membro com verbo `None` | Muda. A tarefa conserva `{a.pk: None}` no mapa, sua porta é `None` e a folha diz `nada`. |
-| 314, oferta direta administrativa | Fica integralmente. |
-| 334, escada do fio | Fica integralmente. A função possui leitores vivos. |
-| 344, registrado fora da fila | Fica integralmente. |
-| 354, presença do C17 no registro | Sai. |
-
-### Comparador, testes sem banco e mutantes [nao verificado]
-
-Este é o restante necessário para que a retirada não deixe testes com dependências de arquivos apagados. [nao verificado]
-
-| Arquivo e linha | Destino |
-|---|---|
-| `app/chamados/tests/test_e3_diff_sombra.py:19` | Apagar o arquivo. Seus 12 testes sustentam o instrumento, incluindo guarda SQL, classificação A/B e projeções. Preservar o contrato próprio de `porta_da_tarefa`, descrito abaixo. |
-| `app/chamados/tests/test_e3_pendentes_app.py:145` | Catraca passa de um chamador permitido para zero. |
-| `app/chamados/tests/test_e3_pendentes_app.py:150` | Defeito de retorno ao C17 passa a produzir um chamador indevido. |
-| `app/chamados/tests/test_e3_pendentes_app.py:171` | Sai o contrato exclusivo da função aposentada. |
-| `app/chamados/tests/test_e3_pendentes_app.py:120,125,161` | Ficam os selos de escopo, import por apelido, atribuição e `getattr`. |
-| `app/chamados/tests/test_e3_r3_c6_sem_banco.py:199` | Sai auxiliar `diff` e os dois testes de `K4InstrumentoLeOFioPublicado`. |
-| `app/chamados/tests/test_e3_r3_c14_sem_banco.py:167` | Sai a comparação D2. Fica o caso do drawer na linha 142. |
-| `app/chamados/tests/test_e3_portas_v6_sem_banco.py:119` | Manter as asserções da porta e da folha. Retirar somente as projeções do comparador, linhas 130–135. |
-| `app/chamados/tests/test_e3_volta7_sem_banco.py:24` | Sai `test_diff_AB`. |
-| `app/chamados/tests/test_e3_volta7_sem_banco.py:91` | `test_fachada` passa a provar diretamente a projeção vigente, incluindo o envelope `nao_sei`. |
-| `app/chamados/tests/e3_volta7_apoio.py:74,80,144` | Retirar carregamento do C17 e `comparar_ab`. O auxiliar `_juiz` do cenário lê a tarefa. |
-| `app/chamados/tests/e3_v8_apoio.py:69` | Retirar o dublê da função aposentada. |
-| `app/folha/tests/test_os6_fio_unico_sem_banco.py:43,261` | Retirar entrada `diff` da matriz e seu teste. Preservar os outros leitores. |
-| `app/chamados/tests/e3_mutantes.py:52,117` | Retirar os nove mutantes exclusivos do comparador e a constante `DIFF`. |
-| `app/chamados/tests/e3_mutantes.py:85` | Preservar `fila_aceita_sem_verbo`, aproveitando o teste vigente que comprova `{pk: None}`. |
-| `app/chamados/tests/e3_mutantes.py:143` | Preservar os cinco defeitos sintéticos de retorno ao C17. |
-| `app/chamados/tests/e3_r3_c6_mutantes.py:38` | Retirar os três mutantes exclusivos das projeções K4 do comparador. |
-| `app/chamados/tests/e3_volta7_mutantes.py:17` | Retirar `diff_AB` de `INVERTIDOS`. Conservar os mutantes da projeção vigente. |
-| `app/chamados/tests/e3_v8_mutantes.py:34` | Retirar a mutação dependente do C17 real. A catraca AST continua cobrindo o retorno do leitor antigo. |
-
-### Selos e documentos
-
-- Conservar a proibição nominal em `PROIBIDOS`, inclusive import, atributo e string. `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:21,48,105`.
-- Conservar a proibição do import antigo no Haiku. `app/folha/tests/test_haiku_fora_da_folha.py:284`.
-- Conservar o selo de alvo único dos mutantes. Ele acusará arquivo apagado se o catálogo permanecer. `app/chamados/tests/test_e3_mutantes_alvo.py:15`.
-- A base histórica `bin/tests/juizes_antes_da_trava.txt` prescinde de alteração neste lote. A busca pelo C17 nela foi vazia. O corte de nascimento está em `app/docs/CORTES.md:865`.
-- Acertar a descrição viva do C17 em `app/docs/JUIZES.md:95` e regenerar os mapas de `app/docs/MAPA-JUIZES.md:118` e `app/docs/MAPA.md:191`.
-- Dar baixa na pendência exclusiva do instrumento em `app/docs/BACKLOG.md:2684`.
-- Os cortes e relatos históricos ficam como registro dos acontecimentos. `app/docs/CORTES.md:865,870`; `app/docs/LEIS.md:134`.
-
-**Arquivo em possível conflito com obra viva:** `app/chamados/juizes.py`. Há registro de cópia da CENTRAL-DE-ACAO-LISTA com `juizes.py` e `resolver_caso.py` modificados. A situação atual dessa cópia está [nao verificado]. `app/docs/RELATO.md:27357`.
-
-## 4. A medida
-
-| Medida | Antes | Depois esperado |
-|---|---:|---:|
-| Chamadores de produção do C17 | 1 | 0 |
-| Perguntas declaradas em `JUIZES` | 108 | 107 |
-| Autoridades distintas registradas | 95 | 94 |
-| Composições associadas ao C17 | 9 | 0 |
-| Limites associados ao C17 | 3 | 0 |
-
-Contagem estática conferida no registro e nas ligações da cópia. `app/core/juizes.py:313,1593,1756,2419`; `app/chamados/management/commands/diff_e3_sombra.py:144`.
-
-**Impacto esperado do lote:** zero colaboradores com mudança de resposta, zero minutos e zero competências afetadas. Os leitores vivos já pedem a tarefa. Essa é também a expectativa do aval fornecido. A medição efetiva em produção está [nao verificado]. `x_1_aval.txt:3,8`, anexo; `app/folha/fora_da_folha.py:74`.
-
-### Consulta de leitura para a sessão
-
-Antes de apagar o instrumento, medir no mesmo universo explícito de colaborador-dia e no mesmo instante com fuso. A unidade é o dia e a pessoa é contada distintamente.
-
-O próprio comparador já possui as projeções por consumidor, porém a lista `row['colabs']` inclui todos os colaboradores do recorte. Ela carece de contagem distinta exclusiva dos divergentes. `app/chamados/management/commands/diff_e3_sombra.py:147–161`.
-
-A seguinte sonda proposta pode ser executada pela sessão na cópia anterior à retirada, dentro do envelope de leitura da casa. `bin/sonda_leitura.sh:142,239`.
-
-```python
-from collections import Counter, defaultdict
-from chamados.juizes import alimentar_portas, porta_alcancavel_do_dia
-from chamados.services.tarefa_do_dia import carga_da_tarefa, porta_da_tarefa
-from chamados.management.commands.diff_e3_sombra import projecoes, casos_do_par
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia
-
-def medir(ini, fim, agora):
-    dias = list(CelulaDia.objects.filter(
-        data__range=(ini, fim)
-    ).values_list('colaborador_id', 'data', 'pk'))
-
-    colabs = Colaborador.objects.in_bulk({cid for cid, _, _ in dias})
-    alim = alimentar_portas(
-        [pk for _, _, pk in dias], colabs=colabs.values(), agora=agora)
-    carga = carga_da_tarefa(list(colabs.values()), ini, fim, agora)
-
-    totais = Counter()
-    pessoas = defaultdict(set)
-
-    for cid, dia, pk in dias:
-        tarefa = carga.tarefa(colabs[cid], dia)
-        antes = projecoes(porta_alcancavel_do_dia(pk, alimentacao=alim))
-        depois = projecoes(porta_da_tarefa(tarefa))
-
-        for caso in casos_do_par(pk, alim, tarefa):
-            for leitor in antes:
-                mudou = antes[leitor] != depois[leitor]
-                chave = (caso, leitor, 'mudou' if mudou else 'igual')
-                totais[chave] += 1
-                pessoas[chave].add(cid)
-
-    for chave in sorted(totais):
-        print(*chave, totais[chave], len(pessoas[chave]))
-```
-
-Usar a proteção de cursor de somente leitura e a alimentação da tranca com o usuário de sistema existente, como faz o comando atual. A janela e o instante são parâmetros da sessão. `app/chamados/management/commands/diff_e3_sombra.py:30,101–118`.
-
-Essa consulta mede a diferença histórica entre as autoridades. Para o impacto da aposentadoria, comparar a saída da **tarefa vigente** nas duas árvores, sobre os mesmos fatos. Esperado zero diferenças em rota, fio, fila, verbos e ação. Resultado em produção [nao verificado].
-
-## 5. Perguntas de lei
-
-Nenhuma pergunta de lei impede este lote.
-
-- L-002 determina uma autoridade para os leitores. `app/docs/LEIS.md:60`.
-- L-111 determina a retirada do respondedor órfão e dos testes que o sustentam. `app/docs/LEIS.md:139`.
-- L-110 determina que os casos sejam certificados pela regra. `app/docs/LEIS.md:138`.
-- L-129 define a prioridade do colaborador que deve resposta. `app/docs/LEIS.md:151`.
-- LU-01, LU-02, LU-03, LU-04 e LU-07 resolvem os casos de residual, modal e rota. `app/docs/CORTES.md:899–905`.
-- A autorização literal para retirar a função e o comparador está no lote 4. `x_1_aval.txt:8`, anexo.
-
-## 6. BRIEF pronto para o construtor
-
-**OBRA: PIRAMIDE-DOS-JUIZES — lote 4**
-
-Teto de 10 linhas de produto e 60 de teste que entram. Duas voltas. Retiradas não contam. Respeitar a vez das obras vivas. `x_1_aval.txt:13–16`, anexo. [nao verificado]
-
-### leitores:
-
-```text
-app/folha/fora_da_folha.py:74 — porta e fio publicados
-app/folha/retrato_folha.py:1267 — portas do retrato
-app/folha/portas_retencao.py:305 — destinos da retenção
-app/ponto/services/pautas_dos_discordantes.py:87 — fio da pauta
-app/chamados/services/vigia_fio.py:646 — alcance e papel
-app/chamados/services/furo_sem_canal.py:98 — canal do dia
-app/escala/services/cadastro_realidade.py:558 — beco
-app/chamados/services/tarefa_do_dia.py:765 — alimentação da fila
-app/chamados/services/tarefa_do_dia.py:870 — escada residual
-app/core/views_gestao_campo.py:105 — fio dos verbos
-app/api/views.py:2518 — exigências do aplicativo
-```
-
-### escritores:
-
-```text
-app/chamados/juizes.py:1940 — apagar porta_alcancavel_do_dia
-app/chamados/management/commands/diff_e3_sombra.py:20 — apagar arquivo
-app/core/juizes.py:138 — retirar constante, registro, camada, nove composições e três limites
-app/chamados/services/tarefa_do_dia.py:40 — acertar descrição da aposentadoria
-app/core/tests/test_piramide_dos_juizes.py:121 — transplantar defeito
-app/chamados/tests/test_e3_pendentes_app.py:145 — catraca zero; retirar contrato antigo
-app/chamados/tests/test_e3_leitores_c17_chamadores.py:94 — acertar cena e mock
-app/chamados/tests/test_o261e_f5b_juiz_porta.py:94 — aplicar inventário individual acima
-app/chamados/tests/test_e3_diff_sombra.py:19 — retirar testes do instrumento
-app/chamados/tests/test_e3_r3_c6_sem_banco.py:199 — retirar K4
-app/chamados/tests/test_e3_r3_c14_sem_banco.py:167 — retirar D2
-app/chamados/tests/test_e3_portas_v6_sem_banco.py:130 — retirar asserções do DIFF
-app/chamados/tests/test_e3_volta7_
-
-[truncado em 20000 de 25134 caracteres]
-
-## 02/01 01:54 · sessao 48b7cee07ee1 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: construir lote 5 com a reconciliacao da guarda e os cortes registrados | onde: app/core/juizes.py:191
-
-## 1. A lista certa
-
-**Os cinco podem sair do registro geral.** Dois deles precisam permanecer no cadastro próprio dos prazos. As cinco funções continuam atendendo seus leitores atuais. A simulação em memória confirmou que a guarda admite a nova configuração. `app/core/juizes.py:254,294,769,1347`; `app/config/crons.py:2182`; `app/core/management/commands/gerar_diagrama.py:1004`.
-
-| Função | Onde está a conta | Quem usa a resposta |
-|---|---|---|
-| `lembrete_fim_turno` | `app/ponto/turnos.py:3716` | Cron de alertas, `app/ponto/management/commands/processar_alertas_turno.py:118` |
-| `turno_aberto_ha` | `app/ponto/turnos.py:3673` | Cron de alertas avançados, `app/ponto/management/commands/processar_alertas_avancados.py:63` |
-| `resumo_atestados` | `app/ponto/services/alertas_ausencia.py:36` | Tela de ausências, `app/ponto/views.py:2341,2656` |
-| `escala_descreve_a_pessoa` | `app/escala/services/escala_descreve.py:19` | Gaveta do Resolver e aviso de escala, `app/chamados/views_resolver.py:70,564,631` |
-| `abono_oferecido_no_dia` | `app/colaboradores/services/calendario.py:115` | Calendário e porta de gravação do Resolver, `app/colaboradores/services/calendario.py:1077`; `app/ponto/services/veredito_celula.py:548` |
-
-### O destino de cada um
-
-- **Lembrete.** Sai do registro e da camada em `app/core/juizes.py:261,1557`. Continua obrigatório no cadastro `JUIZES_DO_PRAZO` e no cadastro da delegação. O selo usa esse cadastro para distinguir quem decide de quem apenas executa. `app/config/crons.py:2183,2311`; `bin/tests/test_papel_prazo_nao_deriva.sh:260,335`.
-- **Turno aberto.** Mesmo destino em `app/core/juizes.py:258,1556`. Permanecem o cadastro do prazo e sua autoridade. `app/config/crons.py:2182,2309`.
-- **Resumo de atestados.** Saem registro, camada, duas composições e a linha da base histórica da trava. `app/core/juizes.py:294,1575,1701-1704`; `bin/tests/juizes_antes_da_trava.txt:43`.
-- **Descrição da escala.** Saem registro, camada e duas composições. O teste que compara o dicionário inteiro da família escala precisa acompanhar a retirada. A exceção do selo que protege a medida continua válida. `app/core/juizes.py:1347,1645,2107-2112`; `app/escala/tests/test_contract_juiz_escala.py:164`; `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:135`.
-- **Oferta de abono.** Saem registro, camada, seis composições e o limite entre `tarefa_do_dia` e essa função. As composições pertinentes ao veto passam a ser representadas pelo novo juiz do ato humano. `app/core/juizes.py:769,1643,2089-2106,2690-2702`.
-
-Nenhum dos cinco foi encontrado como autoridade individual procurada no registro geral para tomar uma decisão de negócio. Os selos gerais leem o registro para montar seu universo. O selo específico dos prazos usa o cadastro próprio. `app/core/mapa/contrato.py:158-199`; `app/core/tests/test_piramide_dos_juizes.py:45-61`; `bin/tests/test_papel_prazo_nao_deriva.sh:260-266`.
-
-### Regras que já funcionam
-
-| Caso | Resposta correta |
-|---|---|
-| Turno inexistente, encerrado ou sem entrada | `None`. Se aberto, horas desde a entrada. `app/ponto/turnos.py:3673-3683` |
-| Escada de turno aberto | N3 conforme o fim previsto ou 8 h sem previsão, N5 a partir de 24 h, emergência a partir de 72 h. `app/ponto/turnos.py:3686-3703` |
-| Lembrete no limite de 240 segundos | Incluído. Entre 6 e 9 minutos depois do fim podem sair dois lembretes. `app/ponto/turnos.py:3711-3724` |
-| Atestado atravessa o corte da competência | Conta os dias cobertos dentro da competência, com registros distintos. `app/ponto/services/alertas_ausencia.py:36-55` |
-| Escala com oito dias examináveis e mais de 20% divergentes | Acende o aviso. A divergência exige mais de 60 minutos. `app/escala/services/escala_descreve.py:40-65` |
-| Abono em dia com batida, futuro ou ausência incompatível | Recusa. No dia corrente sem batida, a oferta depende das condições previstas e do veto ao ato. `app/colaboradores/services/calendario.py:115-143` |
-
-Nesses lugares a conta já está na função chamada pelo consumidor. A retirada do registro não tem diferença funcional prevista. `app/ponto/management/commands/processar_alertas_turno.py:118`; `app/ponto/management/commands/processar_alertas_avancados.py:63`; `app/ponto/views.py:2341`; `app/chamados/views_resolver.py:70`; `app/colaboradores/services/calendario.py:1077`.
-
-## 2. A tranca e o novo juiz
-
-### Tranca
-
-| Pergunta | Autoridade atual | Situação |
-|---|---|---|
-| K4, a competência está trancada? | `app/ponto/services/fechamento.py:1862` | Repete a consulta |
-| K7, qual é a tranca viva? | `app/ponto/services/fechamento.py:1849` | Já curado, pergunta a `tranca_viva` |
-| Consulta comum | `app/ponto/services/fechamento.py:1855` | Já existe |
-
-Conservar o retorno antecipado de K4 quando não há empresa e substituir sua consulta duplicada por:
-
-```python
-return tranca_viva(empresa_id, mes, ano).exists()
-```
-
-O filtro permanece empresa, mês, ano e `reaberto_em__isnull=True`. K4 continua devolvendo booleano e K7 continua devolvendo a linha ou `None`, por `.first()`. Uma consulta com empresa, zero sem empresa. Como as funções estão no mesmo módulo, não nasce import nem ciclo. `app/ponto/services/fechamento.py:1849-1869`.
-
-| Estado | K4 | K7 |
-|---|---|---|
-| Sem empresa ou sem registro | `False` | `None` |
-| Tranca sem carimbo de reabertura | `True` | Registro |
-| Tranca reaberta | `False` | `None` |
-
-A fonte dessas respostas é `app/ponto/services/fechamento.py:1849-1869`.
-
-### Ato humano
-
-`motivo_que_barra_ato_humano` já é a composição que decide a recusa. Deve entrar no registro como juiz de camada 2, sem alteração no corpo. `app/ponto/services/fechamento.py:2048-2115`.
-
-As decisões que ele já toma são:
-
-- A competência vem do fato ou da competência lavrada informada, incluindo as demais datas atingidas pelo ato. `app/ponto/services/fechamento.py:2059-2070`.
-- Se houver TXT em qualquer competência do ato, todas as competências tocadas precisam passar pela tranca. `app/ponto/services/fechamento.py:2081-2088`.
-- Holerite publicado do próprio colaborador veta mesmo sem TXT no ato. `app/ponto/services/fechamento.py:2089-2090`.
-- Havendo TXT no ato, a guarda da competência também pode vetar. `app/ponto/services/fechamento.py:2091-2095`.
-- F6, quando solicitada, continua aplicável às competências sem TXT. `app/ponto/services/fechamento.py:2096-2115`.
-
-A nova autoridade tem cinco composições efetivas, com K4, K9, K10, F6 e `janela_atual`. `app/ponto/services/fechamento.py:2062,2079,2086,2094,2112`; `app/ponto/services/dia_pago.py:800`.
-
-## 3. As duas datas do chamado
-
-**Há uma correção de endereço importante.** Na cópia, `data_do_chamado` está definida no catálogo. `dia_do_fato` está em `chamados/juizes.py`. `app/chamados/catalogo/modulos.py:241`; `app/chamados/juizes.py:92`.
-
-Registrar as duas perguntas:
-
-| Pergunta | Autoridade |
-|---|---|
-| Que data foi declarada? | `app/chamados/catalogo/modulos.py:241` |
-| De que dia o chamado trata? | `app/chamados/juizes.py:92` |
-
-A primeira pergunta está registrada hoje com o rótulo ambíguo «qual o dia do chamado?». A segunda ainda não está na lista. `app/core/juizes.py:111,301`.
-
-Os dois leitores têm razões legítimas para obter respostas diferentes.
-
-| Caso | Data declarada | Dia do fato |
-|---|---|---|
-| Contexto declara dia 15 e célula aponta dia 14 | 15 | 14 |
-| Célula existe e módulo não declara chave | Vazia | Dia da célula |
-| Sem chave declarada, mas com `data_turno` válido | Vazia | `data_turno` |
-| Sem data de contexto, com batida ou disputa identificável | Vazia | Dia identificado |
-| Sem informação suficiente | Vazia | Vazio |
-
-Esses resultados decorrem das duas funções reais. `app/chamados/catalogo/modulos.py:241-246`; `app/chamados/juizes.py:104-144`.
-
-O catálogo inclusive documenta módulos cuja chave fica vazia deliberadamente porque o fato é identificado pela batida ou disputa. `app/chamados/catalogo/modulos.py:48-58`.
-
-**Para preservar os leitores, conservar as definições nos endereços atuais.** Transferir a definição do catálogo para `juizes.py` pode criar dependência circular com `models.py` e quebra o dublê que extrai a função diretamente do catálogo. `app/chamados/juizes.py:13-16`; `app/chamados/models.py:5618-5620`; `app/chamados/tests/e3_v8_apoio.py:124-126`.
-
-## 4. O tamanho real do acerto da guarda
-
-Fiz a simulação em memória usando o próprio censo estático da Pirâmide, retirando os cinco nomes, incluindo os dois juízes e fazendo K4 delegar à consulta comum. `app/core/management/commands/gerar_diagrama.py:836,957-986,1004-1089`.
-
-| Medida | Cópia atual | Proposta |
-|---|---:|---:|
-| Perguntas no registro | 108 | 105 |
-| Autoridades distintas | 95 | 92 |
-| Composições | 220 | 214 |
-| Limites de arestas | 33 | 20 |
-| Arestas efetivas | 253 | 234 |
-| Ciclos | 0 | 0 |
-| Pendentes das famílias | 237 | 237 |
-
-Fonte da medida estática: `app/core/juizes.py:191,1517,1529,1658,2139`; `app/core/management/commands/gerar_diagrama.py:836-986`.
-
-A guarda precisa de **19 novas composições, 25 retiradas, 14 limites retirados e um limite reexpresso**. O motivo é que, ao encontrar uma autoridade registrada, o censo para de atravessar seus auxiliares. `app/core/management/commands/gerar_diagrama.py:957-971`.
-
-Acertos principais:
-
-- `dia_do_fato` passa a concentrar suas seis ligações com a data declarada, vínculo, virada, correspondência de marcos, períodos do dia e vão da jornada. `app/chamados/juizes.py:119,136`; `app/ponto/turnos.py:2039,2060,2092`.
-- Os leitores de `dia_do_fato` passam a declarar essa composição. Entre eles estão competência do chamado, pergunta viva, porta antiga, abertura, fabricação da disputa, silêncio por ausência e tarefa do dia. `app/chamados/juizes.py:303,1854,2685`; `app/chamados/models.py:1340`; `app/chamados/services/disputa_emissao.py:888`; `app/chamados/services/silencio_ausencia.py:64`.
-- `cobranca_orfa` consulta `dia_do_fato(fortes=True)`. Mantém-se um limite identificado para essa ligação de camada 1 a 2, com seus dois sítios reais. Os cinco limites anteriores derivados desse caminho saem. `app/escala/services/regeneracao.py:138,151`; `app/core/juizes.py:2140,2158,2175,2307,2804`.
-- `tarefa_do_dia` passa a declarar o novo veto humano. Quatro limites sobreviventes precisam perder os sítios que agora terminam nos novos juízes, nos pares abertura/vão, silêncio por ausência/vão, tarefa/F6 e tarefa/vão. `app/core/juizes.py:2209,2475,2602,2703`.
-
-**Resultado da reconciliação em memória:** nenhuma declaração órfã, nenhuma diferença na catraca de arestas, nenhum ciclo e nenhuma incerteza nova. A suíte Django ainda não foi executada. `app/core/management/commands/gerar_diagrama.py:1004-1089,1200`.
-
-Essa medida pertence à cópia lida. O construtor deverá repeti-la após os lotes anteriores, porque a árvore de entrada poderá mudar. `x_1_aval.txt:13` (anexo).
-
-## 5. Brief para o construtor
-
-**OBRA:** PIRAMIDE-DOS-JUIZES, lote 5.
-
-**Escopo:** registro, composição, delegação de K4, selos e documentação derivada. Teto de 60 linhas de produto, 60 de teste, duas voltas, conforme `x_1_aval.txt:9,15` (anexo). [nao verificado]
-
-### leitores:
-
-```text
-app/ponto/management/commands/processar_alertas_turno.py:118 — lembretes
-app/ponto/management/commands/processar_alertas_avancados.py:63 — turno aberto
-app/ponto/views.py:2341,2656 — resumo de atestados
-app/chamados/views_resolver.py:70,564,631 — descrição da escala
-app/colaboradores/services/calendario.py:142,240,253,993,1077 — veto e oferta de abono
-app/ponto/services/veredito_celula.py:285,537,548,594,638 — validação dos atos
-app/ponto/services/ausencia.py:1318,1322 — veto e tranca
-app/ponto/services/flip_batida.py:48,92 — inversão de batida
-app/ponto/services/justificativa.py:380,755 — justificativa
-app/ponto/services/cartorio.py:1110 — ato na célula
-app/ponto/services/declarar_dia.py:111 — declaração de dia
-app/ponto/services/par_relampago_na_lista.py:339 — revisão de par
-app/ponto/portas/celula.py:287,774 — portas da célula
-app/ponto/views.py:1057,1158,1592,1704,3392 — painel e atos
-app/ponto/services/fechamento.py:1932,2086,2132,2355,2453,2509 — tranca e veto
-app/escala/folgas.py:147,309,451,533,885 — atos sobre folga
-app/escala/management/commands/lavrar_foto_folgas.py:92 — lavratura
-app/escala/services/furos_diarios.py:74 — recorte da tranca
-app/escala/services/previsto_cego.py:134 — recorte da tranca
-app/folha/services/gestao_fechamento.py:125 — oferta visual
-app/chamados/services/tarefa_do_dia.py:635 — veto na tarefa
-app/chamados/services/materializacao.py:905,960 — veto na materialização
-app/colaboradores/services/pos_vinculo.py:74 — veto após vínculo
-app/chamados/juizes.py:119,1180,1228,2614,2685 — data, tranca e competência
-app/chamados/models.py:217,825,1147,1246,1340,1374,1452,2269,4062 — dia e tranca
-app/chamados/signals.py:241 — dia do fato
-app/chamados/reconciliador.py:46,1171 — dia do fato
-app/chamados/canal.py:45 — dia do fato
-app/chamados/services/fio.py:89,930 — dia do fio
-app/chamados/services/disputa_vista.py:65 — dia no atendimento
-app/chamados/services/disputa_emissao.py:236,844,888,1044,1238,1343 — duas datas
-app/chamados/services/competencia_trancada.py:88,95,290 — tranca e dia
-app/chamados/services/cobranca_folha.py:32 — data declarada
-app/chamados/services/pergunta_no_app.py:177 — data declarada para aplicativo
-app/chamados/rejuncao.py:83 — data declarada
-app/chamados/services/silencio_ausencia.py:64 — dia do fato
-app/chamados/services/celula_carimbada.py:57,92,151 — dia do fato
-app/chamados/services/foto_e4b.py:275 — dia do fato
-app/chamados/services/limbo_folgas.py:239,358 — dia do fato
-app/chamados/services/resposta_tardia.py:41 — dia do fato
-app/chamados/services/feriado_reavaliar.py:31 — dia do fato
-app/chamados/services/vigia_loop.py:49 — dia do fato
-app/chamados/services/materializacao.py:2489,2497 — dia do fato
-app/escala/services/regeneracao.py:138,151 — dia forte
-app/ponto/services/esmeril_espelho.py:228 — dia do fato
-app/ponto/services/furos_vetados.py:105 — dia forte
-app/ponto/services/cluster_espurio.py:70,116,258 — dia forte
-app/ponto/services/cartorio.py:155 — dia forte
-app/ponto/services/justificativa.py:26 — dia do fato
-app/ponto/services/lastro.py:292,485 — dia do fato
-app/ponto/services/faltas_de_hoje.py:65 — dia forte
-app/ponto/services/cobertura.py:235 — data declarada
-app/ponto/worklist.py:59 — dia do fato
-app/ponto/management/commands/detectar_ausencias.py:409,567 — duas datas
-app/ponto/management/commands/detectar_intervalo_ausente.py:131 — dia do fato
-app/ponto/management/commands/reconciliar_grade.py:372 — dia do fato
-app/ponto/management/commands/supra_juiz.py:172 — dia forte
-app/ponto/management/commands/emitir_furo_retroativo.py:89 — dia forte
-app/ponto/management/commands/reconciliar_fantasmas.py:177 — dia estruturado
-app/ponto/management/commands/fechar_chamados_meio_periodo.py:65 — dia do fato
-app/ponto/management/commands/mapa_divergencia.py:239,286 — duas datas
-app/chamados/management/commands/auditar_invariantes_chamados.py:234,621,644,988,1373 — auditoria
-app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:62 — dia do fato
-app/chamados/management/commands/retratar_chamados_lei_cala.py:40 — dia do fato
-app/api/views_mensageria.py:1464 — contador de famílias para o robô
-app/core/mapa/contrato.py:158,182 — universo do selo
-app/core/medida_turno_do_par.py:246,344 — medida do turno
-bin/mao_unica.py:200,233 — classificação pela lista
-bin/esmeril_turno_censo.py:201 — censo das autoridades de turno
-app/config/crons.py:2182,2183,2309,2311 — cadastro próprio de prazos
-```
-
-As telas também leem a oferta pela grade e pelo formulário. `app/templates/colaboradores/partials/_calendario_grade.html:159,164`; `app/templates/ponto/partials/_veredito_dia.html:74`.
-
-### escritores:
-
-```text
-app/core/juizes.py:111,191,1529,1658,2139 — registro, camadas, composições e limites
-app/ponto/services/fechamento.py:1862 — única alteração funcional de produto
-app/ponto/services/fechamento.py:1785,1817 — escritores existentes da tranca e reabertura
-app/ponto/services/veredito_celula.py:496,654 — escritor existente do ato e ausência
-app/chamados/models.py:1158,1197 — escritor existente do chamado
-app/core/management/commands/gerar_diagrama.py:1538 — gerador dos derivados
-bin/gerar_mapa_juizes.py:66 — gerador do mapa dos juízes
-bin/gerar_cortes.py:23,24 — fonte e derivado dos cortes
-```
-
-Nenhum escritor novo é necessário. O modelo, o motor e as migrations ficam fora do diff. A consulta já existe e as portas atuais continuam gravando pelos mesmos caminhos. `app/ponto/services/fechamento.py:1785-1869`; `x_1_aval.txt:16` (anexo).
-
-### decisoes:
-
-- Os cinco saem da lista geral e preservam suas respostas e leitores. `app/core/juizes.py:258,261,294,769,1347`.
-- Os dois prazos continuam registrados no cadastro de crons. `app/config/crons.py:2182-2183`.
-- Competência com tranca viva responde `True` por `.exists()`, usando o mesmo filtro de K7. `app/ponto/services/fechamento.py:1849-1869`.
-- Ato que toca competência com TXT verifica todas as trancas atingidas e preserva a recusa de holerite próprio, guarda e F6. `app/ponto/services/fechamento.py:2081-2115`.
-- Data declarada responde pela chave do catálogo; dia do fato responde pela escada existente, com prioridade da célula. `app/chamados/catalogo/modulos.py:241`; `app/chamados/juizes.py:104`.
-- O censo deve representar as ligações reais e conservar os limites existentes ainda pertinentes. `app/core/management/commands/gerar_diagrama.py:1004-1065`.
-
-### Testes que cairão e acertos [nao verificado]
-
-- `app/core/tests/test_piramide_dos_juizes.py:52` — cai se registro, camadas, composições e limites forem alterados pela metade.
-- `app/core/tests/test_piramide_dos_juizes.py:65` — adaptar o ensaio de divisão de auxiliar para um limite sobrevivente, como `turno_aberto_de` → `vao_da_jornada`.
-- `app/core/tests/test_piramide_dos_juizes.py:80` — substituir as três expectativas antigas de `cobranca_orfa` pelo limite pertinente ao dia do fato.
-- `app/core/tests/test_piramide_dos_juizes.py:127` — retirar as duas expectativas de camada do abono e da descrição da escala.
-- `app/escala/tests/test_contract_juiz_escala.py:164` — retirar a descrição da escala do dicionário esperado.
-- `bin/tests/test_juiz_novo_tem_corte.sh:68,77` — registrar os cortes novos e retirar o resumo de atestados da base histórica.
-- `app/core/tests/test_selo_diagrama_do_codigo.py:44` — regenerar `ARQUITETURA.mmd` e `MAPA.md`.
-- `bin/tests/test_mapa_juizes.sh:53` — regenerar `MAPA-JUIZES.md`.
-
-São vermelhos previstos por leitura e simulação, sem execução da suíte [nao verificado]. [nao verificado]
-
-### RED e defeitos a plantar
-
-| Defeito | Teste que deve pegar | [nao verificado]
-|---|---|
-| K4 volta a consultar o modelo diretamente | Novo teste de delegação em `app/ponto/tests/test_marco_da_competencia.py:128` |
-| K4 usa `ativo` como verdade ou faz consulta sem empresa | Novo teste de tranca viva, reabertura e número de consultas no mesmo arquivo | [nao verificado]
-| Ato com TXT em uma competência deixa de conferir a outra | `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1460-1497` |
-| Sai uma composição necessária ou sobra um limite morto | `app/core/tests/test_piramide_dos_juizes.py:52` |
-| Segunda chamada em uma ligação limitada | `app/core/tests/test_piramide_dos_juizes.py:65,323` |
-| Surge ciclo entre autoridades | `app/core/tests/test_piramide_dos_juizes.py:159` |
-| Célula perde prioridade sobre contexto | `app/chamados/tests/test_c5_regeneracao.py:32` |
-| Data declarada deixa de respeitar a chave do catálogo | `app/chamados/tests/test_f4_catalogo.py:51` |
-
-Adicionar um teste pequeno de presença das duas autoridades novas e ausência das cinco retiradas junto da guarda do registro. `app/core/tests/test_piramide_dos_juizes.py:42-63`.
-
-### Estimativa contra o teto
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `app/core/juizes.py` | 53–59 |
-| `app/ponto/s
-
-[truncado em 20000 de 25706 caracteres]
-
-_3362 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
