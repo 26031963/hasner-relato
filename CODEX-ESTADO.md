@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:51** · publicado em **01/01/2027 23:51** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:52** · publicado em **01/01/2027 23:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:52 · sessao 5a13eef23c8e · - · - · origem=Ronald (tmux)
+
+AUSENCIAS-UI aguarda palavra do Ronald. RESPOSTA-0700 segue como fatia da próxima versão do aplicativo. GESTAO-DE-CAMPO-POSTOS, Avisos e Chamados não lidos já têm suas entregas principais no código. [app/docs/CORTES.md:4180,1905,2046,2426]
+
+Ficam como saldo a mudança de perfil ainda classificada como efeito do sistema, a importação de feriados sem trilha, a divergência dos filtros situacionais e o ranking órfão. Sem impacto demonstrado, fechar as entradas independentes e encaminhar a limpeza do ranking pela L-111. [app/core/credenciais.py:230; app/core/atos_de_gestao.py:457; app/core/views_config.py:147; app/colaboradores/services/situacional.py:87; app/escala/services/furos_diarios.py:122; app/docs/LEIS.md:139; CLAUDE.md:172]
+
+Férias permanece LISTA AO DP pelos 33 registros informados. A remarcação ainda atribui o novo dia ao responsável pelo agendamento original. [app/docs/BACKLOG.md:3074; app/ponto/services/ausencia.py:1675]
+
+Não identifiquei obra independente que satisfaça a entrada neste bloco. [CLAUDE.md:255-283]
 
 ## 01/01 23:51 · sessao 7d420db9a90f · - · - · origem=Ronald (tmux)
 
@@ -1014,12 +1024,4 @@ Leitura somente. Nenhum arquivo alterado, banco consultado ou teste executado. H
 
 Consultas e cruzamentos detalhados enviados ao agente principal. Nenhuma gravação realizada.
 
-## 01/01 23:21 · sessao 9c11c16107c7 · - · - · origem=Ronald (tmux)
-
-3025, 3028 e 3029 **JA FAZ**. Os três pousos de 13/12 estão registrados em `app/docs/BACKLOG.md:3024-3028` e confirmados pelos caminhos de código enviados.
-
-3034, itens 1–3, **FECHAR como obras independentes**, preservando os complementos previstos em `app/docs/BACKLOG.md:3033`. Impacto próprio dos saldos [nao medido]. O item 3 compartilha `app/ponto/views.py` com o livro dos toques.
-
-As quatro sondas de leitura, referências dos modelos, cortes e endereços atualizados foram transmitidos ao agente principal. Nenhuma consulta a produção ou teste executado. [nao verificado]
-
-_3258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
