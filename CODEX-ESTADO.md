@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:05** · publicado em **02/01/2027 00:05** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:10** · publicado em **02/01/2027 00:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:10 · sessao dacf60baf390 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/core/tests/test_modelo_da_casa.py:44
+
+**Construção entregue na cópia.**
+
+- **L-1.** Dez telas na linha da L13. `app/docs/LEIS-UI.md:222`
+- **L-2.** Quatro provas locais executadas e dez referências externas conferidas pelo carregador. `app/core/tests/test_modelo_da_casa.py:23-57,127-131`
+- **L-3.** Retirada a chamada duplicada de Colaboradores. `app/core/tests/test_modelo_da_casa.py:30,127-131`
+- **L-4.** Rejeição de lista vazia, nome repetido, nome sem prova e referência inexistente. `app/core/tests/test_modelo_da_casa.py:48-56`
+- **L-5.** Importação dos módulos externos por `import_module` durante os testes. `app/core/tests/test_modelo_da_casa.py:54`
+- **L-6.** Medidas preservadas. `app/core/tests/test_modelo_da_casa.py:90-125`
+
+**RED-CERTO — resultados esperados [nao verificado por execução]**
+
+| Teste | Motivo do RED na BASE | Mutante | [nao verificado]
+|---|---|---|
+| `test_dez_telas_aprovadas` | Lista vazia | Esvaziar a lista da L13 |
+| `test_prova_inexistente` | Referência inexistente aceita | Retirar a conferência pelo `TestLoader` |
+| `test_guarda_da_lei` | Nome repetido aceito | Retirar a comparação dos comprimentos |
+
+`app/core/tests/test_modelo_da_casa.py:201-213`
+
+**Cinco defeitos a plantar [nao verificado por execução]**
+
+| Defeito | Teste que deve pegar | [nao verificado]
+|---|---|
+| Acrescentar `"Sem prova"` | `test_dez_telas_aprovadas:211` |
+| Repetir `"Central"` | `test_guarda_da_lei:204` |
+| Apontar Postos para método inexistente | `test_prova_inexistente:207` |
+| Aumentar linha de Postos para 30px | `app/colaboradores/tests/test_postos_no_modelo.py:47` |
+| Retirar arredondamento da gaveta de Ausências | `app/ponto/tests/test_smoke_gaveta_ausencia.py:29` |
+
+Os três primeiros testes pertencem a `app/core/tests/test_modelo_da_casa.py`.
+
+**Teto conferido por `git diff --numstat HEAD`.**
+
+| Arquivo | Entram | Teto |
+|---|---:|---:|
+| `app/docs/LEIS-UI.md` | 1 | 10 |
+| `app/core/tests/test_modelo_da_casa.py` | 40 | 40 |
+
+Conferência estática das dez telas e 14 referências concluída. Diff entregue sem commit. Suíte, RED e mutantes [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0.
 
 ## 02/01 00:05 · sessao 4f103959e0a6 · TEXTO-CRU-EM-COMANDO · construtor · origem=Code
 
@@ -963,14 +1009,4 @@ LEI-AKITA: origem=app/ponto/services/geofence.py:423, testemunha=app/ponto/model
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 23:50 · sessao 780284813290 · - · - · origem=Ronald (tmux)
-
-- **3063 | (1)–(5) | ESPERA PALAVRA.** Prova por entrada já pousada, saldo reservado à reabertura do selo. Regex própria, recibo estrito, testes de cadeia incompletos, restrições do host e timeout permanecem. Dúvida executa tudo. Consulta de pessoas/dias inaplicável. `app/docs/BACKLOG.md:3062-3063`, `bin/tests/test_censo_antes_da_vaga.sh:252-346,730-752,885-910`, `bin/rc_sem_colher.py:190`, `app/docs/CORTES.md:1214-1224`. Conduta já consta de `CLAUDE.md:151-155`, `.claude/skills/suite-e-pistas/SKILL.md:21-26`, `bin/volta_intermediaria.sh:2-12`. Autoriza reabrir o selo para tratar esse saldo?
-- **3064 | Concorrência | FATIA DE O280.** Células e feriados carregados antes do laço; erro efetivo [nao verificado]. Sonda de candidatos `CelulaDia.objects.filter(data__range=(d0,d1)).filter(Q(regenerada_em__isnull=False)|Q(editada_em__isnull=False)).values('colaborador_id','data').distinct()`. Coincidência temporal com leitura não demonstrável pelo modelo. `app/ponto/services/fechamento.py:833-851,866-901`, `app/escala/models.py:1978-2029`.
-- **3064 | Documentação | FECHAR.** Última batida já chega de fora, com memo opcional; comentário incompleto sem erro demonstrado. `app/ponto/calculador/nucleo.py:398-410`, `app/ponto/services/fechamento.py:345-348,870-872`, `app/ponto/motor_calculo_v2.py:567,854`. Sobras do motor congeladas pelo `app/docs/CORTES.md:3695-3702`; tocar v2 exige `!`.
-- **3078 | Botões holerite | FECHAR.** Ambos ainda combinam indicador e desabilitação. Uma volta consumida, dependência da concorrência fechada. `app/templates/holerite/_celula_lista.html:31,39`, `app/docs/BACKLOG.md:3078-3079`. Botão da folha **JA FAZ**, somente desabilitado, `app/templates/folha/_gestao_lista.html:30`.
-- **3079 | FECHAR.** Corrida persiste, mas em 28/12 a medida fornecida registra zero concorrências e duplicatas. Reabre com dez pessoas avisadas duas vezes. `app/holerite/servicos.py:92-115,134-154`, `app/holerite/views.py:605-618,635-649,734-748`. Consulta de duplicatas exatas inviável: aviso individual sobrescrito e auditoria agregada. Sonda de risco dos lotes por interseção de `EnvioHolerite.alvo` para pares de mesma empresa/competência cujos intervalos `iniciado_em`/`concluido_em` se sobrepõem. Mapear IDs para `Holerite.colaborador_id`. `app/holerite/models.py:104-108,129-136,243-263`.
-- **3086 | Escala junto | JA FAZ.** Grava vínculo desde amanhã. `app/colaboradores/views.py:796-849`, `app/colaboradores/services/vinculo.py:1238-1296`, `app/docs/CORTES.md:4452-4469`. Frase antiga ainda diz apenas cadastro, `app/templates/colaboradores/partials/painel_posto.html:90`.
-- **3086 | Por dia/período, desfazer colocação, casos, histórico, mesmas telas móveis | ESPERA PALAVRA.** Corte exige novo desenho/resposta, sem data de liberação. Desfazer atual é do supervisor e celular tem leitura própria. `app/docs/CORTES.md:2082-2095,3613-3627`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:283-295`, `app/core/views_gestao_campo.py:127-156`. Cruza aparência e GESTAO-DE-CAMPO-CELULAR. Autoriza o desenho das operações restantes da gaveta? Sonda de atos existentes, sem aferir demanda reprimida, `HistoricoVinculo.objects.filter(data__range=(d0,d1),motivo='vinculo').values('colaborador_id','data').distinct()`, `app/colaboradores/models.py:550-585`. Escala/vínculo gravados exigem `!` conforme `CLAUDE.md:193-196`.
-
-_3275 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
