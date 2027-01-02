@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:23** · publicado em **02/01/2027 06:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:39** · publicado em **02/01/2027 06:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:39 · sessao a585e99ca84f · ENTRADA-LOTE87-0201 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: [nao verificado]
+
+A leitura do commit não foi executada. Assim, não há fundamento para declarar obra aberta, confirmar as consultas pelos modelos ou emitir pedido de construtor. [nao verificado]
+
+O anexo contém 16 linhas, com registros históricos de fechamento, absorção e pendências. A situação atual de cada uma permanece [nao verificado].
+
+## 02/01 06:39 · sessao 6efff2db17e4 · BO-354 · sonda · origem=Code
+
+RESUMO: achado | fila 2 | proximo: lista ao DP e conferir o pareamento dos 12 sem par | onde: app/chamados/reconciliador.py:1361
+
+### 1. As causas
+
+**Há 12 perguntas de marco especial e cinco de marco nominal.** Elas obedecem a caminhos diferentes de encerramento. `app/chamados/juizes.py:1054-1066`
+
+- **A — Casos 4, 5, 6, 8, 10, 11, 13 e 15.** A última lâmpada é S, mas a batida gravada é E. O caso 8 tem também a entrada invertida e o 6 tem inversões na pausa. Todos têm origem `batida_sem_par`. Dado raspado, causalidade do pareamento [nao verificado].
+- **B — Casos 1, 2 e 14.** Falta exclusivamente a volta da pausa. Deveria ser perguntado `intervalo_volta`. `app/ponto/marcos.py:86-87`
+- **C1 — Casos 3, 12, 16 e 17.** Todas as lâmpadas acesas, inclusive a saída com tipo real S. O caso 12 tem inversões anteriores. A ata registra `batida_sem_par`, mas o dado não traz as sobras nem o pareamento que justificaram essa lavra. [nao verificado]
+- **C2 — Caso 7.** Todas as lâmpadas acesas, pergunta nominal, disputa fechada e veredito `cobrado`. Esse veredito ainda pertence aos que acusam. `app/escala/models.py:2066-2067`
+- **D — Caso 9.** Entrada apagada, saída acesa com tipo real E. Pela ata, o marco nominal a cobrar é a entrada. `app/ponto/marcos.py:78-81`
+
+### 2. Quem escreve e quem mantém viva
+
+**A e C1:** o cartório recebe a indicação de turno aberto, lavra `batida_sem_par` e o repasse cria a pergunta especial. `app/escala/orfa_classe.py:48-55`, `app/ponto/services/cartorio.py:842-851`, `app/chamados/services/disputa_emissao.py:1331-1338`
+
+É desenho deliberado. A regra admite furo sem par mesmo com todas as lâmpadas nominais acesas, quando o realizado é inferior ao previsto. `app/docs/CORTES.md:1007`, `app/ponto/supra_juiz.py:373-386`
+
+O lastro especial permanece falso enquanto existir o marcador correspondente na ata. A pergunta deve viver se esse furo estiver comprovado. `app/ponto/services/lastro.py:165-177`
+
+A inversão do tipo merece conferência porque o pareador já prevê que o papel da ata prevaleça sobre o tipo gravado. `app/ponto/turnos.py:1200-1215`
+
+**B, C2 e D:** são nominais. A fábrica pela ata já conhece os motivos corretos, mas o repasse por episódio ainda pode emitir o motivo de `classificar_falta` antes de complementar pela ata. `app/chamados/services/fabrica_da_celula.py:52-74`, `app/chamados/services/disputa_emissao.py:1377-1392`
+
+Não há histórico da ata no nascimento dessas cinco perguntas. Qual emissor as criou e se o marco já estava aceso naquela hora são [nao verificado].
+
+**O ponto comum aos 17:** o juiz exige `materializada` para encerrar pela lâmpada acesa. Sem carimbo, encontra o veredito acusador e devolve VIVA em `app/chamados/juizes.py:1673-1680`. O lote chama esse mesmo juiz em `app/chamados/juizes.py:2889-2898`.
+
+Nas cinco nominais há um agravante comprovado: todas estão em disputas fechadas. O consumidor que carimba perguntas satisfeitas seleciona exclusivamente disputas abertas. `app/chamados/reconciliador.py:1356-1363`
+
+### 3. Quem vê e o que segura
+
+- **Aplicativo:** os 12 casos especiais são pendentes. Os cinco nominais ficam no histórico das perguntas vivas, pois suas disputas estão fechadas. `app/chamados/services/pergunta_no_app.py:119-131`
+- **Robô de alerta:** seleciona disputas abertas e pode avisar nos 12 especiais. O serviço de cobrança também usa os pendentes do aplicativo. Entrega efetiva dos avisos [nao verificado]. `app/ponto/management/commands/alertar_disputas_pendentes.py:33-64`, `app/chamados/services/cobranca.py:45-48`
+- **Resolver:** julga as perguntas associadas ao chamado pelo mesmo C6, inclusive quando procura perguntas de outro dia do chamado. A exposição de cada cartão específico é [nao verificado]. `app/chamados/services/resolver_caso.py:505-518`
+- **Folha:** B tem a isenção L-033, que permite pagar quando falta somente a pausa. Os outros 14 apresentam vereditos potencialmente retentores. A retenção efetiva e o dinheiro calculado são [nao verificado]. `app/folha/export.py:1363-1406`, `app/folha/export.py:1492-1499`, `app/folha/export.py:1563-1567`
+
+### 4. Se a pessoa responder
+
+A hora passa pelo C6, é gravada por `DecisaoPergunta.registrar` e fica aguardando validação. `app/api/views.py:2609-2639`, `app/chamados/services/disputa_emissao.py:1748-1752`
+
+Como os 17 dias ainda acusam, a simples concordância da hora com a lâmpada não encerra a pergunta respondida. `app/chamados/juizes.py:1592-1596`
+
+Na validação, o materializador deriva o tipo pelo marco, procura batida existente, verifica paridade e pode chamar `registrar_batida`. `app/chamados/services/materializacao.py:540-556`, `app/chamados/services/materializacao.py:1616-1637`, `app/chamados/services/materializacao.py:1753-1763`
+
+- A: declarar o horário da batida gravada como E pode gerar colisão com o S pretendido.
+- B, C2 e D: pode reutilizar uma batida existente, recusar ou plantar outra, conforme a hora e o contexto do chamado.
+- C1: o mesmo mecanismo depende do lastro especial e das demais batidas.
+
+O resultado individual depende da resposta e do conjunto completo de batidas [nao verificado]. As opções Falta e Atestado seguem diretamente ao materializador de ausência. `app/chamados/services/disputa_emissao.py:1779-1782`
+
+### 5. Menor cura na origem
+
+- **A e C1:** conferir primeiro o resultado de `realizado_do_dia` que alimentou a lavra. Se houver erro, corrigir sua origem. O teste existente exige furo especial com premissa válida e o rejeita quando ela inexiste. Tamanho da correção [nao verificado]. `app/escala/utils.py:2234-2249`, `app/ponto/tests/test_atela_pergunta_sem_par.py:77-100`
+- **B, C2 e D:** testar a inclusão das disputas fechadas no consumidor de perguntas satisfeitas, usando a porta `encerrar_fantasma` existente. Estimativa de 1–3 linhas de produto e 15–25 de teste [nao verificado]. `app/chamados/reconciliador.py:1361`, `app/chamados/models.py:4154-4162`, `app/chamados/tests/test_orfas_pelo_evento.py:96`
+- **Nascimento de B e D:** se comprovado que nasceram com a ata já lavrada, fazer os dois caminhos do repasse respeitarem os faltantes retornados pela ata. Estimativa de 6–12 linhas de produto e 25–40 de teste [nao verificado]. `app/chamados/services/disputa_emissao.py:1381-1392`, `app/chamados/services/disputa_emissao.py:1413-1424`, `app/chamados/tests/test_fabrica_pela_ata.py:53`
+- Preservar a exigência do carimbo no C6. Existe teste explícito dessa decisão. `app/chamados/tests/test_bug117_marco_no_espelho.py:137-143`
+
+A mudança no consumidor evita tocar `juizes.py`, arquivo da PIRAMIDE-DOS-JUIZES. Cruza o domínio da O261. Uma alteração no pareador exige coordenação com O280 e AEJ-GERADOR. Sobreposição exata das alterações em andamento [nao verificado]. `app/docs/BACKLOG.md:1713`, `app/docs/BACKLOG.md:1785`, `app/docs/BACKLOG.md:2436`, `app/docs/BACKLOG.md:2940`
+
+### 6. A conta
+
+Contagem do anexo em **perguntas / pessoas / datas distintas**. A identidade foi retirada, portanto algumas quantidades de pessoas só admitem limites. [nao verificado]
+
+| Causa | 12/2026 | 01/2027 |
+|---|---:|---:|
+| A | 7 / 6–7 / 7 | 1 / 1 / 1 |
+| B | 2 / 2 / 2 | 1 / 1 / 1 |
+| C1 | 2 / 1–2 / 2 | 2 / 2 / 2 |
+| C2 | 1 / 1 / 1 | 0 |
+| D | 1 / 1 / 1 | 0 |
+| **Total perguntas** | **13** | **4** |
+
+Saída proposta: A e C1 ao DP para conferir os pares e minutos. B para cobrar somente a volta da pausa. C2 para encerrar a pergunta satisfeita e rejulgar o chamado. D para conferir a entrada. Nenhuma causa isolada alcança dez pessoas neste recorte. Dinheiro errado [nao verificado]. `app/docs/CORTES.md:1331`
+
+### 7. O emissor original da BO-354
+
+O defeito potencial continua no código: `detectar_bloqueio_turno_orfao` chama `parear_turnos` sem alimentar os papéis da ata. Nessas condições o pareador usa o tipo gravado. `app/ponto/utils_turno_orfao.py:28-32`, `app/ponto/turnos.py:1214-1215`
+
+O detector ainda acrescenta `orfao_14h` e a API encaminha o motivo à emissão. `app/chamados/detector_anomalias.py:29-53`, `app/api/views_core.py:752-762`
+
+Os 12 especiais têm outro escritor identificado. Das cinco nominais, nenhuma pode ser atribuída com certeza ao emissor original. Também não se pode confirmar emissão errada recente com este dado. [nao verificado]
+
+A BO-354 permanece congelada conforme a linha do anexo, também localizada em `app/docs/BACKLOG.md:1334`.
 
 ## 02/01 06:23 · sessao ab651c3f8039 · ENTRADA-LOTE85-0201 · leitura · origem=Code
 
@@ -759,28 +854,4 @@ Preparei o [bloco temporário de 40 linhas](/tmp/tmp.WB7GmcBxbt/import_tardio_li
 
 As sondas detalhadas, assinaturas e limites das competências por empresa foram encaminhados ao agente principal. Nenhuma alteração ou execução em produção.
 
-## 02/01 06:08 · sessao ce6ba3b3e323 · - · - · origem=Ronald (tmux)
-
-- **999 — JA FAZ.** D4 distingue `aberto` com saída faltante de dia ainda em andamento. Exemplo do teste de 17/09, 07–11, às 12h, previsto até 19h. O rótulo correto já é devolvido. 171 casos históricos em 31/10; dezembro/janeiro [nao medido]. `app/ponto/status_dia.py:56-59,286-296`, `app/ponto/tests/test_e4cal_l1_d4_natureza.py:140-172`.
-- **1018 — LISTA AO DP/V3.** O conflito entre parcial e justificativa permanece no `elif` que exclui a justificativa. Caso sintético 15/12, 480 min previstos, parcial de 240 min, zero batidas, esqueci_saida aprovada sem marca casada. Pode emitir `FURO_SEM_COBRANCA`; classe deve ir ao cadastro. `app/escala/utils.py:1335-1392`, `app/ponto/supra_juiz.py:394-454`, `app/docs/CORTES.md:843,860,922`. Dona encerrada em 23/12 como lista ao DP e bateria V3. Novo toque no motor v2 exige DIFF e !. `app/docs/BACKLOG.md:2585`. [nao medido].
-- **1019 — FATIA DE BACKFILL-UNICO.** Regra 1 permanece na 09, pela L-124; 38 parciais e deltas históricos +15/+56/+12 em 02/11. Registro sem construção até o último horizonte. `app/docs/BACKLOG.md:1019,1115`, `app/docs/CORTES.md:869`, `app/ponto/services/cartorio.py:162-165,288-307`. Comp09 guardada, exige DIFF, reversão e Pauta DP dos 64. `app/ponto/services/fechamento.py:39-54`.
-- **1020 — LISTA AO DP.** 1 pessoa, 1 dia, 03/09, dono BATIDA. `app/docs/BACKLOG.md:1020`, `app/docs/LEIS.md:124`. Horário, valores e Pauta efetivamente gravada [nao verificado]. Sem obra autônoma.
-- **1032 — JA FAZ.** Carrega histórico completo, julga antes de recortar e apresenta apenas turnos da janela pedida. `app/ponto/turnos.py:3283-3390`. Selo P16 comprova a propriedade mensal/unitário na fixture com saída solta e turno noturno. `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:151-161,202-218`. [nao medido] em produção. 
-
-Sondas ORM e funções reais, com respectivos campos e referências, transmitidas ao agente principal. Nenhum arquivo alterado ou teste executado. [nao verificado]
-
-## 02/01 06:08 · sessao 5bc2ccac1f74 · - · - · origem=Ronald (tmux)
-
-**1009 — PARCIAL-NA-PORTA:** Guardas nos emissores funcionam (`ponto/services/cartorio.py:428-460,2102-2119`; `chamados/services/fabrica_da_celula.py:122`). As portas de nascimento ainda não aplicam esse predicado (`chamados/models.py:1061-1071,3501-3590`). Caso nominal de 28/10, 480 minutos previstos, declaração de 300 minutos sem período, batidas 08:00 e 11:01, exige zero emissão (`chamados/tests/test_cobparc5_parcial_sem_periodo_so_lista.py:10-23,140-151`). Dano atual [nao medido]. E4 já pousou (`BACKLOG.md:1007`), mas cruzamento com juízes e Central exige coordenação. **ESPERA PALAVRA**, teto proposto de uma volta após medida.
-
-**1012 — PORTÃO:** Cinco repetições permanecem (`relatorios/furos.py:224`, `inteligencia/calculadores.py:52,149`, `escala/services/furos_diarios.py:45`, `chamados/services/declaracao_texto.py:124`). Em folga com parcial, portão permite continuar e juiz responde sem trabalho (`chamados/juizes.py:516-543`). Dano [nao medido]. **ESPERA PALAVRA**, fatia da PIRÂMIDE, explicitamente parada pelo corte (`CORTES.md:4693-4716,5087-5093`).
-
-**1014 — MATERIALIZAÇÃO:** Ainda consulta cadastro vencedor, inclusive ausência pendente (`materializacao.py:60-87`; `ponto/turnos.py:2733-2743`). O reconciliador lê a ata também (`chamados/reconciliador.py:1069-1094`). K1 já pousou (`BACKLOG.md:2243`). **FATIA DE PARCIAL-NA-PORTA**, sem abertura independente.
-
-**1016 — DEMISSÃO:** Dispensa lavrada já conta como fato no vínculo (`escala/services/leitor_celula.py:49-71,524-528`). Atestado em 21/10, 08–12/13–17, quatro dispensas, retorna ausência de 480 minutos (`escala/tests/test_cobparc8_vinculo_conta_a_dispensada.py:80-97`). Parcial hipotética 10–11, sem batida nem dispensa, resulta fora_vinculo/0. Regra dessa borda [nao verificado], impacto [nao medido]. **ESPERA !** para eventual alteração de vínculo/dinheiro.
-
-**1017 — VOCABULÁRIO:** Colisão permanece possível (`ponto/models.py:603`; `ponto/services/ausencia.py:2051-2082`; `cartorio.py:857-891`; `leitor_celula.py:134-145`). Tipo `justificativa` integral, quatro dispensas e zero justificativas aprovadas seria lido como justificado. Anexo registra zero tipos em 01/11. **FECHAR** pela validação de cadastro existente, sem obra independente.
-
-Sondas ORM completas, campos conferidos e referências enviados ao agente principal. Nenhum acesso a produção ou escrita realizado.
-
-_3459 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3461 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
