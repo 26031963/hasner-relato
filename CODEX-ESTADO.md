@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:43** · publicado em **02/01/2027 09:43** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:44** · publicado em **02/01/2027 09:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:44 · sessao c4c95556839c · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: fechar D1 e D2 | onde: x_3_o_que_vai_rodar.txt:26,47
+
+**a) Regra viva**
+
+- O `pgrep` saiu. A trava respeita `bin/sombra_trava.sh:2-7`. As duas divergências restantes ferem a L-004 (`app/docs/LEIS.md:62`).
+
+**b) Cumprimento do aval**
+
+- **D1:** a parada espera conexões abertas, mas a sonda usa várias conexões sucessivas. Pode ser interrompida entre elas. `bin/sonda_leitura.sh:143-193`, `x_3_o_que_vai_rodar.txt:26`.
+- **D2:** a lavra separada confere o retorno, mas `--rodar` repete a lavra e prossegue mesmo se ela falhar. O retorno do contêiner continua mascarado pelo `echo`. `bin/sombra.sh:624-628`.
+
+**c) Proteções**
+
+- Nenhum comando de remoção de volume é executado. `x_3_o_que_vai_rodar.txt:28-29`.
+- O `saas_db` recebe as leituras previstas pelo ensaio obrigatório. `bin/sombra.sh:329-336`.
+- O ensaio depende do marcador verde do vigia, com a ressalva D2. `x_3_o_que_vai_rodar.txt:50-55`. [nao verificado]
+
+**d) Recriação antes do merge**
+
+- Compatível com a main da cópia. O ajuste preserva o ShmSize. `bin/sombra_db.sh:98-99`, `bin/recursos.sh:181-183`.
+
+**[nao verificado]** Anexos físicos, identidade do commit aprovado, estado real do banco, lançador do c78 e publicação do AVISO. Os anexos foram conferidos pelo texto raspado. [nao verificado]
 
 ## 02/01 09:43 · sessao a2085b967e0e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -736,14 +761,4 @@ Nenhuma sonda executada. Medidas históricas acima são registros escritos. Resu
 
 **Nenhum pedido de construtor abre neste lote.** (CLAUDE.md:255–283)
 
-## 02/01 07:22 · sessao 28fd356bfb72 · - · - · origem=Ronald (tmux)
-
-- **3089 — JA FAZ.** Gaveta compartilhada, equipe, semana e lote atômico. A transferência passou a levar a escala a partir de amanhã. Extensões ainda registradas aguardam Ronald. `app/colaboradores/views.py:715-850`, `app/docs/CORTES.md:2093,4452-4467`.
-- **3112 — JA FAZ.** Quatro quadros substituídos pelos três atuais, com conta própria de campo. `app/templates/core/partials/_supervisores_quadros.html:31-59`, `app/docs/CORTES.md:3983-3999`.
-- **3115 — JA FAZ.** Página única. Com gente e Em turno agora foram retirados por corte posterior. Cobertura temporária de supervisor permanece **ESPERA PALAVRA**. `app/docs/CORTES.md:2376,3989-3999`.
-- **3116 — JA FAZ.** F3 absorveu a movimentação dos postos e a cura do dia a dia. Prova estática de duas mudanças, dois atos, em 23/12/2026 às 18h. `app/core/tests/test_smoke_supervisao_campo.py:690-728`.
-- **3118 — JA FAZ.** Férias lidas pelo agendamento, botão ocultado e cliques tardios protegidos. Testes de férias reais no modelo e de perda do destinatário escolhido. `app/core/views_supervisao_campo.py:74-85,210-225`, `app/core/tests/test_supervisao_campo.py:804-828`, `app/core/tests/test_smoke_supervisao_campo.py:540-593`. Fila residual fechada sem dano medido. `app/docs/BACKLOG.md:3615`.
-
-Sondas somente leitura e respectivas limitações entregues ao agente principal. Nenhum erro atual em produção foi demonstrado pelo material dado [nao verificado].
-
-_3542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
