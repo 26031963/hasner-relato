@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (21:33 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (22:06 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 RESPONDIDA por REARMA B3 QUARENTENA-VENCIDA (01/01 21:17:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! QUARENTENA-VENCIDA B3 | espera Ronald (21:13 01/01) -- as pautas na ficha: a leitura final reprovou uma vez por uma linha de lista de teste, a volta foi aprovada por outra leitura às 20:55 com zero bloqueios, e a trava não solta sozinha porque nove commits de prova, da sessão, saíram sem a linha da obra. Custo de esperar: é a primeira peça do comboio c77 e segura as outras duas, a ciência de HE e a tabela do livro, a partir do pouso
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
@@ -33543,3 +33543,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:53 DESPACHO ENTRADA-LOTE69-0101: 13 linhas do BACKLOG (hora extra na janela, intervalo sem previsto, saldos de leitura) -> Codex; entra na vez depois da bateria do c77
 - 21:55 colhido PILULA-UMA-MEDIDA r_casa3/r.rc (21:53 rc=0): a página da regularização dentro da casa, código certo verde e os 15 defeitos plantados pegos; espera o construtor para a leitura
 - 21:59 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup1/r.rc (21:56 rc=124): acabou o tempo na conferência final, com a troca inteira escrita (112 e 185 linhas, dentro do teto); levada à cópia de ensaio como sup1a, código certo na pista em r_sup1a
+- 22:06 CENTRAL-DE-ACAO-LISTA-F5, supervisor escolhido: os testes novos, com navegador, verdes na pista; três testes antigos pediram acerto (dois listavam os filtros do endereço, um dublê não conhecia os nomes novos) e o botão Validar em lote voltou a ser o de antes; ensaio sup1d com 110 e 188 linhas; prova com 24 defeitos plantados em r_sup1d; Uniformes tem construtor armado em construtor_sup2, com 39 e 72, e espera a base
+- 22:06 PILULA-UMA-MEDIDA: fotos da gaveta da ficha, antes e depois, em logs/PILULA-UMA-MEDIDA/foto_0101: antes Sem login, Não instalado e 9 batidas; depois o login, o aplicativo e 6, a mesma conta da ficha
+- 22:06 RETOMA-VAGA: os construtores armados esperam a bateria do c77, que reservou a máquina; nenhum fica sem despacho
