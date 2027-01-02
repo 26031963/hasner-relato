@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:50** · publicado em **02/01/2027 00:50** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:51** · publicado em **02/01/2027 00:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:51 · sessao d52c415c6c7c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 8 | proximo: corrigir a confirmação dos lotes | onde: app/chamados/views_cobrar.py:504
+
+**Bloqueios**
+
+1. **Central — confirmação sem vínculo com a prévia.** O servidor confia no supervisor e nas referências enviados pelo formulário. Alterações nesses campos podem permitir validações fora da prévia exibida. app/templates/chamados/partials/_lote_preview.html:22-23; app/chamados/views_cobrar.py:503-505.
+2. **Central e Resolver — mudança simultânea de dono.** Sob a trava, o escritor relê o posto da pessoa, mas utiliza os identificadores de postos obtidos antes da trava. Uma mudança de supervisor nesse intervalo pode passar despercebida. app/colaboradores/services/estrutura.py:267-270,319-328; app/chamados/services/validacao.py:1343-1357.
+
+**Conferência dos 11 pontos**
+
+1. A prévia da Central corrige referências, totais e classes pelo supervisor escolhido. Todos conserva a fila global. Mudança de dono anterior à leitura do envio é respeitada. A recusa aparece como “Caso nao encontrado no recorte do supervisor.” app/chamados/views_cobrar.py:467-476,504; app/chamados/services/validacao.py:1356; app/templates/chamados/partials/_lote_preview.html:7-9.
+2. Na Resolver, o envelope assinado protege recorte, referências e identidade das respostas. Transferência de pessoa é conferida sob trava. Envelope antigo recebe 403 e “Abra a prévia novamente.” Resta o bloqueio 2. app/chamados/views_resolver.py:350-351,390-418; app/chamados/services/validacao.py:1351-1362.
+3. **Lista pronta curada.** Divergência de posto aciona a consulta viva, usando o mesmo filtro da gaveta. Acrescenta uma consulta coletiva, sem consulta por linha. Tempo real [nao verificado]. app/chamados/services/resolver_lavrado.py:142-150; app/chamados/views_resolver.py:457-462,575-576.
+4. **Justificativa curada.** `colab` dispensa a escolha guardada e efetivamente filtra a pessoa. Os demais endereços identificados usam parâmetros reconhecidos. Links genéricos da pauta semanal ainda herdam a escolha. app/templates/ponto/partials/painel_justificativa.html:86; app/chamados/views.py:859-869; app/pautas/semanal.py:137,186.
+5. **Arquivados.** A consulta aplica supervisor. A reabertura recebe o campo, mas age pelo chamado individual exibido. A pílula conta arquivamento vigente e a gaveta inclui históricos e encerrados pela tranca, conforme seu contrato anterior. app/templates/chamados/partials/_busca_arquivados.html:73-85; app/chamados/views_arquivar.py:61-99,174-207; app/chamados/services/verbos.py:46-51.
+6. **Fio.** A triagem procede. A troca do filtro conserva o fio identificado pelo nome e seu botão individual. A exclusão dessa cobrança consta do aval anterior. app/templates/chamados/painel_gestao.html:342-360,490-497; app/chamados/views_cobrar.py:140-145; app/docs/CORTES.md:4820.
+7. **Chamadores antigos.** Os argumentos opcionais preservam os caminhos existentes:
+   - Escritor de validação — porta JSON, intermediário da tela e IA. app/chamados/views_cobrar.py:374,492; app/core/views_ia.py:200.
+   - Filas viva e lavrada — Gestão de campo, com entradas vazias e universo próprio. app/core/views_gestao_campo.py:81-83.
+   - Montagem e apresentação — lavra, lista e gaveta. app/chamados/services/lista_resolver_lavrada.py:145; app/chamados/services/resolver.py:185; app/chamados/services/resolver_lavrado.py:186; app/chamados/views_resolver.py:207,491,575.
+   - Recorte e donos — painel, placar, estrutura, supervisão, cadastro e furos diários. app/chamados/services/painel.py:134,214; app/chamados/views.py:997; app/colaboradores/services/estrutura.py:267,328,408,461,615; app/core/views_supervisao_campo.py:31,187; app/colaboradores/views.py:724; app/colaboradores/mixins.py:232; app/escala/services/furos_diarios.py:144.
+8. **Placar.** H1, H2 e H4 pegam prévia, envio e campo oculto. H6–H9 pegam transferência, envelope antigo, escritor e lavra. H10–H12 pegam link e arquivo. Os ensaios correspondem aos testes. app/chamados/tests/test_supervisor_grudado.py:43,154,168; app/chamados/tests/test_resolver_validacao_lote.py:94,101,217; app/chamados/tests/test_f9_busca_historico.py:53; x_6_placar.txt:33-44.
+   - H3 e H5 morreram na repetição correta. O teste exige a URL com supervisor e a exceção do HTMX. app/chamados/tests/test_fila_validar_lote.py:425-434; x_6_placar.txt:45-49.
+9. **Relógio.** Retirada correta. A classe inteira agora tem `freeze_time`. app/chamados/tests/test_f9_busca_historico.py:16; app/core/tests/testes_sem_relogio.txt:74-76.
+10. **Teto.** Contagem das linhas acrescentadas no x_2 fornecido: 150 de produto e 260 de teste. X_7 já está incluído. Mensagem do commit, hash efetivo e numstat do Git [nao verificado], pois a cópia veio sem `.git`. [nao verificado]
+11. **Virada do relógio.** Troca correta. O temporizador dispara na fronteira dos 120 segundos. O dublê responde somente ao endereço exato com `null`, que o placar aceita sem alterar números. As verificações de navegação e erros continuam. app/templates/chamados/painel_gestao.html:276-279,328-333; app/chamados/tests/test_smoke_central_abre_resolver.py:63-87; app/core/tests/smoke_feriado_chromium.js:303; x_6_placar.txt:50-53.
+
+**Fila (8)**
+
+- Permanecem os cinco registros da leitura anterior, com o teto do patch agora conferido. x_3_leitura_anterior.md.
+- Fio aberto, conforme triagem. app/templates/chamados/painel_gestao.html:490.
+- Arquivados: conferir a reabertura após transferência e esclarecer a diferença de universos da pílula e gaveta. app/chamados/views_arquivar.py:61-99,184-207.
+- Resolver: quando toda a seleção sai do recorte antes da prévia, o texto fica vazio, sem explicar a recusa. app/templates/chamados/partials/_js_resolver.html:497-498.
+
+Ocorrência em produção e reexecução independente dos testes [nao verificado]. [nao verificado]
 
 ## 02/01 00:50 · sessao 2b43de37015b · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1469,31 +1506,4 @@ Estimativa de implementação, diff ainda [nao verificado].
 
 [truncado em 20000 de 20774 caracteres]
 
-## 02/01 00:15 · sessao 6db3e109e38c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: corrigir abertura da gaveta fora do recorte | onde: app/colaboradores/views_uniformes.py:114
-
-**Bloqueio**
-
-- Com A escolhido, Pedir permite buscar uma pessoa de B. Se ela já tiver um pedido aberto da peça, a volta abre automaticamente a gaveta desse pedido, mantendo o aviso de A. A lista respeita o recorte, mas a gaveta exibe B. `app/colaboradores/services/uniformes.py:90`, `app/colaboradores/views_uniformes.py:114`, `:130`, `:146`, `:177`.
-- A correção deve preservar a escolha da aba e impedir essa abertura automática fora do recorte, conservando os direitos existentes.
-
-**Demais verificações**
-
-1. **Quem vê.** Lista, barra, Histórico e PDF partem do universo autorizado e depois aplicam o supervisor. Central, supervisão e contas sem direito conservam suas permissões. Foto e Pedir mantêm as autorizações anteriores. `app/colaboradores/views_uniformes.py:48`, `:55`, `:165`, `:250`, `app/colaboradores/services/uniformes.py:60`.
-2. **De quem é o pedido.** Vale o posto do pedido, inclusive após mudança da ficha. Posto sem dono, inativo ou ausente entra em Sem supervisor. Com dois donos ativos elegíveis, vence o vínculo de maior PK. `app/colaboradores/views_uniformes.py:55`, `app/colaboradores/services/estrutura.py:242`.
-3. **Escolha.** A sessão recebe somente os gestos marcados. Endereço explícito, inclusive vazio, prevalece sobre a sessão. X, troca e retorno pela própria aba seguem esse contrato. Valores inválidos produzem lista vazia. `app/core/filtro.py:75`, `:176`, `app/templates/core/_vendo_so.html:5`, `app/colaboradores/views_uniformes.py:34`.
-4. **Números.** Barra, lista e PDF usam o mesmo universo recortado. A pílula do Painel continua global, conforme o aval. `app/colaboradores/views_uniformes.py:55`, `:72`, `:88`, `app/colaboradores/services/uniformes.py:257`.
-5. **Outras telas.** O campo continua opcional. A Central conserva seu layout e os demais consumidores dos mixins conservam o comportamento anterior pelo argumento padrão. `app/templates/core/_filtro_campos.html:30`, `app/chamados/views.py:885`, `app/colaboradores/mixins.py:203`, `:243`.
-6. **Consultas.** Um mapa compartilhado de donos, carregamento conjunto dos pedidos e passos, recorte em memória. A prova cobre 500 pedidos e 11 postos adicionais. `app/colaboradores/views_uniformes.py:50`, `app/colaboradores/services/uniformes.py:231`, `app/colaboradores/tests/test_uniformes.py:294`.
-7. **Celular.** A casca do aplicativo ignora a sessão, oculta o campo e aceita o parâmetro explícito. A futura peça 3 ainda precisa de sua própria porta, pois a conta de Campo continua barrada. `app/core/filtro.py:78`, `app/colaboradores/views_uniformes.py:105`, `app/colaboradores/services/uniformes.py:38`.
-8. **Gravação.** As portas de pedido, passos e catálogo conservam suas regras. `app/colaboradores/services/uniformes.py:75`, `:143`, `:197`.
-9. **Teto.** Conferido pelos acréscimos do patch fornecido, 36/40 de produto e 70/70 de teste. `x_3_construtor.md:21`, `:22`. [nao verificado]
-10. **Provas.** O placar fornecido registra quatro curas verdes e os 11 defeitos plantados capturados. `x_2_placar.txt:1`, `:5`, `:15`. Execução nesta cópia [nao verificado].
-
-**Fila**
-
-1. `q=` ou `pedido=` vazio no endereço também suspende a escolha guardada. Ocorrência por navegação normal [nao verificado]. `app/colaboradores/views_uniformes.py:52`.
-2. Caso de origem completo das três telas, por mouse e teclado, e comportamento da futura peça 3 [nao verificado]. A sonda de Uniformes dispara a escolha por JavaScript. `app/colaboradores/tests/test_smoke_uniformes.py:112`.
-
-_3298 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3299 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
