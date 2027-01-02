@@ -34211,3 +34211,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:26 PUXADA VINCULAR-UI -> vaga 1: a agenda perde as horas digitadas ao remover outro bloco; mapa e medida antes do construtor
 - 07:26 PUXADA TEXTO-CRU-EM-COMANDO -> vaga 2: as telas que ainda montam tabela e mapa com texto cru; mapa e medida antes do construtor
 - 07:26 DESPACHO VINCULAR-UI e TEXTO-CRU-EM-COMANDO: mapa, censo e sonda de contagem -> Codex sonda
+- 07:31 colhido TEXTO-CRU-EM-COMANDO dossie_saldo/r.rc (07:30 rc=0): o saldo é real no código, e afeta zero nomes hoje
+- 07:31 DECIDIDO PELA LEI ENTRADA-DE-OBRA item (2): o saldo do TEXTO-CRU-EM-COMANDO não abre fatia, 0 de 1.318 nomes | contestavel; entra no próximo toque nesses arquivos
+- 07:33 colhido VINCULAR-UI dossie_agenda/r.rc (07:32 rc=0): quatro defeitos reais na agenda, usada em 2 dias por 2 pessoas em 90 dias
+- 07:33 DECIDIDO PELA LEI ENTRADA-DE-OBRA item (2): a agenda do Vincular não abre fatia, uso abaixo de 10 pessoas e sem dinheiro | contestavel; mapa e teste ficam prontos
+- 07:33 LACO IMPORT-TARDIO-PREMISSA-DO-TOPO: a leitura final reprovou com 3 achados e a volta única do teto já foi gasta; decisão pela lei viva no Codex, sem construtor até lá
+- 07:33 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: decisão do laço -> Codex leitura
