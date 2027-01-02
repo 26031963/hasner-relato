@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:42** · publicado em **02/01/2027 02:43** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:48** · publicado em **02/01/2027 02:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:48 · sessao b3f50e3c79f3 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: conferir REDs e medida na sombra | onde: app/ponto/services/adesao.py:49
+
+**Decisões**
+
+- F-1 cumprida. Uma chamada coletiva por recorte, antes do laço. `app/ponto/services/faltas_de_hoje.py:34`, `app/ponto/services/deslogados.py:156`
+- F-2 cumprida. Batida retratada fica fora. Batida viva de qualquer idade conta. `app/ponto/services/adesao.py:42`
+- F-3 cumprida. As duas pontas vêm do tipo da escala. `app/ponto/management/commands/gerar_celulas.py:128`
+- F-4 cumprida pela leitura do código. Conversão e inclusão da chave equivalentes nos sete ciclos. `app/escala/models.py:91`, `app/escala/models.py:392`, `app/ponto/management/commands/gerar_celulas.py:129`
+- F-5 cumprida. Catálogo carregado em conjunto e descrições julgadas pela mesma função. `app/folha/pdf_export.py:89`, `app/folha/rubricas.py:13`
+- F-6 cumprida. Prioridade da empresa, tipo e valores preservados. FK antiga também recebe o aviso. `app/folha/pdf_export.py:93`, `app/folha/pdf_export.py:122`
+- F-7 cumprida. O escritor conserva a consulta exata, a seleção da rubrica e a derivação da unidade. `app/folha/rubricas.py:11`, `app/folha/rubricas.py:25`
+- F-8 cumprida pelo diff fornecido. Lista de passivos vazia em `app/core/juizes.py:2125`. Confirmação pelo Git [nao verificado].
+
+**Quem já bateu**
+
+- Com dados fixos, mesmos resultados antes e depois. Fora de operação e sem escala vigente ficam fora dos dois recortes. `app/colaboradores/queries.py:70`
+- Faltas mantém a ordem por nome. Deslogados mantém a ordem por quantidade de plantões decrescente e ID. `app/colaboradores/models.py:405`, `app/ponto/services/deslogados.py:190`
+- O `list()` acrescenta referências em memória. A iteração anterior do QuerySet já carregava os resultados. `app/ponto/services/faltas_de_hoje.py:34`
+- Iguais sob alterações concorrentes de batidas [nao verificado]. A consulta de adesão agora acontece antes do laço. `app/ponto/services/faltas_de_hoje.py:35`
+
+**Extra combinada**
+
+- Para os quatro casos, as pontas continuam iguais: somente antes, somente depois, ambas ou nenhuma. Em folga, a chave continua ausente. `app/escala/models.py:392`, `app/ponto/management/commands/gerar_celulas.py:129`
+- Dublês localizados receberam o método. `app/escala/tests/test_t2_lampadas.py:22`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:264`
+- Cadastro futuro, edição, geração, tripwire, censo e prévia usam o mesmo produtor. `app/ponto/portas/celula.py:364`, `app/ponto/portas/celula.py:786`, `app/ponto/portas/celula.py:1697`, `app/ponto/management/commands/tripwire_celulas.py:29`, `app/ponto/management/commands/censo_col900.py:115`, `app/escala/folgas.py:975`
+- Sem vínculo, o retorno continua anterior à chamada nova. `app/ponto/management/commands/gerar_celulas.py:80`
+
+**Nome da rubrica**
+
+- Zeros à esquerda continuam normalizados. Código não numérico continua entre as linhas não interpretadas. `app/folha/pdf_export.py:90`, `app/folha/pdf_export.py:118`
+- Descrições iguais com unidades diferentes continuam inequívocas. Uma descrição vazia isolada mantém o texto de ausência. Vazia mais preenchida conta como duas strings distintas. O importador rejeita descrições vazias. `app/folha/rubricas.py:13`, `app/folha/pdf_export.py:274`, `app/folha/catalogo_rubricas.py:25`
+- Códigos `270` e `0270` com descrições diferentes formam o mesmo grupo na tradução, como pede o formato do TXT. `app/folha/pdf_export.py:90`
+- A ligação antiga da empresa recebe o aviso quando o código é ambíguo, conforme o aval. `app/folha/pdf_export.py:100`, `app/folha/pdf_export.py:122`
+- Também recebem a nova descrição o histórico da rescisão e o PDF de validação. `app/folha/views_rescisao.py:170`, `app/folha/validacao_pdf.py:126`
+- Nenhum ciclo de import identificado. `app/folha/pdf_export.py:26`, `app/folha/rubricas.py:8`, `app/folha/models.py:1`
+
+**Testes e entrega** [nao verificado]
+
+- R1 e R2 devem falhar na BASE pelas zero chamadas ao juiz. `app/ponto/tests/test_faltas_de_hoje_adesao.py:44`, `app/ponto/tests/test_lista_viva_dos_deslogados.py:136`
+- R3 deve falhar pela ausência de chamada à autoridade da escala. `app/ponto/tests/test_o146_extra_declarada_da_escala.py:422`
+- R4 e R5 devem falhar pela falta do aviso, com valores conferidos. `app/folha/tests/test_pdf_export_conservacao.py:270`, `app/folha/tests/test_rescisao_gaveta_txt.py:102`
+- A troca de 3 por 40 dias amplia a cobertura temporal. O caso recente continua conferido em `app/ponto/tests/test_vigia_falta_de_hoje.py:47` e `app/ponto/tests/test_vigia_falta_de_hoje.py:78`.
+- Teto pelo patch fornecido, produto 25/25 e teste 60/60. Git indisponível na cópia, hash e numstat independente [nao verificado]. [nao verificado]
+
+**Fila — 3 achados**
+
+1. O `distinct()` do juiz mantém a ordenação de Batida, incluindo timestamp. Pode transportar muitas linhas repetidas antes de formar o conjunto de IDs. Custo real [nao verificado]. `app/ponto/services/adesao.py:49`, `app/ponto/models.py:110`
+2. Código ambíguo sem RubricaDominio cadastrada pode receber simultaneamente o aviso de ambiguidade e a mensagem de fora do catálogo. `app/folha/pdf_export.py:122`, `app/folha/pdf_export.py:134`
+3. A mensagem do commit é imprecisa ao dizer que a descrição anterior era escolhida ao acaso. Pelo patch, prevalecia a última entrada na ordenação do catálogo. `app/folha/models.py:383`
+
+As demais afirmações funcionais do commit conferem por leitura. Igualdade da folha nas competências abertas, DNA na sombra, execução dos REDs e defeitos plantados [nao verificado]. [nao verificado]
+
+## 02/01 02:48 · sessao 7af847432471 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a resposta sem lote e conferir a segunda volta | onde: mensageria/nucleo/ferramentas.py:182-190
+
+**Bloqueio**
+
+- Sem a chave `lote`, `proposta_de_lote` entrega erro acompanhado de números zero. O prompt manda apresentar a quantidade e pedir confirmação mesmo nesse caso. O aval exige dizer que desconhece o número. A frase efetivamente produzida pelo modelo é [nao verificado]. `mensageria/nucleo/ferramentas.py:182-190`, `mensageria/nucleo/copiloto.py:219-223,328-336`.
+
+**Decisões**
+
+- R-1 cumprida. Uma chamada ao juiz e uma classificação por pergunta. `app/api/views_mensageria.py:556-559`, `app/chamados/services/validacao.py:1594-1601`.
+- R-2 cumprida. Mesmos itens, ordenação por dia e PK, detalhes legados preservados. `app/api/views_mensageria.py:557-582`, `app/chamados/services/validacao.py:1596-1599`.
+- R-3 cumprida. As oito chaves do lote vêm do juiz. `app/chamados/services/validacao.py:1614-1617`.
+- R-4 cumprida. A Central continua usando a chamada padrão, sem detalhes adicionais. `app/chamados/views_cobrar.py:399,465`, `app/chamados/services/validacao.py:1584,1596-1599`.
+- R-5 cumprida para os formatos usuais. Lista vazia retorna antes do import, julgamento pelo ID ou valor e preservação dos objetos aceitos. `app/api/views.py:2520-2531`.
+- R-6 cumprida. Cinco tipos com controles positivos e negativos. `app/api/tests/test_hx_api_chamado_vivo.py:81-97`.
+- R-7 cumprida. Mesmo recorte, ordenação e corte de 20. Espaços e tabulação são vazios. `" 9001 "` e `"ABC"` permanecem preenchidos. Sem consulta individual. `app/api/views_mensageria.py:1284-1293`, `app/colaboradores/services/cadastro.py:84-96`, `app/colaboradores/models.py:313-351`.
+- R-8 cumprida pelo patch fornecido. Conferência independente do histórico Git [nao verificado].
+
+**Lote, gravação e pouso** [nao verificado]
+
+- Com 201 perguntas, o juiz entrega referências 1 a 200, enquanto a apresentação permanece de 201 a 1. Com menos de 200, entrega todas as referências A na ordem de chegada. Número e rótulo coincidem com os da Central. `app/chamados/services/validacao.py:1608-1617`, `app/chamados/juizes.py:1998-2003`, `app/chamados/tests/test_fila_validar_lote.py:464-503`.
+- As duas ferramentas novas abandonaram a contagem própria. `contagem_do_lote` retorna somente erro quando falta `lote`. `mensageria/nucleo/ferramentas.py:186-202,1507-1516`.
+- Robô velho com porta nova ainda pode informar 201 e sugerir o recorte antigo. A escrita permanece protegida porque o core recompõe a proposta antes de pedir confirmação. `app/core/views_ia.py:143-162`.
+- Robô novo com porta velha retorna erro, sem referências para armar proposta. `mensageria/nucleo/ferramentas.py:182-190`, `mensageria/nucleo/views.py:154-157`.
+- O sim aplica as referências guardadas na sessão, rechecando visibilidade e classe. Nenhuma gravação errada decorre exclusivamente da troca de versões. `app/core/views_ia.py:186-203,245-248`, `app/chamados/services/validacao.py:1305-1324`.
+- Pelo patch fornecido, a conversa fora do lote permanece igual. Conferência independente [nao verificado].
+
+**Aplicativo**
+
+- A filtragem usa a mesma normalização e guarda do POST. Os cinco formatos testados preservam a opção boa. `app/api/views.py:2529-2531,2633-2642`, `app/chamados/services/disputa_emissao.py:1616-1644`.
+- Uma pergunta sem opções continua no JSON, com `opcoes: []`. Antes, somente a filtragem de hora podia esvaziar a lista. Comportamento visual do aplicativo Android [nao verificado]. `app/api/views.py:2544,2580-2589`.
+
+**Fila**
+
+1. A confirmação do chat usa apenas colaboradores visíveis, enquanto a prévia indicada da Central usa a fila global. Divergência anterior à peça, possível para supervisão restrita. `app/core/views_ia.py:152-162`, `app/chamados/views_cobrar.py:465-468`, `app/colaboradores/mixins.py:256-263`.
+2. Uma lista de escolha iniciada por dicionário e contendo posteriormente texto pode derrubar a consulta inteira, inclusive pelo histórico. Existência desse formato no acervo [nao verificado]. `app/chamados/services/disputa_emissao.py:1620-1625`, `app/api/views.py:2531,2556-2566`.
+3. O teste de ausência de escrita perdeu o exercício de uma proposta com referências preenchidas. `mensageria/nucleo/tests/test_proposta_lote.py:36-40,81-84`.
+4. A mensagem do commit generaliza a retirada de `d_sem_dado` de `fora_do_lote`. Isso vale para a proposta. Na contagem, continua entre os excluídos. `mensageria/nucleo/ferramentas.py:201-202,1514`.
+
+**Testes, mensagem e teto** [nao verificado]
+
+- Os oito defeitos indicados têm conferências adequadas por leitura. O teste das 201 preserva também as comparações entre Central, prévia e executor do chat. `app/chamados/tests/test_fila_validar_lote.py:489-522`, `app/api/tests/test_api_mensageria_validar.py:102-117`, `app/api/tests/test_hx_api_chamado_vivo.py:81-97`, `app/api/tests/test_api_mensageria_pend_cadastro.py:94-101`.
+- Credencial, FALTA_DIA e igualdade de consultas permanecem cobertos. `app/api/tests/test_api_mensageria_validar.py:49-51`, `app/api/tests/test_hx_api_chamado_vivo.py:69-71`, `app/api/tests/test_f2_teto_consultas_app.py:54-61`.
+- As demais frases técnicas da mensagem correspondem ao código, ressalvado o bloqueio e a fila acima.
+- Pelo patch fornecido, produto **37/40**, testes **88/90**, total de 125 entradas. Ambos dentro do teto. `git numstat` e HEAD [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+- RED, mutantes, suíte e impacto em produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 02/01 02:47 · sessao fbe6da08e741 · PORTA-SEM-LOGIN · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED e mutantes | onde: app/ferias/views.py:416
+
+Diff entregue na cópia, sem commit. Sintaxe dos cinco arquivos conferida. [nao verificado]
+
+### Decisões
+
+- **D-1** — `@login_required` acrescentado nas duas views (app/ferias/views.py:416 e :470).
+- **D-2** — As três recusas usam `resposta_acao` (app/ferias/views.py:383, :433 e :501).
+- **D-3** — Permissões, frases e destinos preservados nessas três recusas.
+- **D-4** — Mensagem escapada, mantendo HTTP 400 (app/core/live_cell.py:27).
+- **D-5** — Sonda repete POST quando o GET não consulta o usuário, preservando acusações anteriores (app/core/tests/test_rota_pede_sessao.py:249).
+- **D-6** — Diff restrito aos cinco arquivos autorizados.
+
+### Teto conferido
+
+| Arquivo | Entradas |
+|---|---:|
+| app/ferias/views.py | 11 |
+| app/core/live_cell.py | 2 |
+| app/ferias/test_corrigir_concluida.py | 37 |
+| app/core/tests/test_rota_pede_sessao.py | 4 |
+| app/core/tests/test_live_cell_exige_acao.py | 4 |
+
+**Produto 13/15. Testes 45/45.** Medidos por `git diff --numstat HEAD`. Nada ficou pendente por falta de espaço. [nao verificado]
+
+### Cinco defeitos para o RED-CERTO
+
+| Defeito | Trecho e mutação | Teste esperado | [nao verificado]
+|---|---|---|
+| 1. Sessão | `@login_required` → remover, individualmente nas linhas 416 e 470 de `app/ferias/views.py` | `test_visitante_precisa_de_sessao` (:64) e sonda de rotas (:257) |
+| 2. Recusa ao desfazer | Restaurar o retorno `_resp(..., 'erro')` da BASE em `app/ferias/views.py:383` | Subteste `cancelar_agendamento_admin` (:72) |
+| 3. Recusa ao corrigir | Restaurar o retorno `_resp(..., 'erro')` da BASE em `app/ferias/views.py:433` | Subteste `corrigir_concluida_admin` (:72) |
+| 4. Recusa ao editar datas | Restaurar o retorno `_resp(..., 'erro')` da BASE em `app/ferias/views.py:501` | Subteste `editar_datas_admin` (:72) |
+| 5. Texto sem escape | Regressão da interpolação escapada em `app/core/live_cell.py:27` | `test_tipo_desconhecido_sai_escapado` (app/core/tests/test_live_cell_exige_acao.py:72) |
+
+RED, mutantes, suíte e eventual acusação de outras rotas aguardam execução pelo Code [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/ferias/views.py e app/core/live_cell.py, testemunha=login_required, tem_acao e resposta_acao, RED=app/ferias/test_corrigir_concluida.py e app/core/tests/, quem-mais-le=app/templates/ferias/_secao_colab.html:146, :162 e :166, juizes novos=0, padrao=Single Source of Truth.
 
 ## 02/01 02:42 · sessao 8cca6288b853 · PORTA-SEM-LOGIN · construtor · origem=Code
 
@@ -593,203 +736,4 @@ RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a devolução do foco e o GPS co
 
 Execução do navegador, RED, mutantes, suíte e dados de produção [nao verificado]. [nao verificado]
 
-## 02/01 02:14 · sessao 7f76f425013d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED na BASE, oito mutantes, guarda, suite e opus final | onde: app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76
-
-**As três curas estão construídas na cópia**, dentro do teto. HEAD confirmado em `892a77c845a8ad0607a58b50505de76b246caa5e`.
-
-## Decisões entregues
-
-| Decisão | Entrega |
-|---|---|
-| M-1 | Recusa compartilhada, ordem das mensagens e idempotência preservadas. `app/pautas/services.py:321`, `app/pautas/views.py:58` |
-| M-2 | Marcação e recusa consultam o mesmo teto estático. `app/escala/models.py:1236`, `app/escala/services/fase_na_tela.py:28` |
-| M-3 | Régua e contador consultam `cct_vigente`, com a data entregue pela view. `app/core/regua_cct.py:252`, `app/core/services/aplicacao_convencao.py:63`, `app/core/views_config.py:382` |
-| M-4 | Predicado de vigência preservado por extração, sem consulta adicional. `app/core/regua_cct.py:253`, `:285` |
-| M-5 | Vigência incompleta, vencida e futura excluídas do empate, com extremos inclusivos. `app/core/regua_cct.py:253` |
-| M-6 | Os três testes existentes usam relógio fixado em 02/01/2027. `app/core/tests/test_o223_porta_humana_da_aplicacao.py:141`, `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:46` |
-| M-7 | Zero juízes registrados, migrations ou alterações no motor, conforme inventário do diff. |
-
-## RED-CERTO
-
-Quatro testes escritos antes da cura. Motivos esperados do vermelho na BASE. [nao verificado]
-
-| Teste | Falha esperada | [nao verificado]
-|---|---|
-| `app/pautas/tests/test_selo_p2b_render.py:65` | A oferta ignora a recusa simulada. |
-| `app/escala/tests/test_ancora_no_futuro.py:31` | Marcação e recusa ignoram o teto simulado. |
-| `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` | A convenção vencida produz falso empate. |
-| `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` | A tela acusa empate apesar do predicado simulado. |
-
-Execução dos REDs e da suíte [nao verificado]. [nao verificado]
-
-## Oito defeitos a plantar
-
-Cada troca deve ser aplicada isoladamente. [nao verificado]
-
-| Nº | Local | Trecho literal → mutante | Teste que deve pegar | [nao verificado]
-|---|---|---|---|
-| 1 | `app/pautas/views.py:58` | `not sv.recusa_cancelamento(p, user)` → `not p.feito_em` | `test_selo_p2b_render.py:65` |
-| 2 | `app/pautas/services.py:335` | `if recusa := recusa_cancelamento(pauta, user):` → `if recusa := '':` | `test_selo_p2b_render.py:65` |
-| 3 | `app/escala/services/fase_na_tela.py:28` | `EscalaColaborador.teto_da_ancora(hoje, data_inicio)` → `max(hoje, data_inicio) if data_inicio else hoje` | `test_ancora_no_futuro.py:31`, marcação |
-| 4 | `app/escala/models.py:1236` | Mesma troca do nº 3 | `test_ancora_no_futuro.py:31`, recusa |
-| 5 | `app/core/services/aplicacao_convencao.py:63` | `if not linha.ativo or not regua_cct.cct_vigente(linha.sindicato, hoje):` → `if not linha.ativo:` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` |
-| 6 | `app/core/regua_cct.py:254` | `sindicato.cct_vigencia_inicio <= referencia <= sindicato.cct_vigencia_fim` → `sindicato.cct_vigencia_inicio < referencia < sindicato.cct_vigencia_fim` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76` |
-| 7 | `app/core/regua_cct.py:285` | `if not cct_vigente(sd, competencia):` → `if not (sd.cct_vigencia_inicio and sd.cct_vigencia_fim and sd.cct_vigencia_inicio <= competencia <= sd.cct_vigencia_fim):` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` |
-| 8 | `app/core/views_config.py:382` | `servico.empates(timezone.localdate())` → `servico.empates(timezone.localdate() - datetime.timedelta(days=1))` | `test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:95` |
-
-Mordida efetiva dos mutantes [nao verificado].
-
-## Teto e conferência
-
-Contagem efetiva por `git diff --numstat HEAD`, somente linhas que entram.
-
-| Ficha | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| PA10 | 9 | 9 |
-| NE2 | 8 | 10 |
-| NK31 | 13 | 31 |
-| **Total** | **30/30** | **50/50** |
-
-- Os 11 arquivos modificados passaram pela leitura AST e `git diff --check`.
-- As quatro novas funções de teste têm entre 5 e 17 linhas. [nao verificado]
-- A BASE já contém o passivo da pirâmide vazio. `app/core/juizes.py:2125`
-- O encerramento documental de EMPATES-SEM-VIGENCIA fica com a sessão, conforme a proibição de editar `app/docs/`.
-- Impacto em produção [nao verificado]. O aval fornecido registra zero colaboradores afetados na folha, zero minutos e nenhuma competência (`x_2_aval.txt:3`).
-
-**LEI-AKITA:** origem=app/pautas/views.py:58, app/escala/services/fase_na_tela.py:28, app/core/services/aplicacao_convencao.py:63, testemunha=app/pautas/services.py:328, app/escala/models.py:1208, app/core/regua_cct.py:257, RED=app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:76, quem-mais-le=app/ponto/calculador/cadastro.py:51 e app/folha/export.py:441, juizes novos=0, padrao=Single Source of Truth.
-
-Diff entregue sem commit. Certificação pendente da sessão e do opus final. [nao verificado]
-
-## 02/01 02:12 · sessao 053f95b7e571 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: completar T2 na recusa de conta protegida | onde: app/colaboradores/views.py:1498
-
-**Bloqueio**
-
-1. T2 incompleto. Se a conta for protegida entre a abertura e a gravação, a recusa redireciona para Editar sem conservar `contexto_volta`. A proteção continua correta, mas a origem e os dados digitados se perdem, contrariando E-6. `app/colaboradores/views.py:1498`, `app/colaboradores/views.py:1618`, `app/core/credenciais.py:95`.
-
-**Conferência do produto**
-
-- Gravação: conferi contra `HEAD~2`. Nomes de envio, ordem, atributos, opções dos selects, action, enctype e CSRF preservados. A inclusão do envelope é a mudança autorizada. Os formulários laterais continuam fora do principal. `app/templates/colaboradores/editar.html:25-295`.
-- Direito: CPF protegido continua readonly. As condições de exibição dos botões e as permissões das rotas permanecem iguais à BASE. `app/templates/colaboradores/editar.html:51,215,230,285`, `app/colaboradores/views.py:1507,1663,1717,1738,1785,1808,1829,1887`.
-- T1: data válida retorna preenchida, vazia retorna vazia, ausente recupera a data cadastrada. Data torta fica no atributo HTML, mas o campo `date` não consegue apresentá-la como data válida. `app/templates/colaboradores/editar.html:80,97`.
-- As atribuições das datas e a gravação permanecem iguais à BASE. O aviso da foto aparece quando há arquivo no POST que reexibe a tela. `app/colaboradores/views.py:1588-1589,1610-1626`, `app/templates/colaboradores/editar.html:41`.
-- T2: na recusa comum, o envelope é repassado. No sucesso, acompanha o redirecionamento. Voltar passa por `destino_volta`, que valida o endereço. Nenhum novo caminho para site externo encontrado. `app/templates/colaboradores/editar.html:14,27`, `app/colaboradores/views.py:1641-1647`, `app/core/respostas.py:51-95,186`.
-- T3: botão e Enter passam pela validação do campo obrigatório antes da confirmação. O Sim chama `submit()` diretamente, evitando uma segunda pergunta. `app/templates/colaboradores/editar.html:219-226`, `app/templates/core/_dialogo.html:237-255`.
-- T4: a ajuda conserva o texto inteiro e usa `details/summary`, acessível pelo teclado. `app/templates/colaboradores/editar.html:255`.
-- T5: nenhuma colisão de ID encontrada na busca dos templates e scripts. O CPF oculto é corretamente pulado. A matrícula permanece desabilitada. Os três campos laterais ganham nomes acessíveis. `app/templates/colaboradores/editar.html:50-56,221,225,244,300-302`.
-- CSS: as regras dos quadros e do Desligar estão presas à tela. `badge-info` também muda Configurações, Feriados, Sindicatos e o histórico de vínculos. O aval permite todos os consumidores da marca. `app/static/css/hasner-ponto.css:502-504,599`, `app/templates/core/config/feriados.html:43`, `app/templates/core/config/sindicatos.html:27`, `app/templates/colaboradores/editar.html:191`.
-- Aparência: título, quadros, cores, informações e duas colunas preservam o desenho pedido. `app/templates/colaboradores/editar.html:5-295`. Ausência de rolagem horizontal a 1366 e resultado no celular [nao verificado].
-
-**Fila**
-
-1. T1: faltam provas de data vazia, torta, ausente e de ausência do aviso da foto no GET. `app/colaboradores/tests/test_bug109_form_nao_descarta.py:84`.
-2. T2: a prova do navegador verifica a pessoa na lista, mas pode passar mesmo perdendo o filtro de Férias. `app/colaboradores/tests/test_editar_no_modelo.py:31,56`.
-3. T3: o teste verifica a pergunta e cancela. Pode passar com o envio após confirmar quebrado. Também não exercita Enter no campo de observação. `app/colaboradores/tests/test_editar_no_modelo.py:34-36`.
-4. T5: o teste aceita qualquer `aria-label` não vazio e não verifica IDs repetidos na página inteira. `app/colaboradores/tests/test_editar_no_modelo.py:39-41`.
-5. A prova visual não mede rolagem horizontal e força a casca app por substituição de `ExtendsNode.get_parent`. A tela real continua declarando `base.html`. `app/colaboradores/tests/test_editar_no_modelo.py:47-50,92-105`, `app/templates/colaboradores/editar.html:1`.
-6. A entrega errou a contagem da aparência em cinco linhas de produto. Os tetos continuam respeitados. `app/templates/colaboradores/editar.html:5`, `app/static/css/hasner-ponto.css:502`.
-
-**Commits e tetos** [nao verificado]
-
-| Commit | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Aparência | 79/110 | 110/110 |
-| Defeitos | 20/20 | 30/30 |
-
-Contagem conferida pelos dois `git diff --numstat`. Mensagens de aparência sustentadas pela leitura do código. A mensagem dos defeitos precisa ressalvar a recusa protegida. O comportamento anterior das datas no navegador [nao verificado]. `app/core/reexibir.py:44`, `app/colaboradores/views.py:1498`.
-
-Os testes de data, foto, envelope, pergunta, ajuda e rótulos contêm verificações que atingem as respectivas alterações. `app/colaboradores/tests/test_bug109_form_nao_descarta.py:84-98`, `app/colaboradores/tests/test_editar_no_modelo.py:34-41`. A execução do RED, dos mutantes e da suíte [nao verificado].
-
-## 02/01 02:12 · sessao e7c1738c9959 · REGISTRO-DE-RECUSA-SEM-CPF · leitura · origem=Code
-
-RESUMO: defeito de produto, CPF gravado na origem | proximo: corrigir escritor e leitor únicos | onde: app/core/recusa_critica.py:77-91
-
-## ENTRADA-DE-OBRA
-
-1. **É obra.** O próprio sistema grava o login em toda recusa, independentemente do cadastro estar correto. `app/core/recusa_critica.py:78`
-2. **Impacto.** Dado fornecido de 02/01/2027: 23 de 91 linhas (25,3%) expõem CPF em `usuario`. Pessoas distintas, dias, rotados e demais campos [nao verificado].
-3. **Cabe na saída existente.** Corrigir o registrador atual, mantendo os dois envelopes. `app/core/respostas.py:165,200`
-4. **Dependência.** Nenhum juiz de negócio precisa mudar. Sobreposição com obra viva [nao verificado]. `app/core/recusa_critica.py:70-139`
-5. **Teto proposto.** 60 linhas de produto, 120 de teste, uma fatia e duas voltas. `CLAUDE.md:277-283` [nao verificado]
-
-**Sonda de leitura**, da raiz da aplicação, usando o leitor existente (`app/core/recusa_critica.py:89-105`). Conta candidatos pelo formato, inclusive nos rotados. A confirmação de que cada candidato é CPF [nao verificado].
-
-```bash
-python3 -B - <<'PY'
-import sys, re
-from collections import Counter
-sys.path.insert(0, 'app')
-from core.recusa_critica import linhas_do_arquivo, ler_linha, PREFIXO
-
-cpf = re.compile(r'(?<!\d)(?:\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})(?!\d)')
-campos = 'porta usuario colab dia objeto tipo motivo'.split()
-c = Counter({k: 0 for k in campos})
-for linha in linhas_do_arquivo('app/logs'):
-    if PREFIXO not in linha:
-        continue
-    c['recusas'] += 1
-    d = ler_linha(linha)
-    if not d:
-        c['ilegíveis'] += 1
-        continue
-    achou = [k for k in campos if cpf.search(d[k])]
-    c.update(achou)
-    c['linhas_com_candidato'] += bool(achou)
-print(dict(c))
-PY
-```
-
-## Decisões de desenho
-
-**A.** Gravar somente `user.pk`, ou `-` quando ausente. Nenhum consumidor encontrado separa ou utiliza especificamente o sufixo do login. O agrupamento usa a chave inteira. `app/core/recusa_critica.py:78,122-123`, `bin/recusa_estado.py:52-54`
-- Normalizar também a chave histórica em `contar`: `7:x` e `7` passam a contar juntos. `app/core/recusa_critica.py:122`
-- O robô recebe o contador pronto. `mensageria/nucleo/ferramentas.py:1900-1920`
-
-**B.** Uma máscara central, dentro de `registrar`, aplicada aos campos textuais antes da montagem da linha. `app/core/recusa_critica.py:80-85`
-- Cobrir CPF corrido e pontuado no motivo, inclusive texto de exceções. `app/colaboradores/views.py:1439,1494`, `app/folha/porta_export.py:1089-1094`
-- Em chamados, omitir o `colab` ainda não validado no 403. `app/chamados/views.py:110-115`
-- Preservar PKs, listas de PKs, datas, horários e identificadores estruturados, inclusive o UUID da tentativa de exportação. Sanear valores textuais livres da rota. `app/core/recusa_critica.py:58-67`, `app/folha/porta_export.py:1038-1040,1092-1094`
-- Onze dígitos sozinhos são ambíguos. Preservar documentos identificados como PIS, RG ou outros por seu contexto de origem. A distinção perfeita em texto livre sem contexto [nao verificado]. `app/colaboradores/models.py:337-338`
-
-**C.** Manter o nome da gaveta. O teste exige expressamente sua presença. `app/colaboradores/tests/test_gaveta_do_posto.py:278-280`
-- Há regra de proteção na exportação de dados pessoais. Proibição geral de nome em registro interno [nao verificado]. `CLAUDE.md:159`
-
-**D.** A rotação ocorre por tamanho, 5 MiB, com três arquivos rotados. Prazo em dias [nao verificado]. `app/config/settings/saas.py:160-166`
-- O ESTADO recebe o login histórico, mas passa pela raspagem antes do push. `bin/recusa_estado.py:52-54`, `bin/relato.sh:226-262`, `bin/nome_no_texto.py:192`
-- A API devolve `por_usuario` diretamente. O robô pode encaminhar esse contexto à Anthropic. Vazamento externo efetivo [nao verificado]. `app/api/views_mensageria.py:1886-1889`, `mensageria/nucleo/copiloto.py:379,660-663`
-- Normalizar o leitor desde já e deixar os arquivos antigos expirarem pela rotação. `app/core/recusa_critica.py:122`, `app/config/settings/saas.py:162-165`
-
-**E. Testes e selos encontrados na cópia** [nao verificado]
-
-| Arquivo:linha | Troca |
-|---|---|
-| `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1558` | PK seguido de espaço |
-| `app/ponto/tests/test_aviso_abono_portas_f2.py:162` | Somente PK |
-| `app/folha/tests/test_porta_sem_beco.py:117` | Somente PK |
-| `app/folha/tests/test_he_retem_so_o_colab.py:327` | Somente PK |
-| `app/colaboradores/tests/test_gaveta_do_posto.py:278` | Trocar `:` por espaço |
-| `app/core/tests/test_contrato_recusa_critica.py:222` | Igualdade direta do PK |
-| `app/core/tests/test_contrato_recusa_critica.py:256-273` | Manter entrada antiga e cobrar agrupamento por PK |
-| `bin/tests/test_recusa_estado.sh:100-115,201-210` | Exercitar formatos antigo e novo juntos |
-| `bin/tests/test_recusa_estado.sh:147-152,228-232` | Chaves e frase publicada somente com PK |
-
-Preservar o selo estrutural dos envelopes e o hash do medidor. `app/core/tests/test_contrato_recusa_critica.py:121-139`, `bin/tests/test_recusa_estado.sh:73-85`
-
-**F. Mão única.** O diff necessariamente toca testes nas pastas `ponto` e `folha`. `bin/mao_unica.py:25-29,233-244`
-
-## Brief do construtor
-
-- **ARQUIVOS:** `app/core/recusa_critica.py:70-123`, `app/chamados/views.py:111`, `app/api/views_mensageria.py:1875` e testes acima.
-- **leitores:** `app/core/recusa_critica.py:89-139`, `bin/recusa_estado.py:44-77`, `app/api/views_mensageria.py:1886`, `mensageria/nucleo/ferramentas.py:1907`.
-- **escritores:** `app/core/recusa_critica.py:85`, `app/core/respostas.py:165,200`, `app/chamados/views.py:111`, `app/colaboradores/views.py:794`, `app/folha/porta_export.py:1091`.
-- **decisoes:** escritor único, saneamento central por campo e agrupamento histórico por PK. Zero juiz novo. `app/core/recusa_critica.py:9-23,70-123`
-- **RED:** CPF nos formatos corrido e pontuado, admissão duplicada, POST cru negado, PK antigo e novo no mesmo dia, preservação de documentos e UUID, usuário ausente. `app/core/tests/test_contrato_recusa_critica.py:203-273`, `app/chamados/tests/test_ui2_abrir_para_colaborador.py:102`
-- **Defeitos a plantar:** restaurar login, retirar máscara de um campo, mascarar documento estruturado, publicar sufixo histórico, separar a mesma conta em dois grupos. `app/core/recusa_critica.py:78-85,122`
-- **Teto:** 60 linhas de produto, 120 de teste, duas voltas. `CLAUDE.md:277-283` [nao verificado]
-
-A cópia ainda contém o escritor anterior ao x_2, e a regularização negada ainda retorna 403 direto. `app/core/recusa_critica.py:78`, `app/colaboradores/views.py:3324-3325`. Execução dos testes e produção após a cura [nao verificado].
-
-_3370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3373 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
