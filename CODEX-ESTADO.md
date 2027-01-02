@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 13:49** · publicado em **02/01/2027 13:49** (UTC-3)
+> Ultima resposta processada: **02/01/2027 13:50** · publicado em **02/01/2027 13:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 13:50 · sessao 828f1bbd8e72 · - · - · origem=Ronald (tmux)
+
+- Central `/chamados/painel/`, `chamados:painel_gestao`, usuário autenticado staff ou grupo `dp_rh`, `gestor`, `admin_ti`. `app/chamados/urls.py:27`, `app/chamados/views.py:44,55,848`.
+- `lavrar_badge_navbar --apply` grava o placar. A primeira resposta calcula fila, contagens e agrupamentos, aproveitando equipe e aceite lavrados no recorte sem filtros. Sem lavra, calcula novamente. `app/config/crons.py:436`, `app/core/management/commands/lavrar_badge_navbar.py:92`, `app/chamados/services/painel.py:226-316`.
+- Preparar também `lavrar_perguntas_stale --apply` (teto 500 por rodada) e `lavrar_he_pendente --apply`. Perguntas stale conservam o veredito antigo, HE ausente mostra indisponibilidade. `app/config/crons.py:450,1713`, `app/chamados/management/commands/lavrar_perguntas_stale.py:35-67`, `app/chamados/services/raiox.py:138-166`, `app/ponto/services/gestao_he.py:523`.
+- Filtro candidato `?status=historico&modo=resumo` agrupa todos os encerrados sem limite temporal, ainda calcula os vivos e perde o placar pronto na abertura. O template reconhece Histórico e permite limpar. Entrada por botão [nao verificado]. Alternativa selecionável `?q=<termo amplo>` acrescenta três `icontains`. Ranking efetivo [nao verificado]. `app/chamados/services/painel.py:114-137,261,332,483-521`, `app/templates/chamados/partials/_acoes_filtro.html:6-12`.
+- `/chamados/propostas-da-lista/?colab_id=...` após primeiro frame, uma requisição para até 25 grupos, nenhuma quando vazia ou no modo detalhado. `app/templates/chamados/partials/_lista_resumo.html:112-129`, `app/chamados/views.py:909-918`.
+- `/chamados/placar/?...` na próxima fronteira de 120s e a cada 120s enquanto visível. Sem filtro lê lavrado, com `q,urgencia,empresa_id,praca_id,supervisor_id,colab_id` recalcula; ETag permite 304. `app/templates/chamados/painel_gestao.html:261-272,323-327`, `app/chamados/views.py:993-1038`.
+- `/chamados/modal/<pk>/` abre automaticamente uma vez apenas na entrada direcionada a fio (`colab_id` ou `_abrir_volta`, respeitando `so_filtro`). `app/templates/chamados/painel_gestao.html:407-421`, `app/chamados/urls.py:54`.
+- Central não envia todos espontaneamente. 25 pessoas no resumo ou 25 chamados no detalhado, com paginação por ação. `app/chamados/services/painel.py:375,520-523`.
+
+- Resolver `/chamados/resolver/`, `chamados:resolver`, regra da Central mais `rbac_ver_saude_sistema`. `app/chamados/urls.py:32`, `app/chamados/views_resolver.py:49-52,330-345`, `app/colaboradores/mixins.py:348-371`.
+- `lavrar_he_pendente --apply`, seguido de `reconstruir_lista_resolver --apply`. Lê `CasoResolverLavrado`, controle `AvisoResolver`, retratos HE e decisões. Controle inválido, vencido após 25min, falha ou referências/respostas divergentes acionam fila viva. `app/config/crons.py:434,1713`, `app/chamados/services/resolver_lavrado.py:20-56,122-151`, `app/chamados/views_resolver.py:438-445`.
+- `?ver_todos=1` retira período inicial, incluindo antigos e sem dia, potencializando a conferência de respostas. Nenhum filtro sozinho invalida a fotografia. Ranking efetivo [nao verificado]. `app/chamados/views_resolver.py:144-174`, `app/chamados/services/resolver_lavrado.py:122-151`.
+- A abertura comum não dispara pedidos próprios. Com `?pessoa=<pk>`, `/chamados/resolver/<pk>/` abre gaveta automaticamente uma vez. A gaveta visível pode antecipar a próxima pessoa em até três tentativas, espaçadas em 60s. `app/templates/chamados/resolver.html:145-149`, `app/templates/chamados/partials/_js_resolver.html:283-311`.
+- Resolver não envia todos automaticamente. 50 pessoas por página e links anterior/próxima dependentes de ação. `app/chamados/views_resolver.py:454-464`, `app/templates/chamados/resolver.html:137-139`.
+
+## 02/01 13:49 · sessao d6232cd18dff · - · - · origem=Ronald (tmux)
+
+**Folha nova**
+
+- `/folha/gestao/`, `folha:gestao_folha`, login e `ver_folha`. `app/config/urls.py:36`, `app/folha/urls.py:8`, `app/folha/views_gestao.py:31,352`.
+- Preparo `call_command('lavrar_retrato_folha','--apply')`. Lê `RetratoFolha` por competência e empresa, agrega motivos em memória. Sem foto, aviso explícito. `app/config/crons.py:1791`, `app/folha/management/commands/lavrar_retrato_folha.py:175–189`, `app/folha/views_retrato.py:202–246`, `app/templates/folha/_gestao_lista.html:4`.
+- Base `?empresa=todas&mes=M&ano=A`. Filtro pesado previsto `?empresa=E&mes=M&ano=A&modo=colunas&situacao=sem_ancora`, aciona juiz TXT vivo e prontidão individual antes de paginar. `app/folha/views_retrato.py:163–174`, `app/folha/views_gestao.py:282–289`, `app/ponto/services/fechamento_lista.py:85–103`. Peso efetivo [nao verificado].
+- Pedidos automáticos próprios zero. Busca por input, links por clique e fetch decorrente de submit. `app/templates/folha/gestao.html:36,171–211`, `app/templates/folha/_gestao_lista.html:11,29,56`.
+- Não puxa todos. Default abre motivos fechados e zero linhas; ambos modos paginam 50. Smoke verifica contadores e abre primeiro motivo com número positivo. `app/folha/views_gestao.py:98–104,180–184`, `app/folha/tests/test_gestao_folha.py:246–262`.
+
+**Plano de Folgas**
+
+- `/escala/plano-folgas/`, `escala:plano_folgas`, login e `ver_escalas`. `app/config/urls.py:29`, `app/escala/urls.py:8`, `app/escala/views_plano_folgas.py:28–40`.
+- Preparo `call_command('lavrar_foto_folgas','--apply')`, depois `call_command('gerar_celulas')`. A foto é restrita aos meses tocados pelas competências corrente e seguinte. `app/config/crons.py:492–493`, `app/escala/management/commands/lavrar_foto_folgas.py:59–82,140–166`.
+- Lê vínculos, células, folgas históricas e do mês, feriados. Sem célula há cálculo aritmético. `app/escala/views_plano_folgas.py:74–129`, `app/escala/models.py:1361–1370`.
+- Base `?empresa=E&mes=M&ano=A`. Maior custo estrutural com todos os postos e 31 dias. Filtro servidor `&posto=P` reduz universo; `&ec=V` seleciona visibilidade. `app/escala/views_plano_folgas.py:44–48,81–117`, `app/templates/escala/plano_folgas.html:68–87`.
+- Puxa todos os vínculos do recorte, inclusive ocultos. Picker exibe até 30 sugestões locais. Pedidos automáticos próprios zero; fetch dispara após Aplicar. `app/templates/escala/plano_folgas.html:68–87,194–201,238–250,322–333`.
+- Selecionar maior empresa fictícia após plantio, registrando contagem por tamanho [nao verificado]. Distribuição pelos sete cadastros e proporção da maior empresa real [nao verificado].
+
+## 02/01 13:49 · sessao a31e87d6d607 · - · - · origem=Ronald (tmux)
+
+**Moldura comum**
+
+- Chamados: badge e idade no HTML inicial, uma leitura de `PlacarNavbar`. Ausência da lavra provoca contagem viva. `lavrar_badge_navbar --apply`, a cada cinco minutos. `app/core/context_processors.py:65-119`, `:139-157`, `app/config/crons.py:436`.
+- Pautas: badge no HTML, contador lavrado nas escritas e por `lavrar_pautas --apply`, a cada cinco minutos. Cache de 30 segundos, ausência devolve zero. `/pautas/aba/<aba>/` somente ao clicar. `app/pautas/context_processors.py:16-35`, `app/pautas/services.py:404-423`, `app/config/crons.py:442`, `app/templates/core/_copiloto.html:340-368`.
+- IA: estado no HTML, cache de 60 segundos. Cache frio consulta serviço remoto `/api/status/`. Neutralizar com dublê da porta de rede. `app/core/context_processors_ia.py:22-34`, `app/core/views_ia.py:39-64`.
+- `/hora/` uma consulta por abertura. `/sw.js` registro e atualização inicial, depois a cada 15 minutos, foco ou retorno da conexão. Independentes do total de pessoas. Quantidade HTTP efetiva do navegador [nao verificado]. `app/static/pwa.js:11-27`, `:83-95`, `:359-365`, `app/core/urls.py:35-36`.
+- Estáticos da moldura, manifest, logo, CDN HTMX e quatro estáticos adicionais na instalação do SW. Pedidos dependem do cache do navegador, independentes da população. `app/templates/base.html:8-20`, `:83-88`, `:118`, `:416`, `app/static/sw.js:3-14`.
+- Sincronização de batidas, inscrição push e ping geográfico só para perfil colaborador. `app/static/pwa.js:146-150`, `:365-378`, `:455-459`.
+
+**Desenho proposto [nao verificado]**
+
+- Arquivo próprio `test_projecoes_telas.py`, reutilizando plantador de `test_projecoes_escala.py`, ausente nesta cópia. `TransactionTestCase`, método `ensaio_telas`, tamanho e tela pelo ambiente, label explícito e processo isolado. Molde `app/chamados/tests/test_resolver_lavrado.py:127`, `:873-899`.
+- `test_telas_com_gente`, com cinco subtests, exige HTTP 200 e testemunha de pessoa ou caso efetivamente presente. Preparação fora do relógio. JSON com todos os campos solicitados. Cortar primeiro repetições, percentis e parser genérico.
+- Medir relógio monotônico, `len(response.content)` e inteiro incrementado por `connection.execute_wrapper`. `app/chamados/tests/e4b_c4_medir_queries.py:49-68`. Limite efetivo de `CaptureQueriesContext` [nao verificado].
+- CI declara DEBUG=True e produção False. Usar `override_settings(DEBUG=False)`, cursor sem debug. `app/config/settings/ci.py:3`, `app/config/settings/prod.py:4`.
+- Padronizar cache, aquecer conexão e template fora do relógio, limpar caches de dados conforme protocolo e registrar condição [nao verificado].
+- Neutralizar preferências persistidas por usuário antes de medir e localStorage em simulação de navegador. `app/colaboradores/models.py:199-222`, `app/colaboradores/views.py:2937-2942`, `app/folha/views_retrato.py:165-167`, `app/static/js/hasner-table.js:45-70`.
+- Ensaio fora da suite, dados inventados e pista própria seguem precedente `app/docs/CORTES.md:2635`. Papel de leitura confirmado em `.claude/skills/codex-e-agentes/SKILL.md:16-23`. L14 ainda ausente nesta cópia [nao verificado], pois `app/docs/LEIS-UI.md:222-233` termina em L13.
+
+## 02/01 13:49 · sessao 43217965b813 · O-PROJECOES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar L14 | onde: app/docs/LEIS.md:140
+
+**a) Conferência dos seis passos**
+
+1. Registro compatível com CLAUDE.md:322. **Obs. 1:** os registros novos de x_4 ainda não aparecem na cópia [nao verificado].
+2. L14 autorizada por corte literal do Ronald, conforme a L-117. A L-121 continua vigente (app/docs/LEIS.md:140 e :144).
+3. Estudo somente por leitura permitido pelo CLAUDE.md:326-329.
+4. Tetos separados corretos: 320 linhas para as rotinas, 150 para as telas (app/docs/CORTES.md:5790; x_1_aval.txt:16).
+5. Medição na pista, com gente inventada e na ordem autorizada (app/docs/CORTES.md:5695-5705).
+6. AVISOS e retorno ao Ronald conforme a emenda (x_1_aval.txt:15-18).
+7. Rito de construção e verificação compatível com CLAUDE.md:150-154 e .claude/skills/cura-e-selos/SKILL.md:38-56.
+
+**b) Fidelidade da L14**
+
+- Os seis pontos, o alcance, a exceção das listas curtas e o nascimento do selo correspondem ao aval (x_3_a_lei_escrita.md:1-26; x_1_aval.txt:5-12).
+- **Obs. 2:** na linha 22 de x_3, seria mais preciso escrever «nenhuma tela curada pela L14 ainda». Completar a referência do caso de origem com app/templates/colaboradores/partials/_ps_lote.html:12, conforme app/docs/LEIS-UI.md:3-5.
+
+**c) Compatibilidade com as leis de tela**
+
+- L1, L2, L4, L6 e L9 são preservadas e complementadas (app/docs/LEIS-UI.md:12, :23, :39, :68 e :95).
+- L13 permanece respeitada pela preservação do modelo aprovado (app/docs/LEIS-UI.md:216).
+- O teste encontrado delimita a L13 pelo próximo título `## `. Acrescentar L14 preserva sua leitura (app/core/tests/test_modelo_da_casa.py:104).
+
+**d) Diferenças dos passos 3 a 6**
+
+- Passos 3 e 4 acrescentam definições técnicas legítimas (.claude/skills/paradas-e-avais/SKILL.md:40).
+- **Obs. 3:** explicitar nos passos 5 e 6 a medição das linhas no navegador, incluindo as ocultas pela paginação (app/templates/colaboradores/partials/painel_situacional.html:130-144).
+- **Obs. 4:** preservar a identificação de medidas com concorrência na pista, a entrega parcial e a linha diária no RELATO (app/docs/CORTES.md:5696-5701).
+- **Obs. 5:** a etapa 2 mantém classificação, prova e teto proposto das rotinas. O critério de ordenação das telas fica para definição técnica (app/docs/CORTES.md:5691; x_1_aval.txt:15).
 
 ## 02/01 13:49 · sessao 6a1b6107766e · O280 · construtor · origem=Code
 
@@ -718,124 +807,4 @@ As cinco têm `depende=()` e dispensam arquivo de sinal. Chamar diretamente os c
 - Push de supervisão no ciclo não flexível e de colaborador no novo fio. Dublês `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`, plantando setor/grupo/usuário supervisor e token fictício. FCM real abre arquivo de credencial e usa rede. `app/ponto/management/commands/detectar_ausencias.py:790,808`, `app/chamados/push_utils.py:89`, `app/chamados/services/disputa_emissao.py:2065`, `app/chamados/fcm_utils.py:10,49,108`. Processo filho [nao verificado].
 - Cobertura: contar pessoas efetivamente avaliadas, chamados abertos e perguntas criadas. Todos os N precisam pertencer à turma elegível no instante congelado. `app/ponto/management/commands/detectar_ausencias.py:326,444,460`.
 
-## 02/01 12:19 · sessao 7277a8fe6e68 · - · - · origem=Ronald (tmux)
-
-- **processar_alertas_turno**: `call_command('processar_alertas_turno')`, intervalo 300 s. `app/config/crons.py:418`.
-- Seleciona ativos em empresa ativa, usuário numérico de 11 dígitos e onboarding completo. Busca batidas das últimas 36 h e recompõe turnos de D−2 a D+1. A recomposição lê todo o histórico de batidas apuráveis, células, DNA e vínculos, apesar do recorte de gravação. `app/colaboradores/queries.py:20`, `:37`, `app/ponto/management/commands/processar_alertas_turno.py:49`, `app/ponto/turnos.py:3261`.
-- Grava TurnoMaterializado e, quando encerra turno anteriormente aberto, EventoCelula. No ramo crítico grava ChamadoColaborador, AlertaTurno, Justificativa, disputa, perguntas e trilhas. `app/ponto/nucleo.py:60`, `app/ponto/management/commands/processar_alertas_turno.py:304`, `:324`, `:371`, `:392`.
-- Custo linear em pessoas com histórico fixo. Segmentos de vínculo × batidas e releitura do histórico por chamado órfão multiplicam o custo. `app/ponto/turnos.py:2048`, `:2073`, `app/chamados/services/disputa_emissao.py:787`, `:1186`.
-- Plantar todos com onboarding, escala válida, sem isenção, ausência ou HE permitida, entrada e intervalo completo quando previsto, sem saída final. Evitar alerta pos_20 já registrado, chamado crítico preexistente, célula absolutória, régua vetada e competência entregue. `app/ponto/management/commands/processar_alertas_turno.py:81`, `:96`, `:106`, `:121`, `:134`, `:304`, `app/chamados/models.py:1002`, `:1065`, `app/chamados/reconciliador.py:562`.
-- Turma inventada 07–19h, medir 19:20 e 19:30. O juiz admite +20 ±240 s, portanto 19:20 percorre o ramo crítico e 19:30 recompõe e percorre turnos sem emitir lembrete. O teste existente comprova a emissão às 19:20. `app/ponto/turnos.py:3677`, `app/ponto/tests/test_alertas_turno.py:192`, `app/ponto/tests/test_selo_idempotencia_porta_turno.py:97`.
-- Envio direto exige dublê adicional `pywebpush.webpush`, importado dentro de `_enviar_push`; reutilizar `chamados.fcm_utils.push_fcm` e o dublê de supervisão do x_3. Plantar subscription e token fictícios. Trava transacional por pessoa e ordem C→D→Ch→P no repasse. `app/ponto/management/commands/processar_alertas_turno.py:247`, `:286`, `app/chamados/fcm_utils.py:108`, `app/chamados/push_utils.py:89`, `app/chamados/models.py:998`, `app/chamados/services/disputa_emissao.py:1179`.
-- Conferir cobertura dos N IDs em AlertaTurno pos_20, chamados turno_aberto, justificativas e recomputações. `app/ponto/tests/test_selo_idempotencia_porta_turno.py:59`, `:97`.
-
-## 02/01 12:19 · sessao b16bbb8f8cd8 · - · - · origem=Ronald (tmux)
-
-- **vigia_de_hora**, intervalo 600 s, três empresas simultâneas. `app/config/crons.py:17,423,2041`.
-- Lê chamados vivos `batida_ausente` de hoje/ontem de **todas as empresas** em cada execução, e células de trabalho hoje/ontem da empresa solicitada. `app/ponto/services/vigia_de_hora.py:23,159,165`.
-- O juiz lê batidas históricas, células, vínculos, ausências, chamados históricos de ponto, perguntas/decisões. Grava veredito, ata, carimbos, chamados, perguntas e eventos. Custo linear com histórico constante, além de operações cruzadas entre listas de chamados do dia. `app/ponto/turnos.py:3261`, `app/ponto/services/cartorio.py:133,1380,1440,1847,1996,2209`.
-- Pico: entrada +35 min, célula trabalhando, nenhuma batida de hoje desde três horas antes da entrada, adesão histórica, sem carimbo atual, sem cobertura. Alternativamente, chamado vivo do dia obriga julgamento mesmo com batida. Hora calma: entrada +20 min. `app/ponto/services/cartorio.py:934,1440`, `app/ponto/services/vigia_de_hora.py:70,167,176,179`, `app/ponto/tests/test_vigia_de_hora.py:47,69`.
-- Ramo adicional de prazo exige todos os marcos vencidos e turno encerrado, empresa com limite HE positivo, pessoa ativa, célula julgada, competência aberta, sem decisão vigente nem evento válido posterior ao encerramento. Testar saída +35 min com pares completos. `app/ponto/services/vigia_de_hora.py:106,174`, `app/ponto/services/ponta_pequena.py:39`.
-- Executar três `call_command('vigia_de_hora','--apply',empresa=pk)` em fios com `Barrier(3)`, conexões próprias e dados previamente confirmados em `TransactionTestCase`. Trava advisory por empresa. Patches de envio compartilhados fora dos fios em `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`. `app/ponto/management/commands/vigia_de_hora.py:17`, `app/ponto/services/vigia_de_hora.py:146,153,189`, `app/chamados/tests/test_resolver_lavrado.py:119`, `app/chamados/push_utils.py:12`, `app/chamados/fcm_utils.py:49`.
-- Arquivos ou subprocessos próprios [nao verificado]. O comando reporta no stdout. `app/ponto/management/commands/vigia_de_hora.py:27`.
-
-## 02/01 12:13 · sessao b8ef24b5254f · SOMBRA-MEMORIA-COMPARTILHADA · leitura · origem=Code
-
-RESUMO: reduz | proximo: fechar os quatro pontos com conferencia assistida e repetir o ensaio | onde: x_3_troca.txt:439
-
-**a/b) Julgamento dos quatro pontos**
-
-1. **Exigência do aval.** “Quais rotinas cairam nesse instante” (x_4_aval.txt:7). A queda na última pergunta já foi ensaiada (x_5_ensaio.txt:11).
-   A proposta basta se congelar os segundos e os trechos na saída da vigia, esperar até 900 segundos e entregar à mão a conclusão das rotinas ainda vivas. x_3_troca.txt:169-194,490-496.
-
-2. **Exigência quanto às conferências.** “A proxima batida de verdade gravada” e “roda o vigia das pautas” (x_4_aval.txt:6-7). A recuperação automática de uma segunda exceção é dispensável.
-   A proposta basta se a sessão assumir imediatamente as conferências pendentes, inclusive a vigilância do banco e o prazo de reversão. x_3_troca.txt:42-57.
-
-3. **Exigência do aval.** “Se em 2 minutos o banco nao responder, volta o arquivo guardado” (x_4_aval.txt:6).
-   Dez segundos ainda antecedem a restauração. A menor troca é restaurar primeiro o arquivo guardado e depois fazer a inspeção limitada a dez segundos. x_3_troca.txt:381-386.
-
-4. **Exigência do aval.** “A unica diferenca e a memoria compartilhada do banco” (x_4_aval.txt:5).
-   A proposta basta se incluir a foto final, religando a vigia antes da reversão quando necessário e aguardando sua conclusão. A trava de volta única já existe. x_3_troca.txt:374-395,434-447.
-
-**c) Critério de parada da próxima revisão**
-
-Deve segurar:
-
-- Qualquer violação comprovada das condições, proibições ou entregas obrigatórias do item (1). x_4_aval.txt:2-8,12-13.
-- Caminho que deixe configuração indevida, reversão atrasada ou conferência obrigatória esquecida. CLAUDE.md:166-171.
-- Ausência do ensaio completo a 256 MB com vigia das pautas, ainda [nao verificado]. x_4_aval.txt:3.
-
-Cabe em aviso e conferência humana:
-
-- Segunda exceção, indisponibilidade da inspeção e rotina ainda viva após a espera, com pendência explícita e responsável presente. x_4_aval.txt:2,5-7.
-- Automação adicional para casuísmo sem benefício demonstrado. CLAUDE.md:179-184,272-273.
-
-**d) DECIDIDO PELA LEI — PARADA 3: reduzir a automação do fecho.**
-
-O impacto declarado é zero colaboradores e zero minutos (x_4_aval.txt:11). A medição independente pela função real permanece [nao verificado]. O teto contratual de voltas também está [nao verificado].
-
-Preservar integralmente o ato autorizado e seus requisitos, com os quatro acertos mínimos e recuperação excepcional assistida. MENOS-E-MAIS e o LAÇO sustentam essa redução. CLAUDE.md:179-184,228-233,250-253.
-
-Encerrar as revisões quando esses critérios estiverem satisfeitos e o ensaio obrigatório estiver verde. CLAUDE.md:166-171. [nao verificado]
-
-## 02/01 12:12 · sessao b663b192fb60 · O280 · leitura · origem=Code
-
-RESUMO: respondidas 1 | sem lei 4 | proximo: construir a raiz e devolver as quatro lacunas | onde: app/docs/CORTES.md:4989
-
-### D1 — Extra legal dentro da grade do turno partido
-
-- **Respondida.** L-097: “nenhuma HE nasce sozinha.” Ronald reafirma essa regra incluindo a HE noturna no levantamento de todas as fontes de extra. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:1076`.
-- A exceção expressa é “a extra declarada na escala”, que dispensa autorização administrativa. `app/docs/PROMPTS.md:1103`.
-- Candidatas insuficientes: o parecer de 29/07 estabelece a unidade legal e o teto de 480 minutos, sem dispensar autorização. L-035 estabelece a prorrogação noturna. O corte de 31/12 trata da autorização semanal. `app/core/regua_cct.py:447-449`, `app/docs/LEIS.md:85`, `app/docs/CORTES.md:5003`.
-- Motor novo: pode pagar o excedente legal sem decisão e até com consulta indisponível. Diverge da L-097. `app/ponto/calculador/he_diaria.py:137-155`.
-- **Raiz:** pode sair aplicando a lei escrita ao atributo de autorização. `app/ponto/calculador/he_diaria.py:144`.
-
-### D2 — Pausa indenizada e feriado na base normal do horista
-
-- **Nenhuma responde à inclusão na base normal.** `app/docs/CORTES.md:4989,4999`.
-- L-031 decide quanto indenizar. L-131 decide em qual período colocar a indenização. A cláusula 35 decide sua base remuneratória. Nenhuma classifica o minuto para o descanso do horista. `app/docs/LEIS.md:80,154,995`.
-- REGRA-51-A exclui expressamente a dobra do feriado do **reflexo das extras**, sem decidir sua inclusão nas horas normais. `app/docs/CORTES.md:3883`.
-- O corte sobre intermitentes determina “sem feriado-100 automatico”, restringindo a ocorrência do segundo caso. `app/docs/PROMPTS.md:1239`.
-- Motor novo: abaixo da carga semanal e sem outras extras, conserva os minutos indenizados e os da dobra na base normal. A fórmula desconta o maior entre o excedente bruto e as extras contabilizadas. `app/ponto/calculador/ajustes_semanais.py:118-124,161`.
-- **Pergunta:** horista, quatro dias de 480 min e um dia de grade 08–17, pausa 12–13, batidas 08/12/12:30/17. Os 30 minutos indenizados entram no descanso? **A)** 405 min. **B)** 400 min. `app/docs/CORTES.md:4989`, `app/docs/LEIS.md:80`. Caso sintético [nao verificado].
-- Havendo dobra devida, quatro dias de 480 e um feriado de 480: **A)** 400 min. **B)** 320 min. Aplicabilidade a horistas reais [nao verificado].
-- Afetados: horistas nessas situações. Quantidade em produção [nao verificado].
-- **Raiz:** pode sair com a inclusão atual guardada. A resposta modifica a elegibilidade do trecho para a base normal. `app/ponto/calculador/ajustes_semanais.py:161`.
-
-### D3 — Folga trabalhada, reflexo e parcela noturna
-
-- **Nenhuma responde integralmente.** O adicional noturno já está decidido: “Folga trabalhada paga o adicional noturno das horas trabalhadas, com a HE recusada ou pendente [...] a decisao de HE so decide a HE.” `app/docs/CORTES.md:1036`.
-- FOLGA-TRABALHADA-NAO-APAGA-RUBRICA garante o adicional sobre a folga, sem determinar seu reflexo ou a publicação separada da parcela noturna da FT pendente. `app/docs/PROMPTS.md:299`.
-- REGRA-51-A exclui especificamente o feriado. A Portaria e o corte de 31/12 definem o reflexo das extras decididas, sem mencionar a FT. `app/docs/CORTES.md:3883,4989`.
-- Motor novo: exclui FT do reflexo e mantém o adicional noturno trabalhado. Publica a quantidade total de FT à espera, sem publicar sua parcela noturna separadamente. `app/ponto/calculador/ajustes_semanais.py:118-124`, `app/ponto/calculador/noturno.py:74-77`, `app/ponto/calculador/he_diaria.py:77-79,111-114`.
-- **Pergunta 1:** sábado de folga, batidas 08–12, autorizado, descanso conservado. Os 240 min de FT geram reflexo? **A)** zero. **B)** 40 min. `app/docs/CORTES.md:4989`. Caso sintético [nao verificado].
-- **Pergunta 2:** folga, batidas 22–00, sem decisão. Mostrar **A)** 120 min de FT pendentes ou **B)** os mesmos 120 min, identificando separadamente os 120 noturnos? O adicional noturno efetivo já é devido nas duas opções. `app/docs/CORTES.md:1036`, `app/ponto/calculador/he_diaria.py:77-79`. Caso sintético [nao verificado].
-- Afetados: trabalhadores em folga comum. Quantidade em produção [nao verificado].
-- **Raiz:** pode sair preservando a resposta atual, com os atributos de reflexo e parcela noturna da FT disponíveis. `app/ponto/calculador/he_diaria.py:119`, `app/ponto/calculador/ajustes_semanais.py:120`.
-
-### D4 — Adicional do excedente exclusivamente semanal na CCT
-
-- **Nenhuma responde para toda CCT.** `app/docs/CORTES.md:4995-5003`.
-- PR000251, cláusula 37, trata da compensação e dos limites da jornada. PR000573, cláusula 9, remete os adicionais à legislação vigente. O percentual mínimo de 50% está documentado, sem imposição do degrau de 120 minutos. `app/docs/LEIS.md:997,1023`, `app/ponto/calculador/periodo.py:163-170`.
-- O corte de 31/12 mantém o degrau diário e define a unidade e seleção do excedente semanal, sem estabelecer sua classe. `app/docs/CORTES.md:4995,4997-5003`.
-- Há precedente escrito de HE50 na régua semanal de 44 horas, atribuído a Ronald e ao advogado em 29/07. Seu alcance à nova regra semanal convencional permanece sem resposta expressa. `app/ponto/motor_calculo_v2.py:3583-3586,3624-3647`, `app/ponto/tests/test_regua_excedente.py:76-79`.
-- Motor novo: calcula a quantidade, mas deixa a classe convencional indeterminada e as rubricas mensais em dúvida. `app/ponto/calculador/ajustes_semanais.py:96-114`, `app/ponto/calculador/fechamento.py:88-95`.
-- **Pergunta:** carga de 42h, seg–sex 08–17 com pausa 12–13, sábado 08–13:15 com pausa 10–10:15, batidas nos marcos e decisões autorizadas. Das 45h trabalhadas, sobram 180 min semanais. **A)** 180 a 50%. **B)** 120 a 50% e 60 a 100%. `app/docs/CORTES.md:4995,5003`. Caso sintético [nao verificado].
-- Afetados: empregados em CCT com excedente exclusivamente semanal, fora das exclusões 12x36 e SDF. Quantidade [nao verificado]. `app/docs/CORTES.md:5001-5002`.
-- **Raiz:** pode sair conservando a classe indeterminada. A resposta posterior classifica os trechos semanais já selecionados. `app/ponto/calculador/ajustes_semanais.py:98-114`.
-
-### D5 — Trabalho recusado acima da carga semanal na base do horista
-
-- **Nenhuma responde à fronteira da carga semanal.** `app/docs/CORTES.md:4989,5003`.
-- L-097 determina que a saída tardia continua trabalhada, independentemente da decisão da extra. O corte de 31/12 determina o descanso pelas horas normais e exige decisão para pagar HE. Nenhum explicita a classificação normal do excedente recusado. `app/docs/LEIS.md:117`, `app/docs/CORTES.md:4989,5003`.
-- L-093 limita descontos de pontualidade pelo trabalho efetivo. Seu objeto é a pontualidade. `app/docs/LEIS.md:113`.
-- Motor novo: mantém o trabalho e impede o pagamento da extra recusada, mas desconta o excedente semanal bruto da base normal. `app/ponto/calculador/ajustes_semanais.py:96-114,161`.
-- **Pergunta:** horista, carga 2.520 min, cinco dias de grade 08–17 com pausa 12–13. Um dia sai às 20h, com os 180 minutos recusados. Dos 2.580 trabalhados, 60 ultrapassam a carga. **A)** descanso de 430 min, incluindo o trabalho recusado. **B)** 420 min, excluindo o excedente bruto. O motor dá B. `app/ponto/calculador/ajustes_semanais.py:161`. Caso sintético [nao verificado].
-- Afetados: horistas com trabalho recusado acima da carga semanal. Quantidade [nao verificado].
-- **Raiz:** pode sair guardando B. A resposta altera a participação dos trechos recusados na base normal. `app/ponto/calculador/ajustes_semanais.py:161`.
-
-**Conclusão:** as quatro lacunas podem permanecer com as respostas atuais identificadas enquanto se constrói a lista única. D1 tem resposta escrita e deve respeitá-la. A separação entre espera, retenção semanal e classificação remuneratória permite corrigir os cinco defeitos da tabela independentemente dessas escolhas. `app/ponto/calculador/he_diaria.py:170-180`, `app/ponto/calculador/noturno.py:107-120`, `app/ponto/calculador/ajustes_semanais.py:31-40,161`.
-
-Originais das convenções em `app/docs/cct` indisponíveis. Conferência convencional limitada ao catálogo de `app/docs/LEIS.md:968-1065`. Incidência em produção e execução dos testes [nao verificado].
-
-_3622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3626 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
