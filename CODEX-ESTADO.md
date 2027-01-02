@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 03:00** · publicado em **02/01/2027 03:00** (UTC-3)
+> Ultima resposta processada: **02/01/2027 03:50** · publicado em **02/01/2027 03:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 03:50 · sessao 9102e87f45de · ENTRADA-LOTE76-0201 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+A leitura da cópia não foi realizada. Os estados, medidas históricas e referências fornecidos no anexo precisam ser confrontados com o código do commit indicado. [nao verificado]
+
+As consultas de produção e as decisões de entrada de obra permanecem [nao verificado].
+
+## 02/01 03:50 · sessao 5f791010a71d · ENTRADA-LOTE73-0201 · leitura · origem=Code
+
+RESUMO: [nao verificado] | proximo: nenhuma confirmada | onde: BACKLOG.md:3405-3415
+
+Recebi as onze linhas do censo. A leitura da cópia e das leis não foi executada. Não há base verificada para classificar as ocorrências, formular sondas com campos reais ou abrir uma obra.
+
+O anexo registra os trechos históricos, mas não contém a contagem de pessoas e dias em produção. Para todos os itens, o impacto permanece [nao medido].
 
 ## 02/01 03:00 · sessao 560430d4060a · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -731,77 +747,4 @@ O censo completo, os quantitativos e a confirmação dos testes permanecem [nao 
 
 PERGUNTAS DE LEI: [nao verificado]
 
-## 02/01 02:30 · sessao 905d8ba4c36f · REGISTRO-DE-RECUSA-SEM-CPF · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutante e suíte | onde: app/core/recusa_critica.py:86
-
-Alterações entregues na cópia.
-
-- **V-1 e V-2:** expressão única com separadores opcionais e comentário atualizado. `app/core/recusa_critica.py:85-86`.
-- **V-3:** onze dígitos isolados continuam mascarados. `app/core/recusa_critica.py:86`.
-- **V-4:** formatos novos e identificadores intactos incluídos na tabela. `app/core/tests/test_contrato_recusa_critica.py:270-277`.
-
-**RED e mutante:** restaurar a expressão da BASE na linha 86. Os dois subcasos novos deverão falhar na comparação integral do registro, pela exposição dos CPFs. `app/core/tests/test_contrato_recusa_critica.py:275-284`. Execução [nao verificado].
-
-**Teto conferido por numstat:**
-
-- Produto: **2/2**.
-- Testes: **4/8**. [nao verificado]
-
-Diff restrito aos dois arquivos autorizados. `git diff --check HEAD` passou. [nao verificado]
-
-## 02/01 02:28 · sessao 0ad258795812 · REGISTRO-DE-RECUSA-SEM-CPF · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a máscara e o 403 de chamados | onde: app/core/recusa_critica.py:86
-
-A cópia contém a máscara do x_3. A conferência independente do HEAD ficou [nao verificado], pois a cópia não possui metadados Git.
-
-### Decisões
-
-- C-1 — Cumprida. O usuário fornece somente PK ou `-`. `app/core/recusa_critica.py:78`
-- C-2 — Parcial. A máscara é única e cobre a linha inteira, mas tem lacunas e pode destruir identificadores. `app/core/recusa_critica.py:80-87`
-- C-3 — Cumprida. Conta antiga e nova agrupadas pelo PK. `app/core/recusa_critica.py:125-127`
-- C-4 — Descumprida. O `colab` cru admite formatos que escapam da máscara. `app/chamados/views.py:111`
-- C-5 — Cumprida. Nome comum preservado e mensagem da tela independente da máscara. `app/core/respostas.py:200-206`
-- C-6 — Cumprida. Campos, ordem e leitura histórica preservados. `app/core/recusa_critica.py:46-49,80-95`
-
-### Escritores e bloqueios
-
-- **B1. Chamados.** O 403 registra o valor antes da validação. CPF com espaços ou somente traço permanece reconhecível no registro. `app/chamados/views.py:109-114`
-- **B2. Envelopes.** Ambos recebem motivo textual. Resolver dia reproduz data inválida recebida, e admissão reproduz CEP inválido. Esses caminhos também deixam passar CPF nos formatos acima. `app/core/respostas.py:165,200` `app/ponto/views.py:3633` `app/colaboradores/views.py:1415-1419` `app/core/identifiers.py:113`
-- A admissão normaliza o CPF repetido para onze dígitos, cobertos pela máscara. Exceções podem trazer outros formatos. `app/colaboradores/views.py:1382,1439,1494`
-- Gaveta do posto registra lista de PKs, nome e posto. Texto dos nomes também passa pela máscara. `app/colaboradores/views.py:787-795`
-- Exportação registra ator por PK, data, empresa, competência, UUID e motivo textual. CPF em exceção fica sujeito à mesma lacuna. `app/folha/porta_export.py:1089-1101,1114`
-- Nos envelopes, `colab` normalmente é PK, `dia` é data, `tipo` é classificação e `objeto` vem dos argumentos da rota. `porta` vem do nome da rota, com caminho como alternativa. `app/core/respostas.py:163-166,198-201` `app/core/recusa_critica.py:58-67` `app/ponto/views.py:3656`
-
-### Máscara, conferência mental
-
-- Com pontos e traço, corrido isolado, ao fim da frase, entre parênteses, na URL, em `objeto`, junto a `_` e seguido de dois-pontos sem número adjacente, mascara. `app/core/recusa_critica.py:86`
-- Com espaços, somente traço ou corrido junto a letras, pode escapar. `app/core/recusa_critica.py:54-55,86`
-- Datas, horas, UUID, referências curtas de chamados e identificadores numéricos ligados por traços são preservados. `app/core/recusa_critica.py:86` `app/core/tests/test_contrato_recusa_critica.py:270-281`
-- **B3.** Uma lista de PKs perde qualquer elemento de onze dígitos isolado por vírgulas. O cadastro admite PKs `BigAutoField`. Isso contraria a preservação das listas em C-2. Ocorrência real [nao verificado]. `app/colaboradores/migrations/0001_initial.py:68` `app/colaboradores/views.py:794` `app/core/recusa_critica.py:86`
-
-### Leitores
-
-- ESTADO, `linha`, `linha_porta_export`, `resolver_dia_recusado` e a porta do robô aceitam o novo agrupamento. Nenhuma dependência do sufixo encontrada nesses consumidores. `bin/recusa_estado.py:45,52-54,68-77` `app/core/recusa_critica.py:130-142` `app/api/views_mensageria.py:1886-1889`
-- O robô repassa o dicionário. A busca em `bin/` e `mensageria/` encontrou o gerador do ESTADO como consumidor adicional. `mensageria/nucleo/ferramentas.py:1907-1920` `bin/gerar_estado.py:245-256`
-
-### Testes e entrega [nao verificado]
-
-- Login e admissão repetida ficam vermelhos na BASE pelo motivo correto. O CPF fictício de zeros é expressamente aceito pelo validador. `app/core/tests/test_contrato_recusa_critica.py:250-264` `app/colaboradores/models.py:9-23`
-- Os dois subcasos da máscara ficam vermelhos na BASE. A ausência de conta já funcionava e sua conferência protege contra regressão. Faltam os formatos que escapam. `app/core/tests/test_contrato_recusa_critica.py:269-281`
-- Agrupamento histórico fica vermelho na BASE, tanto na API quanto no selo do ESTADO. `app/core/tests/test_contrato_recusa_critica.py:293-307` `bin/tests/test_recusa_estado.sh:108-116,228-233`
-- As cinco expectativas externas mantêm suas demais conferências. `app/colaboradores/tests/test_gaveta_do_posto.py:278-280` `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1558-1559` `app/ponto/tests/test_aviso_abono_portas_f2.py:162-164` `app/folha/tests/test_porta_sem_beco.py:117-120` `app/folha/tests/test_he_retem_so_o_colab.py:327-330`
-- Pelo patch fornecido, produto **7/15** e testes **50/50**. Numstat independente, suíte e mutantes executados [nao verificado]. [nao verificado]
-
-### Fila
-
-1. Telefone de onze dígitos e referências numéricas longas podem ser mascarados indevidamente. `app/core/recusa_critica.py:86`
-2. `REGEN-EM-EXPORTADA` grava o username do autor no mesmo arquivo. `app/ponto/portas/regen_exportada.py:332-334` `app/config/settings/saas.py:181`
-3. Registro de ausência grava tipo recebido antes da validação, podendo conter CPF. `app/api/views.py:1742,1801-1804` `app/ponto/views.py:2691,2718-2723`
-4. A afirmação de que toda ação recusada gera registro é excessiva. Regularização ainda tem 403 direto. `app/colaboradores/views.py:3324-3325`
-5. Dois trechos literais dos mutantes descritos no x_4 correspondem à máscara anterior. `app/core/recusa_critica.py:86`
-
-**Mensagem do commit:** verdadeira quanto ao agrupamento, à origem única, à preservação das telas, às regras de negócio e às linhas antigas. Falsa quanto à cobertura de qualquer CPF e à universalidade do registro. O caso de origem tem testemunha adequada no código, mas sua execução e a situação da produção após a cura estão [nao verificado]. `app/core/recusa_critica.py:78-88,98-139` `app/core/respostas.py:165-206` `app/core/tests/test_contrato_recusa_critica.py:250-264`
-
-_3378 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3380 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
