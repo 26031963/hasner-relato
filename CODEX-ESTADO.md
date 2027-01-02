@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 04:55** · publicado em **02/01/2027 04:55** (UTC-3)
+> Ultima resposta processada: **02/01/2027 04:56** · publicado em **02/01/2027 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 04:56 · sessao 09b7bb69a03b · - · - · origem=Ronald (tmux)
+
+- **753 — JA FAZ.** O escritor exige lâmpada acesa para absolver por paridade. O passivo U103 entra pela porta administrativa com trilha, respeitando competência entregue. Pouso registrado em 16/11. (`app/chamados/services/materializacao.py:1684`, `app/chamados/services/validacao.py:347`, `app/docs/BACKLOG.md:2698`)
+- **761 — FECHAR.** Guarda de validação ausente, mas a resposta automática preserva a validação anterior. Censo de 13/12 encontrou zero casos alcançáveis. (`app/chamados/services/disputa_emissao.py:1908`, `:1949`, `app/docs/BACKLOG.md:761`)
+- **762 — LISTA AO DP.** Obra original substituída, PAR encerrada sem pouso. Corte posterior inclui expressamente os casos da MOTOR na lista ao DP e congela as fatias. (`app/docs/CORTES.md:1033`, `:1039`, `:3698`)
+- **790 — ESPERA PALAVRA.** A regra vigente mantém o colaborador como dono quando há ação alcançável, mesmo vencida. Ronald precisa decidir se o administrador pode resolver o motivo sem resposta após o C9. (`app/docs/CORTES.md:898`, `app/chamados/services/tarefa_do_dia.py:848`)
+- **796 — FECHAR.** Corte substituído pela justificativa que completa o previsto, com excesso na lista administrativa. A tolerância cadastrada segue sem consumidor. A cura financeira depende de autorização do motor. (`app/docs/CORTES.md:922`, `app/core/regua_cct.py:72`, `app/docs/BACKLOG.md:2585`)
+
+Consultas detalhadas, exemplos, medidas e ressalvas encaminhados ao agente principal. Nenhuma consulta de produção ou escrita realizada.
+
+## 02/01 04:56 · sessao 1e268c468e5b · - · - · origem=Ronald (tmux)
+
+- 3508 → BACKLOG:3506, **FECHAR**. Triagem entregue 11/11 08:3x, 13/13. As identidades dos 13 casos e os dias não constam do raspado. Somente triagem pelo corte PROMPTS:2089.
+- 3525 → BACKLOG:3523, **ESPERA PALAVRA**. Nascimento ainda não consulta C20 (chamados/models.py:3501-3720). A vida da pergunta respeita a tranca (chamados/juizes.py:1622-1635). Medidos 58 casos de três pessoas em 12/11. Registro sem construção PROMPTS:2170; juiz único CORTES:871. Atravessa PIRAMIDE.
+- 3526 → BACKLOG:3524, **ESPERA PALAVRA**. Oito perguntas, acervo trancado. A reativação não reativa a escala (colaboradores/services/desligamento.py:340-365). Regra geral permanece por decidir; PROMPTS:2170.
+- 3535 → BACKLOG:3533, **ESPERA PALAVRA**. 37 conflitos em 16/11 14:0x. C5 existe, porém possui outro universo e conta sem deduplicação (auditar_invariantes_chamados.py:1543-1583). Contrato apenas, PROMPTS:2406.
+- 3553 → BACKLOG:3551, **FATIA DA CENTRAL-DE-ACAO-DEPOIS**, sujeita à palavra pelo registro CORTES:2129. F0 refeito BACKLOG:3544. Censo 17/12 concluído. O filtro por supervisor não modifica permissões (CORTES:4805-4815); continua o veto de área legítimo (chamados/utils.py:40-80, resolver_caso.py:486-493).
+- 3555 → BACKLOG:3553, **JA FAZ** no caso col1032, 13/11 08:52. Print ainda pendente. Defeito lateral de seleção de EC permanece (api/views.py:915-972), já abaixo da régua, seis pessoas e 46 dias em 17/12 (BACKLOG:3554). Corte de registro PROMPTS:2212.
+
+Sondas e detalhes das fontes encaminhados à raiz.
+
+## 02/01 04:56 · sessao 6179812ac67e · - · - · origem=Ronald (tmux)
+
+- **3580 (atual 3578), FECHAR a entrada independente.** O rótulo ainda mente, pois nenhuma idade é filtrada. O achado de texto cruza AEJ-GERADOR pelo arquivo do vigia, guardado até nova palavra. A D3 foi fechada com lista ao DP/admin. Teto de construção atual zero. `app/chamados/management/commands/vigiar_fio_morto.py:239-240`, `app/chamados/services/vigia_fio.py:881-902`, `app/docs/BACKLOG.md:2660,2940`, `app/docs/CORTES.md:4967-4970`.
+
+- **3584 (atual 3582), JA FAZ ambos.** Push lê a espera real do lançamento e lote anuncia apenas CSV/ZIP. Pouso registrado às 03:15, f14753762. Medida anterior de 17/12, 25 chamados/12 pessoas em 90 dias, um chamado em 30 dias. Cliques no PDF [nao medido]. `app/docs/RELATO.md:4914`, `app/ponto/services/ausencia.py:1012-1014`, `app/ponto/services/dia_decidido.py:147-149`, `app/templates/relatorios/atestados_lote.html:46-47`.
+
+- **3597 (atual 3595), FECHAR os seis itens como entrada de obra**, incorporando os achados medidos ao aviso de 03/01 da obra pousada. O horário pós-consumo, a trava longa, a perda de hora por remoção, a empresa oculta e o refazimento sem mudança persistem no código. A condição de pedido em aberto é equivalente nos dois leitores. O raspado mede 21/571 rodadas puladas, até 19 linhas refeitas, 1/8 competências atrasada, uma pessoa esperando conta, zero pessoas/preferências ocultas. `app/chamados/management/commands/consumir_eventos_celula.py:19-42`, `app/folha/management/commands/lavrar_retrato_folha.py:58,91-103,126-131,177-190`, `app/folha/views_retrato.py:163-177,216-218`, `app/chamados/reconciliador.py:1700`, `app/docs/BACKLOG.md:2848,3595`.
+
+- **3613 (atual 3609), FECHAR os dois itens duplicados**, já incluídos acima. Teto original 160/260, duas voltas; terceira autorização 10/20 exclusivamente para espera da conta, já consumida. A próxima saída contratada é aviso de três dias, sem alteração de motor ou juiz. `app/docs/CORTES.md:4321-4327,4360,4560`, `app/docs/BACKLOG.md:2848,3609`.
+
+Sondas por competência e empresa, modelos conferidos, foram encaminhadas ao agente principal. Histórico de execução pulada, trava e linha removida exige registro que os modelos atuais não conservam. `app/chamados/management/commands/consumir_eventos_celula.py:19-42`, `app/folha/models.py:447-464`.
 
 ## 02/01 04:55 · sessao 6e0d80165680 · - · - · origem=Ronald (tmux)
 
@@ -711,158 +744,4 @@ Enviei ao agente principal as referências, os números históricos, os cortes e
 
 O inventário identifica 02–05 como portão humano (`app/docs/BACKLOG.md:5,3404–3407`), o corte de 31/12 veda construir curas do mapa sem nova palavra (`app/docs/CORTES.md:4703`). Não há obra nova entre estes cinco itens.
 
-## 02/01 03:54 · sessao 224e163e8637 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: RED, mutantes, suíte e sombra | onde: app/folha/export.py:91
-
-## 1. Decisões do pedido
-
-| Decisão | Resultado | Prova |
-|---|---|---|
-| A-1 | Cumprida. Oito delegações, autoridade intacta conforme x_3. | `app/ponto/turnos.py:3012` |
-| A-2 | Cumprida. Filtros particulares, efeitos e ordenações preservados. | `app/ponto/turnos.py:2733,2752,2771,2973,3084,3615` |
-| A-3 | Cumprida. A seleção adicional produz expansão vazia. | `app/folha/export.py:91,113,115` |
-| A-4 | Cumprida. Tipo sem permissão de permanecer aberto continua valendo pelo dia inicial. | `app/ponto/turnos.py:3016` |
-| A-5 | Cumprida pelo diff fornecido. Nenhum juiz novo. | `app/core/juizes.py:199,200` |
-| A-6 | Cumprida. Preservado o corte Ronald sobre desempate. | `app/ponto/turnos.py:2748,2758,2761,3610` |
-
-## 2. Equivalência dos oito leitores
-
-Sejam `S` o início da ausência, `E` seu fim, `I` e `F` as pontas da janela, e `O` a condição de ausência indeterminada sem fim.
-
-O predicado central é:
-
-`S <= F AND (S >= I OR E >= I OR O)`
-
-Sete predicados antigos são algebricamente equivalentes a ele. A Folha exigia adicionalmente fim nulo no ramo `S >= I`. A diferença ocorre exatamente quando **`I <= S <= F` e `E < I`**, conforme x_3 e `app/ponto/turnos.py:3016`, `app/folha/export.py:91`.
-
-Na tabela, `=` significa resposta preservada, `Δ` significa seleção nova, e `—` indica janela incompatível com a interface do leitor.
-
-| Leitor | Dia único | Fim válido | Indeterminado | Invertida | Janela de um dia | Janela invertida |
-|---|---|---|---|---|---|---|
-| `ausencias_do_periodo` | = | = | = | = | = | = |
-| `ausencia_cobre` | = | = | = | = | = | — |
-| `afastamentos_no_dia` | = | = | = | = | = | — |
-| `ausencias_sobrepostas` | = | = | = | = | = | = |
-| `ausencias_vigentes` | = | = | = | = | = | = |
-| `ausencias_na_janela` | = | = | = | Δ | Δ se `S=I=F` e `E<I` | = |
-| `_ausencias_da_janela` | = | = | = | = | = | = |
-| `absenteismo` | = | = | = | = | = | — |
-
-Provas das linhas e respectivos consumidores:
-
-| Consulta | Consumidor |
-|---|---|
-| `app/ponto/turnos.py:2752` | Efeito da ausência, `app/ponto/services/efeito_ausencia.py:47` |
-| `app/ponto/turnos.py:2771` | Cobrança, `app/chamados/juizes.py:566` |
-| `app/ponto/turnos.py:2973` | Afastados, `app/colaboradores/services/situacao_exibida.py:49` |
-| `app/ponto/turnos.py:3084` | Portas de lançamento, `app/ponto/services/ausencia.py:578` |
-| `app/ponto/turnos.py:3615` | Lista e robô, `app/ponto/views.py:2244`, `app/api/views_mensageria.py:754` |
-| `app/folha/export.py:91` | Parcelas e dias da Folha, `app/folha/export.py:151,225` |
-| `app/ponto/precedencia.py:295` | Calendário e recusas, `app/ponto/precedencia.py:321,348` |
-| `app/relatorios/views.py:206` | Agregação do absenteísmo, `app/relatorios/views.py:212-224` |
-
-Particularidades verificadas:
-
-- Sem fim, `afastamento_inss` pertence ao conjunto indeterminado do catálogo padrão. Os demais tipos seguem sua classificação vigente, inclusive maternidade. `app/ponto/catalogo/ausencias.py:89-104,435`
-- Na janela invertida (`I>F`), um intervalo fechado ainda pode ser selecionado se `S<=F` e `E>=I`. Um indeterminado pode ser selecionado se `S<=F`. Isso já ocorria antes. `app/ponto/turnos.py:3016`
-- A Folha já selecionava registros invertidos cujo fim fosse igual ou posterior ao início da janela. A mudança alcança somente o subconjunto demonstrado acima. `app/folha/export.py:91`, x_3.
-
-## 3. Caminho da Folha
-
-Existem dois consumidores diretos de `ausencias_na_janela`. Ambos passam por `datas_no_periodo`. `app/folha/export.py:151,155,225,226`
-
-| Destino | Prova de que a ausência invertida nada acrescenta |
-|---|---|
-| TXT | A expansão vazia não produz parcelas nem datas para o bloco de falta. `app/folha/export.py:115,236,924-929` |
-| Fechamento | O mapa de minutos permanece vazio. `app/ponto/services/fechamento.py:1182-1184` |
-| Espelho | Os dias decididos e faltas saem das parcelas expandidas. `app/relatorios/cartao_pela_celula.py:335,339,430` |
-| PDF | Consome o espelho e seus totais. `app/relatorios/pdf_espelho.py:240,292,479` |
-| Prévia | Consome a classificação do export, cujo teste de falta usa `datas_falta`. `app/folha/previa.py:45`, `app/folha/export.py:1174,1253` |
-| Telas | O espelho aplica os mesmos totais da Folha. `app/ponto/services/espelho.py:1402`, `app/ponto/views.py:166` |
-| DSR | O fechamento recebe o DSR do resultado do motor. `app/ponto/services/fechamento.py:1381-1383` |
-
-Nenhum consumidor direto encontrado transforma a nova linha selecionada em um dia, minutos, DSR ou texto adicional. A expansão termina vazia em `app/ponto/turnos.py:3051-3057`.
-
-## 4. Consultas, ordem e efeitos
-
-A construção de `Q` continua composável. A chamada singular mantém `first()` e desempate por `-data,-pk`. A sobreposição mantém `data,pk`. A Folha e a precedência mantêm `data`. Nenhum `distinct` foi removido no diff fornecido. `app/ponto/turnos.py:2751,2772,3084`, `app/folha/export.py:91`, `app/ponto/precedencia.py:296`
-
-Os efeitos de aprovação para folha e de ausência não rejeitada para cobrança continuam em `app/ponto/turnos.py:2733-2742`.
-
-Não há consulta adicional introduzida pela delegação. A quantidade efetivamente executada permanece [nao verificado].
-
-## 5. Plano da consulta
-
-O índice `ausencia_data_idx` continua disponível, assim como a restrição parcial de unicidade por colaborador, tipo e data. O limite `data__lte` permanece presente e passa a ser uma conjunção explícita fora do `OR`. `app/ponto/models.py:867-876`, `app/ponto/turnos.py:3016`
-
-Índice efetivamente escolhido, custo e tempo de execução [nao verificado].
-
-## 6. Os três lugares fora da conta
-
-| Lugar | Pergunta |
-|---|---|
-| `app/ponto/services/cartorio.py:414` | Houve fato novo na ausência dentro de determinado intervalo de tempo? O recorte ignora indeterminadas iniciadas anteriormente. **Fila 1**, divergência preexistente na seleção. |
-| `app/ponto/services/dia_decidido.py:618` | Houve decisão humana naquele dia, inclusive rejeitada? A expansão considera o fim ou o próprio dia inicial. Pergunta distinta. `app/ponto/services/dia_decidido.py:598,624-629` |
-| `app/ponto/services/vigia_ausencia_veredito.py:48` | Pré-seleção de candidatas para auditoria. Aceita qualquer ausência sem fim e depois confirma pelo juiz. Exclui uma invertida no próprio dia inicial. **Fila 2**, divergência preexistente na pré-seleção. `app/ponto/services/vigia_ausencia_veredito.py:48,53-55` |
-
-Os três ficaram fora dos nove endereços enumerados expressamente no aval x_2.
-
-## 7. RED e relógio
-
-| Teste | Motivo esperado da falha na BASE | [nao verificado]
-|---|---|
-| Sete leitores | Os filtros antigos ignoram o juiz substituído por `Q(pk__in=[])`. `app/ponto/tests/test_ausencias_vigentes.py:96-104` |
-| Absenteísmo | A consulta antiga continua encontrando a ocorrência com o juiz substituído. `app/folha/tests/test_falta_coberta_por_abono.py:279-287` |
-| Registro invertido | A BASE exclui a linha de 25/12 com fim em 20/12 da competência iniciada em 21/12. `app/folha/tests/test_r8_datas_invariantes.py:57-67`, `app/colaboradores/models.py:46` |
-| Matriz | Caracterização das respostas preservadas e das duas bordas inclusivas. `app/ponto/tests/test_ausencias_vigentes.py:106-132` |
-
-Os testes de relatório e de registro invertido congelam o relógio. O teste de delegação usa datas fixas. A preparação preexistente da classe ainda aciona sinais que consultam o relógio, sem dependência demonstrada nas asserções novas. `app/folha/tests/test_falta_coberta_por_abono.py:28`, `app/folha/tests/test_r8_datas_invariantes.py:55`, `app/ponto/tests/test_ausencias_vigentes.py:20,96,106`, `app/ponto/signals.py:158`
-
-Resultados reais dos RED e mutantes [nao verificado].
-
-## 8. Mensagem do commit [nao verificado]
-
-Nenhuma frase falsa demonstrada no escopo dos oito leitores. A exceção descrita corresponde à seleção adicional da Folha, cuja expansão é vazia. `app/folha/export.py:91,113-115`, `app/ponto/turnos.py:3051-3057`
-
-Igualdade financeira em produção [nao verificado].
-
-## 9. Tetos
-
-Recontagem das entradas do diff x_3:
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/ponto/turnos.py:2745` | 9 | |
-| `app/folha/export.py:86` | 3 | |
-| `app/ponto/precedencia.py:43` | 2 | |
-| `app/relatorios/views.py:203` | 2 | |
-| `app/ponto/tests/test_ausencias_vigentes.py:86` | | 56 |
-| `app/folha/tests/test_r8_datas_invariantes.py:55` | | 21 |
-| `app/folha/tests/test_falta_coberta_por_abono.py:279` | | 11 |
-| `app/ponto/tests/test_cadastro_futuro_sem_banco.py:154` | | 1 |
-| `app/ponto/tests/test_e4b_c5_sem_banco.py:1266` | | 1 |
-| **Total** | **16/40** | **90/90** |
-
-**Fila 3.** O x_4 apresenta contagem detalhada inexata e omite dois arquivos de suporte de testes, adicionais à lista do pedido. As duas alterações preservam a avaliação dos predicados nos simuladores, sem retirar asserções. O total permanece dentro do teto. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:154`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1266`
-
-**Pendente para o pouso:** suíte, mutantes, comparação em sombra e quantidade de registros invertidos em produção [nao verificado]. [nao verificado]
-
-## 02/01 03:54 · sessao a163ef6a52de · - · - · origem=Ronald (tmux)
-
-- **FERI-06 — FECHAR.** A opção ainda grava `Ausencia.hora_extra_100`, sem leitor de cálculo da ausência. Exemplo hipotético, 01/01/2027, 06h–18h, ciclo 12x36: checkbox marcado grava `True`, juiz da dobra responde `False`. Dano financeiro [nao verificado]. `app/ponto/views.py:2562,2614`, `app/core/juizes.py:324,515`, `app/ponto/motor_calculo_v2.py:1028,4118,4189`. Teto 0 voltas.
-- **FERI-07 — JA FAZ.** A cópia sem clamp existe, mas os três chamadores passam pelo clamp do juiz. Em 28/12/2026 às 09h, corte bruto 31, a função isolada daria 12/2026, juiz e porta real dão 01/2027. `app/chamados/management/commands/arquivar_competencia_encerrada.py:75,178,234,255,283`, `app/ponto/janelas.py:48–74`. Teto 0.
-- **FERI-08 — JA FAZ no caso declarado.** Os dois endpoints entregam o fallback civil explicitamente rotulado, preservado pelo consumidor. `app/docs/LEIS.md:186`, `app/api/views_mensageria.py:739–770,900–946`, `mensageria/nucleo/ferramentas.py:1095–1106,1127–1138`. Borda possível com corte bruto zero, ou empresa inativa de corte divergente incluída no agregado. Caso real [nao verificado]. Teto 0 até medida.
-
-As sondas ORM de leitura, modelos e distinção entre datas de início e dias cobertos foram enviadas ao responsável pela consolidação. Todos os impactos de dezembro e janeiro permanecem [nao medido].
-
-## 02/01 03:54 · sessao 010cb257c5f7 · - · - · origem=Ronald (tmux)
-
-- **934 — QUARENTENA:** desenho vigente permanece pendente. O código silencia chamados individualmente por 30 dias, sem janela de quarentena por colaborador. Vencido o véu, o badge inclui o chamado e a lista pode excluí-lo como histórico. FATIA DA CENTRAL/PIRÂMIDE, com ESPERA ! para entidade e migration. `app/docs/CORTES.md:855-859`, `app/chamados/services/painel.py:192-194`, `app/chamados/services/verbos.py:43-51`, `app/chamados/services/silencio_isentos.py:20-58`.
-- **1257 — JA FAZ:** o dia inteiro passa pela guarda de geometria e sofre rollback se aumentarem turnos sem par. A recusa indica a porta existente de lançar o par completo. `app/chamados/services/passivo_validado.py:584-669`, `app/chamados/catalogo/recusa.py:78-84`.
-- **1306 — JA FAZ:** prévia e envio consultam a mesma função, que exclui competência paga e chamado sem data. `app/chamados/views_cobrar.py:173-237`, `app/chamados/services/cobranca_folha.py:39-76`.
-- **1309 — JA FAZ:** ambas as ferramentas existem e consultam os juízes. Os grupos atuais incluem E, sem leitura; comparar diretamente com os quatro grupos históricos produziria números incompatíveis. `app/folha/fora_da_folha.py:100-119`, `:200-316`, `:327-390`.
-
-Sondas detalhadas e medidas históricas encaminhadas ao agente principal. Produção 12/2026 e 01/2027 [nao medido].
-
-_3404 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
