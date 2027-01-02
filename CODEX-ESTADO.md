@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:19** · publicado em **02/01/2027 00:19** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:20** · publicado em **02/01/2027 00:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:20 · sessao 941e481754f9 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: conferir a prova dos cinco defeitos na pista | onde: app/core/tests/test_modelo_da_casa.py:44
+
+**1. Lista:** as dez coincidem com o aval, inclusive os nomes e acentos. `x_3_aval.txt:6` (anexo), `app/docs/LEIS-UI.md:222`.
+
+**2. Provas externas conferidas individualmente:**
+
+- `test_base_grande` — moldura a 1920×950. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,186`
+- `test_base_menor` — mesma moldura a 1366×650. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,187`
+- `test_app_grande` — moldura na casca app. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,188`
+- `test_app_menor` — moldura na casca app menor. `app/ponto/tests/test_smoke_gaveta_ausencia.py:29,189`
+- Colaboradores — título, campos e linhas de 28px. `app/colaboradores/tests/test_lista_no_modelo.py:36-44,87`
+- Gaveta da ficha — arredondamento, fundo e moldura. `app/colaboradores/tests/test_gaveta_da_ficha.py:35-41,93,127`
+- Ficha completa — título de 18px e tabelas de 28px. `app/colaboradores/tests/test_ficha_no_modelo.py:29-32,50,66`
+- Postos — título, campos e linhas de 28px. `app/colaboradores/tests/test_postos_no_modelo.py:43-47,70,100`
+- Configurações — título, moldura e botões. `app/core/tests/test_configuracoes_no_modelo.py:18-24,29,46`
+- Chamado aberto — título, faixas, cores e largura. `app/chamados/tests/test_chamado_no_modelo.py:88,110,121-125`
+
+Todas são testes descobríveis, com conferências efetivas de aparência pelo código. Execução [nao verificado]. [nao verificado]
+
+**3. Colaboradores:** mantém a chamada no arquivo próprio, sem duplicação pelo selo. `app/colaboradores/tests/test_lista_no_modelo.py:87`, `app/core/tests/test_modelo_da_casa.py:131`.
+
+**4. Renomear ou apagar um método citado:** derruba a trava. Apagar o arquivo também falha na importação. `app/core/tests/test_modelo_da_casa.py:52-56,131`.
+
+**5. Importações:** a classe fica em variável local, sem acrescentar testes à suíte. A descoberta antecede a execução. `app/core/tests/test_modelo_da_casa.py:54-55`, `app/core/runner_quarentena.py:112-115`. Ordem efetiva [nao verificado].
+
+**6. Teto:** pelo patch fornecido, 1 linha de produto e 40 de teste. Cabe exatamente. `app/docs/LEIS-UI.md:222`, `app/core/tests/test_modelo_da_casa.py:3-213`. Numstat e hash [nao verificado], pois a cópia não contém o repositório Git.
+
+**Fila 1:** esvaziar o corpo de um teste mantendo seu nome escaparia da guarda de descoberta. Os corpos atuais contêm conferências. `app/core/tests/test_modelo_da_casa.py:55`.
+
+Os cinco defeitos plantados têm conferências correspondentes no código. Resultado da pista [nao verificado].
 
 ## 02/01 00:19 · sessao eda4cc245bb0 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1245,28 +1278,4 @@ As frases abaixo vêm dos avais fornecidos. Os caminhos indicam as provas encont
 4. O B3 admite também liberação por ERRO-BOBO com outro opus independente. Aguardar Ronald é a opção mais restritiva. .claude/skills/paradas-e-avais/SKILL.md:20-31.
 5. O smoke do Ronald pode ocorrer depois do pouso, respeitando a exigência anterior ao push nas duas cascas. app/docs/LEIS.md:101.
 
-## 01/01 23:57 · sessao a98f0ceb6502 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir a vez aprovada | onde: CLAUDE.md:214 [nao verificado]
-
-**a) Conferência por item**
-
-- (1) Sem divergência. O corte Ronald autoriza expressamente a mudança de ordem. CLAUDE.md:214, app/docs/CORTES.md:3150.
-- (2) Sem divergência. A cobertura conserva sua vez original. app/docs/CORTES.md:3165, app/docs/BACKLOG.md:3088.
-
-**b) Dependência da cobertura**
-
-- Validar: sim. `Batida.posto_efetivo` já existe e recebe o posto da substituição. app/ponto/models.py:94, app/api/views.py:589, app/ponto/services/triagem_batida.py:702.
-- Uniformes: nenhuma dependência encontrada da cobertura futura. O pedido já guarda seu posto e usa o vínculo do dia. As portas de pedir e entregar existem. app/colaboradores/models.py:1187, app/colaboradores/services/uniformes.py:71,75,185.
-- O recorte dos postos do supervisor também existe. app/colaboradores/services/estrutura.py:454.
-
-**c) e d)** Sem outra divergência encontrada. A leitura da emenda está correta. As exceções de escrita e acesso às fotos estão expressas no anexo x_2, frente às regras anteriores de app/docs/CORTES.md:3620,3868,4369,4374.
-
-**Observações**
-
-1. A linha da exceção é especificamente GESTAO-DE-CAMPO-CELULAR-F1, em app/docs/BACKLOG.md:3088. Seu registro atualizado, o AVISO RESPONDIDA e a conferência anterior estão [nao verificado]. Os anexos x_1 e x_2 foram conferidos pelo texto fornecido.
-2. Preservar a precedência da peça 1. A cópia ainda julga pelo posto da ficha. app/ponto/services/geofence.py:433, app/ponto/signals.py:343. Seu pouso posterior está [nao verificado].
-3. Preservar também a prova no aplicativo, a medição de desempenho e todos os critérios de Pronto do anexo x_2:23–27.
-4. A liberação do B3 pelo Ronald é compatível com a regra viva, que também prevê liberação por aprovação independente em caso de ACHADO. .claude/skills/paradas-e-avais/SKILL.md:20–32.
-
-_3281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
