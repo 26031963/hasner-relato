@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:34** · publicado em **02/01/2027 02:35** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:38** · publicado em **02/01/2027 02:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:38 · sessao a06426610e25 · REGISTRO-DE-RECUSA-SEM-CPF · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 7 | proximo: a, corrigir a regressão e colher prova nova | onde: app/core/recusa_critica.py:86
+
+**1. Mesma classe? Sim.**
+
+- x_1 — “CPF com espaços ou somente traço permanece reconhecível no registro.”
+- x_2 — “CPF pontuado colado a uma letra escapava da nova máscara, enquanto a expressão da BASE o cobria.”
+- Ambos tratam de CPF que escapa da máscara central. `app/core/recusa_critica.py:86`
+
+**2. Impacto**
+
+- O dado fornecido informa 23 de 91 linhas expondo CPF no usuário. Pessoas distintas e incidência mensal do caso residual [nao verificado].
+- Admissão e edição possuem campo CEP de texto livre. O validador devolve o texto inválido integralmente ao envelope de recusa. `app/templates/colaboradores/admitir.html:193` `app/templates/colaboradores/editar.html:172` `app/core/identifiers.py:109-114` `app/colaboradores/views.py:1415-1419,1548-1553`
+- Chamados e Resolver dia também recebem valores crus, embora seus campos correspondentes sejam ocultos na tela. `app/chamados/views.py:111` `app/ponto/views.py:3627-3634` `app/templates/chamados/form_abertura.html:130` `app/templates/ponto/partials/_veredito_dia.html:18`
+
+**3. DECIDIDO PELA LEI PRINCIPIO — opção (a) | contestavel**
+
+- “Bloqueiam a regressao criada pela volta”. O teto permite reduzir a entrega ao que cabe, sujeito ao PRINCIPIO. `CLAUDE.md:167,277-281`
+- Restaurar a alternativa pontuada na mesma expressão e corrigir o comentário. Mantêm-se os tetos de linhas informados. Numstat independente [nao verificado].
+- Conferi em memória a expressão `\d{3}\.\d{3}\.\d{3}-\d{2}|` seguida da máscara atual. Cobriu 11/11 formatos e preservou todos os identificadores da tabela. `app/core/recusa_critica.py:86` `app/core/tests/test_contrato_recusa_critica.py:270-274`
+- Comentário proposto: `# CPF pontuado sem limites de palavra; demais formatos 3-3-3-2 com separadores opcionais e limites de palavra e numero.` `app/core/recusa_critica.py:85`
+- Trocar o CPF do campo `colab` da primeira linha da tabela pelo pontuado colado a uma letra, ajustando o resultado esperado nessa mesma linha. `app/core/tests/test_contrato_recusa_critica.py:273`
+- Releitura do que mudou, RED da regressão, VERDE da correção e suíte inteira antes do pouso. Execução [nao verificado]. `CLAUDE.md:167-177` [nao verificado]
+
+**4. Saldo**
+
+Sim. Separadores repetidos, agrupamentos diferentes e corrido colado a letras já escapavam na primeira volta. A última forma também é ambígua com identificadores que o teste exige preservar. `app/core/recusa_critica.py:86` `app/core/tests/test_contrato_recusa_critica.py:270-272`
+
+Ficam os três casos na lista, além dos quatro itens do x_2. Incidência real [nao verificado]. O saldo segue o ESMERIL, conforme `CLAUDE.md:172-174`.
+
+PERGUNTAS DE LEI: 0
 
 ## 02/01 02:34 · sessao 9139373a4cfa · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -947,56 +980,4 @@ A exportação de leitura não contém `.git`. Os hashes de conteúdo coincidem 
 
 Nenhuma suíte executada, nenhum arquivo alterado. Próximo passo é a prova `r_cal2`. [nao verificado]
 
-## 02/01 01:58 · sessao 247c2adb547b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, quatro mutantes e verificação opus | onde: app/ferias/services.py:697
-
-### Decisões entregues
-
-- **L-3:** `vivo.pode_excluir` consultado após a trava. Estado vazio impede exclusão. A contagem serve à mensagem, cujo texto foi preservado. `app/ferias/services.py:892-898`.
-- **L-5:** o agendamento travado responde a `pode_corrigir_concluida` antes de qualquer devolução de saldo. A view apresenta a frase exigida e preserva a mensagem de já cancelado. `app/ferias/services.py:696-701`, `app/ferias/views.py:450-453`.
-- **L-7:** zero alterações em `app/ferias/models.py`. Zero juízes novos.
-- **L-10:** cenas compartilhadas, com as conferências preservadas conforme o mapa abaixo.
-
-### Tetos
-
-Conferidos por `git diff --numstat 2c78f38b0f36a17784d940f1885f9a79bc93f87d`.
-
-| Categoria | Primeira volta | Total | Teto |
-|---|---:|---:|---:|
-| Produto | 18 | 32 | 40 |
-| Testes | 90 | 90 | 90 | [nao verificado]
-
-### Conferências transferidas
-
-Linhas anteriores referem-se à BASE.
-
-| Arquivo | Linhas anteriores | Destino atual |
-|---|---:|---|
-| `test_ferias_em_gozo_pelo_juiz.py` | 76, 80, 83–85, 92–95 | 76–86. Cena única, mesmos candidatos e congelamento. |
-| Mesmo arquivo | 89–90, 96 | 87. Lista, KPI e total do PDF na mesma asserção. |
-| Mesmo arquivo | 97–98 | 88–89. Conferência dos nomes no PDF. |
-| `test_hj090_volta7.py` | 311–320 | 310–320, 324, 327–328. Cenário, relógio, autenticação e captura de consultas. |
-| Mesmo arquivo | 321–327 | 321–323, 329–334. Presença na véspera, ausência no início e igualdade das consultas. |
-| Mesmo arquivo | 11, 329–342 | 310–323. Titular, DP, subtestes, presença e ausência dos controles. |
-| Mesmo arquivo | 344–351 | 325–332. Conteúdo do saldo com e sem período, dias e agendamento. |
-| `test_hj090_um_juiz.py` | 86, 90–91 | 87, 91. Estado, observação, saldo e ausências após a simulação. |
-
-A redução líquida dos testes da lista/PDF e do saldo liberou 26 linhas, utilizadas em `test_hj090_um_juiz.py`. [nao verificado]
-
-### Quatro defeitos a plantar
-
-| Onde | Trecho literal atual | Troca | Teste que deve falhar | [nao verificado]
-|---|---|---|---|
-| `services.py:893-894` | `if not vivo.pode_excluir:` seguido da contagem por `exclude(status='cancelado')` | Restaurar a contagem `filter(status__in=['agendado', 'em_gozo', 'concluido'])` seguida de `if ativos:` | `test_hj090_um_juiz.py:396`, pela exclusão indevida do ciclo com estado vazio. |
-| `services.py:697-700` | Bloco `if permitir_concluido and not vivo.pode_corrigir_concluida:` até `raise erro` | Apagar o bloco | `test_hj090_um_juiz.py:418`, pela alteração indevida do agendamento remarcado. |
-| `services.py:697` | `not vivo.pode_corrigir_concluida` | `not ag.pode_corrigir_concluida` | `test_hj090_um_juiz.py:418`, pela decisão sobre a foto anterior à trava. |
-| `views.py:453` | `return _resp(str(_rec), 'erro')` | `return _resp('Este agendamento ja estava cancelado: o saldo nao foi alterado.', 'erro')` | `test_hj090_um_juiz.py:418`, pela mensagem incorreta. |
-
-**Caso de origem:** o teste de `app/ferias/test_hj090_um_juiz.py:418` cobre 02/01/2027, HTMX e POST comum, saldo, datas, 14 ausências e trilha preservados.
-
-Execução dos RED, mutantes e suíte: **[nao verificado]**, conforme o rito solicitado. Sintaxe dos cinco arquivos alterados e `git diff --check` conferidos. Diff entregue na cópia, sem commit. [nao verificado]
-
-LEI-AKITA: origem=app/ferias/services.py, testemunha=PeriodoAquisitivo.pode_excluir e AgendamentoFerias.pode_corrigir_concluida, RED=app/ferias/test_hj090_um_juiz.py, quem-mais-le=tela e simulação do DP, juizes novos=0, padrao=Single Source of Truth
-
-_3365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
