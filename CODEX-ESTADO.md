@@ -1,7 +1,256 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:23** · publicado em **02/01/2027 01:23** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:24** · publicado em **02/01/2027 01:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:24 · sessao 991ca1bf6ee9 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: opus construtor do CF02 | onde: app/config/crons.py:2101
+
+## 1. O lugar e o defeito
+
+**CF02 continua aberto.** A produção e o ensaio percorrem a mesma declaração de elos por funções distintas. (`app/config/crons.py:2008-2028`, `app/config/crons.py:2101-2115`)
+
+- Produção: `corrente(raiz)` escolhe o primeiro elo declarado cujo gatilho já foi alcançado e reinicia a busca após cada escolha. (`app/config/crons.py:1984-2028`)
+- Ensaio: `bloco_da_manha()` percorre os pendentes, atribui minutos aos elos e ordena pelo minuto calculado. (`app/config/crons.py:2071-2115`)
+- Caso que distingue as duas funções: declaração `raiz → A`, `A → A1`, `raiz → B`. A produção responde `A, A1, B`. O ensaio responde `A, B, A1`. (`app/config/crons.py:2008-2028`, `app/config/crons.py:2101-2115`)
+
+A autoridade existente é **`corrente(raiz)`**, que devolve `(cmd, gatilho, empresas, args, log)`. (`app/config/crons.py:1984-2028`)
+
+O caminho de produção passa por `corrente_com_prazos`, pelo comando `crons corrente` e por `encadeado.sh`, que executa os elos em série. (`app/config/orcamento_cron.py:32-49`, `app/core/management/commands/crons.py:42-48`, `bin/encadeado.sh:45-68`)
+
+O ensaio deve consultar essa mesma autoridade em `bloco_da_manha()`. Uma exceção deve chegar ao comando `crons sombra`, fazendo `bin/sombra.sh` sair com código 1 antes de executar o bloco. (`app/core/management/commands/crons.py:49-54`, `bin/sombra.sh:86`, `bin/sombra.sh:472-480`)
+
+**Atenção:** essa saída antecipada impede um novo carimbo verde. Um carimbo anterior do mesmo dia pode continuar existindo. (`bin/sombra.sh:472-473`, `bin/sombra.sh:527-568`)
+
+## 2. Escopo
+
+A cura cabe exclusivamente em `app/config/crons.py::bloco_da_manha` e nos testes do contrato da sombra. Zero alterações em `models.py`, motor, migrations ou registro de juízes. (`app/config/crons.py:2071-2115`, `app/chamados/tests/test_contract_crons.py:564-602`)
+
+CF02 não tem entrada própria no passivo de recálculo da pirâmide. Na cópia examinada ainda consta FE05, pertencente ao lote 2. (`app/core/juizes.py:2127-2131`)
+
+Construtor ativo concorrente para CF02: [nao verificado].
+
+## 3. Quem mais lê
+
+| Leitor | O que consome | Referência |
+|---|---|---|
+| Produção | Ordem, argumentos e prazos dos elos | `app/config/orcamento_cron.py:32-49` |
+| Ensaio | Ordem, estágio, argumentos e minuto de apresentação | `app/core/management/commands/crons.py:49-54` |
+| Placar | Dependências e empresas esperadas | `app/core/management/commands/pipeline_placar.py:113-140` |
+| Diagrama | Nós, estágios e dependências declaradas | `app/core/management/commands/gerar_diagrama.py:163-205` |
+| Papéis | Classificação dos crons e dívida de juízes por varredura | `app/config/crons.py:2515-2532` |
+| Deploy | Carimbo do ensaio | `bin/deploy.sh:144-147` |
+| Placar Code | Indicador de sombra verde | `bin/placar_code.sh:151-157` |
+| Documentação | Ordem publicada da corrente | `app/docs/CRONS.md:59-71` |
+
+Leitores diretos em telas, robô do chat e aplicativo não foram encontrados na busca da cópia. Consumo externo: [nao verificado].
+
+### Testes existentes [nao verificado]
+
+Nenhum exige alteração de expectativa pela cura proposta.
+
+- `app/chamados/tests/test_contract_crons.py:572-602` cobra presença dos comandos, exclusões, expansão por empresa e minutos ordenados. É a classe que deve receber os novos casos.
+- `app/chamados/tests/test_contract_crons.py:153-180` protege a corrente e o formato das cinco posições da tupla.
+- `app/chamados/tests/test_cron_longo_sai_da_medida.py:437-490` protege a disponibilidade da corrente e do ensaio quando o horário da sombra não cabe.
+- `app/chamados/tests/test_jv4a_elo_encadeado_tem_log.py:19-56` protege logs e argumentos.
+- `app/core/tests/test_piramide_dos_juizes.py:166-172` verifica o passivo de recálculo.
+- `bin/selos_pouso.json:414-424` inclui `crons.py` no selo de medição de duração.
+
+Resultado de execução dos testes: [nao verificado]. [nao verificado]
+
+## 4. Medida
+
+| Indicador | Hoje | Esperado após a cura |
+|---|---:|---:|
+| Elos da corrente declarada | 16 | 16 |
+| Elos com posição relativa diferente | 0 | 0 |
+| Travessias que respondem pela ordem | 2 | 1 |
+| Pessoas com alteração de folha | 0 | 0 |
+
+Fontes: declaração em `app/config/crons.py:1672-1955`, anexo fornecido `x_2_lista_3112.md:58,123` e impacto declarado em `x_1_aval.txt:3`.
+
+A raiz tem três disparos, às 06:27, 07:10 e 07:22. A proposta abaixo preserva inclusive os minutos de apresentação dos 16 elos atuais. (`app/config/crons.py:17,697,1632-1638,2101-2115`)
+
+### Consulta de leitura para produção
+
+Executar antes e depois, comparando as funções reais. A saída contém somente contagens e uma impressão do bloco completo. (`app/config/crons.py:1984,2071`)
+
+```bash
+docker exec saas_core python -B -c '
+from config.crons import ENCADEADOS, corrente, bloco_da_manha
+from itertools import zip_longest
+from hashlib import sha256
+import json
+
+bloco = bloco_da_manha()
+nomes = {e["cmd"] for e in ENCADEADOS}
+prod = [(e[0], e[3]) for e in corrente("processar_cartorio")]
+sombra = [(e["cmd"], e["args"]) for e in bloco if e["cmd"] in nomes]
+
+print("elos_prod", len(prod))
+print("elos_sombra", len(sombra))
+print("posicoes_divergentes", sum(a != b for a, b in zip_longest(prod, sombra)))
+print("total_bloco", len(bloco))
+print("hash_bloco", sha256(json.dumps(bloco, sort_keys=True).encode()).hexdigest())
+'
+```
+
+Esperado: 16, 16, 0 e a mesma contagem e impressão do bloco nos dois lados. Medição nova em produção: [nao verificado].
+
+## 5. BRIEF — pronto para o construtor
+
+**OBRA:** PIRAMIDE-DOS-JUIZES, lote 7, CF02.  
+**ARQUIVOS:** `app/config/crons.py`, `app/chamados/tests/test_contract_crons.py`.  
+**CONSTRUTOR:** opus, conforme `CLAUDE.md:331-333`.  
+**TETO:** 15 linhas de produto, 25 de teste, duas voltas (`x_1_aval.txt:18`, anexo fornecido). [nao verificado]
+
+leitores:
+
+```text
+app/config/crons.py:2065 — presença de corrente no render
+app/config/orcamento_cron.py:36 — ordem da corrente para produção
+app/core/management/commands/crons.py:45 — impressão da corrente
+app/core/management/commands/crons.py:50 — impressão do bloco da sombra
+bin/encadeado.sh:45 — execução da corrente
+bin/sombra.sh:472 — obtenção do bloco para ensaio
+bin/sombra.sh:480 — consumo do bloco
+app/chamados/tests/test_contract_crons.py:564 — contrato do ensaio
+```
+
+escritores:
+
+```text
+app/config/crons.py:1669 — declaração dos elos, gatilhos e estágios
+app/config/crons.py:1984 — composição da ordem canônica
+app/config/crons.py:2071 — composição do bloco do ensaio, único sitio da cura
+bin/sombra.sh:472 — arquivo bloco.txt
+bin/sombra.sh:530 — carimbo do resultado
+```
+
+decisoes:
+
+- Se houver dois irmãos e o descendente do primeiro estiver declarado antes do segundo, o ensaio respeita a sequência `A, A1, B` devolvida por `corrente`. (`app/config/crons.py:2008-2028`)
+- Se a raiz rodar por empresa, o primeiro elo entra depois do último disparo da raiz. (`app/config/crons.py:2090-2109`)
+- Se dois elos precisarem compartilhar um minuto de apresentação, prevalece a ordem devolvida por `corrente`. (`app/config/crons.py:1984`, `app/config/crons.py:2114`)
+- Se a raiz estiver fora do bloco diário, seus elos ficam fora do ensaio. (`app/config/crons.py:2085-2089,2112-2113`)
+- Se a corrente declarada falhar ou vier vazia, o ensaio acusa falha. (`bin/encadeado.sh:45-53`, `bin/sombra.sh:472-473`)
+
+### Trecho exato de hoje
+
+`app/config/crons.py:2099-2115`
+
+```python
+    # O ENCADEADO ENTRA NO BLOCO logo depois do ultimo disparo do gatilho: a sombra tem de ensaiar a MESMA
+    # ordem que prod roda, e um encadeado ausente daqui faria a sombra provar um bloco que nao existe.
+    _pend = list(ENCADEADOS)
+    while _pend:
+        _mexeu = False
+        for _enc in list(_pend):
+            _fim = [x['minuto'] for x in out if x['cmd'] == _enc['gatilho']]
+            if not _fim:
+                continue
+            out.append({'minuto': max(_fim) + 1, 'cmd': _enc['cmd'], 'args': _enc['args'],
+                        'estagio': _enc['estagio']})
+            _pend.remove(_enc)
+            _mexeu = True
+        if not _mexeu:
+            break        # elo cujo gatilho nao esta no bloco: nao se inventa posicao para ele
+    out.sort(key=lambda x: x['minuto'])
+    return out
+```
+
+### Colocar no lugar
+
+```python
+    # A ordem dos elos vem de corrente(); os minutos servem ao desenho do ensaio.
+    # Nenhum minuto pode fazer um elo ultrapassar o anterior nessa ordem.
+    estagios = {(e['cmd'], e['gatilho'], e['args']): e['estagio'] for e in ENCADEADOS}
+    gatilhos = {e['gatilho'] for e in ENCADEADOS}
+    for raiz in dict.fromkeys(e['cmd'] for e in out if e['cmd'] in gatilhos):
+        minuto = max(e['minuto'] for e in out if e['cmd'] == raiz)
+        elos = corrente(raiz)
+        if not elos:
+            raise ValueError('corrente vazia: %s' % raiz)
+        for cmd, gatilho, _emps, args, _log in elos:
+            minuto = max(minuto, 1 + max(e['minuto'] for e in out if e['cmd'] == gatilho))
+            out.append({'minuto': minuto, 'cmd': cmd, 'args': args,
+                        'estagio': estagios[cmd, gatilho, args]})
+    out.sort(key=lambda x: x['minuto'])
+    return out
+```
+
+Proposta para `app/config/crons.py:2099-2115`. A declaração continua fornecendo o estágio, enquanto a sequência vem de `corrente()`.
+
+### Testes vermelhos [nao verificado]
+
+Acrescentar à classe `ContratoBlocoDaSombraTest`, em `app/chamados/tests/test_contract_crons.py:564`.
+
+- **RED 1.** Raiz com três disparos, dois irmãos, um descendente e um elo fora do bloco deve produzir `A, A1, B`, com os minutos, argumentos e estágios esperados.
+- **RED 2.** Exceção ou resposta vazia da corrente declarada deve interromper a composição do ensaio.
+
+```python
+    def test_MORDE_sombra_le_a_ordem_da_corrente(self):
+        from unittest.mock import patch
+        from config import crons as c
+        raiz = c.C('27 6 * * *', 'raiz', por_empresa=True, passo=(0, 43, 55), estagio='grade')
+        elos = [c.ENC(cmd, gatilho, args='--' + cmd, estagio=estagio)
+                for cmd, gatilho, estagio in [('a', 'raiz', 'cobranca'), ('a1', 'a', 'auditoria'),
+                                              ('b', 'raiz', 'alerta'), ('fora', 'ausente', 'alerta')]]
+        with patch.object(c, 'CRONS', [raiz]), patch.object(c, 'ENCADEADOS', elos):
+            self.assertEqual([x[0] for x in c.corrente('raiz')], ['a', 'a1', 'b'])
+            bloco = c.bloco_da_manha()
+        self.assertEqual([(x['cmd'], x['minuto']) for x in bloco],
+                         [('raiz', 387), ('raiz', 430), ('raiz', 442),
+                          ('a', 443), ('a1', 444), ('b', 444)])
+        self.assertEqual([(x['args'], x['estagio']) for x in bloco[3:]],
+                         [('--a', 'cobranca'), ('--a1', 'auditoria'), ('--b', 'alerta')])
+
+    def test_MORDE_sombra_propaga_falha_da_corrente(self):
+        from unittest.mock import patch
+        from config import crons as c
+        with patch.object(c, 'corrente', side_effect=ValueError('elo falhou')):
+            with self.assertRaisesRegex(ValueError, 'elo falhou'):
+                c.bloco_da_manha()
+        with patch.object(c, 'corrente', return_value=[]):
+            with self.assertRaisesRegex(ValueError, 'corrente vazia'):
+                c.bloco_da_manha()
+```
+
+RED previsto por leitura de `app/config/crons.py:2101-2115`. Execução do RED: [nao verificado].
+
+### Defeitos a plantar
+
+| Defeito | Teste que pega | [nao verificado]
+|---|---|
+| Restaurar a travessia antiga | RED 1 e RED 2 |
+| Retirar o limite inferior do minuto do elo anterior | RED 1 |
+| Ancorar no primeiro disparo da raiz | RED 1 |
+| Perder argumentos ou estágio | RED 1 |
+| Engolir exceção ou corrente vazia | RED 2 |
+
+Referência dos comportamentos: `app/config/crons.py:1984-2028,2085-2115`, `bin/encadeado.sh:45-53`.
+
+### Teto
+
+| Arquivo | Linhas que entram | Teto |
+|---|---:|---:|
+| `app/config/crons.py` | 13 | 15 |
+| `app/chamados/tests/test_contract_crons.py` | 25 | 25 |
+
+Estimativa pelo trecho proposto. Antes do pouso, exigir RED evidenciado, defeitos plantados pegos, guarda da pirâmide, suíte do comboio, verificador Codex e leitura final opus com APROVA-DIFF. (`CLAUDE.md:20-21,331-333`, `.claude/skills/cura-e-selos/SKILL.md:43-56`, `x_1_aval.txt:17-20`)
+
+## 6. Perguntas de lei
+
+**Nenhuma.** A LEI-AKITA 2 manda o leitor consultar a autoridade existente. A L-110 manda certificar pelo caso da regra. A skill de crons estabelece a corrente por arquivo de conclusão. As três sustentam a cura. (`CLAUDE.md:14-16,38-45`, `app/docs/LEIS.md:138`, `.claude/skills/crons-e-tabuleiro/SKILL.md:21-28`, `app/docs/LEIS-UI.md:23-25`)
+
+Linha para o corpo do commit, conforme `CLAUDE.md:63-70` e `app/docs/GLOSSARIO.md:11`:
+
+```text
+LEI-AKITA: origem=config/crons.py::bloco_da_manha, testemunha=corrente, RED=ordem ramificada e falha da corrente, quem-mais-le=contrato da sombra e render, juizes novos=0, padrao=fonte unica
+```
+
+Os dois anexos foram consultados pelo texto fornecido. Os arquivos correspondentes estavam ausentes na raiz da cópia. A confirmação independente do hash e o estado vivo de produção ficam [nao verificado].
 
 ## 02/01 01:23 · sessao 23b6cc88f7d5 · - · - · origem=Ronald (tmux)
 
@@ -1256,15 +1505,4 @@ O teste de crescimento de consultas está na linha 89. [nao verificado]
 
 Sintaxe Python conferida por AST e diff sem erros de whitespace. RED executado, mutantes, suíte e contagem efetiva de consultas [nao verificado]. A sessão certifica esses portões. [nao verificado]
 
-## 02/01 00:53 · sessao b96dd26b7861 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
-
-RESUMO: verde | fila 3 | proximo: leitura final e conferência do verde integral de r3 | onde: app/core/tests/test_smoke_texto_cru.py:21
-
-1. Ponto anterior curado. A sonda exige o texto literal completo, com 11 ocorrências no Dashboard, 1 nos Turnos e 4 na TV. Escape duplo ou texto incompleto reduz essa contagem. app/core/tests/test_smoke_texto_cru.py:10-49.
-2. A sonda pode passar com texto oculto ou cortado visualmente, pois usa `textContent`. A TV inclusive admite reticências. app/core/tests/test_smoke_texto_cru.py:21, app/templates/core/painel_tv.html:53,64,82.
-3. r2 passou nas três partes, com uma omissão declarada (`skipped=1`). r3 passou nos 12 testes informados. Verde integral de r3 [nao verificado]. Anexo x_3_placar.txt:1-15. [nao verificado]
-4. Os doze defeitos falharam, cada qual no teste esperado, segundo o placar. t10 e t11 confirmam a captura do escape duplo. Anexo x_3_placar.txt:5-18. [nao verificado]
-
-Fila anterior de três pontos mantida. Anexo x_2_leitura_anterior.md, seção 5.
-
-_3322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
