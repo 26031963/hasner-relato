@@ -33682,3 +33682,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:56 DESPACHO CELULAR-NAO-ESPERA-COBERTURA-0101-2350: conferência -> Codex; verde, abre o construtor do Validar e o de Uniformes no celular, na vez deles
 - 23:56 DESPACHO TRES-TELAS-CACA-E-MODELO-0101-2345: conferência, a trava e as três caças com o dossiê (leva2/) -> Codex leitura; construção só depois do supervisor, de Uniformes e das peças do celular
 - 23:56 colhido PILULA-UMA-MEDIDA verif_casa6/r.rc (23:53 rc=0): leitura da linha em branco
+- 00:06 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/rodada_a/suite/r.rc (23:50 rc=1): 23.920 testes, 1 vermelho, e é o teste: em test_ficha_no_modelo o clique trocou a página antes de o navegador confirmar o clique, e a ferramenta leu isso como falha. Cura na origem, com_entrada_chromium, em refs/rescaldo/clique, como 5º elo; rodada c largada 00:01
+- 00:06 colhido GESTAO-DE-CAMPO-CELULAR construtor_cerca/r.rc (23:50 rc=0): 40/40 e 90/90; r_cerca1 em prova com dez defeitos
+- 00:06 colhido PILULA-UMA-MEDIDA construtor_casa6/r.rc (23:48 rc=0): árvore igual à provada; leitura verde, pronta para o c79
+- 00:06 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_uni2/r.rc (23:47 rc=0): Uniformes 36/40 e 70/70, em prova
+- 00:06 colhido TEXTO-CRU-EM-COMANDO r1/r.rc (23:58 rc=1): os oito defeitos pegos, e a prova achou um meu: na folga o escape era chamado antes de a peça chegar na página; acertado em refs/ensaio/texto-cru2, r2 em prova
+- 00:06 colhido TEXTO-CRU-EM-COMANDO construtor1/r.rc (23:51 rc=8): pedido recusado por leitores sem linha; refeito em construtor2
+- 00:06 colhido ENTRADA-LOTE72-0101 r.rc (23:54 rc=0): 16 linhas triadas, nenhuma obra nova aberta; destinos a registrar no BACKLOG
+- 00:06 colhido CELULAR-NAO-ESPERA-COBERTURA-0101-2350 r.rc (23:57 rc=0): conferência verde, 0 divergências
+- 00:06 colhido TRES-TELAS-CACA-E-MODELO-0101-2345 r.rc (23:59 rc=0): conferência verde, 0 divergências; as três peças e a trava são mão dupla
+- 00:06 colhido PILULA-UMA-MEDIDA leva2/trava/r.rc (00:00 rc=0): as dez telas têm prova; construtor_trava largado
+- 00:06 colhido PILULA-UMA-MEDIDA leva2/caca_posto/r.rc (00:04 rc=0): gaveta do posto, 6 defeitos só de tela, entram na peça, e 2 de direito e gravação, só fila
+- 00:06 DESPACHO TRES-TELAS-CACA-E-MODELO-0101-2345: a lista da L13 -> Codex construtor (construtor_trava)
+- 00:06 DESPACHO CELULAR-NAO-ESPERA-COBERTURA-0101-2350: Validar o lugar do posto -> Codex construtor; a medida em produção -> Codex sonda antes de subir
