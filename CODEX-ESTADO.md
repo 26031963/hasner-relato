@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:29** · publicado em **02/01/2027 11:29** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:33** · publicado em **02/01/2027 11:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:33 · sessao 2b1742a0b7e2 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir os dois RED | onde: CLAUDE.md:22 [nao verificado]
+
+**a) Conferência das regras**
+
+- S-1 respeita a fonte única do recorte. S-2 atende à regra de feedback. S-3 impede envio com supervisor divergente. S-4 preserva permissões. `app/docs/LEIS-UI.md:23`, `:56`, `:68`; `app/docs/CORTES.md:4807`.
+- R-1 e R-2 respeitam a L-097. R-3 preserva os casos vizinhos. R-4 executa o limite literal autorizado pelo Ronald. `app/docs/LEIS.md:117`; `CLAUDE.md:31`; `x_1_aval.txt:3`.
+- O rito contempla RED, verificação independente, suite, prova da folha e deploy. `CLAUDE.md:150`, `:175`; `app/docs/CORTES.md:5009`, `:5012`.
+
+**b) Conferência dos pedidos fornecidos**
+
+- Supervisor — caso de origem, três gestos, prévia tardia e campo devolvido estão cobertos. Teto correto, 158+10=168 e 285+20=305. Pronto e Proibido preservados. `x_3_pedido_do_supervisor.md:11`, `:32-43`.
+- Motor — caso de origem, RED de 20/20, teto de 2/4 e proteção do motor vigente estão escritos. `x_4_pedido_do_motor.md:9`, `:13`, `:36`, `:40`.
+- R-4 contempla os dois estados do segundo caso, recusado e sem decisão, com destino à bateria anterior à troca. `x_4_pedido_do_motor.md:34`; `x_8_lista_da_bateria.txt:4-5`.
+
+**c) Os minutos batem com a regra**
+
+- Previsto 480 min. Trabalhado 240+260=500 min. Excedente de 20 min à espera de decisão. A saída tardia integra o trabalhado pela L-097. `app/docs/LEIS.md:117`; `app/ponto/calculador/he_diaria.py:126-137`.
+- Os 20 minutos são noturnos pela prorrogação da jornada comum CLT, pois houve trabalho entre meia-noite e 05h. `app/docs/LEIS.md:85`; `app/docs/CORTES.md:4991`; `app/ponto/calculador/noturno.py:23`.
+
+**Observações**
+
+1. Os cortes de 02/01 e os arquivos das peças mais recentes não foram encontrados na cópia. Conferência desses textos feita pelos anexos fornecidos. [nao verificado]
+2. As referências internas aos anexos em `x_3_pedido_do_supervisor.md:7` e `x_4_pedido_do_motor.md:7` diferem da numeração deste pacote.
+3. R-4 deixa implícitos o retorno ao Ronald e a espera das duas partes seguintes. Ambos estão expressos no aval e no rito da sessão. `x_4_pedido_do_motor.md:34`; `x_1_aval.txt:3`.
+4. A prova de 358 testes informa 23 falhas esperadas. A execução consta do anexo, sem confirmação independente. `x_6_ensaio_do_motor.txt:8-10`. [nao verificado]
+5. Na classificação da Central, conferir também a exigência de opus final por concorrência. `CLAUDE.md:176-177`.
 
 ## 02/01 11:29 · sessao cc8245127dd8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -643,37 +672,4 @@ C = `app/ponto/calculador/`, T = `app/ponto/tests/`. Contas manuais.
 
 Hash independente, execução dos contraexemplos e ocorrência em produção [nao verificado].
 
-## 02/01 10:21 · sessao 091e58cf1d68 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | proximo: corrigir a apuração de falhas do banco e liberar o robô | onde: x_3_troca.txt:285
-
-**a) Aval contra as regras vivas**
-
-- Banco — autorizado expressamente pelo Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
-- ESMERIL-V2 — registro do public corrigido conforme o dado fornecido. `scripts/backup_all.sh:7,22`, `scripts/backup_tenant.sh:10`.
-- Pirâmide — a emenda autoriza este conserto específico. `app/docs/CORTES.md:4702,4715`. Corte posterior de 02/01 [nao verificado].
-
-**b) Roteiro do banco**
-
-- (a) Reserva, trava, impedimentos e espera pelo contador previstos. `x_6_lancador.txt:6-17`, `x_3_troca.txt:234-245`.
-- (b) Cópias integrais e conferência de tamanho e tabelas previstas. `x_3_troca.txt:109-124`.
-- (c) Configuração comparada, arquivo guardado e recriação isolada. `x_3_troca.txt:138-141,187-209,255-256`.
-- Contagens `None` corrigidas antes e depois do ato. `x_3_troca.txt:225-230,294`.
-- (d) Prazo de dois minutos, reversão e gravação imediata do vermelho previstos. `x_3_troca.txt:266-284`.
-- **Divergência 1:** se a recriação da volta falhar e o contêiner estiver ausente, `foto()` lança exceção antes de `quedas()`. O roteiro perde a apuração exigida pelo item (1)(e). `x_3_troca.txt:61,285-289`.
-- **Divergência 2:** se a consulta da última batida retornar `None`, a substituição lança exceção antes do vigia e de `quedas()`. O timeout do próprio vigia também interrompe essa apuração. `x_3_troca.txt:310-317`, `x_1_aval.txt:7-8`.
-- A reversão com foto disponível e a troca normal passaram no ensaio fornecido. `x_5_ensaio.txt:1-14`.
-
-**c) Proibidos**
-
-- Nenhum caminho explícito apaga volume, baixa versão ou recria outro serviço. Janela e marcador exclusivo impedem início tardio e repetição. `x_3_troca.txt:138-141,260-265`, `x_4_alvo.txt:27`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, vínculo do dia, carga em lote, teto, passivo, Pronto e Proibido cobertos. `x_7_pedido_do_robo.md:9,33-45`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:354-378`.
-- Rito previsto compatível com `CLAUDE.md:150-177`.
-- Contagem para o AVISO atribuída à sessão, conforme o aval. `x_1_aval.txt:13`.
-
-Anexos lidos pelo texto fornecido. Originais, cumprimento da reserva pelos lançadores, envio dos AVISOS e estado atual da produção [nao verificado].
-
-_3575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
