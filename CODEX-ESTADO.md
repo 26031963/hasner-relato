@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:41** · publicado em **02/01/2027 05:40** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:42** · publicado em **02/01/2027 05:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:42 · sessao d7e4c356a807 · - · - · origem=Ronald (tmux)
+
+- 836 — JA FAZ. O wizard mostra e grava domingo. A chave antiga `06` pertence à lista ao DP. `app/escala/views_wizard.py:107`, `app/templates/escala/wizard_tipo_escala.html:278`, `app/escala/models.py:290`, `app/docs/BACKLOG.md:836`.
+- 840 — ESPERA PALAVRA. O calendário usado ainda é sobrescrito no mesmo registro. Corte exige versão e aval próprio, com censo fechado. O121 encerrou em 24/12. `app/escala/folgas.py:824`, `app/docs/CORTES.md:798`, `app/docs/CORTES.md:982`, `app/docs/BACKLOG.md:1419`.
+- 871 — JA FAZ. Confirmação de substituição e quebra de linha implementadas. `app/templates/escala/folga_calendario_editar.html:124`, `app/templates/core/_dialogo.html:122`.
+- 873 — FECHAR entrada independente. Clique interno já preserva o diálogo. Lacuna de teste registrada, dano em produção [nao verificado]. `app/templates/core/_dialogo.html:159`, `app/docs/BACKLOG.md:873`.
+
+Consultas e referências complementares encaminhadas ao agente principal. Nenhuma escrita ou suíte executada. [nao verificado]
 
 ## 02/01 05:41 · sessao 29c977641f64 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
 
@@ -884,13 +893,4 @@ Sondas e detalhes das fontes encaminhados à raiz.
 
 Sondas por competência e empresa, modelos conferidos, foram encaminhadas ao agente principal. Histórico de execução pulada, trava e linha removida exige registro que os modelos atuais não conservam. `app/chamados/management/commands/consumir_eventos_celula.py:19-42`, `app/folha/models.py:447-464`.
 
-## 02/01 04:55 · sessao 6e0d80165680 · - · - · origem=Ronald (tmux)
-
-- **3426 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3424`, absorvida pela fechada em `:1972`. A lavra inclui todo furo (`app/ponto/services/dia_pago.py:297-301,364-365`). Em 20/10 09:4x, 28 dias/24 pessoas. Em 26/10 21:4x, a sombra confirmou 16/16 vínculos encerrados na data correta e nenhum defeito estrutural (`app/docs/RELATO-ARQUIVO.md:49940-49943`). Corte de 26/10 preserva setembro (`app/docs/PROMPTS.md:1489`). Teto zero.
-- **3436 — ESPERA !.** Linha atual `app/docs/BACKLOG.md:3434`. Quatro arquivos órfãos de 509.496 bytes em 18/10 07:06. Recusas novas limpam o arquivo recém-gravado (`app/ponto/services/ausencia.py:349-369,718-751`). O corte de 20/10 mantém os quatro nomeados e aguarda autorização após exportação de 21/10 (`app/docs/PROMPTS.md:1298,1300`). Localização do corte em CORTES.md [nao verificado]. Pessoas e dias dos órfãos não recuperáveis pelo vínculo `Ausencia.documento` (`app/ponto/models.py:808-812`). Teto zero até `!`.
-- **3438 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3436`. A causa da corrente vazia foi isolada (`app/config/crons.py:62-100`), e o dano passou a ter leitor independente de frescor (`app/folha/retrato_folha.py:1627-1644,1747-1754`, `app/folha/views_retrato.py:222-227`). Contador específico de corrente vazia permanece ausente [nao verificado]. Novas ocorrências [nao medido]. Corte de dezembro conserva o alarme (`app/docs/CORTES.md:2553-2564`). Teto zero.
-- **3440 — FECHAR.** Linha atual `app/docs/BACKLOG.md:3438`, absorvida em `:1888`, pouso a391c6e4 em 25/10 10:19, 11 pessoas, 671 células, 330 dias ausentes → zero. Ambos escritores consultam a vigência (`app/ponto/portas/celula.py:307,1648-1664,1686-1690`), cujo juiz é `app/escala/alimentacao.py:221-243`, formalizado em `app/docs/CORTES.md:794`. Teto zero.
-
-Sondas somente leitura e referências dos modelos encaminhadas ao agente principal. Dezembro/janeiro [nao medido].
-
-_3423 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
