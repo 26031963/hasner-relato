@@ -33942,3 +33942,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:31 colhido REGISTRO-DE-RECUSA-SEM-CPF construtor2/r.rc (02:30 rc=0): gravado em 60055e711c, 7/15 e 50/50; prova r_registro2, leitura verif2 e leitura final largadas.
 - 02:31 Lote 5 da pirâmide (miúdos) APROVADO na leitura final (final/laudo_lote5.md), bloqueia 0, fila 5; no pouso, encerrar EMPATES-SEM-VIGENCIA.
 - 02:31 colhido PORTA-SEM-LOGIN entrada/r.rc (02:30 rc=0): o Codex respondeu sem ler nada; pedido refeito em passos (entrada2).
+- 02:32 colhido PORTA-SEM-LOGIN entrada2/r.rc (02:32 rc=0): falha do Codex, segunda resposta sem nenhum comando rodado.
+- 02:32 DESPACHO PORTA-SEM-LOGIN: censo das rotas -> sonnet, por falha do Codex (rc 0 sem trabalhar, duas vezes, entrada e entrada2)
+- 02:32 Validar APROVADO na leitura final sobre a cerca (final/laudo_validar3.md), bloqueia 0, fila 8; falta a prova da peça na base nova, no comboio c80.
+- 02:34 Prévia do c80 com as oito peças nas versões novas: refs/ensaio/c80-previa2 6875761f68, oito junções sem conflito e com o conteúdo igual ao de cada peça; prova de contratos vizinhos em r_previa80b (a r_previa80 foi parada por mim, superada).
+- 02:35 colhido REGISTRO-DE-RECUSA-SEM-CPF verif2/r.rc (02:34 rc=0): bloqueia 2, a volta perdeu o CPF pontuado colado a letra; segunda leitura seguida com bloqueio, laço no Codex (laco3) com conserto de uma linha ensaiado.
+- 02:35 colhido GESTAO-DE-CAMPO-CELULAR r_cerca2/r.rc (02:34 rc=0): 2 de 2; era a condição do laudo da cerca no c79.
+- 02:35 colhido PIRAMIDE-DOS-JUIZES construtor_lote4/r.rc (02:34 rc=0): 28 de produto e 62 de teste; parte do robô em construção pela sessão.
+- 02:35 superado CENTRAL-DE-ACAO-LISTA-F5 r_previa80/r.rc (02:34 rc=9): parada por mim, trocada pela r_previa80b.
