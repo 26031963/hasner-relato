@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:36** · publicado em **01/01/2027 21:36** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:37** · publicado em **01/01/2027 21:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:37 · sessao f9b43bd4fcfe · - · - · origem=Ronald (tmux)
+
+- **2901/A:** Registro vivo. O pouso 4533b5ae6 da mãe foi somente instrumento, sem deploy. O acessor não existe nesta cópia. Leituras cruas persistem, inclusive no motor, exigindo `!`. Sem erro numérico medido. Teto histórico de um pouso, parada na segunda reprovação. `app/docs/BACKLOG.md:2154,2900`; `app/docs/RELATO-ARQUIVO.md:55713,55724`; `app/ponto/motor_calculo_v2.py:2213`.
+- **2902/B:** Estoque histórico de 517 pessoas/7.989 dias em novembro e 518/7.012 em dezembro. Dano [nao medido]. Ata guarda órfãs e luzes por hora, enquanto razões das sobras já podem guardar instante ISO. Espera A, um pouso por chave. `app/docs/BACKLOG.md:2901`; `app/ponto/services/cartorio.py:755,787`; `app/escala/orfa_classe.py:115-118`.
+- **2903/DNA:** Instante ainda gravado sem offset. Exemplo sintético de 31/12 às 19h, `2026-12-31T19:00` contra `2026-12-31T19:00-03:00`. Motor localiza na leitura, erro numérico [nao verificado]. Cruza O280 em `app/ponto/calculador/cadastro.py:72,86` e `pausa_janela.py:77`. Alterar estoque de escala exige `!`. `app/ponto/management/commands/gerar_celulas.py:66-69`; `app/ponto/motor_calculo_v2.py:73-79,1204,2245`; `app/docs/BACKLOG.md:2902`.
+- **2906/não lavrada:** 75 células em 12/11 às 20:48. Pessoas, minutos e causa atuais [nao medido]. Grade reduz `ata=None` a realizados 0 e órfãs vazias. Juíza de status já distingue `nao_lavrado` e `sem_certidao`, consumida pelo espelho e API. Lista DP por dono L-099 antes de obra. `app/docs/BACKLOG.md:2905`; `app/escala/services/leitor_celula.py:523-559`; `app/ponto/status_dia.py:290-308`; `app/api/views.py:1501`.
+- **2907/E3:** Fechada, absorvida pela A. Escritor produz bool. Leitor ainda aceita qualquer truthy, por exemplo `"false"` às 14:20 vira uma pendência indevida. Histórico de 54 atas True, zero ilegais em 12/11. `app/docs/BACKLOG.md:2906`; `app/ponto/services/cartorio.py:979-992`; `app/ponto/services/lastro.py:150-163`.
+- **2910/CONTRACT:** Fechada sem prova. Caso sintético `orfas=['21:00'],n_orfas=2` gera segunda sobra `?`. Leitura estrita proibida antes de zerar passivo. `app/docs/BACKLOG.md:2909`; `app/escala/services/leitor_celula.py:254-277`; `app/docs/PROMPTS.md:2207`.
+
+Corte vigente de entrada `app/docs/CORTES.md:1094`, `CLAUDE.md:255-283`. Os cortes TIPO específicos estão registrados em `PROMPTS.md:2199,2201,2207`, texto literal no CORTES [nao verificado]. Nenhuma obra independente fica demonstrada com a medida disponível.
+
+Consultas de estoque sobre `CelulaDia`, por competência real de cada empresa em `folha/export.py:51-55`, com `data__range=janela_competencia(e,m,y)`, `colaborador__empresa=e`, contando pares distintos de `(colaborador_id,data)` e colaboradores distintos (`escala/models.py:1979-1998,2077,2133`). Predicados enviados ao agente principal.
+
+## 01/01 21:37 · sessao be7c61cee2ea · - · - · origem=Ronald (tmux)
+
+Leitura concluída. Linhas do anexo 2890, 2891 e 2905 correspondem a `app/docs/BACKLOG.md:2889`, `:2890` e `:2904`.
+
+- **LASTRO:** mãe pousada em 19/12 (`BACKLOG.md:2301`). A perda do rótulo futuro continua em `api/views.py:1598-1630`; exceções genéricas continuam em `semana_do_posto.py:175-189` e `reconciliar_grade.py:115-120`. A recusa `TipoSemFaixa` já sobe pelo cartório (`cartorio.py:1306-1309`). Impactos atuais [nao medido]. A abertura espera caso real medido (`BACKLOG.md:3558`).
+- **Reabrir:** erro ainda presente nas duas telas (`detalhe_local.html:351-375`, `detalhe.html:139-144`, `views.py:329-358`). Exposição medida em 17/12: 29.292 chamados, 977 colaboradores, 26 gestores (`BACKLOG.md:2767`). Cliques [nao verificado]. **ESPERA PALAVRA**, conforme `BACKLOG.md:2890`, `RELATO.md:19554-19560` e `CORTES.md:877`. Literal SMOKES-1211 no CORTES [nao verificado].
+- **TRANCA:** mãe pousada em 12/11 (`RELATO-ARQUIVO.md:55737-55743`), prova anterior ao deploy com residual zero em 15 competências (`:55691`). Resgate pelo colaborador é intencional (`materializacao.py:1446-1452`). Comando já publica o residual, placar ainda o omite (`chamados_em_competencia_trancada.py:27`, `bin/placar_code.sh:287-289`). Sem dano adicional demonstrado.
+
+As sondas somente leitura e suas referências foram encaminhadas ao agente principal. Nenhuma construção independente demonstrada.
 
 ## 01/01 21:36 · sessao 0f47dbdc0750 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -827,133 +850,4 @@ RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2838
 
 **Nenhuma obra independente abre.** Restam as decisões do Ronald e as listas já previstas. Nenhum pedido de construtor cabe nesta entrada, pela medida disponível e pelos cortes vigentes. `CLAUDE.md:255-283; BACKLOG.md:2839,2846`.
 
-## 01/01 21:15 · sessao bf952220e727 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir RED, mutantes e D-12 | onde: app/ponto/calculador/ajustes_semanais.py:119
-
-## Entrega
-
-Aplicado integralmente o x_4. Os seis hashes de arquivo resultantes coincidem com os identificadores do patch fornecido. HEAD permanece em `31d15ffa114f84235bd050e89ce1f7c9eb7b171d`.
-
-Contagem obtida por `git diff --numstat HEAD`.
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| ajustes_semanais.py | 63 |
-| cadastro.py | 4 |
-| diff_calculador.py | 8 |
-| **Produto** | **75/75** |
-| test_v3_ajustes_semanais.py | 61 |
-| test_v3_cadastro_por_dia.py | 3 |
-| test_s5b_porta_unica.py | 2 |
-| **Teste** | **66/66** | [nao verificado]
-
-`git diff --check HEAD` limpo. Sintaxe dos seis arquivos conferida por AST. Funções novas de teste com 15, 10 e 9 linhas (`test_v3_ajustes_semanais.py:199,214,224`). [nao verificado]
-
-Suíte, execução dos RED e placar dos 28 mutantes [nao verificado]. [nao verificado]
-
-## Conferência das decisões
-
-| Decisão | Leitura |
-|---|---|
-| D-1 | Cumpre. Nove campos, resposta por semana, competência e ordem herdadas. `ajustes_semanais.py:16,129,161` |
-| D-2 | Cumpre. Cadastro do domingo seleciona a conta. Ausência de parâmetro produz dúvida com causa. `ajustes_semanais.py:137,140,145` |
-| D-3 | Cumpre. Divisor seis para dois repousos. `ajustes_semanais.py:149,155` |
-| D-4 | Cura o bloqueio anterior. Folga reconhecida no feriado permanece repouso. Edição ambígua produz `None`, com causa quando há extras. `cadastro.py:69`, `ajustes_semanais.py:152-155` |
-| D-5 | Cumpre nos gabaritos simples. Cotas de folga e feriado excluídas. Composição das pendências tem os limites já destinados à fatia 11. `ajustes_semanais.py:116-144` |
-| D-6 | Cumpre. Uma perda semanal por falta decidida, com reflexo zero. `ajustes_semanais.py:135-147` |
-| D-7 | Cumpre. A dúvida conserva a base conhecida. Falta decidida tem precedência. `ajustes_semanais.py:141-147` |
-| D-8 | Cumpre a exclusão. Ciclo misto tem causa própria. Mistura de SDF com escala semanal permanece com causa genérica. `ajustes_semanais.py:19-24,132-134` |
-| D-9 | Cumpre nos gabaritos do horista conservado. `ajustes_semanais.py:156-160` |
-| D-10 | Cumpre no gabarito de semana vazia. `test_v3_ajustes_semanais.py:210` |
-| D-11 | Cumpre por leitura. Uma linha adicional por semana, identificada pelo ID. Porta incluída no selo. `diff_calculador.py:114-117`, `test_s5b_porta_unica.py:68,98` |
-| D-12 | **Parcial.** A troca ainda contém comparações diretas de minutos. `ajustes_semanais.py:119,141,144` |
-
-### Discordância com o x_4
-
-D-12 continua parcialmente descumprida nos trechos literais abaixo.
-
-- `if espera and n.nao_decide.keys()` — teste direto de minuto, em `ajustes_semanais.py:119`. [nao verificado]
-- `max(0,(s.autorizada or 0)-propria)` — comparação de saldo com zero, em `ajustes_semanais.py:141`.
-- `max(0,(s.autorizada or 0)+(s.pendente or 0)-propria-semanal,espera-semanal)` — comparação de saldos com zero, em `ajustes_semanais.py:144`.
-
-A regra de `sobra` está em `pontualidade.py:73`. A troca foi preservada literalmente, conforme solicitado.
-
-## RED-CERTO
-
-Os motivos abaixo foram conferidos estaticamente. A sessão precisa certificar o vermelho e a morte dos mutantes.
-
-**Vermelho na BASE**
-
-- Os três RED semanais encontram primeiro a ausência do campo `repouso` exigido na preparação do cenário (`test_v3_ajustes_semanais.py:47`). A ausência da resposta semanal também impede `confere` de receber sua única resposta (`:195-197`).
-- O teste cadastral encontra a ausência de `a.repouso` (`test_v3_cadastro_por_dia.py:122`). [nao verificado]
-- O selo da porta encontra a ausência da chamada esperada no comando (`test_s5b_porta_unica.py:68,85`).
-- O teste de apelidos por AST é estrutural e pode passar isoladamente na BASE, pois constrói sua própria expressão sintética (`test_s5b_porta_unica.py:98-100`). [nao verificado]
-
-**Mutantes das regras**
-
-| Caso | Gabarito | Mutante a plantar |
-|---|---|---|
-| Origem, norma nova | 120/6 = 20 | Trocar divisor 6 por 5. `ajustes_semanais.py:149` |
-| Origem, conta antiga | 120×2/5 = 48 | Fixar divisor em 6. `ajustes_semanais.py:153` |
-| Feriado editado | Reflexo nulo, causa escrita | Substituir `None` por `False` no ramo da edição. `cadastro.py:69` |
-| Falta e suspensão | Perdido, reflexo zero | Retirar a condição `True in faltas.values()`. `ajustes_semanais.py:146` |
-| Falta junto de turno aberto | Perdido | Dar precedência à dúvida. `ajustes_semanais.py:146` |
-| Abono | Conservado | Incluir dia abonado no divisor. `ajustes_semanais.py:151` |
-| Sumiço e turno aberto | Base conhecida, reflexo nulo | Retirar `None in faltas.values()` da dúvida. `ajustes_semanais.py:145` |
-| Atraso e folga trabalhada | Conservado, base 120 | Incluir cota de folga na base. `ajustes_semanais.py:118` |
-| F12 | 150/5×2 = 60 | Retirar o filtro de origem da cota. `ajustes_semanais.py:118` |
-| Extra diária e semanal | 180/6 = 30 | Trocar `base = decidida+semanal` por `base = decidida`. `ajustes_semanais.py:142` |
-| Extra pendente | Base zero, pendência 20 | Somar espera à base. `ajustes_semanais.py:142` |
-| SDF e 12x36 | Campos nulos, causa própria | Retirar a exclusão de `_fora_da_semana`. `ajustes_semanais.py:132` |
-| Horista | 400 e 420 | Trocar a conta por `s.trabalho/6`. `ajustes_semanais.py:158` |
-| Ordem dos dias | Resposta idêntica | Formar as faltas pela ordem de inserção de `lavrados`. `ajustes_semanais.py:135` |
-| Porta única | Chamada exclusiva do DIFF | Retirar a chamada do comando. `diff_calculador.py:116` |
-
-B13–B15 exercitam as respectivas regras usando 120 minutos conhecidos. Os gabaritos literais com 60 minutos de B14 e B15 não constam desta troca (`test_v3_ajustes_semanais.py:205-211`).
-
-## Casos ainda sem prova específica
-
-Mutantes adicionais sugeridos, sem alteração do x_4.
-
-| Caso | Trecho literal → mutação |
-|---|---|
-| Mudança de repousos durante a semana | `cs[-1]` → `cs[0]`. `ajustes_semanais.py:137` |
-| Ordem de várias semanas | `for s in semanas:` → `for s in reversed(semanas):`. `ajustes_semanais.py:129` |
-| Competência de várias semanas | `*s[:3]` → `*s[:2],(1,2027)`. `ajustes_semanais.py:161` |
-| Entrega efetiva da lavratura | `descanso_e_reflexo(semanas,cadastro,noturno,lavrados)` → `descanso_e_reflexo(semanas,cadastro,noturno,{})`. O teste recompõe os fatos em `test_v3_ajustes_semanais.py:51-52`. | [nao verificado]
-| Feriado editado sem extra | `if None in vezes and sobra(max(base,espera)):` → `if None in vezes:`. `ajustes_semanais.py:154` |
-| Perda na fórmula antiga | `if True in faltas.values()` → `if True in faltas.values() and repousos == 2`. `ajustes_semanais.py:146` |
-| Desligamento, férias e afastamento | Retirar `d in lavrados` do filtro de repousos. `ajustes_semanais.py:152`. Cobertura específica desses cenários [nao verificado]. |
-
-Permanece também a dúvida sobre o valor publicado para horista com descanso perdido, pois `horista` recebe `None` e sua conta só ocorre quando o descanso é conservado (`ajustes_semanais.py:147-158`). [nao verificado]
-
-## Limites
-
-- **Except novos:** 0.
-- **Fallback de erro novo:** 0. Há valores substitutivos aritméticos explícitos em `ajustes_semanais.py:118,141,144,153`.
-- Os problemas de composição das extras destinados à fatia 11 permanecem conforme o brief (`ajustes_semanais.py:118-144`).
-- Certificação final pelo Code e pelo opus [nao verificado].
-
-**PERGUNTAS DE LEI: 0**
-
-## 01/01 21:13 · sessao a464893ca0f2 · - · - · origem=Ronald (tmux)
-
-O10-B-FILA, anexo 2846, corresponde a `app/docs/BACKLOG.md:2845`.
-
-| Item | Saída | Prova |
-|---|---|---|
-| Guarda antes do atomic | FECHAR | Legado vulnerável; ato humano já confere sob trava. `app/ponto/portas/celula.py:744-781` |
-| Predicado exportada repetido | FECHAR | Autoridade única existente; divergência não demonstrada. `app/folha/export.py:772-803` |
-| Empresa da instância | FECHAR | Recálculo serializado relê empresa; agrupamento anterior conserva risco. `app/ponto/portas/celula.py:1629-1640` |
-| Carta com data_fim | FECHAR | Usa data inicial; regra de intervalo [nao verificado]. `app/ponto/portas/celula.py:956-966` |
-| L-052/L-113 | FECHAR | Referência documental incompleta, sem dano demonstrado. `app/docs/LEIS.md:95,160` |
-| Concorrência e rollback | JA FAZ | Atomic, marca e rabo adiado; teste específico da marca [nao verificado]. `app/ponto/portas/celula.py:826-864,927-977` |
-| Reversão sem marcar órfãs | FECHAR | Juiz e fila enxergam reescrita; dano [nao verificado]. `app/escala/services/regeneracao.py:177-195` |
-| Renovar contexto sem lock | FECHAR | Risco permanece; perda em produção [nao verificado]. `app/chamados/models.py:2627-2641` |
-| Seletor de ações | JA FAZ | Usa valores efetivamente gravados. `app/core/views.py:754-759` |
-| Folga trabalhada | LISTA AO DP | 18 dias, 13 pessoas, encerrada em 24/12 após uma volta. `app/docs/BACKLOG.md:1170` |
-
-Sondas encaminhadas ao agente principal. Nenhuma obra independente demonstrada. A O121 disciplina atos humanos, com teto de três voltas e autorização individual delimitada, `app/docs/CORTES.md:1225-1236`. Para permuta, a recusa em competência lavrada permanece expressa, `app/docs/CORTES.md:1925,1932`.
-
-_3199 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
