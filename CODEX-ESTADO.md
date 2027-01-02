@@ -1,7 +1,137 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:09** · publicado em **02/01/2027 02:09** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:12** · publicado em **02/01/2027 02:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:12 · sessao 053f95b7e571 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: completar T2 na recusa de conta protegida | onde: app/colaboradores/views.py:1498
+
+**Bloqueio**
+
+1. T2 incompleto. Se a conta for protegida entre a abertura e a gravação, a recusa redireciona para Editar sem conservar `contexto_volta`. A proteção continua correta, mas a origem e os dados digitados se perdem, contrariando E-6. `app/colaboradores/views.py:1498`, `app/colaboradores/views.py:1618`, `app/core/credenciais.py:95`.
+
+**Conferência do produto**
+
+- Gravação: conferi contra `HEAD~2`. Nomes de envio, ordem, atributos, opções dos selects, action, enctype e CSRF preservados. A inclusão do envelope é a mudança autorizada. Os formulários laterais continuam fora do principal. `app/templates/colaboradores/editar.html:25-295`.
+- Direito: CPF protegido continua readonly. As condições de exibição dos botões e as permissões das rotas permanecem iguais à BASE. `app/templates/colaboradores/editar.html:51,215,230,285`, `app/colaboradores/views.py:1507,1663,1717,1738,1785,1808,1829,1887`.
+- T1: data válida retorna preenchida, vazia retorna vazia, ausente recupera a data cadastrada. Data torta fica no atributo HTML, mas o campo `date` não consegue apresentá-la como data válida. `app/templates/colaboradores/editar.html:80,97`.
+- As atribuições das datas e a gravação permanecem iguais à BASE. O aviso da foto aparece quando há arquivo no POST que reexibe a tela. `app/colaboradores/views.py:1588-1589,1610-1626`, `app/templates/colaboradores/editar.html:41`.
+- T2: na recusa comum, o envelope é repassado. No sucesso, acompanha o redirecionamento. Voltar passa por `destino_volta`, que valida o endereço. Nenhum novo caminho para site externo encontrado. `app/templates/colaboradores/editar.html:14,27`, `app/colaboradores/views.py:1641-1647`, `app/core/respostas.py:51-95,186`.
+- T3: botão e Enter passam pela validação do campo obrigatório antes da confirmação. O Sim chama `submit()` diretamente, evitando uma segunda pergunta. `app/templates/colaboradores/editar.html:219-226`, `app/templates/core/_dialogo.html:237-255`.
+- T4: a ajuda conserva o texto inteiro e usa `details/summary`, acessível pelo teclado. `app/templates/colaboradores/editar.html:255`.
+- T5: nenhuma colisão de ID encontrada na busca dos templates e scripts. O CPF oculto é corretamente pulado. A matrícula permanece desabilitada. Os três campos laterais ganham nomes acessíveis. `app/templates/colaboradores/editar.html:50-56,221,225,244,300-302`.
+- CSS: as regras dos quadros e do Desligar estão presas à tela. `badge-info` também muda Configurações, Feriados, Sindicatos e o histórico de vínculos. O aval permite todos os consumidores da marca. `app/static/css/hasner-ponto.css:502-504,599`, `app/templates/core/config/feriados.html:43`, `app/templates/core/config/sindicatos.html:27`, `app/templates/colaboradores/editar.html:191`.
+- Aparência: título, quadros, cores, informações e duas colunas preservam o desenho pedido. `app/templates/colaboradores/editar.html:5-295`. Ausência de rolagem horizontal a 1366 e resultado no celular [nao verificado].
+
+**Fila**
+
+1. T1: faltam provas de data vazia, torta, ausente e de ausência do aviso da foto no GET. `app/colaboradores/tests/test_bug109_form_nao_descarta.py:84`.
+2. T2: a prova do navegador verifica a pessoa na lista, mas pode passar mesmo perdendo o filtro de Férias. `app/colaboradores/tests/test_editar_no_modelo.py:31,56`.
+3. T3: o teste verifica a pergunta e cancela. Pode passar com o envio após confirmar quebrado. Também não exercita Enter no campo de observação. `app/colaboradores/tests/test_editar_no_modelo.py:34-36`.
+4. T5: o teste aceita qualquer `aria-label` não vazio e não verifica IDs repetidos na página inteira. `app/colaboradores/tests/test_editar_no_modelo.py:39-41`.
+5. A prova visual não mede rolagem horizontal e força a casca app por substituição de `ExtendsNode.get_parent`. A tela real continua declarando `base.html`. `app/colaboradores/tests/test_editar_no_modelo.py:47-50,92-105`, `app/templates/colaboradores/editar.html:1`.
+6. A entrega errou a contagem da aparência em cinco linhas de produto. Os tetos continuam respeitados. `app/templates/colaboradores/editar.html:5`, `app/static/css/hasner-ponto.css:502`.
+
+**Commits e tetos** [nao verificado]
+
+| Commit | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Aparência | 79/110 | 110/110 |
+| Defeitos | 20/20 | 30/30 |
+
+Contagem conferida pelos dois `git diff --numstat`. Mensagens de aparência sustentadas pela leitura do código. A mensagem dos defeitos precisa ressalvar a recusa protegida. O comportamento anterior das datas no navegador [nao verificado]. `app/core/reexibir.py:44`, `app/colaboradores/views.py:1498`.
+
+Os testes de data, foto, envelope, pergunta, ajuda e rótulos contêm verificações que atingem as respectivas alterações. `app/colaboradores/tests/test_bug109_form_nao_descarta.py:84-98`, `app/colaboradores/tests/test_editar_no_modelo.py:34-41`. A execução do RED, dos mutantes e da suíte [nao verificado].
+
+## 02/01 02:12 · sessao e7c1738c9959 · REGISTRO-DE-RECUSA-SEM-CPF · leitura · origem=Code
+
+RESUMO: defeito de produto, CPF gravado na origem | proximo: corrigir escritor e leitor únicos | onde: app/core/recusa_critica.py:77-91
+
+## ENTRADA-DE-OBRA
+
+1. **É obra.** O próprio sistema grava o login em toda recusa, independentemente do cadastro estar correto. `app/core/recusa_critica.py:78`
+2. **Impacto.** Dado fornecido de 02/01/2027: 23 de 91 linhas (25,3%) expõem CPF em `usuario`. Pessoas distintas, dias, rotados e demais campos [nao verificado].
+3. **Cabe na saída existente.** Corrigir o registrador atual, mantendo os dois envelopes. `app/core/respostas.py:165,200`
+4. **Dependência.** Nenhum juiz de negócio precisa mudar. Sobreposição com obra viva [nao verificado]. `app/core/recusa_critica.py:70-139`
+5. **Teto proposto.** 60 linhas de produto, 120 de teste, uma fatia e duas voltas. `CLAUDE.md:277-283` [nao verificado]
+
+**Sonda de leitura**, da raiz da aplicação, usando o leitor existente (`app/core/recusa_critica.py:89-105`). Conta candidatos pelo formato, inclusive nos rotados. A confirmação de que cada candidato é CPF [nao verificado].
+
+```bash
+python3 -B - <<'PY'
+import sys, re
+from collections import Counter
+sys.path.insert(0, 'app')
+from core.recusa_critica import linhas_do_arquivo, ler_linha, PREFIXO
+
+cpf = re.compile(r'(?<!\d)(?:\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})(?!\d)')
+campos = 'porta usuario colab dia objeto tipo motivo'.split()
+c = Counter({k: 0 for k in campos})
+for linha in linhas_do_arquivo('app/logs'):
+    if PREFIXO not in linha:
+        continue
+    c['recusas'] += 1
+    d = ler_linha(linha)
+    if not d:
+        c['ilegíveis'] += 1
+        continue
+    achou = [k for k in campos if cpf.search(d[k])]
+    c.update(achou)
+    c['linhas_com_candidato'] += bool(achou)
+print(dict(c))
+PY
+```
+
+## Decisões de desenho
+
+**A.** Gravar somente `user.pk`, ou `-` quando ausente. Nenhum consumidor encontrado separa ou utiliza especificamente o sufixo do login. O agrupamento usa a chave inteira. `app/core/recusa_critica.py:78,122-123`, `bin/recusa_estado.py:52-54`
+- Normalizar também a chave histórica em `contar`: `7:x` e `7` passam a contar juntos. `app/core/recusa_critica.py:122`
+- O robô recebe o contador pronto. `mensageria/nucleo/ferramentas.py:1900-1920`
+
+**B.** Uma máscara central, dentro de `registrar`, aplicada aos campos textuais antes da montagem da linha. `app/core/recusa_critica.py:80-85`
+- Cobrir CPF corrido e pontuado no motivo, inclusive texto de exceções. `app/colaboradores/views.py:1439,1494`, `app/folha/porta_export.py:1089-1094`
+- Em chamados, omitir o `colab` ainda não validado no 403. `app/chamados/views.py:110-115`
+- Preservar PKs, listas de PKs, datas, horários e identificadores estruturados, inclusive o UUID da tentativa de exportação. Sanear valores textuais livres da rota. `app/core/recusa_critica.py:58-67`, `app/folha/porta_export.py:1038-1040,1092-1094`
+- Onze dígitos sozinhos são ambíguos. Preservar documentos identificados como PIS, RG ou outros por seu contexto de origem. A distinção perfeita em texto livre sem contexto [nao verificado]. `app/colaboradores/models.py:337-338`
+
+**C.** Manter o nome da gaveta. O teste exige expressamente sua presença. `app/colaboradores/tests/test_gaveta_do_posto.py:278-280`
+- Há regra de proteção na exportação de dados pessoais. Proibição geral de nome em registro interno [nao verificado]. `CLAUDE.md:159`
+
+**D.** A rotação ocorre por tamanho, 5 MiB, com três arquivos rotados. Prazo em dias [nao verificado]. `app/config/settings/saas.py:160-166`
+- O ESTADO recebe o login histórico, mas passa pela raspagem antes do push. `bin/recusa_estado.py:52-54`, `bin/relato.sh:226-262`, `bin/nome_no_texto.py:192`
+- A API devolve `por_usuario` diretamente. O robô pode encaminhar esse contexto à Anthropic. Vazamento externo efetivo [nao verificado]. `app/api/views_mensageria.py:1886-1889`, `mensageria/nucleo/copiloto.py:379,660-663`
+- Normalizar o leitor desde já e deixar os arquivos antigos expirarem pela rotação. `app/core/recusa_critica.py:122`, `app/config/settings/saas.py:162-165`
+
+**E. Testes e selos encontrados na cópia** [nao verificado]
+
+| Arquivo:linha | Troca |
+|---|---|
+| `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1558` | PK seguido de espaço |
+| `app/ponto/tests/test_aviso_abono_portas_f2.py:162` | Somente PK |
+| `app/folha/tests/test_porta_sem_beco.py:117` | Somente PK |
+| `app/folha/tests/test_he_retem_so_o_colab.py:327` | Somente PK |
+| `app/colaboradores/tests/test_gaveta_do_posto.py:278` | Trocar `:` por espaço |
+| `app/core/tests/test_contrato_recusa_critica.py:222` | Igualdade direta do PK |
+| `app/core/tests/test_contrato_recusa_critica.py:256-273` | Manter entrada antiga e cobrar agrupamento por PK |
+| `bin/tests/test_recusa_estado.sh:100-115,201-210` | Exercitar formatos antigo e novo juntos |
+| `bin/tests/test_recusa_estado.sh:147-152,228-232` | Chaves e frase publicada somente com PK |
+
+Preservar o selo estrutural dos envelopes e o hash do medidor. `app/core/tests/test_contrato_recusa_critica.py:121-139`, `bin/tests/test_recusa_estado.sh:73-85`
+
+**F. Mão única.** O diff necessariamente toca testes nas pastas `ponto` e `folha`. `bin/mao_unica.py:25-29,233-244`
+
+## Brief do construtor
+
+- **ARQUIVOS:** `app/core/recusa_critica.py:70-123`, `app/chamados/views.py:111`, `app/api/views_mensageria.py:1875` e testes acima.
+- **leitores:** `app/core/recusa_critica.py:89-139`, `bin/recusa_estado.py:44-77`, `app/api/views_mensageria.py:1886`, `mensageria/nucleo/ferramentas.py:1907`.
+- **escritores:** `app/core/recusa_critica.py:85`, `app/core/respostas.py:165,200`, `app/chamados/views.py:111`, `app/colaboradores/views.py:794`, `app/folha/porta_export.py:1091`.
+- **decisoes:** escritor único, saneamento central por campo e agrupamento histórico por PK. Zero juiz novo. `app/core/recusa_critica.py:9-23,70-123`
+- **RED:** CPF nos formatos corrido e pontuado, admissão duplicada, POST cru negado, PK antigo e novo no mesmo dia, preservação de documentos e UUID, usuário ausente. `app/core/tests/test_contrato_recusa_critica.py:203-273`, `app/chamados/tests/test_ui2_abrir_para_colaborador.py:102`
+- **Defeitos a plantar:** restaurar login, retirar máscara de um campo, mascarar documento estruturado, publicar sufixo histórico, separar a mesma conta em dois grupos. `app/core/recusa_critica.py:78-85,122`
+- **Teto:** 60 linhas de produto, 120 de teste, duas voltas. `CLAUDE.md:277-283` [nao verificado]
+
+A cópia ainda contém o escritor anterior ao x_2, e a regularização negada ainda retorna 403 direto. `app/core/recusa_critica.py:78`, `app/colaboradores/views.py:3324-3325`. Execução dos testes e produção após a cura [nao verificado].
 
 ## 02/01 02:09 · sessao 128f87166579 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1735,117 +1865,4 @@ A seleção dos casos T3–T5 está em `test_editar_no_modelo.py:96`. Nas linhas
 
 **Perguntas de lei: 0.**
 
-## 02/01 01:45 · sessao d1b35de151cb · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir o teste da trilha e esclarecer o lembrete no aval | onde: app/holerite/tests/test_selo_api_ciencia.py:143
-
-### Bloqueios
-
-1. **Teste que funcionava agora quebra.** `depois__via='api'` consulta um campo inexistente. O campo correto é `valor_depois`. O teste falhará mesmo com a ciência correta. `app/holerite/tests/test_selo_api_ciencia.py:143`, `app/core/models.py:365`.
-
-2. **Divergência do aval.** O item (3) manda avisar que o lembrete deixa de sair para quem baixou. O lembrete automático continua elegível, exatamente como H-9 exige. Somente o reenvio de não lidos deixa de sair. É preciso resolver essa divergência antes do pouso. `app/holerite/management/commands/lembrar_holerites.py:77`, `app/holerite/servicos.py:103`.
-
-### Decisões H-1 a H-9
-
-- **H-1 cumprida.** Primeiro sem ciência, primeiro quando todos assinaram, `None` para lista vazia. Barra e gaveta chamam a função. `app/holerite/matriz.py:258,496`, `app/holerite/views.py:299`.
-- **H-2 cumprida.** Web Push associado à instância escolhida, com carregamento em lote e sem consulta adicional por pessoa. `app/holerite/matriz.py:255-259`, `app/holerite/views.py:277-305`.
-- **H-3 cumprida na seleção da célula.** Envio, reenvio, maço e relatório recebem o recibo escolhido na origem. `app/holerite/views.py:583,614,740,931,996`.
-- **H-4 cumprida.** Escritor comum, sessão opcional, aplicativo desliga a sessão. `app/holerite/views.py:1253-1272`, `app/api/views.py:1283`.
-- **H-5 cumprida quanto à abertura.** Ambos chamam o escritor depois de `_entregar_pdf`. Arquivo ausente na abertura conserva o 404. `app/holerite/views.py:1366-1382,1452`, `app/api/views.py:1280`.
-- **H-6 cumprida.** Titularidade conferida e atualização condicionada a `visto_em` nulo. Gestor somente carimba a sessão. `app/holerite/views.py:1262-1272`.
-- **H-7 cumprida.** Recusas, ordem, IP, aparelho, frases da trilha e respostas preservados. `app/holerite/views.py:1490-1522`, `app/api/views.py:1310-1314`.
-- **H-8 cumprida pela leitura estática.** Unicidade por holerite, `get_or_create` e trilha somente quando criada. `app/holerite/models.py:193`, `app/holerite/views.py:1508-1522`.
-- **H-9 cumprida.** Nenhuma alteração nos arquivos proibidos pelo diff entre BASE e HEAD. Emenda presente em `app/docs/LEIS-UI.md:35-39`.
-
-### Números e pessoas
-
-Considerando uma pessoa e dois recibos, na ordem de `seq`:
-
-| Ciências | Matriz sem ciência | Barra/gaveta sem ciência | Recibo antes → depois |
-|---|---:|---:|---|
-| Sim, não | 1 → 1 | 0 → 1 | 1 → 2 |
-| Não, sim | 1 → 1 | 1 → 1 | 1 → 1 |
-| Não, não | 1 → 1 | 1 → 1 | 1 → 1 |
-| Sim, sim | 0 → 0 | 0 → 0 | 1 → 1 |
-
-Fonte da tabela e do caso de origem: `app/holerite/matriz.py:154-160,258-266,471-498`, `app/holerite/views.py:299-310,583`.
-
-- No primeiro caso, assinados cai de 1 para 0. Não enviados sobe de 0 para 1 quando o segundo está novo e tem canal. Sem canal, entra no estado correspondente. `app/holerite/matriz.py:369-382,471-493`.
-- Transferido continua transferido na empresa sem documento próprio. `app/holerite/matriz.py:192-199,468`.
-- Dois sem ciência, primeiro avisado e segundo visto, continuam aparecendo como enviados. Na ordem inversa, aparecem como lidos. `app/holerite/matriz.py:475-498`.
-- O filtro por data também passa a usar aviso/publicação do segundo recibo quando ele é escolhido. `app/holerite/views.py:408`.
-- Essas mudanças correspondem ao aval, item (3), que manda escolher o primeiro sem ciência e preservar a escolha quando nenhum assinou. `app/docs/LEIS-UI.md:35-39`.
-
-### Envio e demais leitores
-
-- Uma pessoa por seleção da empresa. O aviso anterior do primeiro recibo não trava o segundo. Pode haver novo push à mesma pessoa quando o segundo passa a ser escolhido. Também pode deixar de haver push quando o segundo já foi avisado. `app/holerite/views.py:295-311,583`, `app/holerite/servicos.py:92-111`.
-- O job recebe os IDs escolhidos e mantém sua ordem. `app/holerite/views.py:635-641`, `app/holerite/management/commands/enviar_holerites_em_lote.py:54-70`.
-- Quem baixa pelo site passa a escapar do reenvio de não lidos. Seu estado pode passar de novo, enviado ou falhou para lido. Continua sem ciência até assinar. `app/holerite/servicos.py:103`, `app/holerite/matriz.py:375-382,473-493`.
-- O aplicativo lista recibos individualmente e informa a assinatura de cada um. Seu painel mantém o atalho para Holerites. `app/api/views.py:1222-1242`, `app/api/painel_do_app.py:56`. Efeito no robô [nao verificado].
-
-### Entrega e ciência
-
-- Visualizador mantém o carimbo antecipado. Prévia do lote, link temporário e comprovante conservam seus comportamentos. `app/holerite/views.py:1314,1571-1597,1403-1407,849-869`.
-- Site conserva JSON 403 e 409 com ou sem XMLHttpRequest. Sucesso conserva JSON com AJAX e redirecionamento sem AJAX. API conserva 404 para recibo inexistente e aceita prova por sessão ou banco. `app/holerite/views.py:1474,1489-1504`, `app/api/views.py:1310-1314`.
-- Duas ciências concorrentes, em funcionamento normal, produzem uma assinatura, uma trilha e a mesma hora nas respostas. Execução [nao verificado]. `app/holerite/models.py:193-196`, `app/holerite/views.py:1508-1522`.
-
-### Fila
-
-1. Barra e gaveta ordenam por `seq`, mas versões podem compartilhar o mesmo `seq`. O desempate não está definido. A matriz agrega pessoas sem escolher recibo. Divergência concreta [nao verificado]. `app/holerite/matriz.py:154,252`, `app/holerite/views.py:267`, `app/holerite/models.py:181`.
-2. `FileResponse` abre o arquivo antes do carimbo, mas transmite posteriormente. Uma falha durante a transmissão pode deixar o visto gravado. H-5 exige abertura, que está cumprida. `app/holerite/views.py:1375-1382,1452`.
-3. O relatório antigo de confirmação conta documentos. Avisar lote carimba todos os recibos da pessoa naquela competência. O lembrete também trabalha por recibo. São caminhos anteriores ao lote. `app/holerite/views.py:1535-1545,1743-1745`, `app/holerite/management/commands/lembrar_holerites.py:77-97`.
-4. A conversão para `TransactionTestCase` limpa dados entre testes, inclusive cadastros postos por migration. A classe cria seus próprios usuários e colaboradores. Não encontrei dependência direta de cadastro semeado nela. Impacto nos testes seguintes [nao verificado]. `app/holerite/tests/test_selo_api_ciencia.py:43-60`, `app/chamados/tests/test_resolver_validacao_lote.py:137`.
-5. O teste concorrente sincroniza a entrada no `get_or_create`, mas não garante colisão na inserção. `app/holerite/tests/test_selo_api_ciencia.py:104-120`.
-
-### Testes e mensagem [nao verificado]
-
-- Os RED da escolha, canal, envio, ciência após novo login, reenvio, arquivo ausente e escritor único atingem os defeitos pretendidos pela leitura. `app/holerite/tests/test_selo_badge_viaja.py:263-290`, `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:77-101,151-157`, `app/holerite/tests/test_selo_verbos.py:125-142`, `app/holerite/tests/test_selo_api_ciencia.py:94-99`.
-- As conferências antigas foram preservadas, com a exceção quebrada do bloqueio 1. `app/holerite/tests/test_selo_api_ciencia.py:69-146`.
-- Teto confirmado pelo numstat da BASE até o commit: **45/45 produto, 90/90 testes**, mais seis linhas da emenda autorizada. `app/holerite/matriz.py:496`, `app/docs/LEIS-UI.md:35`.
-- A mensagem x_4 descreve corretamente a seleção, o envio, os escritores e a emenda. Seu alcance deve considerar os dois bloqueios acima.
-- Quantidade e identidade das pessoas afetadas em produção [nao verificado]. RED executados, mutantes e suíte [nao verificado]. [nao verificado]
-
-## 02/01 01:43 · sessao 721a03ff3a10 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 5 | proximo: APROVA-DIFF do lote 7 | onde: app/config/crons.py:2099
-
-**1. Bloqueio anterior fechado.**
-
-Casos executados em memória.
-
-- Duas raízes: `x@388, y@389`, uma vez cada. A segunda volta resolveu a duplicação. `app/config/crons.py:2102-2110`
-- Dois `x` na mesma corrente: sai um só. `app/config/crons.py:2106-2108`
-- Ciclo alcançável `r → x → y → x`: termina com `x,y`, sem repetição. `app/config/crons.py:2106-2108`
-- A produção pula o comando cujo carimbo diário existe. `bin/encadeado.sh:83-86`
-
-**2. Nenhum passo perdido na grade de hoje.**
-
-- 16 encadeados, 16 nomes distintos, zero nomes também declarados em `CRONS`. Uma única raiz, `processar_cartorio`. `app/config/crons.py:697,1669-1957`
-
-**3. Bloco conservado.**
-
-- Comparei em memória as declarações do x_5 com a cópia atual. **82/82 linhas idênticas**, incluindo minuto, comando, argumentos e estágio. `app/config/crons.py:2071-2112`
-
-**4. Testes conferidos isoladamente.** [nao verificado]
-
-- Ordem da corrente: vermelho antes por inversão de `b` e `a1`, verde agora. `app/chamados/tests/test_contract_crons.py:604-613`
-- Duas raízes: vermelho na primeira volta por duplicação, verde agora. `app/chamados/tests/test_contract_crons.py:615-619`
-- Conservação da corrente atual: verde antes e depois. `app/chamados/tests/test_contract_crons.py:621-627`
-
-**5. Mensagem e aval.**
-
-- Conta própria anterior, função compartilhada agora, caso de origem e conservação das 82 linhas confirmados. CF02 cumprido, nenhum juiz novo. `app/config/crons.py:2099-2112`
-- A equivalência da deduplicação pressupõe carimbo de conclusão. `bin/cron_run.sh:22-26`
-- Tetos do x_2 cumpridos: produto **12/15**, teste **25/25**. `app/config/crons.py:2099-2110`, `app/chamados/tests/test_contract_crons.py:11,604-627`
-
-**Fila — cinco casos fora da grade atual.**
-
-1. Ciclo que volta à própria raiz ainda a duplica, defeito anterior à peça. `app/config/crons.py:2102-2110`
-2. Chave repetida com estágios diferentes conserva o último estágio. `app/config/crons.py:2101`
-3. Raiz declarada em dois horários ainda causa recusa na produção. `app/config/orcamento_cron.py:40`
-4. Ordem entre correntes e crons independentes continua aproximada. `app/config/crons.py:2111`
-5. Sem carimbo após uma falha, a produção pode tentar novamente. O conjunto `feitos` elimina essa segunda tentativa. `bin/cron_run.sh:22-26`, `app/config/crons.py:2106-2108`
-
-HEAD, mensagem gravada, guarda, APROVA-DIFF e execução real em produção [nao verificado]. Nenhuma suíte rodada. [nao verificado]
-
-_3350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
