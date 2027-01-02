@@ -34083,3 +34083,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:02 colhido GESTAO-DE-CAMPO-CELULAR construtor_trava1/r.rc (04:59 rc=0): os dois testes fora de transação prontos; a sonda nasceu no arquivo que só sobe um comboio depois, e por isso há uma volta curta de encaixe
 - 05:02 PUXADA GESTAO-DE-CAMPO-CELULAR -> vaga 2: encaixe da sonda da trava, construtor_trava2
 - 05:05 colhido PIRAMIDE-DOS-JUIZES construtor_juiz4/r.rc (05:01 rc=0): a porta antiga e o comparador saíram, 9 de 10 e 60 de 60; a sessão tirou a entrada do crons.py e corrigiu o JUIZES.md, e os mapas se refazem
+- 05:08 colhido ENTRADA-LOTE74-0201 sonda3/r.rc (05:04 rc=0): gaveta de feriado com 150 chamados de 95 pessoas; 60 lidos, de 33 pessoas, todos em dia com trabalho previsto
+- 05:08 colhido AEJ-GERADOR final/laudo_livrov2.md: APROVADO, bloqueia 0, fila 7; a contagem do livro entra no c81
+- 05:08 colhido PIRAMIDE-DOS-JUIZES final/laudo_juiz5.md: APROVADO, bloqueia 0, fila 3; antes da bateria do c81 o corte precisa estar commitado no CORTES.md
+- 05:10 DESPACHO PIRAMIDE-DOS-JUIZES: prova do lote 4 com sete defeitos -> pistas; leitura verif_juiz4 -> Codex, depois da prova
+- 05:10 PIRAMIDE-DOS-JUIZES: a primeira prova do lote 4 largou no commit errado, porque o guarda de arquivo apagado recusou o commit; parada em 13 s e os três pedidos cancelados na pista 2
