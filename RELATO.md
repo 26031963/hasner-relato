@@ -34246,3 +34246,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:17 DESPACHO ESMERIL-V2: a classe do teste caído, sozinha, três vezes na imagem nova e uma na de hoje -> VM
 - 09:22 colhido ESMERIL-V2 r14_img7/r.rc (09:21 rc=0): a classe do teste caído passa sozinha, três vezes na imagem nova e uma na de hoje; a queda só aparece na suíte grande, causa em leitura
 - 09:22 DESPACHO ESMERIL-V2: causa da conta de consultas que caiu uma vez -> Codex leitura
+- 09:26 colhido ESMERIL-V2 r14_causa/r.rc (09:25 rc=0): o selo das pautas no menu vence em 30 s e a renovação custa duas consultas (pautas/context_processors.py:13-33); cura de uma linha no teste, a provar com pausa de 31 s nas duas imagens
+- 09:26 PUXADA ESMERIL-V2 -> vaga 1 do Codex: a hora fixa na conta de consultas da Gestão da folha, teto 1 linha de teste, uma volta; prova com pausa de 31 s nas duas imagens -> VM
+- 09:29 colhido ESMERIL-V2 construtor_r14/r.rc (09:27 rc=0): 1 de 1 linha, só teste; commit c7d5f0de94 em refs/rescaldo/r14-hora-fixa1; com a pausa a base cai também na imagem de hoje (19 contra 17), e as bibliotecas ficam sem culpa
