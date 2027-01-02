@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:46** · publicado em **02/01/2027 09:47** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:48** · publicado em **02/01/2027 09:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:48 · sessao 0e576d91de61 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: fechar D1 e D2 | onde: x_3_o_que_vai_rodar.txt:41-46,65-70
+
+**a) Regra viva**
+
+O aval cobre a recriação. As duas divergências restantes ferem o cumprimento literal do aval (app/docs/LEIS.md:62).
+
+**b) Cumprimento do aval**
+
+- D1: uma sonda pode entrar após a segunda contagem, perder uma conexão durante a parada e sair antes da terceira contagem. A proteção ainda permite interrompê-la (x_3:32-44, bin/sonda_leitura.sh:30,191-193).
+- D2: a conferência da lavra melhorou. Porém, se `rm -f` falhar, um marcador verde anterior pode ser aceito, pois a remoção não tem retorno conferido (x_6:9-20, x_3:65-70). [nao verificado]
+
+**c) Proteções**
+
+- Volume preservado, inclusive na falha de login (x_3:46-47, x_5:82-88).
+- O `saas_db` recebe somente as leituras exigidas pelo ensaio (bin/sombra.sh:335-336).
+- O ensaio inteiro depende do marcador verde, com a ressalva D2 (x_3:70-74). [nao verificado]
+
+**d) Recriação antes do merge**
+
+Compatível com a main da cópia. Os ajustes existentes preservam o tamanho da memória compartilhada (bin/sombra_db.sh:98-99, bin/recursos.sh:181-183).
+
+[nao verificado] Anexos físicos, estado do banco, crontab instalado, lançador do c78, publicação do AVISO e composição do c81. Anexos conferidos pelo texto raspado.
 
 ## 02/01 09:46 · sessao 3848370a84eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -610,97 +635,4 @@ Para cada competência, aplicar `N` sobre `(r.colaborador_id,r.dia)` de `F` e so
 
 **Nenhum pedido de construtor independente abre.** As sobras têm dona, corte de espera ou fechamento por ausência de dano demonstrado. `CLAUDE.md:255-283`.
 
-## 02/01 07:23 · sessao d088727cdc5d · ENTRADA-LOTE99-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: CLAUDE.md:255-283
-
-**ENTRADA-LOTE99-0201 — 02/01/2027**
-
-A numeração mudou na cópia. A tabela mantém a referência do anexo. Não encontrei o arquivo `x_1_linhas.md` separado nem os acréscimos de 01/01 na fila 3622 local. [app/docs/BACKLOG.md:3599-3619](/home/ronald/codex_ws/f600735826abbf8e08360b0058b44bc748521037/app/docs/BACKLOG.md:3599). Hash conferido por Git [nao verificado].
-
-**Regra comum.** Caso real, horário, número de cadastro e impacto financeiro ficam [nao verificado] quando ausentes do dado. Prova de teste não é ocorrência de produção. Abaixo de 10 pessoas, sem dinheiro errado exportado, vale a saída existente. Nenhuma volta nova está liberada por esta leitura. CLAUDE.md:255-283. Alterar motor, gravado exportado, dado de escala/vínculo ou migration exige `!` conforme CLAUDE.md:193-195 e app/docs/LEIS.md:67,127.
-
-**Consultas somente leitura propostas**
-
-- **Q0 — Tela/teste.** Estado transitório do navegador, clique, foco, resposta atrasada e texto digitado sem envio não constam dos modelos examinados. Contagem exata de ocorrências [nao verificado]. Sonda mínima é reproduzir o gesto e contar falhas por abertura. app/core/models.py:359-371, app/escala/models.py:1723-1729.
-- **Base das demais sondas.** Para `(mes,ano)` em `(12,2026),(1,2027)` e cada empresa `e`, usar `ini,fim=periodo_apuracao(mes,ano,corte_da_empresa(e))`. Reunir pares únicos `P={(colaborador_id,data)}`. Pessoas = `len({c for c,d in P})`, dias = `len(P)`. app/ponto/janelas.py:22-26,48-52, app/colaboradores/models.py:40-46, app/docs/LEIS.md:125.
-- **Q1 — Ausências.** `ausencias_vigentes(ini,fim).filter(colaborador__empresa=e)`; para cada `a` selecionada, pares `(a.colaborador_id,d)` com `d in dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim)`. Foto: selecionar documento de imagem. Falta: `tipo='falta',status__in=ABERTAS`. app/ponto/models.py:774-810,840, app/ponto/turnos.py:3056-3071,3629-3653, app/ponto/services/ausencia.py:1098.
-- **Q2 — C5.** `RetratoFolha.objects.filter(mes=mes,ano=ano)`; para cada `r`, `marcar_c5(linhas_do_retrato(r),[r.empresa_id],date(2027,1,2))`; contar pares `(l['colab'],d)` para `d in l.get('_c5',{}).get('dias',[])`. Mede o caminho oferecido na fotografia disponível. app/folha/models.py:448-455, app/folha/retrato_folha.py:137,513-529.
-- **Q3 — Vincular.** `AgendaDia.objects.filter(colaborador__empresa=e,data__range=(ini,fim),status='rascunho').values_list('colaborador_id','data').distinct()`; para gravações, `HistoricoVinculo.objects.filter(colaborador__empresa=e,data__range=(ini,fim),tipo__in=['posto','escala','folgas']).values_list('colaborador_id','data').distinct()`. São populações expostas, sem contar rascunhos do navegador. app/escala/models.py:1723-1729, app/colaboradores/models.py:567-586.
-- **Q4 — Cadastro.** Para conjunto atual `C`, contar `C` e pares de `CelulaDia.objects.filter(colaborador__in=C,colaborador__empresa=e,data__range=(ini,fim)).values_list('colaborador_id','data').distinct()`. Nome: `C=Colaborador.objects.filter(nome__contains='<')`. Login bloqueado: `C=Colaborador.objects.filter(situacao='desligado',usuario__is_active=False)`. App: ativos com login e onboarding, sem Web Push ativo, cujo `canal_de_push(c)` seja verdadeiro. Estado histórico da exposição [nao verificado]. app/colaboradores/models.py:322-356,371, app/escala/models.py:1978-1982, app/core/canal.py:14-30.
-- **Q5 — Direito na ausência.** Q1 para rejeitadas e aprovadas que cobrem parte do dia. Conferir usuários ativos com `tem_acao(u,'ver_ausencias')` e sem `tem_acao(u,'editar_ausencias')`. Exposição potencial, sujeita ao recorte da conta. app/colaboradores/mixins.py:348-364, app/ponto/turnos.py:2807-2821.
-- **Q6 — Situação.** Contagem atual por `situacao_exibida` dos colaboradores da empresa depois de `anotar(...)`. O quadro histórico de situação não pode ser reconstruído integralmente pelo cadastro atual. app/colaboradores/services/situacao_exibida.py:55-82, app/colaboradores/models.py:325-327.
-
-### Resultado por item
-
-| Linha original | Item | Estado hoje, medida, sonda e dependência | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|---|
-| 3605 | 1. Foto do Histórico | Absorvida pela PILULA, fatia 3. Na cópia, o nível 2000 virou 10999, a foto entra depois da gaveta e esta sai do teclado. Navegador no ar [nao verificado]. Q1/Q0. | JA FAZ | Causa original corrigida no código | app/templates/core/_drawer_generico.html:71-98,216-221 |
-| 3607 | 1. Moldura nas outras | Ausência e ficha já usam raio 12 e margem zero. As demais aguardam aprovação, sem data final. Q0. | ESPERA PALAVRA | Corte exige aprovação da ausência | app/static/css/hasner-ponto.css:439-446, app/docs/CORTES.md:4850-4858,5038 |
-| 3611 | 1. Quadro Situação | Lista entrega filtro e total, ainda sem quadro de pílulas. Q6. [nao medido]. | ESPERA PALAVRA | Quadro expressamente reservado ao Ronald | app/colaboradores/views.py:1276-1323, app/templates/colaboradores/lista.html:50-55, app/docs/CORTES.md:5037 |
-| 3619 | 1. Dois textos | Prosa antiga continua. A tela já marca C5 antes do filtro. Em 31/12 10:13, 9 pessoas passaram a Admin e uma permaneceu sem ação, segundo registro. Q2. | FECHAR | Texto interno obsoleto sem erro no resultado | app/folha/retrato_folha.py:11,513-529,1466-1467, app/docs/BACKLOG.md:3129 |
-| 3619 | 2. Sonda antiga | Sonda lê portas sem aplicar `marcar_c5`. Pode imprimir a classificação anterior. Q2 é a conferência correta. [nao medido] o desvio da sonda. | FECHAR | Entrada independente sem dano demonstrado na tela | app/folha/management/commands/sondar_botoes_do_retrato.py:54-69 |
-| 3619 | 3. Tempo da tela | NUNCA-BATEU pousou. Tempo real [nao medido]. Q0, medir abertura com e sem C5. | FECHAR | Falta medida que justifique obra | app/docs/BACKLOG.md:3129 |
-| 3619 | 4. Acentos C5 | Ainda retorna “Fazer a adesao ao app ou lancar a ausencia do dia”. Correto em ortografia: adesão, lançar, ausência. Q2. | FECHAR | Caminho funcional e dano não demonstrado | app/escala/services/cadastro_realidade.py:829-831 |
-| 3620 | 1. Guarda ID, cssText, variável | Guarda incompleta por leitura estática. CSS da casa já tem medida única. Q0, defeitos plantados. | FATIA DE PILULA-UMA-MEDIDA | Mesma guarda da fatia 1 | app/core/tests/test_pilula_uma_medida.py:17-65, app/static/css/hasner-ponto.css:648-651 |
-| 3620 | 2. Tamanho herdado | Teste verifica família, tamanho apenas em peças determinadas. Q0. | FATIA DE PILULA-UMA-MEDIDA | Falta prova da medida única | app/core/tests/test_pilula_uma_medida.py:136-155 |
-| 3620 | 3. Combos e campos | Combos transitórios e todos os tipos ainda sem cobertura completa. Q0. | FATIA DE PILULA-UMA-MEDIDA | Mesma guarda | app/core/tests/test_pilula_uma_medida.py:136-155 |
-| 3620 | 4. Segundo lote Saúde | Filtro e paginação existem. Teste de 31/12 às 12h usa 30+15 pessoas, mas não prova chegada com Saúde já visível. Q0. | FATIA DE PILULA-UMA-MEDIDA | Prova específica ausente | app/templates/colaboradores/partials/painel_situacional.html:115-155, app/core/tests/test_modelo_da_casa.py:131-155 |
-| 3620 | 5. Reversão isolada | Cópia fixa quatro telas, inclusive Vincular. Reverter uma exige acertar o teste correspondente. Q0. | FATIA DE TRES-TELAS | Guarda compartilhada entre telas | app/core/tests/test_modelo_da_casa.py:103-108, app/docs/CORTES.md:4976 |
-| 3620 | 6. `count_rejeitada` | Campo ainda existe, leitor encontrado apenas em teste. Tela lê `quadros`. | FECHAR | Nenhum dano funcional demonstrado | app/ponto/views.py:2366-2393, app/ponto/tests/test_ausencia_efeito_pelo_estado.py:183 |
-| 3620 | 7. Reverter rejeição | Conta de leitura vê botão, porta recusa. Correto: zero botões de edição. Q5. | FATIA DE PILULA-UMA-MEDIDA | Direito já existe na origem | app/templates/ponto/partials/painel_ausencia.html:320-339, app/ponto/views.py:2793 |
-| 3620 | 8. Salvar período | Mesmo descompasso para ausência parcial aprovada. Q5. | FATIA DE PILULA-UMA-MEDIDA | Mostrar ação conforme direito existente | app/templates/ponto/partials/painel_ausencia.html:340-351, app/ponto/views.py:2897 |
-| 3621 | 1. Horas perdidas ao remover | Ainda presente. Cenário de teste com 08:00–12:00 digitados: após remover outro bloco, campos ficam vazios. Deveriam preservar as duas horas informadas. Q3/Q0. | FATIA DE VINCULAR-UI | Releitura destrói edição pendente | app/templates/colaboradores/partials/agenda_edit_dia.html:54-59,199-227 |
-| 3621 | 2. Sessão vencida | GET da agenda ainda aceita documento redirecionado. Deve informar sessão expirada. Q0. | FATIA DE VINCULAR-UI | Abertura atual sem guarda suficiente | app/templates/colaboradores/partials/agenda_modal.html:220-282 |
-| 3621 | 3. Nome e foco | Molde compartilhado sem nome acessível próprio, foco inicial apenas em painéis específicos. Q0. | FATIA DE PILULA-UMA-MEDIDA | Cruza gaveta comum | app/templates/core/_drawer_generico.html:4-9,40-46 |
-| 3621 | 4. Aviso antigo | Gaveta genérica já aposenta resposta velha. Agenda ainda pode mostrar erro de outra pessoa. Q0. | FATIA DE VINCULAR-UI | Falta guarda no leitor da agenda | app/templates/core/_drawer_generico.html:13-29,58-65, app/templates/colaboradores/vincular.html:253-282 |
-| 3621 | 5. Prazo | Relógio abrange gravação e releitura. Prova de gravação concluída com releitura lenta [nao verificado]. Q0. | FATIA DE VINCULAR-UI | Mesmo fluxo da gravação | app/templates/colaboradores/vincular.html:162-174,227-239 |
-| 3621 | 6. Data não salva ao fechar | Fechamento descarta edição. Contrato garante preservação durante outro ato dentro da gaveta. Q0. | FECHAR | Persistir rascunho após fechar não foi contratado | app/templates/colaboradores/vincular.html:138-148, app/docs/CORTES.md:4676-4680 |
-| 3621 | 7. Agenda noutras telas | Botão existe no painel comum, função declarada na tela Vincular. Q0. | FATIA DE VINCULAR-UI | Ação compartilhada sem função em outros caminhos | app/templates/colaboradores/partials/painel_vinculo.html:264, app/templates/colaboradores/vincular.html:253 |
-| 3621 | 8. Lista de 500 | Há teste de custo. Medida com 500 [nao medido]. Q0. | FECHAR | Falta degradação medida | app/colaboradores/tests/test_vincular_ui_filtros.py:197-213 |
-| 3621 | 9. Ordem das colunas | Ordem prevista e testada. Desvio específico [nao verificado]. | JA FAZ | Contrato das colunas existente | app/docs/CORTES.md:4667, app/colaboradores/tests/test_vincular_linha.py:50-79 |
-| 3621 | 10. Custo das três gravações | [nao medido]. Sonda Q0 com contador de consultas por ato. | FECHAR | Nenhum excesso comprovado | app/colaboradores/views.py:113-142 |
-| 3621 | 11. Escala em Parcial/Pendente | Teste grava escala real. Prova para ambas as classes [nao verificado]. Q3. | FECHAR | Falta caso de gravação errada | app/colaboradores/tests/test_vincular_gaveta.py:224-227 |
-| 3621 | 12. Resposta de outra pessoa | Caminho atual cancela busca e confere a abertura/gravação. Q0. | JA FAZ | Guarda contra resposta aposentada | app/templates/colaboradores/vincular.html:108-148,201-224 |
-| 3621 | 13. Página antes da subida | Recarregar resolve. Q0. | JA FAZ | Saída existente pela recarga | app/templates/colaboradores/vincular.html:4-20 |
-| 3621 | 14. Contraste | 2,36:1, medida de 31/12 do anexo. Cor do modelo avalado. | ESPERA PALAVRA | Alteração da aparência pede decisão | app/templates/colaboradores/vincular.html:18, app/docs/CORTES.md:4665-4667,4939 |
-| 3621 | 15. Aviso forçado, troca sintética, largura | Testes têm as limitações apontadas. Q0. | FECHAR | Prova adicional sem falha de produto demonstrada | app/colaboradores/tests/test_vincular_linha.py:57-58,80-99 |
-| 3621 | 16. Fechar durante cálculo e pergunta atrasada | Guarda de projeção existe. Provas específicas e 45 linhas adicionais [nao verificado]. Q0. | FATIA DE TRES-TELAS | Questão de teste na peça 2 | app/templates/colaboradores/partials/_fase_12x36.html:59-99, app/docs/CORTES.md:4976 |
-| 3621 | 17. Duplo clique Folha/app | Vincular trava ato concorrente. Demais caminhos [nao verificado]. Q0/Q3. | FECHAR | Não há gravação duplicada comprovada | app/templates/colaboradores/vincular.html:162-164,227-238 |
-| 3621 | 18. Colagem repetida após falha e v7 | Sucesso limpa horas. Prova de repetição da colagem e defeito v7 [nao verificado]. Q3/Q0. | FECHAR | Falta caso que demonstre o dano | app/templates/colaboradores/partials/agenda_edit_dia.html:151-195,263-285 |
-| 3621 | 19. Projeção velha | Há guarda de troca e erro. Caso de envelhecimento [nao verificado]. Q0. | FECHAR | Dano não demonstrado | app/templates/colaboradores/partials/_fase_12x36.html:59-99 |
-| 3621 | 20. Alvo da troca | Formulário ainda aponta linha. Vincular intercepta o envio. Fora dele [nao verificado]. | JA FAZ | Interceptação no caminho principal | app/templates/colaboradores/partials/painel_vinculo.html:127-154, app/templates/colaboradores/vincular.html:196-225 |
-| 3621 | 21. Praça/Posto, nomes iguais, vazios, vírgula, troca isolada | Seleção por PK, provas de filtros existentes. Bordas específicas [nao verificado]. | FECHAR | Identidade pelo ID já resolve nomes iguais | app/colaboradores/views.py:86-87,122-125, app/colaboradores/tests/test_vincular_ui_filtros.py:139-185 |
-| 3622 | 1. Nome em três telas | Achado de renderização HTML. O nome precisa aparecer como texto. Q4. Dano real [nao verificado]. | FATIA DE PILULA-UMA-MEDIDA | Revisão de renderização da mesma fila | app/templates/ponto/turnos_abertos.html:130, app/templates/core/dashboard2.html:280, app/templates/relatorios/espelho_lote.html:101 |
-| 3622 | 2. Status do endereço | Entrada vem do GET. Precisa limitar-se aos estados permitidos. Sonda de ocorrência Q0, pois não é valor gravado. | FATIA DE PILULA-UMA-MEDIDA | Validação na entrada e renderização segura | app/ponto/views.py:1720-1736, app/templates/ponto/fila_justificativas.html:68, app/ponto/models.py:156-185 |
-| 3622 | 3. Login desligado | Vincular pinta conta bloqueada de verde. Na ficha, contexto atual sequer entrega `colab_user`, podendo mostrar Sem login. Q4. | FATIA DE PILULA-UMA-MEDIDA | Tela precisa distinguir conta ligada e bloqueada | app/colaboradores/views.py:399-400,1235-1256, app/templates/colaboradores/partials/painel_vinculo.html:93-95 |
-| 3622 | 4. Último acesso, borda 2100, dois avisos | Teste injeta a conta. Cobertura real dessas três bordas [nao verificado]. Q0/Q4. | FATIA DE PILULA-UMA-MEDIDA | Prova da ficha insuficiente | app/colaboradores/tests/test_gaveta_da_ficha.py:111-114 |
-| 3622 | 5. TELA-50 e censo antigo | Contador de batidas da vida ainda existe. Saída da leitura e números antigos do censo [nao verificado]. | FECHAR | Desvio do contador não demonstrado | app/colaboradores/views.py:1173, app/docs/BACKLOG.md:3213 |
-| 3622 | 6. Nativo chamado Parcial | Em 01/01 23:10, anexo informa 566 ativos, 32 PWA, 448 só nativo. Código consulta PWA apenas. Juiz do canal existente considera FCM. Q4. | ESPERA PALAVRA | Anexo manda somente registrar | app/colaboradores/views.py:66-75,121-123, app/core/canal.py:14-30 |
-| 3622 | 7. Cor da falta | Pendente recebe cor pelo tipo. A palavra e a cor já vêm do juiz. Q1. Ensaio 22:55 de 01/01 conforme anexo. | FATIA DE PILULA-UMA-MEDIDA | Usar resposta existente do juiz | app/templates/ponto/espelho.html:206, app/ponto/services/espelho.py:317-343, app/docs/LEIS.md:89,122 |
-| 3622 | 8. Foco Postos | Fechar ficha antes de carregar ainda perde retorno do foco. Duas leituras em 01/01 21:15, conforme anexo. Q0. | FATIA DE PILULA-UMA-MEDIDA | Defeito mora na gaveta comum | app/templates/core/_drawer_generico.html:18,107-112 |
-| 3622 | 9. Página antiga | CSS novo é lido na recarga. Q0. | JA FAZ | Recarregar é a saída | app/templates/base.html:17, app/templates/base_app.html:17 |
-| 3622 | 10. Laudos restantes | Conteúdo dos laudos citados no anexo [nao verificado]. | FECHAR | Falta evidência para abertura | app/docs/BACKLOG.md:3614 |
-| 3622 | 11. Tab e foco pós-gravação | Gaveta fechada já usa `inert`. Prova de Tab real e foco depois de gravar [nao verificado]. Q0. | FATIA DE PILULA-UMA-MEDIDA | Mesma guarda do teclado | app/templates/core/_drawer_generico.html:216-221 |
-| 3622 | 12. Gestão Folha no app | Rota existe. Percurso da ausência pela casca app [nao verificado]. Q0. | FECHAR | Falta falha demonstrada no percurso | app/templates/folha/gestao.html:39 |
-| 3622 | 13. Volta dos arquivados | Resposta ainda substitui conteúdo sem conferir abertura vigente. Q0. | FATIA DE CENTRAL-DE-ACAO-LISTA-F5 | Cruza a gaveta da Central | app/templates/chamados/partials/_meus_arquivados.html:59-62 |
-| 3622 | 14. Mapa atrasado | Retorno ainda procura botões globais, podendo alcançar outra gaveta. Q0. | FATIA DE PILULA-UMA-MEDIDA | Cruza ciclo da gaveta comum | app/static/js/geo-colab-map.js:52-78 |
-| 3629 | 1. Teste do placar | 31/12: duas quedas, 4/4 verdes sozinho, conforme anexo. `_tick` permanece em 120 s. A condição `liberar` por `verbo=decidir` já existe no teste de resposta atrasada. Nova queda [nao verificado]. | FATIA DE CENTRAL-DE-ACAO-LISTA-F5 | Confirmar correção na fatia 2 | app/chamados/tests/test_smoke_central_limpa.py:383-402, app/templates/chamados/painel_gestao.html:324-327 |
-
-**Tetos e cortes que prevalecem**
-
-- **PILULA-UMA-MEDIDA:** fatias 1 e 2 pousadas em 31/12 às 10:19 e 10:20. Tetos originais de uma volta (95/175) e duas voltas (100/160). Gaveta ganhou última volta de 6/20 apenas para foto e Supervisores. app/docs/BACKLOG.md:3128, app/docs/CORTES.md:4584-4585,5091.
-- **VINCULAR-UI:** três peças no ar em 31/12. Duas voltas por peça, tetos 90/130, 60/100 e 190/260. Nenhuma autorização nova de alterar escala ou vínculo. app/docs/BACKLOG.md:3037, app/docs/CORTES.md:4683-4690.
-- **TRES-TELAS:** uma volta exclusivamente de teste, zero produto, para Central peça 2, Vincular peça 2 e gaveta. O corte temporário TELA-SO-DEFEITO-SEGURA termina em **03/01/2027 às 21h**. Provas adicionais vão à fila. app/docs/CORTES.md:4932-4945,4973-4978.
-- **Demais obras guardadas:** sobreposição direta comprovada com PILULA e CENTRAL-F5 indicada na tabela. Cruzamentos adicionais com AEJ, motor novo, O280, PIRAMIDE, supervisor e Gestão de Campo [nao verificado].
-
-**Perguntas que dependem da palavra do Ronald**
-
-- Aprova a gaveta da ausência para estender a moldura às demais? app/docs/CORTES.md:4858.
-- Autoriza construir o quadro Situação em Colaboradores? app/docs/CORTES.md:5037.
-- Autoriza corrigir o contraste avalado do Vincular? app/docs/CORTES.md:4939.
-- Autoriza corrigir a classificação do aplicativo nativo na pílula do Vincular? SUPERVISOR-GRUDADO-0101-2115, item 10, citado no anexo, literal [nao verificado].
-
-**Nenhuma obra independente abre.** Os achados com caminho de cura ficam nas donas indicadas, os cortes expressos aguardam palavra e as demais entradas fecham por falta de dano ou impacto demonstrado. CLAUDE.md:255-283. Não há pedido de construtor a emitir nesta entrada.
-
-_3544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
