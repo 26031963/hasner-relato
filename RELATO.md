@@ -20326,6 +20326,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 02:41:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3e099bd2f0 (5061 car., na trilha privada)
+
 **02/01 02:19:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6404ac823 (2853 car., na trilha privada)
 
 **02/01 01:43:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67b46b8ceb (1040 car., na trilha privada)
@@ -33950,3 +33952,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:35 colhido GESTAO-DE-CAMPO-CELULAR r_cerca2/r.rc (02:34 rc=0): 2 de 2; era a condição do laudo da cerca no c79.
 - 02:35 colhido PIRAMIDE-DOS-JUIZES construtor_lote4/r.rc (02:34 rc=0): 28 de produto e 62 de teste; parte do robô em construção pela sessão.
 - 02:35 superado CENTRAL-DE-ACAO-LISTA-F5 r_previa80/r.rc (02:34 rc=9): parada por mim, trocada pela r_previa80b.
+- 02:40 colhido REGISTRO-DE-RECUSA-SEM-CPF laco3/r.rc (02:38 rc=0): DECIDIDO PELA LEI PRINCIPIO, a regressão criada pela volta se corrige na mesma linha (opção a) | contestável. Gravado em 98a015eaad, 7/15 e 50/50; prova r_registro3 e releitura verif3 largadas. A leitura final anterior (final/laudo_registro2.md) reprovou pelo mesmo ponto e com a mesma cura.
+- 02:40 colhido PILULA-UMA-MEDIDA foto_0201b/r.rc (02:36 rc=0): fotos de Editar refeitas, as da gaveta do posto na versão nova.
+- 02:40 Lote 4 da pirâmide gravado em d4909fb896 (37/40 e 88/90), com a parte do robô; prova r_lote4 largada.
+- 02:40 Censo das portas (logs/PORTA-SEM-LOGIN/censo/r.md): 1.111 rotas lidas; 2 sem login e 3 que mostram férias da pessoa na recusa, todas em Férias; mais uma mensagem que devolve na página texto do endereço (core/live_cell.py:26).
+- 02:41 Suíte inteira do comboio c79 verde na pista3: 23.932 testes, às 02:39 (44e3c18831).
+- 02:41 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_e/suite/r.rc (02:39 rc=0): bateria e pouso do c79 esperam o c78 subir.
+- 02:41 colhido PIRAMIDE-DOS-JUIZES construtor_lote6/r.rc (02:28 rc=0): 25 de produto e 60 de teste, no teto; commit, prova e leituras agora.
+- 02:41 colhido PILULA-UMA-MEDIDA verif_casa9/r.rc (02:34 rc=0): bloqueia 1, o CPF colado a letra no registro, já consertado em registro3; a peça em si está verde, fila 6.
+- 02:41 DESPACHO PIRAMIDE-DOS-JUIZES lote 3 do CADA-JUIZ (dia útil): construtor -> Codex | leitura -> Codex | leitura final -> opus
+- 02:41 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1: dia útil, um juiz (construtor_juiz3)
+- 02:42 PUXADA PORTA-SEM-LOGIN -> vaga 2: login nas portas de Férias e recusa sem dado da pessoa (construtor1)
