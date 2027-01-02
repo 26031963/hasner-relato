@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:07** · publicado em **02/01/2027 06:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:08** · publicado em **02/01/2027 06:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:08 · sessao ce6ba3b3e323 · - · - · origem=Ronald (tmux)
+
+- **999 — JA FAZ.** D4 distingue `aberto` com saída faltante de dia ainda em andamento. Exemplo do teste de 17/09, 07–11, às 12h, previsto até 19h. O rótulo correto já é devolvido. 171 casos históricos em 31/10; dezembro/janeiro [nao medido]. `app/ponto/status_dia.py:56-59,286-296`, `app/ponto/tests/test_e4cal_l1_d4_natureza.py:140-172`.
+- **1018 — LISTA AO DP/V3.** O conflito entre parcial e justificativa permanece no `elif` que exclui a justificativa. Caso sintético 15/12, 480 min previstos, parcial de 240 min, zero batidas, esqueci_saida aprovada sem marca casada. Pode emitir `FURO_SEM_COBRANCA`; classe deve ir ao cadastro. `app/escala/utils.py:1335-1392`, `app/ponto/supra_juiz.py:394-454`, `app/docs/CORTES.md:843,860,922`. Dona encerrada em 23/12 como lista ao DP e bateria V3. Novo toque no motor v2 exige DIFF e !. `app/docs/BACKLOG.md:2585`. [nao medido].
+- **1019 — FATIA DE BACKFILL-UNICO.** Regra 1 permanece na 09, pela L-124; 38 parciais e deltas históricos +15/+56/+12 em 02/11. Registro sem construção até o último horizonte. `app/docs/BACKLOG.md:1019,1115`, `app/docs/CORTES.md:869`, `app/ponto/services/cartorio.py:162-165,288-307`. Comp09 guardada, exige DIFF, reversão e Pauta DP dos 64. `app/ponto/services/fechamento.py:39-54`.
+- **1020 — LISTA AO DP.** 1 pessoa, 1 dia, 03/09, dono BATIDA. `app/docs/BACKLOG.md:1020`, `app/docs/LEIS.md:124`. Horário, valores e Pauta efetivamente gravada [nao verificado]. Sem obra autônoma.
+- **1032 — JA FAZ.** Carrega histórico completo, julga antes de recortar e apresenta apenas turnos da janela pedida. `app/ponto/turnos.py:3283-3390`. Selo P16 comprova a propriedade mensal/unitário na fixture com saída solta e turno noturno. `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:151-161,202-218`. [nao medido] em produção. 
+
+Sondas ORM e funções reais, com respectivos campos e referências, transmitidas ao agente principal. Nenhum arquivo alterado ou teste executado. [nao verificado]
+
+## 02/01 06:08 · sessao 5bc2ccac1f74 · - · - · origem=Ronald (tmux)
+
+**1009 — PARCIAL-NA-PORTA:** Guardas nos emissores funcionam (`ponto/services/cartorio.py:428-460,2102-2119`; `chamados/services/fabrica_da_celula.py:122`). As portas de nascimento ainda não aplicam esse predicado (`chamados/models.py:1061-1071,3501-3590`). Caso nominal de 28/10, 480 minutos previstos, declaração de 300 minutos sem período, batidas 08:00 e 11:01, exige zero emissão (`chamados/tests/test_cobparc5_parcial_sem_periodo_so_lista.py:10-23,140-151`). Dano atual [nao medido]. E4 já pousou (`BACKLOG.md:1007`), mas cruzamento com juízes e Central exige coordenação. **ESPERA PALAVRA**, teto proposto de uma volta após medida.
+
+**1012 — PORTÃO:** Cinco repetições permanecem (`relatorios/furos.py:224`, `inteligencia/calculadores.py:52,149`, `escala/services/furos_diarios.py:45`, `chamados/services/declaracao_texto.py:124`). Em folga com parcial, portão permite continuar e juiz responde sem trabalho (`chamados/juizes.py:516-543`). Dano [nao medido]. **ESPERA PALAVRA**, fatia da PIRÂMIDE, explicitamente parada pelo corte (`CORTES.md:4693-4716,5087-5093`).
+
+**1014 — MATERIALIZAÇÃO:** Ainda consulta cadastro vencedor, inclusive ausência pendente (`materializacao.py:60-87`; `ponto/turnos.py:2733-2743`). O reconciliador lê a ata também (`chamados/reconciliador.py:1069-1094`). K1 já pousou (`BACKLOG.md:2243`). **FATIA DE PARCIAL-NA-PORTA**, sem abertura independente.
+
+**1016 — DEMISSÃO:** Dispensa lavrada já conta como fato no vínculo (`escala/services/leitor_celula.py:49-71,524-528`). Atestado em 21/10, 08–12/13–17, quatro dispensas, retorna ausência de 480 minutos (`escala/tests/test_cobparc8_vinculo_conta_a_dispensada.py:80-97`). Parcial hipotética 10–11, sem batida nem dispensa, resulta fora_vinculo/0. Regra dessa borda [nao verificado], impacto [nao medido]. **ESPERA !** para eventual alteração de vínculo/dinheiro.
+
+**1017 — VOCABULÁRIO:** Colisão permanece possível (`ponto/models.py:603`; `ponto/services/ausencia.py:2051-2082`; `cartorio.py:857-891`; `leitor_celula.py:134-145`). Tipo `justificativa` integral, quatro dispensas e zero justificativas aprovadas seria lido como justificado. Anexo registra zero tipos em 01/11. **FECHAR** pela validação de cadastro existente, sem obra independente.
+
+Sondas ORM completas, campos conferidos e referências enviados ao agente principal. Nenhum acesso a produção ou escrita realizado.
+
+## 02/01 06:08 · sessao 06125233821d · - · - · origem=Ronald (tmux)
+
+- **961 — JA FAZ.** Pousada 29/10 01:1x, `0161967a` (BACKLOG.md:961). O gerador seleciona respostas finais, rotula atos, datas e truncamento, aplica raspagem isolada (`bin/gerar_codex_estado.py:77-159`, `bin/codex_estado.sh:24-38`, `bin/relato.sh:159-166`). O selo não injeta uma resposta final com cabeçalho `NAO PUBLICAR` (`bin/tests/test_codex_estado.sh:30-68`), e esse cabeçalho escaparia ao filtro atual (`bin/gerar_codex_estado.py:107-159`). Dano real [nao verificado]. Teto histórico medido sobre 23 respostas em 29/10, máximo 17.521 caracteres, teto 20.000 (`bin/gerar_codex_estado.py:17-19`). Sonda de host, sem ORM.
+
+- **981 e 982 — JA FAZ.** Limiares 1 e 3 efetivamente implementados (`bin/disjuntor.py:151-152,1678-1706,1953-1985`), com selo da primeira reprovação (`bin/tests/test_disjuntor.sh:483-489`). Pelo corte posterior SIMPLIFICA-V3, B3 segura somente o merge (`app/docs/CORTES.md:995`, `bin/disjuntor.py:4363-4383`). DESENHO exige palavra do Ronald; ERRO-BOBO exige aprovação independente de nova árvore (`bin/disjuntor.py:11-28`). Impacto atual [nao medido]; sonda de host por obra, sem ORM.
+
+- **983(1) — JA FAZ.** `CLAUDE.md:150-154`, `bin/suite.sh:290-347`, `bin/volta_intermediaria.sh:73-91`. Cinco inteiras indevidas na noite 10–11/11, cerca de 15 minutos cada (`bin/suite.sh:291-292`). **983(2)(3) — ESPERA PALAVRA**, fatia de ESMERIL explícita no BACKLOG.md:3525. Fila atual tem classe, ordem, obra e titular (`bin/trava_teste.sh:163-189,231-250,293-326`), sem histórico de espera localizado. Em 20/12 18:18 dois jobs esperavam 2h35 e 2h29 (`app/docs/CORTES.md:1207`), sem confirmação de reincidência em dois dias. Teto pendente. ESMERIL só reaberta para receita de prova em 01/01, uma volta (BACKLOG.md:3062); moratória de ferramenta e bancada encerrada (BACKLOG.md:3445, CORTES.md:4267). **Autoriza reabrir o histórico de fila e o aviso de duas esperas diárias acima de 30 minutos?**
+
+- **987 — FECHAR.** Correção vigente como desenho (`app/docs/ADR/0003-celula-tres-naturezas.md:18-35,104-130`), selo futuro expressamente sem obra agora. Foto no gravado FM/ED (`app/ponto/models.py:424-462`, `app/folha/models.py:106-139`), célula viva (`app/escala/models.py:1977-2026`). Lei posterior limita proteção ao cadastro de guarda (`app/docs/LEIS.md:161`); aviso DP implementado (`app/ponto/services/fechamento.py:619-630,1205-1217,1571-1572`). Sonda de pessoas divergentes em cada competência: `recalcular_fechamento_mes(mes,ano,somente_leitura=True,calcular_devido=True)` comparado a `valores_do_gravado(c,mes,ano)` pelos campos comuns (`fechamento.py:654-683`, `regen_exportada.py:77-90`). Totais mensais não identificam dias divergentes; `DiaPago` fornece o universo diário (models.py:307-350), comparador diário atual [nao verificado].
+
+## 02/01 06:08 · sessao ad6b1db5d889 · - · - · origem=Ronald (tmux)
+
+- 946 — **JA FAZ**. C8 conserva o chamado mais novo, com desempate pelo PK. O gate aplica a decisão independentemente da ordem. `app/chamados/juizes.py:2494`, `app/chamados/models.py:842`, `app/docs/CORTES.md:848`.
+- 951 — **ESPERA !**. Os cinco grupos da competência exportada permanecem integralmente fora do apply. `app/chamados/management/commands/backfill_decisoes_pergunta.py:276`, `:656`, `app/docs/LEIS.md:127`.
+- 954 — **ESPERA PALAVRA**. O fallback A2 persiste. O fecho ainda admite origens inexistentes ou estrangeiras, embora as portas de escrita as recusem. `app/chamados/services/fio.py:2406`, `:2522`, `:2695`, `app/docs/CORTES.md:3701`.
+- 967 — **FATIA DE O261-E-CELULA-20-UM-DONO**. Alcance, carimbo e reate imediato têm caminhos instalados, com passivo atual [nao medido]. `app/chamados/services/vigia_fio.py:526`, `:807`, `app/chamados/models.py:3930`, `app/chamados/services/disputa_emissao.py:491`.
+- 969 — **JA FAZ**. Emissão espera o teto do marco e C6 impede absolvição prematura. Medição de 14/12 comprova zero perguntas do próprio marco pendente entre 30 examinadas, de 27 pessoas. `app/docs/BACKLOG.md:969`, `app/chamados/services/fabrica_da_celula.py:35`, `app/chamados/juizes.py:1681`.
+
+Sondas e referências completas encaminhadas ao agente principal. Nenhuma consulta de produção executada.
 
 ## 02/01 06:07 · sessao 6a0d283f877b · - · - · origem=Ronald (tmux)
 
@@ -578,176 +622,4 @@ Sintaxe dos dois scripts e `git diff --check` passaram. Diff entregue na cópia,
 
 LEI-AKITA: origem=bin/sombra_db.sh:83, testemunha=bin/recursos.sh:83, RED=bin/tests/test_recursos_sourced.sh:104, quem-mais-le=bin/sombra.sh:115, bin/sonda_leitura.sh:104, bin/simular_folha.sh:68, juizes novos=0, padrao=n/a (instrumento)
 
-## 02/01 05:39 · sessao 3eedc238b04d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar a suíte | onde: app/core/tests/test_medida_turno_do_par.py:430
-
-- **H-1:** registrado `ponto/management/commands/escalonar_chamados_supervisao.py::_em_janela_comercial` na ordem solicitada (430).
-- **H-2:** reunidos os argumentos `uf` e `municipio`, antes nas linhas 499–500 de `app/chamados/tests/test_porta_chamado_ciclo.py`. A linha resultante tem 140 colunas e a AST permaneceu idêntica.
-
-**Teto conferido contra o pai da BASE:**
-
-- Produto: 24/35 linhas.
-- Testes: 70/70 linhas (39 + 1 + 30). [nao verificado]
-
-**Mutante:** retirar a entrada da linha 430 reproduz o motivo do RED registrado em `x_1_queda.txt:1`, pela igualdade exigida em `app/core/tests/test_medida_turno_do_par.py:653`.
-
-Diff entregue na cópia, sem commit. Suíte e morte do mutante [nao verificado], conforme solicitado. [nao verificado]
-
-## 02/01 05:28 · sessao 7c3735eca094 · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/tests/test_fila_por_causa.py:314
-
-Diff entregue na cópia, sem commit. Sintaxe Python e `git diff --check` conferidos. Execução dos testes [nao verificado]. [nao verificado]
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| F-1 | Uma chamada ao leitor de disputas em lote. `app/chamados/services/fila_por_causa.py:208` |
-| F-2 | Perguntas e decisões carregadas previamente, entregues ao juiz existente. `app/chamados/services/fila_por_causa.py:209-235` |
-| F-3 | Mapa de colaboradores e `tranca_da_consulta` existentes. `app/chamados/services/fila_por_causa.py:211-218` |
-| F-4 | Célula carregada junto ao chamado. `app/chamados/services/fila_por_causa.py:163` |
-| F-5 | `toques` reaproveita `p['dias']`. `app/chamados/services/fila_por_causa.py:328` |
-| F-6 | Preservada a condição de feriado, inclusive FERI-01. `app/chamados/services/fila_por_causa.py:237` |
-| F-7 | Erro na busca em lote propaga e interrompe a partição inteira. `app/chamados/services/fila_por_causa.py:208` |
-| F-8 | Casos por gaveta e custo com 3 e 12 pessoas distintas. `app/chamados/tests/test_fila_por_causa.py:282-327` |
-
-### Teto
-
-| Arquivo | Linhas adicionadas | Teto |
-|---|---:|---:|
-| `app/chamados/services/fila_por_causa.py` | 24 | 45 |
-| `app/chamados/tests/test_fila_por_causa.py` | 90 | 90 |
-
-15 testes novos, sendo o maior de 14 linhas. `app/chamados/tests/test_fila_por_causa.py:282-327`
-
-### Consultas esperadas
-
-**19 consultas tanto para 3 quanto para 12 chamados**, pela composição estática abaixo. Medição efetiva [nao verificado].
-
-| Origem | Consultas |
-|---|---:|
-| Fila, colaborador, empresa e célula (`fila_por_causa.py:163`) | 1 |
-| Vínculos (`escala/alimentacao.py:354`) | 2 |
-| Feriados (`fila_por_causa.py:179`) | 1 |
-| Fase (`fila_por_causa.py:186`) | 1 |
-| Batidas e dias previstos (`fila_por_causa.py:192-204`) | 2 |
-| Disputas diretas e por destino (`chamados/services/fio.py:167`) | 2 |
-| Perguntas e decisões (`fila_por_causa.py:209-210`) | 2 |
-| Trancas das duas competências (`chamados/juizes.py:1225`) | 2 |
-| Usuário sistema e trilhas de toque do dia trancado (`chamados/juizes.py:1426-1532`) | 6 |
-| **Total** | **19** |
-
-A leitura da tranca depende das combinações distintas de empresa e competência. `app/chamados/juizes.py:1225-1230`
-
-### RED e cinco defeitos a plantar
-
-O teste de custo deve cair na BASE pelas consultas individuais de disputa, célula, perguntas e tranca. `app/chamados/tests/test_fila_por_causa.py:314` — RED efetivo [nao verificado].
-
-| Defeito | Trecho literal → troca | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| Busca individual | `disputas_do_chamado_em_lote([ch.pk for ch in fila])` → `{pk: d for ch in fila for pk, d in disputas_do_chamado_em_lote([ch.pk]).items()}` | `test_consultas_independem_do_tamanho` |
-| Abandono do juiz | `if disp.respostas_sem_veredito(perguntas=perguntas):` → `if perguntas:` | `test_resposta_validada`, `test_resposta_materializada`, `test_resposta_trancada` |
-| Tranca individual | `with tranca_da_consulta(perguntas):` → `with tranca_da_consulta([]):` | `test_consultas_independem_do_tamanho` |
-| Célula sob demanda | `.select_related('colaborador__empresa', 'celula')` → `.select_related('colaborador__empresa')` | `test_consultas_independem_do_tamanho` |
-| Recálculo dos dias | `dias = p.get('dias')` → `dias = None` em `toques` | `test_consultas_independem_do_tamanho` |
-
-Locais dos mutantes em `app/chamados/services/fila_por_causa.py:208`, `:235`, `:218`, `:163` e `:328`. Certificação dos cinco [nao verificado].
-
-Os casos por regra têm resultado esperado declarado diretamente, incluindo as cinco situações de disputa e as demais gavetas. Seus selos devem passar também na BASE. `app/chamados/tests/test_fila_por_causa.py:282-312`
-
-Redução do tempo em produção [nao verificado].
-
-## 02/01 05:23 · sessao 11a9b5a347ec · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: corrigir selo e cura destrutiva | onde: bin/tests/test_recursos_sourced.sh:103 e bin/sombra_db.sh:83
-
-**1. Nascimento — nenhum caminho alternativo encontrado na cópia.**
-
-O nascimento declara `--shm-size` e o ajuste termina na conferência obrigatória. `bin/sombra_db.sh:96-115`
-
-**Fila 1.** O compose principal está ignorado pelo Git e ausente da cópia. Seu conteúdo efetivo está [nao verificado]. A documentação confirma que o banco nasce fora dele. `.gitignore:41`, `app/docs/INFRA.md:45-48`
-
-**2. O que para enquanto o banco tem 64 MiB**
-
-| Leitor | Consequência |
-|---|---|
-| `sombra.sh` | Mostra a divergência e sai 1. Para o refazer completo, bloco, `--rodar` e `--com-a-sombra`. `bin/sombra.sh:86,113-118,329,455,592,623` |
-| `sonda_leitura.sh --sombra` | Sai 1 antes da sonda, ocultando a mensagem detalhada da conferência. `bin/sonda_leitura.sh:103-105` |
-| `simular_folha.sh` | Consulta o carimbo e a cobertura da competência. Pode prosseguir com 64 MiB se ambos estiverem válidos. `bin/simular_folha.sh:68-70`, `bin/sombra.sh:545-568,219-231` |
-
-O cron encadeia refazer e bloco com `&&`. Portanto, o ensaio noturno para antes do bloco. `app/config/crons.py:404`
-
-**Fila 2.** A conferência do carimbo, usada também pelo deploy, pela trava e pelo placar, continua sem verificar ShmSize. O refazer incremental também não chama `garantir_sombra_db`. `bin/deploy.sh:144`, `bin/trava.sh:52`, `bin/placar_code.sh:155`, `bin/sombra.sh:195-217,545-568`
-
-**3. Cura — bloqueio adicional**
-
-A cura específica de ShmSize tem a ordem correta e preserva o volume nomeado. O script não executa remoção nem parada automática. `bin/sombra_db.sh:46,69-71,91-115`
-
-**Bloqueio 1.** Se também falhar o login TCP, a mesma conferência imprime uma instrução preexistente de `docker volume rm $VOL`. Segui-la elimina o volume que a nova cura manda preservar. Os dois diagnósticos podem aparecer na mesma execução. `bin/sombra_db.sh:68-84,100`
-
-**4. Memória — fila 3**
-
-- Contêiner: 3.072 MiB − 256 MiB de shm − 384 MiB de `shared_buffers` = **2.432 MiB** para os demais consumos. `bin/recursos.sh:78-83`, `bin/sombra_db.sh:48,97-98`
-- Máquina: 16 GB declarados. Seis cadeias de 2 GiB mais o teto de 3 GiB da sombra já somam 15 GiB nominais. `bin/recursos.sh:2,66-78`
-
-O tamanho cabe no teto padrão individual. O consumo simultâneo efetivo e eventuais sobrescritas de `SOMBRA_DB_MEM` estão [nao verificado].
-
-**5. Selo — bloqueio 2**
-
-Trocar `268435456` por `67108864` em `bin/recursos.sh:83` faria o banco nascer novamente com 64 MiB e aceitar esse mesmo tamanho na conferência. `bin/sombra_db.sh:68,98`
-
-O selo continuaria verde por leitura estática. Cobra a referência à variável, mas nunca seu valor. `bin/tests/test_recursos_sourced.sh:97-103`
-
-Falta o quarto defeito no ensaio de mutação. Os três apresentados em `x_4_prova.txt:3-5` não exercitam essa redução.
-
-**6. Mensagem do commit — fila 4** [nao verificado]
-
-- **64 MB, pico e estouro:** sustentados pelo erro raspado e pela medida. `x_2_medida.txt:1-3`
-- **Ensaio vermelho em 02/01, passo 0732:** [nao verificado].
-- **Sem ensaio verde nada sobe:** afirmação absoluta incorreta. Existem exceções no portão do deploy. `bin/deploy.sh:133-149`
-- **Nascimento com 256 MiB e recusa de tamanho inferior:** verdadeiro pela leitura do código. `bin/recursos.sh:83`, `bin/sombra_db.sh:68-71,98`
-- **Recriação manual preservando o volume:** verdadeira para a cura específica de ShmSize, ressalvado o bloqueio 1. `bin/sombra_db.sh:69-71,83`
-- **Conclusão bem-sucedida da consulta após a recriação:** [nao verificado]. O anexo x_4 comprova o selo, não a consulta.
-
-Conferência exclusivamente por leitura.
-
-## 02/01 05:19 · sessao 437da90a559a · SOMBRA-MEMORIA-COMPARTILHADA · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar RED e recriar o banco no pouso | onde: bin/sombra.sh:115
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-**Decisões**
-
-- S-1. Declarados 256 MiB, com data e pico medido. `bin/recursos.sh:81-84`
-- S-2. Acrescentado `--shm-size "$SOMBRA_DB_SHM_BYTES"`. `bin/sombra_db.sh:98`
-- S-3. Conferência em bytes, recusa abaixo do mínimo e instrução de cura manual preservando o volume. `bin/sombra_db.sh:64-71,88`
-- S-4. Ramo de `docker update` intacto. `bin/sombra_db.sh:103-106`
-- S-5. **Recriação obrigatória no mesmo ato do pouso.** Com 64 MiB, a guarda falhará e encerrará o ensaio antes do bloco. `bin/sombra.sh:86,113-117,455`
-- S-6. Três cobranças estáticas acrescentadas ao selo existente. `bin/tests/test_recursos_sourced.sh:97-100`
-
-**RED e mutantes a plantar**
-
-| Trecho literal | Troca | Selo que deve cair |
-|---|---|---|
-| `--shm-size "$SOMBRA_DB_SHM_BYTES"` (`bin/sombra_db.sh:98`) | Remover a linha | `bin/tests/test_recursos_sourced.sh:97` |
-| `{{.HostConfig.ShmSize}}` (`bin/sombra_db.sh:64`) | `{{.HostConfig.Memory}}` | `bin/tests/test_recursos_sourced.sh:99` |
-| `rc=1; }` (`bin/sombra_db.sh:71`) | `rc=0; }` | `bin/tests/test_recursos_sourced.sh:100` |
-
-As três cobranças encontram suas respectivas regras ausentes na BASE. RED e mordidas aguardam certificação pelo Code. [nao verificado]
-
-**Teto** (`git diff --numstat`)
-
-| Arquivo | Linhas inseridas |
-|---|---:|
-| `bin/recursos.sh` | 5 |
-| `bin/sombra_db.sh` | 6 |
-| `bin/tests/test_recursos_sourced.sh` | 6 |
-
-Produto **11/25**. Teste **6/15**. [nao verificado]
-
-`bash -n` e `git diff --check` passaram nos arquivos alterados. Suíte, mutantes e suficiência em execução [nao verificado]. [nao verificado]
-
-_3437 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
