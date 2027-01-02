@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:50** · publicado em **02/01/2027 06:50** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:53** · publicado em **02/01/2027 06:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:53 · sessao d74c80f9d945 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: conferir freezegun e rodar na pista | onde: app/chamados/tests/test_fila_por_causa.py:97
+
+- **J-1.** Decorador transferido para `_Base`, com uma linha adicionada e uma removida. Teto respeitado. (`app/chamados/tests/test_fila_por_causa.py:97,248`)
+- **J-2.** O feriado usa `self.DIA`, os toques usam semanas derivadas dessa data e o lote usa datas fixas. Nenhum ajuste adicional necessário pela leitura. (`app/chamados/tests/test_fila_por_causa.py:186,225,235,249-250`)
+- **J-3.** `FormaDaParticaoTest` e `GavetaDeSobraTest` consultam apenas constantes. (`app/chamados/tests/test_fila_por_causa.py:44-94`)
+
+**RED por leitura:** na BASE, três subclasses herdavam a preparação com relógio real. O mutante é devolver o decorador à classe do lote, restaurando essa falha. (`app/chamados/tests/test_fila_por_causa.py:119,132,182,209,248`)
+
+O freezegun está declarado em `app/requirements.txt:43`, mas não foi localizado no ambiente Python disponível. A implementação de `setUpClass` e `tearDownClass` permanece [nao verificado].
+
+Diff entregue na cópia. Suíte e banco não executados. Sem commit. [nao verificado]
 
 ## 02/01 06:50 · sessao 5ec0a8562495 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -635,77 +649,4 @@ Os 12 especiais têm outro escritor identificado. Das cinco nominais, nenhuma po
 
 A BO-354 permanece congelada conforme a linha do anexo, também localizada em `app/docs/BACKLOG.md:1334`.
 
-## 02/01 06:23 · sessao ab651c3f8039 · ENTRADA-LOTE85-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/PROMPTS.md:3502
-
-**ENTRADA-LOTE85-0201 — 02/01/2027**
-
-O critério vigente exige bug provado travando a fila para abrir instrumento novo. A existência de um mutante sobrevivente, sozinha, não satisfaz esse corte. `app/docs/PROMPTS.md:3502`
-
-**Respostas comuns às perguntas (2)–(6)**
-
-- B — Dano ou bloqueio desde 01/12/2026 [nao verificado] para todos os itens, salvo 1211, cuja cura já pousou. Os logs citados não estão disponíveis [nao verificado]. [nao verificado]
-- (3) — As saídas existentes são os selos, avisos e registros indicados na tabela. Aplica-se o encerramento pela `CLAUDE.md:267-283`.
-- (4) — Pelos arquivos identificados, nenhum instrumento cruza diretamente as obras guardadas. Exceção de leitura indireta no piloto 1225, indicada abaixo. Dependências adicionais [nao verificado].
-- (5) — Teto de **0 voltas de construção** para todas as saídas propostas. Nenhuma exige alteração de motor, exportada, escala, vínculo ou migration. `app/docs/CORTES.md:1208`, `app/docs/LEIS.md:67`
-- (6) — FOCO-PRODUTO-V2-1312-0225 esperava três pousos, cumpridos em 13/12 às 14:22. Permanecem o corte FIM-DAS-FERRAMENTAS e as exceções expressamente autorizadas. `app/docs/PROMPTS.md:3870,3502`, `app/docs/RELATO.md:11044-11045`, `app/docs/CORTES.md:3510,4267,4296,5157`
-
-**Tabela de decisão.** A coluna BACKLOG refere-se a `app/docs/BACKLOG.md`. As sondas são propostas de medição, sem execução nesta leitura.
-
-| BACKLOG | Item | A / (0)–(1): situação no commit | (2) Medida ou sonda mínima | Saída | Motivo | [nao verificado]
-|---|---|---|---|---|---|
-| 1042 | Hora de lista/log | Sim. Selo só lê títulos do RELATO. Mãe fechada em 11/12. `bin/tests/test_hora_da_secao_nao_e_futura.sh:33-54,75-85`, `app/docs/BACKLOG.md:1041` | 3 reincidências em 01/11, BACKLOG:1042. Sonda: horários contra publicação. | FECHAR | Obra-mãe encerrada, dano recente sem prova. |
-| 1063 | Opus cancelado | Não. Conta handback REPROVADO. `bin/disjuntor.py:880-895,1467-1468` | 1 disparo em 17/11, BACKLOG:1063. | JA FAZ | Cancelamento sem veredito não alimenta contador. |
-| 1064 | Frase/número | Não. Igualdade da frase inteira FP/FR. `bin/tests/test_recusa_estado.sh:137-186` | [nao medido]. Sonda: divergência frase/contador. | JA FAZ | Selo compara frase completa. |
-| 1065 | Saída escondida | Sim. Descarte de saída permanece. `bin/tests/test_recusa_estado.sh:230` | [nao medido]. Sonda: falhas com motivo oculto. | FECHAR | Falha diagnóstica sem bloqueio recente comprovado. |
-| 1066 | Dois relógios | Parcial. Recusas compartilham dia; outros placares releem relógio. `bin/gerar_estado.py:80,250-256,275-280,407` | Igualdade host/container anotada em 17/11, :250. Sonda: virada do dia. | FECHAR | Caminho principal corrigido; dano residual sem prova. |
-| 1067 | Reatribuição AST | Não para Assign comum. Igualdade e uma atribuição exigidas. `bin/tests/test_recusa_estado.sh:33-47` | [nao medido]. Sonda: mutante de reatribuição. | JA FAZ | Reatribuição comum coberta. |
-| 1068 | 1. `hoje` reatribuído | Sim, lacuna do selo. Código corrente recebe dia único. `bin/tests/test_recusa_estado.sh:39-47`, `bin/gerar_estado.py:251-256,407` | Mutante rc=0 em 17/11, BACKLOG:1068. | FECHAR | Lacuna sintética sem dano recente provado. |
-| 1068 | 2. Walrus | Sim. Selo inspeciona Assign, não NamedExpr. `bin/tests/test_recusa_estado.sh:39-47` | Mutante rc=0 em 17/11, BACKLOG:1068. | FECHAR | Lacuna sintética sem dano recente provado. |
-| 1069 | 3. Dict | AST permissiva; hash protege alteração. `bin/tests/test_recusa_estado.sh:57-83` | [nao medido]. Sonda: dict alterado. | JA FAZ | Guarda existente já impede alteração. |
-| 1069 | 4. Esperado duplicado | Sim. `bin/recusa_estado.py:67`, `app/core/recusa_critica.py:138` | [nao medido]. Sonda: divergência dos esperados. | FECHAR | Duas fontes sem divergência real provada. |
-| 1069 | 5. Relógio CLI | Sim. `bin/recusa_estado.py:41,64,81-82` | [nao medido]. Sonda: execução na meia-noite. | FECHAR | Corrida residual sem ocorrência comprovada. |
-| 1069 | Mensagem do selo | Sim, mensagem genérica. `bin/tests/test_recusa_estado.sh:19,47,230` | [nao medido]. Sonda: motivo oculto por falha. | FECHAR | Diagnóstico insuficiente sem bloqueio provado. |
-| 1104 | Relógio PDC | PDC não pousada; CLI atual opera disjuntor sem PDC. `app/docs/BACKLOG.md:988`, `bin/disjuntor.py:4913-4918` | 9 voltas em 31/10, BACKLOG:988. | ESPERA PALAVRA | Desenho da obra-mãe estacionado por Ronald. |
-| 1105 | Painel PDC | PDC não pousada; painel genérico representa dúvida. `bin/disjuntor.py:4829-4832` | [nao medido]. Sonda da candidata guardada. | ESPERA PALAVRA | Mesmo corte de desenho da PDC. |
-| 1127 | 1. Outra obra na pergunta | Não. Parser separa cabeça e pergunta. `bin/disjuntor.py:1125-1134`, `bin/tests/test_disjuntor.sh:936-938` | [nao medido]. Sonda: caso 25 existente. | JA FAZ | Obra citada na pergunta não libera B3. |
-| 1127 | 2. Mutante uppercase | Parcial. Caso 25 cobre linha inteira; caixa isolada ainda escapa. `bin/tests/test_disjuntor.sh:909-911,936,954-959` | [nao medido]. Sonda: O9A versus O9a. | FECHAR | Lacuna residual sem consequência provada. |
-| 1127 | 3. Fullmatch | Não. Validação e casos presentes. `bin/disjuntor.py:753-758`, `bin/tests/test_disjuntor.sh:900-911` | [nao medido]. Sonda: cauda inválida. | JA FAZ | Cauda já julgada pelo parser. |
-| 1127 | 4. Segundo RELATO | Não. Marcador encerra topo após linha útil. `bin/hook_stop_fila1.py:540-570` | [nao medido]. Caso existente `bin/tests/test_parei_estaciona_so_a_obra.sh:206-213`. | JA FAZ | Limite do topo implementado. |
-| 1127 | 5. UTF-8 após 8 KB | Sim, possível cauda não decodificada. `bin/disjuntor.py:1320-1352` | [nao medido]. Sonda: byte inválido após 8 KB. | FECHAR | Nenhuma recusa indevida recente provada. |
-| 1129 | PISTA no anexo | Sim. ANEXO_CHEIO não inclui PISTA; rito atual também mora na skill. `bin/disjuntor.py:2967-2970,3098-3105`, `.claude/skills/suite-e-pistas/SKILL.md:16-18` | [nao medido]. Sonda: instrução perdida por chamada. | FECHAR | Ausência de PISTA sem dano demonstrado. |
-| 1131 | Contexto sem conduta | Gerador não localizado nesta cópia [nao verificado]. Candidata guardada, teto resolvido por ponteiros. `app/docs/BACKLOG.md:1212`, `app/docs/PROMPTS.md:1729` | 42,7 KB em 31/10; A/B do complemento [nao medido]. `app/docs/RELATO-ARQUIVO.md:48234` | FECHAR | Complemento sem efeito próprio comprovado. |
-| 1147 | Universo do push | Não. Universo de commits delimitado. `bin/tests/test_lei_akita.sh:475-481,507-539` | [nao medido]. Sonda: universo do próximo push. | JA FAZ | Selo julga universo correto. |
-| 1147 | Lápides e padrão | Presentes os dois registros e mutante. `app/docs/LAPIDES.md:804-805`, `bin/tests/test_lei_akita.sh:816-841` | 2 commits identificados em 31/10, BACKLOG:1147. | JA FAZ | Padrão e lápides registrados. |
-| 1148 | Pre-push e JA VERDE | Não. Selo executado antes do atalho. `bin/pre-push.sh:33-38,66-70` | [nao medido]. Sonda: commit posterior à régua. | JA FAZ | Guarda antecede o atalho. |
-| 1148 | Mutantes merge/piso | Casos presentes. `bin/tests/test_lei_akita.sh:818-841,1006-1011` | [nao medido]. Sonda: mutantes existentes. | JA FAZ | Merge e piso têm cobertura escrita. |
-| 1174 | a. p_teste | Absorvido. Testes agora são do Codex pela regra nova. `CLAUDE.md:329-335`, `bin/codex_pergunta.sh:320-335` | [nao medido]. Sonda: recusa indevida por caminho. | JA FAZ | Corte posterior substituiu a restrição. |
-| 1174 | b. Caminho relativo | Não. p_fora deixou de liberar opus; retorna NEG_MODELO. `bin/disjuntor.py:4023,4126-4150,4220-4226` | [nao medido]. Sonda: ARQUIVOS relativo a app/. | JA FAZ | Caminho sozinho não autoriza opus. |
-| 1174 | c. RAIAS 3 | Não. Lista literal comparada. `bin/tests/test_agente_no_modelo.sh:387-391` | [nao medido]. Sonda: alterar lista sintética. | JA FAZ | Selo já compara a lista. |
-| 1174 | d. tblib | Contador, dependência e teste existentes. `app/chamados/management/commands/tblib_ausente_na_imagem.py:15-20`, `app/requirements.txt:50`, `app/core/tests/test_contract_tblib_no_paralelo.py:24-49` | [nao medido]. Sonda: contador existente. | FECHAR | Ausência efetiva na imagem [nao verificado]. |
-| 1182 | Clear sem marco | Risco permanece se SessionStart não dispara. Caso correlato fechado em 11/12 sem mexida. `bin/hook_stop_fila1.py:1379-1415`, `.claude/settings.json:49-57`, `app/docs/BACKLOG.md:2871` | 64% versus 17,6% em 30/10, BACKLOG:1182. Sonda: evento clear versus marco. | FECHAR | Reincidência desde dezembro [nao verificado]. |
-| 1206 | B4-CODEX | Absorvido por aviso e medida. `bin/disjuntor.py:160-162,2925-2932,4810-4818`, `app/docs/PROMPTS.md:3044-3045` | [nao medido]. Sonda: orçamento diário publicado. | JA FAZ | Corte posterior converteu B4 em aviso. |
-| 1206 | ANEXO-ENXUTO | Implementado. `bin/disjuntor.py:2965-2968,3093-3105` | [nao medido]. Sonda: negativas de anexo cheio. | JA FAZ | Guarda existe. |
-| 1206 | C1-PISO | Implementado pelo piso medido. `bin/hook_stop_fila1.py:1414-1429`, `bin/orcamento_contexto.py:287-294,435-439` | [nao medido]. Sonda: limiar versus disparo. | JA FAZ | Gatilho lê piso medido. |
-| 1206 | ESTADO | Publica medidas. `bin/gerar_estado.py:276-282`, `bin/disjuntor.py:4821-4847` | [nao medido]. Sonda: publicação corrente. | JA FAZ | Medidas já aparecem no ESTADO. |
-| 1211 | Máscara 0x | Não. Ordem corrigida e casos fixos escritos. `bin/tests/test_b3_solta_sozinho.sh:2012-2017,2148-2189` | 17/12, 1 falso vermelho entre 140 selos. Em 20/12, 142 verdes. `app/docs/RELATO.md:15457,4798` | JA FAZ | Absorvida pela B3-SOLTA-INSTAVEL, BACKLOG:1208. |
-| 1212 | AGENTS e selo | Candidata guardada; gerador não localizado [nao verificado]. `app/docs/BACKLOG.md:1212` | A/B original 4×4, 30/10. `app/docs/RELATO-ARQUIVO.md:48739` | FECHAR | A/B neutro, nenhum desbloqueio demonstrado. |
-| 1212 | Brief independente | Wrapper recebe pergunta integral. `bin/codex_pergunta.sh:955-981`; conduta atual em `app/docs/CORTES.md:1154` | [nao medido]. Sonda: viés por hipótese no brief. | FECHAR | Conduta existente; dano não comprovado. |
-| 1212 | Texto GPT-6 e remedição | Candidata não pousada. `app/docs/BACKLOG.md:1212` | Remedição neutra, 30/10. `app/docs/RELATO-ARQUIVO.md:48736` | FECHAR | Nenhum ganho comprovado. |
-| 1225 | B1 dias | Absorvido pela UI-RESCISAO, pousada em 06/12. `app/templates/folha/_rescisao_posicao.html:43-52`, `app/docs/BACKLOG.md:1545` | [nao medido]. Sonda: divergência dos dias exibidos. | JA FAZ | Dias já apresentados na gaveta. |
-| 1225 | B4 retenções | Absorvido pelo informativo ao DP. `app/folha/export.py:1466-1478`, `app/templates/folha/_rescisao_posicao.html:76-78`, `app/docs/CORTES.md:881` | [nao medido]. Sonda: informação faltante ao DP. | JA FAZ | Corte posterior governa a saída. |
-| 1225 | Papel construtor | Absorvido pela L-126. `app/docs/LEIS.md:149`, `bin/codex_pergunta.sh:1145-1149` | [nao medido]. Sonda: chamadas pelo papel. | JA FAZ | Construtor é papel implementado. |
-| 1230 | Cópia, sandbox, cabeçalho | Pousado em 29/10. `bin/codex_pergunta.sh:928-981,1158-1159`, `app/docs/RELATO-ARQUIVO.md:49079-49083` | [nao medido]. Sonda: chamada pelo wrapper. | JA FAZ | Via de leitura implementada. |
-| 1230 | Teto e sessão | Teto atual 6, sessão registrada. `bin/codex_pergunta.sh:147-148,1268`, `CLAUDE.md:340` | [nao medido]. Sonda: simultaneidade efetiva. | JA FAZ | Teto posterior e registro implementados. |
-| 1230 | Conduta do verificador | Escrita na skill. `.claude/skills/cura-e-selos/SKILL.md:32-37` | [nao medido]. Sonda: briefs com hipótese. | JA FAZ | Regra de independência registrada. |
-
-**Cortes que merecem registro específico**
-
-- **1104/1105:** PDC-DESENHO, de 31/10, mandou estacionar antes da décima volta, sem prazo de retomada. Pergunta: **Ronald autoriza reabrir a PDC com juiz único da causa da morte do mutante e novo teto?** `app/docs/PROMPTS.md:1768`, `app/docs/RELATO-ARQUIVO.md:48136,46220`. Literal próprio no CORTES [nao verificado].
-- **1212:** CONSTRUTORES-EM-VOO condicionou o pouso à entrega dos briefs F1/V-FASE. Palavra pessoal obrigatória [nao verificado]. `app/docs/BACKLOG.md:1212`, `app/docs/RELATO-ARQUIVO.md:46522`
-- **1225:** Eventual mudança dos juízes de turno e férias cruzaria PIRAMIDE-DOS-JUIZES. A gaveta já consome essas fontes. `app/folha/services/rescisao.py:127-134`
-
-**Nenhuma obra abre.** Portanto, não há pedido de construtor a preparar pelo critério de `app/docs/PROMPTS.md:3502` e `CLAUDE.md:273-283`.
-
-_3478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
