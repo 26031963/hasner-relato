@@ -34234,3 +34234,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:38 ENTRADA-DE-OBRA PILULA-UMA-MEDIDA: dois itens do lote 99 não abrem: botões de editar a quem só lê ausência (0 de 751 contas) e a cor da falta, que fica na fila porque a volta dela acabou ontem (laco_tela3)
 - 08:42 colhido PILULA-UMA-MEDIDA construtor_vincular/r.rc (08:40 rc=0): 9 de 12 de produto e 15 de 30 de teste; commit 5abe16cac7 em refs/rescaldo/vincular-app1; seis checagens verdes e a do import vermelha só pelo módulo do livro, que sobe com o c78
 - 08:42 DESPACHO PILULA-UMA-MEDIDA: prova com cinco defeitos plantados -> pistas; leitura do diff -> Codex verificador
+- 08:45 colhido PILULA-UMA-MEDIDA verif_vincular1/r.rc (08:44 rc=0): 0 seguram, 3 na fila; as duas telas concordam nos sete casos de login e aplicativo, sem consulta nova ao banco
