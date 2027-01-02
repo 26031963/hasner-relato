@@ -3,6 +3,33 @@
 > Ultima resposta processada: **01/01/2027 21:17** · publicado em **01/01/2027 21:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
+## 01/01 21:17 · sessao 927a0736510e · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessao rodar RED, mutantes e suite | onde: app/templates/colaboradores/editar.html:263
+
+Troca aplicada integralmente. Os nove hashes resultantes coincidem com `x_1_troca.patch`. [nao verificado]
+
+**Decisões**
+
+- T-1. Calendário e Espelho leem `cor_dia` do juiz. (`app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206`)
+- T-4. Os dez comandos receberam `escapejs`. A varredura estática encontrou zero confirmações restantes com interpolação crua de nome. (`app/colaboradores/tests/test_gaveta_da_ficha.py:106-107`)
+
+**Ressalvas ao anexo**
+
+- A linha de disparar onboarding passou de 238 para 247 colunas, ultrapassando o teto. (`app/templates/colaboradores/editar.html:263`)
+- O fallback do calendário conserva o texto laranja, mas altera a borda de `#fdba74` para `#c2410c66`. (`app/templates/colaboradores/partials/_calendario_grade.html:110`)
+
+Preservei exatamente o anexo conforme solicitado.
+
+**Mutantes para a sessão**
+
+- Restaurar as cores fixas da falta, separadamente no calendário e no Espelho. (`app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:222-230`)
+- Retirar cada um dos dez `escapejs`, individualmente. (`app/colaboradores/tests/test_gaveta_da_ficha.py:96-107`)
+
+**Teto:** produto **12/25**, testes **29/100**, conforme o diff dos nove arquivos. [nao verificado]
+
+RED, mutantes e suíte [nao verificado]. Entrega sem commit. [nao verificado]
+
 ## 01/01 21:17 · sessao 8762919c0ae0 · - · - · origem=Ronald (tmux)
 
 Central conferida e referências enviadas ao agente principal. Os pontos decisivos são:
@@ -818,13 +845,4 @@ Os anexos x_6 e x_7 informam zero casos nas três competências e 25 células ed
 
 Consultas somente de leitura, referências complementares e limites encaminhados ao agente principal.
 
-## 01/01 21:00 · sessao 9882ee82164b · - · - · origem=Ronald (tmux)
-
-- **2800 — FECHAR.** O erro de trilha permanece em `app/ponto/portas/celula.py:1605-1610`. A sombra registrou zero voltas em 13/12, e a condição de reabertura é o primeiro uso (`app/docs/BACKLOG.md:2799`).
-- **2801 — FECHAR.** A IDA continua abrindo a guarda pelo motivo e mandando relavrar após o processamento pela porta (`app/ponto/management/commands/aplicar_col900.py:234-255`). Impacto [nao medido].
-- **2802 — FECHAR.** A gravação do ANTES precede a fotografia durável (`app/ponto/management/commands/aplicar_col900.py:79-90`). O teste existente verifica a parada antes da porta (`app/ponto/tests/test_reverter_exportada_sem_banco.py:248`). Impacto [nao medido].
-- **2813 — FECHAR.** A janela global ainda existe (`app/chamados/management/commands/disparar_perguntas_competencia.py:90-93`). A sombra registrou zero omitidos e excedentes em 13/12 (`app/docs/BACKLOG.md:2812`). O contador cruza o livro dos toques em `app/chamados/management/commands/vigiar_fio_morto.py:209`.
-
-Consultas, exemplos e referências completos enviados à consolidação. Nenhum corte específico de espera por palavra foi encontrado para os itens 2801/2802 [nao verificado].
-
-_3184 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

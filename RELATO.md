@@ -1,6 +1,7 @@
 
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (21:04 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+RESPONDIDA por REARMA B3 QUARENTENA-VENCIDA (01/01 21:17:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! QUARENTENA-VENCIDA B3 | espera Ronald (21:13 01/01) -- as pautas na ficha: a leitura final reprovou uma vez por uma linha de lista de teste, a volta foi aprovada por outra leitura às 20:55 com zero bloqueios, e a trava não solta sozinha porque nove commits de prova, da sessão, saíram sem a linha da obra. Custo de esperar: é a primeira peça do comboio c77 e segura as outras duas, a ciência de HE e a tabela do livro, a partir do pouso
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -33487,3 +33488,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:10 colhido AEJ-GERADOR r_tabela/r.rc (21:08 rc=0): a tabela sozinha com os censos e as migrations verdes
 - 21:10 colhido AEJ-GERADOR verif_tabela/r.rc (21:09 rc=0): leitura do Codex da tabela sozinha
 - 21:11 LEITURA FINAL da tabela do livro: APROVADO árvore 4967214480, zero bloqueios, seis na fila (AEJ-GERADOR/final/laudo_tabela.md); as portas sobem no c78 com leitura própria
+- 21:13 aval Ronald SUPERVISOR-GRUDADO-0101-2115 recebido: três assuntos, duas obras; registrado no PROMPTS, CORTES, LEIS, BACKLOG e nos avisos das quatro telas aprovadas
+- 21:13 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conferência do aval e dossiê do supervisor nas três telas -> Codex
+- 21:13 DESPACHO PILULA-UMA-MEDIDA: dossiê da gaveta da ficha e da página solta da regularização -> Codex
+- 21:15 colhido PILULA-UMA-MEDIDA laco_tela2/r.rc (21:12 rc=0): mesma classe; DECIDIDO PELA LEI PRINCIPIO e ENTRADA-DE-OBRA item (5): a peça se reduz, sobem a cor da falta e o nome com apóstrofo, e o lugar do teclado nos Postos vai para a fila; contestável
+- 21:15 DESPACHO PILULA-UMA-MEDIDA: construtor da peça reduzida (construtor_tela8) -> Codex, prova r_tela4 na pista
+- 21:15 colhido AEJ-GERADOR dossie_p2a/r.rc (21:05 rc=0): dossiê da parte 2A pronto, 344 e 455 linhas; DECIDIDO PELA LEI AEJ-NUMERO-E-CODIGO-0101-1605 e contrato P2-4 e P2-11: toda linha do livro ganha número, inclusive a confirmação do navegador, e CPF que não serve não gera número, vira pendência, porque CPF não se inventa; contestável enquanto o marco estiver desligado; abre com as portas do livro no ar
+- 21:15 colhido CENTRAL-DE-ACAO-LISTA-F5 c77/rodada_c1/elos/r.rc (21:12 rc=0): conferência dos três elos verde
+- 21:16 colhido O280 construtor_f9i/r.rc (21:15 rc=0): construtor da 9b pronto; o commit sai quando a prova r_k5 fechar
+- 21:16 superado CENTRAL-DE-ACAO-LISTA-F5 c77/rodada_b3/host/r.rc (21:04 rc=9): rodada b3 encerrada, a c1 vale
+- 21:16 superado CENTRAL-DE-ACAO-LISTA-F5 c77/rodada_b3/suite/r.rc (21:04 rc=9): rodada b3 encerrada, a c1 vale
+- 21:16 colhido ENTRADA-LOTE66-0101 r.rc (21:16 rc=0): 15 linhas lidas, nenhuma vira obra; destinos no BACKLOG; duas esperam palavra: PWA-FILA-OFFLINE-400 e a fatia 3 da O10-D-PERMUTA-RECIPROCA
+- 21:16 DESPACHO ENTRADA-LOTE67-0101: 15 linhas do BACKLOG para a entrada de obra -> Codex
+- 21:17 colhido SUPERVISOR-GRUDADO-0101-2115 r.rc (21:16 rc=0): conferência verde, zero divergência; os três assuntos seguem, primeiro o item (10), depois o (8), depois o supervisor nas três telas
