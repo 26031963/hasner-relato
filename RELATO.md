@@ -34461,3 +34461,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:29 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_sup5/r.rc (12:27 rc=0): DECIDIDO PELA LEI PRINCIPIO e LACO-MEDE-IMPACTO: não segura | contestavel; 0 pessoas, 0 minutos; o desencontro já existia, e a volta melhora a Central; vai para a lista
 - 12:31 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura final do supervisor -> opus; provas de Uniformes e de Uniformes no celular -> pista
 - 12:31 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor14/r.rc (12:31 rc=1): a linha apertada do vizinho verde, e o defeito pego pelo teste esperado, test_R10_barra_limpa_e_fragmento_detalhado; o rc=1 é só do nome cortado na lista
+- 12:35 colhido O280 construtor_f11h/r.rc (12:28 rc=0): a lista única de trechos construída, 170 de programa e 121 de teste (teto 280 e 340); commit em refs/rescaldo/f11h, checagens verdes
+- 12:35 DESPACHO O280: revisão da lista única -> Codex; prova r_f11h com oito defeitos plantados -> pista; medida do antes e depois em 11 e 12/2026 -> sonda só leitura
+- 12:36 colhido GESTAO-DE-CAMPO-CELULAR r_campo_uni7/r.rc (12:36 rc=0): Uniformes no celular refeito sobre o supervisor final; 166 testes verdes e os 13 defeitos pegos
