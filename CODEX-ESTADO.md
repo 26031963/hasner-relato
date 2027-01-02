@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:09** · publicado em **02/01/2027 01:09** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:10** · publicado em **02/01/2027 01:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:10 · sessao 2fb4e496fb20 · - · - · origem=Ronald (tmux)
+
+AP20 segue aberto. A API serve as opções gravadas, filtrando somente `OUTRO_MOTIVO` em dicionários do tipo hora. O juiz já valida todos os tipos e é consultado antes e depois da trava. `app/api/views.py:2520-2540`; `app/chamados/services/disputa_emissao.py:1616-1659,1686`.
+
+| Tipo | Regra da porta |
+|---|---|
+| Escolha | Resposta igual à opção textual ou ao `valor` do dicionário. `disputa_emissao.py:1621-1625` |
+| Hora | Aceita escapes do catálogo e formato HH:MM. Recusa `OUTRO_MOTIVO`. `disputa_emissao.py:1627-1634` |
+| Posto e escala | Converte resposta em inteiro e compara aos IDs das opções. `disputa_emissao.py:1638-1645` |
+| Data e hora | Valida o prefixo AAAA-MM-DD HH:MM. O catálogo não oferece opções nessa pergunta. `disputa_emissao.py:1635-1637`; `app/chamados/catalogo/perguntas.py:118-121` |
+
+Construção estimada em 10–12 linhas de produto e 25–30 de teste [nao verificado]. Criar o filtro junto ao juiz, conservar objetos e ordem, extrair o ID dos dropdowns ou valor das demais opções, normalizar como o POST e consultar a guarda. Manter a casca local da API com retorno imediato para opções vazias, preservando os testes AST isolados. `app/api/views.py:2629-2639`; `app/chamados/tests/test_ordem_historico_resolver.py:20,29-45`; `app/ponto/tests/test_resolver_passa_na_frente.py:225-240,292`.
+
+O APK está em outro repositório. `app/docs/CORTES.md:1959`. Formato JSON e URL permanecem compatíveis pela proposta. O funcionamento no APK instalado está [nao verificado].
+
+## 02/01 01:10 · sessao 4356a55db884 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: RED do lote 2 | onde: app/docs/LEIS-UI.md:39
+
+**a) Regras vivas**
+
+- O aval atende à L2 e à L4 da UI. A decisão fica na view e o template consome a resposta. app/docs/LEIS-UI.md:23-49.
+- A reabertura parcial da P4 está expressamente emendada no x_3. app/docs/CORTES.md:647.
+- O rito proposto respeita as regras de construção, verificação e pouso. CLAUDE.md:150-178. [nao verificado]
+
+**b) Os quatro lugares cobram `editar_ferias`**
+
+- Novo período — app/ferias/views.py:134.
+- Agendar — app/ferias/views.py:290.
+- Cancelar — app/ferias/views.py:350.
+- Criar primeiro período — mesma porta do Novo período, app/ferias/views.py:134.
+
+**c)** A L-9 corresponde ao aval, inclusive o Pronto e os cenários com e sem período. x_1_aval.txt:2-6 e x_4_pedido_ao_construtor.md:57-59, conforme anexos fornecidos.
+
+**d) Observações**
+
+1. O link Voltar para Férias também leva a uma porta que exige `ver_ferias`. app/templates/ferias/saldo.html:92, app/ferias/views.py:25.
+2. O teste citado no x_4 verifica a ausência do atalho, sem abrir o próprio saldo. app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:39.
+3. O selo de front deve cobrir as duas cascas ou provar pelo grafo de includes. .claude/skills/front-ui/SKILL.md:16.
+4. O aviso informa 751 contas, mas 26 + 719 somam 745. As seis restantes estão [nao verificado].
+5. Os anexos foram lidos pelo texto fornecido. Seu registro na cópia e o hash Git estão [nao verificado].
 
 ## 02/01 01:09 · sessao 47613ea926bb · - · - · origem=Ronald (tmux)
 
@@ -683,83 +725,4 @@ RESUMO: achado | fila M | proximo: medir decisões dos leitores | onde: app/cham
 
 **5. Limites:** correção real das datas, quantidade de dias dentro de cada disputa, decisões efetivamente alteradas, chamados encerrados e distribuição por módulo dos iguais [nao verificado]. O `git grep` não funcionou porque a cópia não contém repositório Git. Conferi os leitores com `rg`, incluindo importações com apelidos.
 
-## 02/01 00:39 · sessao b15f2950eef7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: respeitar o recorte autorizado na abertura | onde: app/colaboradores/views_uniformes.py:117
-
-**1. A volta**
-
-- Pedir repetido está curado. Separar, Entregar e Recusar continuam abrindo a gaveta quando o pedido pertence ao supervisor escolhido, inclusive após encerramento. `app/colaboradores/views_uniformes.py:117`, `:140`, `:146`.
-- Cancelar não é um ato de Uniformes. Fechar a gaveta continua disponível. `app/colaboradores/views_uniformes.py:156`, `app/templates/core/_drawer_generico.html:100`.
-- Lista e Histórico usam a mesma regra. `app/colaboradores/urls.py:10`, `:12`.
-
-**2. Aviso e casos extremos**
-
-- Aviso sem supervisor explícito ignora a escolha guardada e abre a gaveta normalmente. `app/core/filtro.py:79`.
-- Pedido inexistente, com supervisor escolhido, não abre. Sem escolha, tenta abrir e recebe 404. `app/colaboradores/views_uniformes.py:117`, `app/colaboradores/services/uniformes.py:235`.
-- Pedido sem posto ou sem dono abre com `sem` ou escolha vazia. Com supervisor nominal, fica fechado. `app/colaboradores/views_uniformes.py:56`.
-
-**3. Regressão encontrada**
-
-- A consulta nova ignora o recorte autorizado. A presença do comando de abertura revela a existência e pertinência de um pedido fora da visibilidade da conta. A gaveta propriamente dita continua protegida. `app/colaboradores/views_uniformes.py:117`, `:133`.
-- Uma consulta adicional somente quando há pedido no endereço e supervisor escolhido. Foto e PDF conservam suas regras. `app/colaboradores/views_uniformes.py:50`, `:71`, `:117`, `:253`.
-
-**4. Testes e teto** [nao verificado]
-
-- Nenhuma conferência anterior desapareceu. As igualdades foram reunidas e os três caminhos novos foram acrescentados. `app/colaboradores/tests/test_uniformes.py:56`, `:87`, `:319`.
-- Contagem manual de x_1 fornecido: produto **40/40**, teste **70/70**. Numstat independente [nao verificado]. [nao verificado]
-- Resultado da prova x_5 [nao verificado].
-
-**Fila anterior**
-
-- `q=` ou `pedido=` vazio suspende a escolha guardada. `app/colaboradores/views_uniformes.py:52`.
-- Navegação completa por mouse e teclado e futura peça 3 [nao verificado].
-
-## 02/01 00:38 · sessao 2f49eb32e2f1 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: verde | fila 3 | proximo: conferir as duas curas e os treze defeitos plantados | onde: app/core/tests/test_gestao_campo_uniformes.py:65
-
-**As doze decisões**
-
-- S-1 — Cumpre. Modo campo separado, direitos antigos preservados. `app/colaboradores/services/uniformes.py:39`
-- S-2 — Cumpre. Recorte pelo posto do pedido, inclusive foto e endereço direto. `app/colaboradores/services/uniformes.py:76,284`
-- S-3 — Cumpre. Campos completos, separados primeiro, ordenação por antiguidade e leitura em lote. `app/colaboradores/services/uniformes.py:283-307`
-- S-4 — Cumpre. Meu dia conta separados pelo mesmo recorte. `app/core/views_gestao_campo.py:77`
-- S-5 — Cumpre. Entrega única, repetição inofensiva e recusa antes da separação. `app/colaboradores/services/uniformes.py:194-219`
-- S-6 — Cumpre. Pessoa ativa, ficha e vínculo conferidos novamente sob trava. Duplicidade em outro posto recebe mensagem genérica. `app/colaboradores/services/uniformes.py:80-130`
-- S-7 — Cumpre. Posto travado antes da pessoa, dono relido antes da gravação. `app/colaboradores/services/uniformes.py:102,187-193`
-- S-8 — Cumpre. Separar, recusar e cadastrar peças exigem os direitos da central. `app/colaboradores/services/uniformes.py:227-248`
-- S-9 — Cumpre. Nome da pessoa ligada ao login, com leitura em lote. `app/colaboradores/services/uniformes.py:274-286`
-- S-10 — Cumpre. Endereços novos, POST para gravar, direito e carimbo conferidos. `app/core/views_campo_uniformes.py:12-52`
-- S-11 — Cumpre no desenho. Três colunas iguais e controles de 44 px. Execução a 375 [nao verificado]. `app/templates/core/gestao_campo.html:6`
-- S-12 — Cumpre pelo patch fornecido. Alterações compartilhadas limitadas à navegação, contagem e rotas. `app/core/urls.py:34-38`
-
-**Demais conferências**
-
-- Central — Lista, PDF e histórico preservam filtros e ordenação. Gaveta e pílula conservam o recorte antigo. `app/colaboradores/views_uniformes.py:47-75,129-133`, `app/colaboradores/services/uniformes.py:307-316`
-- Pessoa — Meus uniformes, Recebi e foto própria preservam mensagens, sequência das operações, recusas e redirecionamento. `app/colaboradores/views_uniformes.py:222-269`
-- Travas — Campo usa posto → pessoa → pedido. Troca de supervisor trava o mesmo posto. Transferência usa empresa → pessoa → escala. Central separa e entrega travando o pedido. Nenhuma espera circular identificada nesses caminhos. `app/colaboradores/services/estrutura.py:317`, `app/colaboradores/views.py:777`, `app/colaboradores/services/vinculo.py:1242`, `app/colaboradores/services/uniformes.py:193`
-- Transferência durante Pedir — Relê ficha e vínculo. Mudança para posto fora do recorte ou do conjunto travado resulta em 404. `app/colaboradores/services/uniformes.py:104-119`
-- Transferência durante Entreguei — Continua permitido ao dono do posto original do pedido. `app/colaboradores/services/uniformes.py:185-193`
-- Aviso — Um disparo após commit, inclusive pelo supervisor. Recebimento efetivo no aparelho [nao verificado]. `app/colaboradores/services/uniformes.py:215-219`
-- Autoria — Gaveta mostra todos os autores. PDF e histórico mostram quem pediu. Central sem pessoa conserva nome completo ou usuário. Desligamento conserva a ligação do login pessoal. `app/colaboradores/services/uniformes.py:274-286`, `app/core/credenciais.py:192-200`
-- Foto — Titular, central autorizada e dono atual do posto pelas respectivas portas. `@never_cache`, sem armazenamento novo pelo service worker. Antigo dono recebe 404 na próxima consulta. `app/colaboradores/views_uniformes.py:255-279`, `app/static/sw.js:78-82`
-- Casos especiais — Posto inativo e pedido sem posto somem do campo. Peça desativada e pessoa afastada permanecem nos pedidos existentes, mas saem das opções de Pedir. `app/colaboradores/services/estrutura.py:249,462`, `app/core/views_campo_uniformes.py:21`, `app/colaboradores/services/uniformes.py:284`
-- Consultas — Crescimento previsto de 0 entre poucas e 100 pessoas. Meu dia ganha uma consulta com postos e zero sem postos. Medição executada [nao verificado]. `app/core/tests/test_gestao_campo_uniformes.py:180-189`, `app/core/views_gestao_campo.py:57,77`
-
-**Fila da obra**
-
-1. Histórico da Gestão de campo ainda não recolhe os atos de Uniformes. `app/core/atos_de_gestao.py:580-592`
-2. Formulários funcionam sem JavaScript, mas o aviso fica oculto. A sonda de 375 não percorre uma recusa. `app/templates/core/_gestao_campo_uniformes.html:19-29`, `app/templates/base_app.html:92`, `app/templates/base.html:328`
-3. Cobertura adicional da transferência durante a trava e de dois toques realmente simultâneos no campo. Os testes novos simulam a troca do supervisor e fazem toques sequenciais. `app/core/tests/test_gestao_campo_uniformes.py:117-159`
-
-**Prova e teto**
-
-- Os treze defeitos têm conferências correspondentes no código dos testes. Queda efetiva pelo motivo correto [nao verificado]. `app/core/tests/test_gestao_campo_uniformes.py:65-213`
-- Nenhuma conferência antiga retirada no patch fornecido. `app/colaboradores/tests/test_uniformes_pessoa.py:52-79`
-- Teto pelo patch anexado, **200/200 de produto e 220/220 de teste**. Confirmação por `git diff --numstat HEAD` [nao verificado], pois a cópia não contém `.git`. [nao verificado]
-- Os três anexos solicitados foram lidos pelo conteúdo fornecido na mensagem. A existência local deles [nao verificado].
-
-Verde nesta leitura. Aprovação da sessão condicionada à prova que ainda roda. [nao verificado]
-
-_3311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
