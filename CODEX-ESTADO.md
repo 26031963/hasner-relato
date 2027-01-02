@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:07** · publicado em **02/01/2027 11:08** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:15** · publicado em **02/01/2027 11:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:15 · sessao fc51181ed885 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 3 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_3_troca.txt:229-237,324-328,348-365
+
+**a) Regras vivas**
+
+- Banco expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2 permite o registro sem construção. `app/docs/CORTES.md:3751,3769`.
+- A emenda da Pirâmide autoriza este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+- PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 [nao verificado].
+
+**b) Roteiro do banco**
+
+- (a) Impedimentos, trava da sombra e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:292-308`.
+- (b) Duas cópias integrais, conferidas por lista, tabelas, hora e tamanho. `x_3_troca.txt:118-135`.
+- (c) **Divergência 1:** ambiente corrigido, mas a comparação dos volumes considera apenas nome e destino. Uma diferença de modo de montagem, como leitura exclusiva, passa antes do ato. Também ficam sem comparação prévia parâmetros internos do healthcheck, como `StartPeriod`. `x_3_troca.txt:62-75,229-237`, `x_1_aval.txt:5`.
+- (d) A espera pelo banco agora pergunta até o último instante. `x_3_troca.txt:177-182`.
+- **Divergência 2:** após os 120 segundos, a leitura do registro pode consumir outros 60 antes de iniciar a volta. Isso atrasa a reversão determinada pelo aval. `x_3_troca.txt:35-39,185-186,324-328`, `x_1_aval.txt:6`.
+- Serviços, próxima batida e vigia contemplados. `x_3_troca.txt:389-419`, `x_4_alvo.txt:28-58`.
+- (e) A segunda religação agora entra na conta das rotinas e deixa o resultado vermelho. Os quatro casos constam do ensaio. `x_3_troca.txt:185-199,354-365`, `x_5_ensaio.txt:19-22`.
+- **Divergência 3:** os intervalos do registro não são recortados pela janela medida. Uma religação ocorrida depois de terminar o vigia, durante a leitura final do registro, ainda entra na conta. Se a recriação falhar deixando o contêiner antigo, religadas anteriores ao ato também podem entrar. `x_3_troca.txt:185-199,348-365,413-419`, `x_1_aval.txt:7`.
+- O registro antigo está previsto junto às cópias. `x_3_troca.txt:121-122`.
+- (f) O código confirma que public é copiado quando consta na lista de schemas. `scripts/backup_all.sh:7-22`, `scripts/backup_tenant.sh:10`. As 12 tabelas efetivamente copiadas [nao verificado].
+
+**c) Proibidos**
+
+- Nenhum comando encontrado apaga volume, baixa versão ou recria outro serviço. A marca exclusiva impede repetir o ato e o início está limitado às 21:35. `x_3_troca.txt:149-152,312-328`, `x_4_alvo.txt:9,25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado FERI-01, alimentação em lote, teto, retirada do passivo, controles do Pronto e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `app/escala/alimentacao.py:354-380`, `app/escala/models.py:1662-1693`, `x_7_pedido_do_robo.md:9-43`.
+- Observação: nesta cópia, a linha do passivo está em `app/core/juizes.py:501`.
+- A contagem para o AVISO pertence à sessão, conforme descrito no pedido. Sua execução, o topo efetivo do c81 e a reserva pelos lançadores [nao verificado].
+- Anexos conferidos pelo texto raspado. Presença física na cópia [nao verificado].
 
 ## 02/01 11:07 · sessao bbe8fb9206fe · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -654,21 +689,4 @@ RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liber
 - O AVISO com a quantidade de causas alteradas fica a cargo da sessão, conforme o plano informado. Sua execução está [nao verificado].
 - Os anexos foram conferidos pelo texto raspado, pois os respectivos arquivos não existem na cópia. O topo efetivo do c81 está [nao verificado].
 
-## 02/01 09:58 · sessao 03afe002547c · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 2 | proximo: executar o roteiro | onde: x_4_roteiro_curto.txt:12 [nao verificado]
-
-**a)** Nenhuma divergência encontrada. A emenda resolve D1, mantendo a trava da casa (x_1:2-4, bin/sombra_trava.sh:21-38).
-
-**b)** Conferência do roteiro:
-
-- Preserva o volume, inclusive se o login falhar (x_4:13-26).
-- Produção recebe somente as leituras previstas pelo ensaio (bin/sombra.sh:335-348).
-- Larga o ensaio somente após o vigia verde. RC 2 é alarme de negócio aceito pela casa (x_4:30-36, bin/sombra.sh:514-519).
-- Executa as duas etapas do ensaio pelo comando oficial (x_4:36).
-
-**Observações:** lançamento destacado e registro do AVISO/RELATO pela sessão ainda [nao verificado].
-
-Anexos físicos, documentos posteriores e estado vivo [nao verificado]. Conferência feita pelos anexos colados e código da cópia.
-
-_3569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
