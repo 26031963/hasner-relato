@@ -33714,3 +33714,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:15 DESPACHO O280: o LAÇO da última volta, mesma classe, conserto mínimo e os quatro casos em teste -> Codex leitura; depois a sessão roda os casos e leva ao Ronald
 - 00:15 DESPACHO SUPERVISOR-NO-CELULAR-0101-2315: a leitura da cerca -> Codex verificador; Validar solto na vaga de construtor, sobre o commit da cerca
 - 00:16 PUXADA GESTAO-DE-CAMPO-CELULAR -> vaga 2: a peça 3, Uniformes no celular, junto da peça 2, porque a vaga sobrou; o que é comum às duas fica na linha indispensável
+- 00:17 colhido PIRAMIDE-DOS-JUIZES lote1_dossie/r.rc (00:16 rc=0): os oito lugares da Inteligência seguem abertos e o defeito das férias está nos três filtros; cabe em 64/65 e 97/100; construtor armado, espera vaga atrás das peças do supervisor
+- 00:17 DECIDIDO PELA LEI L1 do LEIS-UI e pelo lote (1) do aval: o cartão Sem ausência no período usa as duas datas, como o detalhe | contestável
+- 00:19 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_uniformes/r.rc (00:15 rc=0): bloqueia 1, a gaveta que abre sozinha fora do supervisor escolhido; é a volta única do DUAS-LETRAS; construtor_uniformes5 armado, na frente do lote 1 da pirâmide
+- 00:21 colhido GESTAO-DE-CAMPO-CELULAR verif_cerca/r.rc (00:19 rc=0): bloqueia 2 pelo Codex, nenhum na lista do que segura a peça; vão à lista da obra e o opus final julga os dois
+- 00:21 DECIDIDO PELA LEI corte SUPERVISOR-NO-CELULAR-0101-2315, linha TETO (o que segura a peça 1): erro engolido no evento da cerca já existia, e o modo que não grava não grava; os dois à lista | contestável
+- 00:21 DESPACHO GESTAO-DE-CAMPO-CELULAR: leitura final da cerca -> opus
+- 00:21 DESPACHO TEXTO-CRU-EM-COMANDO: commit 2281541b35, árvore igual à provada; leitura da peça -> Codex; leitura final -> opus depois dela
