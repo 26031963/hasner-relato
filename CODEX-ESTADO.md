@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:11** · publicado em **01/01/2027 21:11** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:12** · publicado em **01/01/2027 21:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:12 · sessao 78f30c55468e · - · - · origem=Ronald (tmux)
+
+- 2843 C — **LISTA AO DP**. Os 16 lançamentos SOLO exigem o substituto informado pelo admin; nenhuma escrita automática. A porta existe e a tela de convocação também. `app/docs/PROMPTS.md:1907`, `app/ponto/views.py:3778`.
+- 2843 convocação — **LISTA AO DP**. O juiz ainda pode suprimir um feriado convocado. Medida de 19/12: competência 11, 8 pessoas/13 dias; competência 12, 2/2. `app/ponto/precedencia.py:444-445`, `app/docs/BACKLOG.md:2234`. O posto fechado também conserva veto. `app/ponto/management/commands/detectar_ausencias.py:623-637`.
+- 2844 — **FECHAR**. Registro arquivado, 19 dias gerados na competência 09, nenhum erro demonstrado para essa classe. `app/docs/BACKLOG.md:2843`.
+- 2845 — **FECHAR**. Absorvida pela FERIADO-POR-POSTO. A porta propaga a marca aos vínculos pertinentes. `app/docs/BACKLOG.md:2844`, `app/colaboradores/services/feriado_do_posto.py:208-242,367-371`.
+- 2847 — **JA FAZ** para ida e desfazer. **ESPERA PALAVRA** para o saldo da fatia 3. O aval da fatia 2 limitou a duas voltas e proibiu motor, migration e API do app. `app/docs/CORTES.md:1920-1932`. Pergunta: Autoriza a fatia 3 da O10-D?
+- 2848 — **FECHAR**. A materialização de férias usa a mesma ordem de travas da permuta. Dois testes em conexões distintas registram os resultados esperados. `app/ponto/services/ausencia.py:1650`, `app/ponto/portas/celula.py:1086-1097`, `app/ponto/tests/test_o10d_troca_duas_conexoes.py:146-159`.
+
+Consultas propostas e referências complementares enviadas ao agente principal. Nenhuma nova obra abre por estes itens. `CLAUDE.md:263-283`.
+
+## 01/01 21:12 · sessao afffe512698f · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: mesma classe, foco ainda falha | proximo: B, separar o foco e subir cor e nome | onde: CLAUDE.md:167-168
+
+**1. Mesma classe? SIM.**
+
+- Primeira leitura: “Fechar diretamente a gaveta do posto pelo X [...] perde o foco”. `x_1_primeira_leitura.md:7`.
+- Segunda leitura: “O ouvinte do posto não devolve o foco e o genérico ainda não tem painel para devolvê-lo”. `x_2_segunda_leitura.md:5`.
+- A contagem caiu de três bloqueios para um, mas a classe permaneceu. Dispara o laço. `CLAUDE.md:222-226`.
+
+**2. Antes e depois**
+
+A cópia veio sem metadados Git. `git show HEAD~1` falhou. A base foi reconstituída pelo patch fornecido, cuja correspondência com HEAD~1 é [nao verificado].
+
+- Antes, fechar diretamente o posto perdia o foco depois de usar um controle interno. O genérico só devolvia o foco quando encontrava uma ficha ou painel de ausência. `app/templates/core/_drawer_generico.html:107-112,215-218`.
+- Antes, fechar a ficha ainda carregando também perdia o foco. O conteúdo anterior já tinha sido substituído por “Carregando...”. `app/templates/core/_drawer_generico.html:29,101-112`.
+- Com a peça, o fechamento direto funciona. No fechamento da ficha ainda carregando, o contador chega a N+2 e nenhuma das duas rotinas devolve o foco. `app/templates/colaboradores/partials/_gaveta_posto_script.html:36,289`.
+- Nos caminhos examinados, a peça melhora o fechamento direto e conserva o defeito anterior no fechamento antecipado da ficha. Outras regressões [nao verificado].
+
+**3. Quanto afeta**
+
+- Quem navega pelo teclado perde a posição na lista. Pode reencontrar o posto pela busca e pelo botão do nome. `app/templates/colaboradores/postos.html:44`, `app/templates/colaboradores/partials/_postos_tabela.html:17`.
+- Impacto do foco sobre cálculo e gravação: zero pelo recorte do código. Quantidade de usuários atingidos [nao verificado]. `app/templates/colaboradores/partials/_gaveta_posto_script.html:28-32,269-275,289`.
+- A cor tem impacto informado de 7 dias de 6 pessoas em janeiro e 78 dias de 47 pessoas em dezembro. `x_3_contrato.md:9`.
+- Consulta proposta, sem executar: `awk '/ GET \/colaboradores\/postos\/[0-9]+\/painel\/ -> 200 /{n[$1]++} END{for(d in n) print d,n[d]}' /app/logs/access-{ui,core}.log*`
+- Mede requisições por dia. Aberturas exatas são [nao verificado], pois a rota também atende atualizações internas. `app/gunicorn.conf.py:48-49,98`, `app/gunicorn.core.conf.py:90`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:190`.
+
+**4. DECIDIDO PELA LEI: B | contestável**
+
+- A não cabe. O princípio bloqueia também bug provado no caminho da fatia, e T-5 promete o retorno do foco. A dispensa especial do aval refere-se à gaveta da Ausência. `CLAUDE.md:167-168`, `x_3_contrato.md:46`, `app/docs/CORTES.md:4935-4936`.
+- Encerrada a volta, cabe reduzir o escopo. O impacto limitado do foco reforça a redução. `CLAUDE.md:250-253,277-281`.
+- C é desnecessária porque as curas são separáveis. O aval manda preservar a parte independente e emitir aviso. `app/docs/CORTES.md:4938`.
+- Restaurar as três alterações de foco em `app/templates/colaboradores/partials/_gaveta_posto_script.html:28-32,269-275,289`.
+- Retirar as novas verificações de foco em `app/colaboradores/tests/test_gaveta_da_ficha.py:92-100`, preservando a conferência anterior da linha 91.
+- A cor e os dez escapes de nome são independentes dessas alterações. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206`, `app/templates/colaboradores/editar.html:234`, `app/colaboradores/tests/test_gaveta_da_ficha.py:105-116`.
+
+**5. Prova que fica**
+
+- Permanecem t1, t7 a t11 e t13. Saem t2 a t6 e t12, exclusivos da cura retirada. `x_6_placar.txt:8-21`.
+- Os oito grupos `cura_*` são prova histórica aproveitável. O resultado na árvore reduzida é [nao verificado]. O aval exige nova prova, leitura e suíte nessa árvore. `app/docs/CORTES.md:4938`.
 
 ## 01/01 21:11 · sessao 84f6eac1809d · - · - · origem=Ronald (tmux)
 
@@ -803,45 +855,4 @@ PERGUNTAS DE LEI: 0.
 
 Sondas e referências encaminhadas ao agente principal. Nenhuma obra independente abre entre os itens examinados. `CLAUDE.md:255–283`.
 
-## 01/01 20:50 · sessao 6e0663e5e356 · - · - · origem=Ronald (tmux)
-
-- **2763 – ESPERA PALAVRA.** Identidade estável do clique ainda inexiste, com dedup temporal e chave de instante. Migration exige `!`. Aval de 11/11 registra e impede construção, sem data de liberação verificada. `app/docs/PROMPTS.md:2118`, `app/ponto/models.py:27-111`, `app/api/views.py:555-570`.
-- **2765 – Resíduos.** Predicado da oposta já centralizado. Payload ainda divergente, ramo `_dia_sse` protegido pelo retorno antecipado, allowlist por arquivo e corrida real possível permanecem. Sem medida de produção. Limpeza cruza ESMERIL-V2 e livro dos toques. `app/ponto/registro_batida.py:125-165,186-232`, `app/api/views.py:695-765`, `app/ponto/services/triagem_batida.py:683-750`.
-- **2774 – Triagem.** Foto online independe de `pwa.js`, onboarding ganhou câmera alternativa, cabeçalho antigo foi fechado por zero uso em oito dias. Gap e precisão continuam ausentes do POST offline, sujeitos ao corte que permite medida e contrato. `app/templates/ponto/bater_ponto_v2.html:388-395`, `app/templates/core/onboarding.html:158-185`, `app/static/pwa.js:107-168`, `app/docs/BACKLOG.md:2743,2839`, `app/docs/CORTES.md:3796`.
-
-Consultas mensais, exemplos hipotéticos, limitações de contagem e referências complementares encaminhados ao agente principal. Nenhuma consulta executada em produção.
-
-## 01/01 20:50 · sessao afc4fb479299 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar RED, mutantes e suíte | onde: app/templates/colaboradores/editar.html:263
-
-Troca aplicada integralmente. Os dez hashes dos arquivos modificados coincidem com `x_1_troca.patch`. HEAD continua na BASE, sem commit. [nao verificado]
-
-**Decisões implementadas**
-
-- T-1. Cor da falta lida do juiz no calendário e no Espelho, com fallback laranja. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206`.
-- T-2. Foco no nome do posto antes da abertura. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31`.
-- T-3. Preservação do botão durante a atualização da tabela. Mesmo arquivo, linha 269.
-- T-5. Retorno do foco no fechamento da gaveta do posto. Mesmo arquivo, linha 289.
-- T-4. Dez ocorrências corrigidas com `escapejs`. A varredura encontrou zero confirmações com nome cru. `app/colaboradores/tests/test_gaveta_da_ficha.py:115`.
-
-**Teto**, medido por `git diff --numstat HEAD`
-
-| Categoria | Entraram | Limite |
-|---|---:|---:|
-| Produto | 25 | 25 |
-| Testes | 39 | 100 | [nao verificado]
-
-**Ressalva:** `app/templates/colaboradores/editar.html:263` passou de 238 para 247 colunas. Preservei a linha exata do anexo, conforme a ordem de reproduzir somente a troca. Não encontrei divergência funcional na leitura.
-
-**RED e mutantes a certificar**
-
-- Restaurar separadamente o laranja fixo do calendário e do Espelho. `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:222`.
-- Remover individualmente cada `escapejs` acrescentado. `app/colaboradores/tests/test_gaveta_da_ficha.py:105`.
-- Retirar o foco inicial, restaurar a substituição integral da célula e retirar o foco no fechamento, em três mutantes independentes. `app/colaboradores/tests/test_gaveta_da_ficha.py:94`, `:96`, `:100`.
-
-`git diff --check HEAD` limpo. Execução dos RED, mutantes e suíte [nao verificado], reservada à sessão. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_3177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
