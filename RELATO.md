@@ -20304,6 +20304,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 22:15:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:499920a00e (885 car., na trilha privada)
+
 **01/01 22:13:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60279446e3 (574 car., na trilha privada)
 
 **01/01 22:12:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0ff7eb9789 (405 car., na trilha privada)
@@ -33554,3 +33556,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:06 RETOMA-VAGA: os construtores armados esperam a bateria do c77, que reservou a máquina; nenhum fica sem despacho
 - 22:13 DESPACHO PISTA-PESO: a pista 2 voltou inteira pelo aviso do Ronald das 22:10 (o antivírus do servidor Windows, já desligado); uma prova pequena nela desde 22:09 (volta_pista2_0101), sem nenhum job preso de antes
 - 22:13 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: o supervisor escolhido, ensaio sup1e = sup1d mais uma linha de teste antigo, que esperava o endereço sem o campo novo (110 de 150 e 189 de 260); o grupo que caiu se refaz na pista 2 (r_sup1e) logo depois da prova pequena
+- 22:16 colhido PISTA-PESO volta_pista2_0101/r.rc (22:15 rc=0): a prova pequena fechou verde na pista 2, 3 testes; levou 5 min 51 s do pedido ao fim, quase tudo de partida, porque os testes correram em 0,007 s. A segunda, de 142 testes, entrou às 22:15 (r_sup1e) e diz se a demora era só a primeira partida
+- 22:18 superado CENTRAL-DE-ACAO-LISTA-F5 r_sup1a/r.rc (22:18 rc=1): ensaio antigo do supervisor escolhido, já trocado pelo sup1d e pelo sup1e; além dos três testes antigos já acertados, mostrou cinco testes de navegador da Resolver com "campos do POST" diferentes, em conferência contra o sup1e
+- 22:19 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: o supervisor escolhido, ensaio sup1f = sup1e mais uma linha de teste: a gaveta da Resolver manda o supervisor escolhido junto com a resposta, e o teste de navegador esperava o envio sem ele (110 de 150 e 190 de 260); os testes de navegador se refazem em três partes na pista 2 (r_sup1f), atrás do r_sup1e verde
