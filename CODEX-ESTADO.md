@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:07** · publicado em **02/01/2027 15:08** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:10** · publicado em **02/01/2027 15:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:10 · sessao 35e5ea4775cf · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO | onde: app/ponto/calculador/fechamento.py:37
+
+**Cura aplicada.** `_rubrica` conserva a espera acima de `1e-7`. O teste cobre o reflexo, a pendência, a parcela noturna e o limite de 0,9 segundo. `app/ponto/tests/test_o280_fechamento.py:218`
+
+**Teto conferido**
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 1 | 10 |
+| Teste | 25 | 25 | [nao verificado]
+
+**Mutantes a plantar**
+
+1. `app/ponto/calculador/fechamento.py:37` — trocar `sobra(espera,minimo=1e-7)` por `sobra(espera)`. Deve cair na asserção da linha 226.
+2. `app/ponto/calculador/ajustes_semanais.py:157` — trocar `0 if not sobra(v)` por `0 if not sobra(v,minimo=1e-7)`. Deve cair na mesma asserção, no caso de 0,9 segundo.
+
+Ambos em `test_RED_duvida_do_reflexo_segue_a_extra`. Execução dos mutantes [nao verificado].
+
+Sintaxe e `git diff --check` aprovados. `except` novos: **0**. `fallback` novos: **0**.
+
+Diff entregue na cópia, sem commit. Suíte e RED efetivo [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 02/01 15:09 · sessao 39a9aa1ed87a · O280 · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: escrever os RED da fatia pequena | onde: app/ponto/calculador/pontualidade.py:183
+
+**O280 — Dossiê de leitura**
+
+Referências abreviadas: `C/` = `app/ponto/calculador/`, `T/` = `app/ponto/tests/`, `D/` = `app/docs/`.
+
+### 1. Pausa fora da hora
+
+**O que há hoje**
+
+- `_pontas` identifica corretamente as bordas externas e as bordas dos blocos partidos, mas registra também as variações internas da pausa. C/pontualidade.py:95-108.
+- A tolerância usa todas essas variações. Uma pausa deslocada pode, portanto, fazer cobrar pontas dentro dos 5 minutos. C/pontualidade.py:180-186.
+- O caso informado é col28, 08/11/2026, comp 11. A medida abrange 900 dias, com até 2.559 minutos envolvidos. Cadastro e horários exatos desse caso [nao verificado].
+
+**Quem lê e quem escreve**
+
+| Campo | Escritor | Leitores |
+|---|---|---|
+| `variacoes`, `tolerada` | C/pontualidade.py:95-108,183,205 | C/noturno.py:92-97, C/he_diaria.py:133-138,191,219, C/lavratura_dia.py:94-97 |
+| `atraso`, `antecipada`, `cobertura` | C/pontualidade.py:184-205 | C/lavratura_dia.py:65,82-101 |
+| Rubricas lavradas | C/lavratura_dia.py:108-114 | C/fechamento.py:27-28,59-75,115 |
+
+O noturno usa a tolerância para valorar a volta da pausa. A HE usa-a para classificar e perdoar excedentes. A semana consome esses trechos classificados. C/noturno.py:48-55,97, C/he_diaria.py:133-138,219-220, C/ajustes_semanais.py:26-40.
+
+**Cura menor**
+
+- Em `_pontas`, separar as variações das pontas já identificadas pelo predicado da linha 101. Aplicar os mesmos limites cadastrados por marcação e por dia somente a esse conjunto para descontar pontualidade. C/pontualidade.py:95-108,181-186.
+- Acrescentar à resposta a variação tolerada das pontas. Conservar `tolerada` e `variacoes` originais para noturno e HE. A lavratura consome a nova resposta para fechar o saldo tolerado quando a tolerância antiga falhar. C/pontualidade.py:18,205, C/lavratura_dia.py:92-105.
+- Estimativa de 20 linhas de programa e 42 de teste [nao verificado]. [nao verificado]
+
+**Casos pela regra**
+
+Cadastro CLT, tolerância 5/10, dia de trabalho, HE autorizada. Noturno com prorrogação e hora reduzida. Exemplos sintéticos para a bateria, com contas pela régua de C/noturno.py:23-45 e C/he_diaria.py:213-220. Execução [nao verificado].
+
+| Cadastro e batidas | Resposta em minutos |
+|---|---|
+| 22–07, pausa 02–03. Batidas 22:04 / 01:20 / 02:20 / 06:57 | Previsto 480. Trabalho 196+277=473. Atraso 0, antecipada 0, tolerado 7. Noturno 473 relógio, 540,57 legais. HE 0. |
+| Mesmo cadastro. Batidas 21:56 / 01:20 / 02:20 / 07:04 | Trabalho 488. Noturno 484 relógio, 553,14 legais. HE50 8, integralmente noturna. Atraso e antecipada 0. |
+| Partido 08–12 e 15–19. Batidas 08:04 / 11:57 / 15:00 / 18:57 | Previsto 480, trabalho 470. Soma das quatro variações 10. Atraso e antecipada 0, tolerado 10. |
+| Partido, cadastro 07–19, pausas 09:15–10:40 e 14:15–17:15. Batidas 07:02 / 09:30 / 10:55 / 14:13 / 17:18 / 18:57 | Previsto 455, trabalho 148+198+99=445. Pontas somam 10. Atraso e antecipada 0, tolerado 10. |
+
+Nos quatro casos, falta, abono e intrajornada indenizada valem zero. Nas variantes diurnas, noturno e HE valem zero. D/LEIS.md:79-80,113, C/intrajornada.py:48-59.
+
+**Controle que precisa passar:** 22–07, pausa 02–03, batidas 22:00 / 02:00 / 03:05 / 07:00. Realizado 475, trabalho valorado 480, noturno 480 relógio e 548,57 legais, HE zero. A volta valorada continua pela regra atual. C/noturno.py:48-55,97.
+
+### 2. Segunda pausa
+
+**O que há hoje**
+
+- O cadastro novo já conhece as duas pausas e calcula o declarado completo. C/cadastro.py:73-82, app/ponto/juiz_batida.py:154-161.
+- A presença de qualquer pausa batida impede a verificação da pausa ausente em `pausa_janela`. C/pausa_janela.py:80-97.
+- A intrajornada só pergunta pela ausência quando todas as fontes são `sem pausa julgada`. Uma pausa batida esconde a outra e pode fazer indenizar indevidamente em escala desmarcada. C/intrajornada.py:48-60.
+
+**Quem lê e quem escreve**
+
+- `PausaJanela.pausas`, `fonte`, `abaixo_piso` e `pendencias` nascem em C/pausa_janela.py:101-133,142-154. Leitores em C/pontualidade.py:134-145,193, C/intrajornada.py:25-27,52-56,81, C/noturno.py:72-82,92, C/he_diaria.py:122,169,176 e C/lavratura_dia.py:42.
+- `Intrajornada.indenizado`, `devolucao` e `causa` são compostos em C/intrajornada.py:48-59,86-102. Leitores em C/noturno.py:77,105,116,125-134, C/he_diaria.py:139,178-180,213-226 e C/lavratura_dia.py:107-114.
+- O leitor de primeira pausa permanece intocado. C/cadastro.py:77-82 já contorna essa limitação. App/escala/utils.py:2395-2426, app/ponto/motor_calculo_v2.py:1580-1585.
+
+**Cura menor**
+
+Em `_parcela`, contar as pausas efetivamente julgadas, incluindo os pares curtos e os vãos da mesma jornada já reconhecidos. Se faltar uma das duas cadastradas e a escala estiver desmarcada, registrar a dúvida e deixar indenização e devolução indeterminadas. O noturno propaga essa causa. A escala marcada segue pela conta existente de suprimido, com a exceção SDF preservada. C/intrajornada.py:25-59, C/noturno.py:77-82.
+
+Estimativa de 18 linhas de programa e 44 de teste [nao verificado]. [nao verificado]
+
+**Casos pela regra**
+
+O desenho de col221 está registrado em T/../.. e, concretamente, em `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:42-66`. Cadastro 07–19, pausas 09:15–10:40 e 14:15–15:40. Previsto 720−85−85=550. Batidas abaixo são propostas de teste [nao verificado].
+
+| Batidas | Marca da escala | Trabalho conhecido / gozo / indenização / HE |
+|---|---|---|
+| 07 / 09:15 / 10:40 / 14:15 / 15:40 / 19 | Ambas | 550 / 170 / 0 / 0 |
+| 07 / 09:15 / 10:40 / 19 | Marcada | 635 / 85 / 85 / 0 |
+| 07 / 14:15 / 15:40 / 19 | Marcada | 635 / 85 / 85 / 0 |
+| Cada uma das duas variantes anteriores | Desmarcada | 635 / 85 / dúvida / dúvida |
+| 07 / 09:15 / 10:40 / 14:15 / 15:25 / 19 | Ambas | 565 / 155 / 15 / 0 |
+| Segunda pausa de 75 min, HE autorizada | Ambas | 560 / 160 / 0 / 10 |
+
+Contas: devido 170, suprimido igual ao devido menos gozado. Até 10 minutos suprimidos, indenização zero. Acima disso, indenização integral do suprimido. D/LEIS.md:79-81, C/intrajornada.py:48-60,94-99.
+
+Casos diurnos, sem falta, abono, atraso ou antecipada. Na pausa ausente desmarcada, realizado e trabalho conhecido são 635, e o trabalho definitivo e o adicional permanecem em dúvida. C/noturno.py:94-96, C/lavratura_dia.py:53-59,82-88,109-113.
+
+Controle de pausa única: 07–19, pausa 09:15–10:40 batida integralmente. Previsto e trabalho 635, indenização e HE zero. App/escala/tests/test_previsto_desconta_as_duas_pausas.py:51-53,68-76.
+
+### 3. Justificativa aprovada com turno aberto
+
+**O que há hoje**
+
+- A fatia 10 reconhece a aprovação, mas calcula `saldo` somente quando conhece o trabalho definitivo. Com turno aberto, `trabalho=None`, logo o abono também fica indeterminado. C/pontualidade.py:55-57,137-152, C/lavratura_dia.py:56-62,87.
+- O teste B09 aberto confirma esse comportamento escrito. T/test_v3_lavratura_dia.py:71.
+
+**Quem lê e quem escreve**
+
+- `justificadas` nasce em C/pontualidade.py:55,67 e é lido em C/lavratura_dia.py:62.
+- `abono` nasce em C/lavratura_dia.py:87, participa do saldo em :92-105 e é publicado em :109. Fechamento lê em C/fechamento.py:27,59,72,115. O descanso lê `falta_descoberta` em C/ajustes_semanais.py:136-146.
+
+**Cura menor**
+
+Somente na conta do abono, para justificativa aprovada com turno aberto e previsto conhecido, usar o trabalho confirmado dos pares, já disponível em `p.trabalho`. Abono = máximo entre zero e previsto menos trabalho conhecido. Preservar as demais dúvidas e a guarda de conflito. C/lavratura_dia.py:75-87,109, D/CORTES.md:922.
+
+Estimativa de 7 linhas de programa e 28 de teste [nao verificado]. [nao verificado]
+
+**Casos pela regra**
+
+A cópia contém o cenário de col789, 11/10/2026, comp 10, cadastro 10:00–18:20, pausa 14:00–15:00, entrada 11:00:49, sem saída. T/test_v3_justificativa_ate_previsto.py:60-80.
+
+| Decisão | Previsto | Trabalho conhecido | Abono | Atraso / antecipada |
+|---|---:|---:|---:|---|
+| Aprovada | 440 | 0 | 440−0=440 | 0 / 0 |
+| Pendente | 440 | 0 | 0 | dúvida / dúvida |
+| Rejeitada | 440 | 0 | 0 | dúvida / dúvida |
+| Aprovada, variante com 240 min já fechados | 440 | 240 | 440−240=200 | 0 / 0 |
+
+Nos quatro, falta zero; trabalho definitivo, noturno, HE e intrajornada continuam indeterminados pelo turno aberto. Na aprovada, falta descoberta é falsa. C/lavratura_dia.py:62,81-114, D/CORTES.md:922. Execução [nao verificado].
+
+Controle fechado: previsto 480, batidas 08–10, justificativa aprovada. Trabalho 120, abono 360, falta, atraso e antecipada zero. T/test_v3_lavratura_dia.py:69.
+
+### 4. Convivência com a 11b
+
+- Folga na borda afeta a consulta de escala certa em C/dia_e_pares.py:106-119.
+- Mês fora do emprego e total mensal afetam C/fechamento.py:101-117.
+- As três curas propostas ficam nos produtores das rubricas. O fechamento consome essas respostas e terá de ser conferido após a 11b. C/fechamento.py:136-150. Diff efetivo da 11b [nao verificado].
+
+### 5. Perguntas de lei — 0
+
+- L-084 delimita quando o cadastro não descreve o turno. L-093 limita os descontos ao saldo efetivamente faltante. D/LEIS.md:113,118.
+- Art. 58, §1º, conforme referência local, dá 5/10. O corte manda usar os limites do sindicato por marcação e por dia. O aval novo separa a tolerância das pontas. D/CORTES.md:4640, D/PROMPTS.md:3636. Texto integral do artigo [nao verificado].
+- L-031 decide ausência, pausa curta, tolerância de dez minutos e SDF. L-097 mantém a decisão da HE. D/LEIS.md:79-81,117.
+- O abono aprovado completa o previsto, contando todo trabalho conhecido. D/CORTES.md:922. Os casos acima seguem a ordem exigida pela L-110, D/LEIS.md:138.
+
+### 6. Cabe no teto?
+
+| Ponto | Programa | Teste | [nao verificado]
+|---|---:|---:|
+| Pontualidade | 20 | 42 |
+| Segunda pausa | 18 | 44 |
+| Justificativa | 7 | 28 |
+| **Total estimado** | **45/60** | **114/120** |
+
+Cabe no papel, com margem pequena nos testes. Estimativa e capacidade de fechar em duas voltas [nao verificado]. Se houver estouro, separar primeiro a justificativa, mantendo-a como bloqueio da troca. [nao verificado]
+
+As curas adicionais seguem o aval x_1, item (3), até 15 linhas de programa e 40 de teste por cura, respeitado o limite de três curas por fatia. [nao verificado]
+
+Nenhum arquivo alterado. Nenhum teste executado. [nao verificado]
 
 ## 02/01 15:07 · sessao 3a7c936d7ec7 · O280 · leitura · origem=Code
 
@@ -997,123 +1170,4 @@ Contagem por `git diff --numstat 5577f99d274f5f4fa40f3016b117cd41ce840514`.
 
 A certificação da cura permanece com o Code e o opus verificador.
 
-## 02/01 12:48 · sessao d6d650c069fe · O280 · leitura · origem=Code
-
-RESUMO: decidido A | proximo: segunda e ultima volta na raiz | onde: app/ponto/calculador/pausa_janela.py:120
-
-**Referências:** C = `app/ponto/calculador/`, T = `app/ponto/tests/`. A comparação com a BASE usa o lado removido de x_4. Hash independente [nao verificado].
-
-### 1. Minuto sem dono
-
-- **A — Mesma classe: sim.** x_2: «a espera noturna passa a superar a própria HE à espera». x_1: «60 minutos à espera distribuídos sobre 50 minutos físicos». Ambas quebram a conservação dos minutos. `C/he_diaria.py:69,94,142`.
-- **B — Real.** 20 + 30 = 50 minutos nos pares crus. A pausa de 10 integra o trabalho, portanto são 60 excluídos. A peça atual atribui 60/50 = 1,2 minuto de relógio a cada minuto físico. Nasceu nesta volta. `C/pausa_janela.py:104`, `C/noturno.py:60-67`.
-- **C — Raiz.** Acrescentar `trechos_entrada_excluida` ao final de `PausaJanela`, com default `()`. Em `:120-130`, aproveitar os trechos devolvidos pelo `_medir(e,be,...)` que já fornece `fe`. Publicá-los quando `exclui_entrada`.
-- Em `C/noturno.py:49-67`, `_jornada` recebe esses trechos e aplica somente o desconto por duração já julgado em `pausa_sem_horario_entrada`, com `_pausa`. Retorna também os excluídos. Sai `_entrada_excluida` e a leitura dos pares crus em `:105-106`. Até **26 linhas** de produto [estimativa, nao verificado].
-- **D — RED.** CLT, grade 08–16, indenizável, previsto 480, batidas 07:00/07:20/07:30/16:00, sem decisão. Esperado: 480 trabalhados, 60 excluídos fisicamente das 07 às 08 e 60 à espera. `T/test_v3_noturno_dos_julgados.py:26-64`, `C/he_diaria.py:205-219`.
-
-### 2. Entrada excluída vira normal
-
-- **A — Mesma classe: sim.** x_2: «ponta já descontada pela indenização provoca retenção de outros minutos». x_1: «entrada excluída vira normal». Atribuição indevida de destino físico. `C/he_diaria.py:105-117`.
-- **B — Real.** Os 60 minutos fora do trabalho entram em `livres` e acabam classificados como normais. Essa peça nasceu nesta volta. Na BASE, o ramo devolvia quantidade indeterminada sem publicar peças individuais. `C/noturno.py:127-129`, x_4.
-- **C — Raiz.** Em `C/he_diaria.py:115-117`, inserir o destino `indeterminado` para os excluídos ainda livres antes do destino normal. Em `:146`, quando `pendente is None`, preservar somente retenções justificadas e a recusa expressa. A peça indeterminada terá valor de HE zero, decisão de origem e dúvida publicada em `nao_decide`. Até **10 linhas** [estimativa, nao verificado].
-- **D — RED.** Grade 08–16, indenizável, batidas 07–16 e 17–21, jornadas distintas, sem decisão e classificação por jornada indisponível. Trabalho 720, excluído 60, nenhum excluído normal, quantidade de HE indeterminada. `C/noturno.py:123-129`, `T/test_v3_noturno_dos_julgados.py:44`.
-
-### 3. Decisão errada por jornada
-
-- **A — Mesma classe dos bloqueios anteriores: não.** x_2 já apontava como vizinho «decisão de origem é diária». x_1 demonstra que «ambas recebem recusa». É da família da atribuição do minuto, agora pela identidade da jornada. `C/noturno.py:128`.
-- **B — Real.** A BASE já usava a primeira decisão na estrutura semanal agregada. A atribuição indevida às peças do ramo indeterminado nasceu nesta volta. `C/noturno.py:127-140`, x_4.
-- **C — Raiz.** Extrair a leitura da decisão já existente em `C/he_diaria.py:123-124` para uso comum. Em `C/noturno.py:127-128`, iterar `grupos.items()` e fornecer a decisão dos próprios blocos à `_classifica`, inclusive consulta indisponível. Até **10 linhas** [estimativa, nao verificado].
-- **D — RED.** Ampliar `T/test_v3_he_diaria_dos_julgados.py:146-154`: feriado com dobra, duas jornadas, 07–19 e 20–03, primeira recusada e segunda sem decisão. Os 720 minutos da primeira recebem `nao`; os 420 da segunda recebem `None`.
-
-### 4. O mês perde espera conhecida
-
-- **A — Mesma classe: sim.** x_2: «20 de HE50 à espera, dos quais 60 noturnos». x_1: «FT de 240 minutos na lista e zero publicado à espera». Inconsistência entre os leitores da quantidade. `C/noturno.py:31`, `C/fechamento.py:63-68`.
-- **B — Real.** 240 conhecidos + quantidade indeterminada resultam em `pendente_min=None`. O filtro `sobra(None or 0)` elimina os 240. Regressão desta volta: na BASE o filtro considerava também a espera de cada rubrica. x_4, `C/fechamento.py:67`.
-- **C — Raiz.** Manter `pendente_min=None`. Em `C/fechamento.py:64-68`, obter o total conhecido das esperas HE50 + HE100 + FT já calculadas por `valores_dos_trechos`. Aplicar `sobra` sobre esse total. HE100-feriado é subtotal.
-- A estrutura existente é `Rubrica(valor, conhecido, espera, estado)`. `valor=None` conserva a indeterminação, `espera` conserva a quantidade conhecida, `estado` conserva a situação. `_soma` já soma os subtotais. `C/fechamento.py:23,35-46`. Até **8 linhas** [estimativa, nao verificado].
-- **D — RED.** Grade normal 08–17, pausa 12–13, batidas nos marcos; segunda jornada de folga 18–22, ambas sem decisão. Fornecer cadastro por jornada e retirar a parcela de intrajornada da primeira. Esperar `pendente_min=None`, FT diária `(None,0,240,'decisao')`, HE50 em dúvida e FT mensal à espera de 240. `C/he_diaria.py:157-158,175-177`, `C/fechamento.py:43-68`.
-- O fechamento atual ainda chama o dia sem fornecer cadastros por jornada. Incidência desse caso pela porta de produção [nao verificado]. `C/fechamento.py:137-140`.
-
-### 5. Extra que nasceu sozinha
-
-- **A — Mesma classe dos bloqueios anteriores: não.** x_2 examinava a retenção de pontas já julgadas. x_1 encontra autorização indevida dentro da grade. Mesma família, pela decisão que dá destino ao minuto. `C/he_diaria.py:208`.
-- **B — Real e anterior à volta.** B09: 540 × 8/7 − 480 = **137,142857** minutos legais. A condição `legais and not negada` já existia na BASE. x_4, `C/he_diaria.py:200-208`.
-- **C — DECIDIDO PELA L-097 | contestável.** Retirar o comentário de `:207` e substituir `:208` por:
-
-  `extra = max(conhecido, saldo) if intra.devolucao is not None and autorizada else conhecido`
-
-- A extra declarada continua autorizada pela escala. `conhecido` já representa essa parcela. `C/he_diaria.py:192-205`, `app/docs/PROMPTS.md:1103`, `app/docs/LEIS.md:117`. **1 linha** de produto.
-- **D — RED.** B09 existente, CCT, grade 22–10, pausa 02–05, batidas exatamente nos marcos, zero declarado. `T/test_v3_he_diaria_dos_julgados.py:64-72`.
-
-  | Decisão | HE50 paga | HE100 paga | Espera |
-  |---|---:|---:|---:|
-  | Ausente | 0 | 0 | 137,142857 |
-  | Autorizada | 120 | 17,142857 | 0 |
-  | Recusada | 0 | 0 | 0 |
-
-  Sem decisão, as rubricas pagáveis ficam indeterminadas e as cotas pagas vazias. A espera se divide em 120 e 17,142857. `C/noturno.py:29-31`, `C/he_diaria.py:218-240`.
-
-### E. Propriedade única
-
-**Cada minuto julgado tem exatamente um dono, conserva sua extensão e seu valor, carrega a decisão da sua jornada e chega inteiro aos leitores.** Fundamento: `app/docs/LEIS.md:115-117`, x_3 R-1/R-2/R-5/R-6.
-
-Ampliar `confere_trechos`, em `T/test_v3_noturno_dos_julgados.py:173-217`, para cobrar:
-
-- União das peças igual aos intervalos esperados do caso, inclusive excluídos. Soma das extensões igual à extensão da união, também entre cotas.
-- HE50 + HE100 da peça igual à extensão física vezes o fator da unidade.
-- Excluído jamais normal. Decisão igual à dos blocos da própria jornada. Excedente pago exige decisão, respeitada a autorização pela escala.
-- Espera mensal igual à soma das peças por rubrica, respeitado o filtro diário e somado o ajuste semanal separadamente. `C/fechamento.py:64-68,112-118`.
-- Executar a propriedade nos cinco REDs, inclusive quando `pendente_min=None`. `T/test_v3_noturno_dos_julgados.py:216-217`.
-
-### F. Decisão e teto
-
-**A — Segue a última volta.** Os cinco achados quebram propriedades fixas da entrega. A porta especial de x_5 (2)(5) permite corrigi-los mesmo sem incidência em produção. `CLAUDE.md:166-171,231-233`.
-
-| Ponto | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| 1 | 26 | 32 |
-| 2 | 10 | 18 |
-| 3 | 10 | 18 |
-| 4 | 8 | 45 |
-| 5 | 1 | 19 |
-| Propriedade | 0 | 48 |
-| **Volta 2** | **55** | **180** |
-| **Acumulado** | **225/280** | **301/340** |
-
-Orçamento estimado [nao verificado]. Incluir `pausa_janela.py` expressamente no contrato da segunda volta, pois x_3 não a incluía. A origem é exigida pelo conserto de x_5 (5).
-
-Impacto informado: 609 pessoas, zero alteração em valores pagos, zero ocorrência do B09. Medida independente e incidência dos demais achados [nao verificado].
-
-Se restar defeito da mesma família depois desta volta, guardar e devolver ao Ronald, conforme x_5 (5). D2–D5 continuam aguardando resposta de lei. `CLAUDE.md:197-207`.
-
-## 02/01 12:47 · sessao 38ae8cd1f04c · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: seguir conforme decisão do LAÇO | onde: CLAUDE.md:277 [nao verificado]
-
-**Conferência item por item**
-
-1. **Verde.** Os 60 de fábrica contam como cadastro. Vale o maior entre cadastro e piso, respeitando a marca da escala. O caso col504 está amparado. `app/docs/PROMPTS.md:1221-1222,3652`; `app/docs/LEIS.md:79-81`.
-2. **Verde.** HE exclusivamente semanal toda a 50%, conforme o aval. O degrau diário permanece. `x_1_aval.txt:6`; `app/docs/CORTES.md:4995`.
-3. **Verde.** A exclusão da folga trabalhada é emenda expressa ao corte anterior. `x_1_aval.txt:7,10`; `app/docs/CORTES.md:4989`.
-4. **Verde.** O prazo da volta contempla folha, rescisão e holerite. `x_1_aval.txt:8`. [nao verificado]
-5. **Verde.** Jurídico pendente para 2 e 3, sem segurar a construção ou a 12. Retorno ao Ronald junto ao pedido da 13, se ainda pendente. `x_1_aval.txt:9`. [nao verificado]
-6. **Verde.** Encaixe nas fatias existentes é decisão técnica, respeitado o teto e o LAÇO. O rito corresponde ao aprovado. `CLAUDE.md:277-283`; `app/docs/CORTES.md:5009`.
-7. **Verde.** Todos os proibidos do aval estão contemplados. A proibição adicional de migration é coerente com o corte anterior. `x_1_aval.txt:12`; `app/docs/CORTES.md:4995`.
-
-**Observações**
-
-1. Explicitar no Pronto o registro dos **quatro pontos** no MAPA, como exige o aval. `x_1_aval.txt:13`.
-2. Preservar a tolerância de 10 minutos, a exceção SDF e a pergunta quando faltar batida de intervalo pré-assinalado. `app/docs/LEIS.md:79-81`.
-3. Preservar a autorização da HE, as exclusões 12x36 e SDF e a vedação de pagamento duplicado. `app/docs/CORTES.md:5001-5003`.
-4. Preservar integralmente o contrato de volta, incluindo o ensaio verde antes de abrir a 13. `x_3_aviso_e_avais_citados.txt:8`. [nao verificado]
-5. Na prova, manter as propriedades fixas, a igualdade campo a campo do dinheiro nas quatro competências e a medição de desempenho. `CLAUDE.md:43-59`; `app/docs/CORTES.md:3933-3934`.
-6. `ajustes_semanais.py` e `MAPA-MOTOR-V3.md` ausentes da cópia. Implementação atual dos pontos 2 e 3 no motor novo [nao verificado].
-7. Saldo dos tetos, resultado do LAÇO e identificação das seis pessoas [nao verificado]. O anexo informa seis pessoas em onze dias. `x_3_aviso_e_avais_citados.txt:2`.
-
-**Conferência do programa**
-
-- **Semanal_44:** confirmado. Todo excedente apurado é atribuído à HE50, respeitada a tolerância e excluídos os feriados. `app/ponto/motor_calculo_v2.py:3624-3650`.
-- **Degrau diário:** confirmado, 120 minutos. `app/ponto/calculador/periodo.py:170`; `app/ponto/calculador/he_diaria.py:140-151`.
-- **Reflexo do motor de hoje:** confirmado. A folga trabalhada fica em `periodos_ft`; as duas contas do reflexo somam `periodos`. `app/ponto/motor_calculo_v2.py:2948-2950,3101-3105,3974-3978`.
-
-_3638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
