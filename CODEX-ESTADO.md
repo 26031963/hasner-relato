@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:15** · publicado em **01/01/2027 23:16** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:20** · publicado em **01/01/2027 23:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:20 · sessao 00b672abc794 · - · - · origem=Ronald (tmux)
+
+- **3019, DIETA (real 3018): JA FAZ.** Cabeçalho vigente em `bin/codex_pergunta.sh:970-971`, selos `bin/tests/test_codex_pergunta.sh:1456-1465`. Antes, 20,5k caracteres/sed, pico 142k, 695M em 173 sessões (`app/docs/BACKLOG.md:3018`). Registro pouso 13/12 14:06 `app/docs/RELATO.md:10271`.
+- **3020, MENOS-E-MAIS (real 3019): JA FAZ.** Item 2 incorporado em `CLAUDE.md:179-184`. Item 1 pousou (`app/docs/BACKLOG.md:3024`). Registro pouso conjunto 11/12 18:56 `app/docs/RELATO.md:8945`.
+- **3021, ENTRADA (real 3020): JA FAZ.** Todos os textos vivem em `CLAUDE.md:46-49,222-233,250-291`. Aplicação a todas as obras [nao verificado].
+- **3022, CODEX-EFFORT (real 3021): FECHAR ou ESPERA PALAVRA.** Aval de 11/12 18:35: sonda/censo medium, demais high. Hoje ambos os ramos enviam high (`bin/codex_pergunta.sh:1149,1159`). Dano [nao medido]. Sem vaga própria. Moratória restringe obras novas (`app/docs/BACKLOG.md:3445`), não comprova suspensão literal desta antiga. Se retomada, rito pétreo antigo (`CLAUDE.md:348-352`), uma volta.
+- **3023, CANÁRIO (real 3022): FECHAR a entrada independente.** Itens 1 e 3 medidos em 12/12: 39 e 195 chamadas, zero inválidas (`app/docs/RELATO.md:9202,9287-9299`). Item 2 isolado, até três voltas, execução [nao verificado] (`app/docs/BACKLOG.md:3022`).
+- **3024, UPDATE (real 3023): JA FAZ, saldo de rito.** `app/docs/CORTES.md:1025` registra rito permanente. Dois selos e três chamadas; 26/12 19:23 registro de 0.177.3 já usado, faltam três selos (`app/docs/RELATO.md:653`). Reversão e fumaça [nao verificado].
+- **3035, IMPORT-TARDIO (real 3034): OBRA.** Em 30/12, um trem reprovado. O selo ignora import de topo (`bin/import_tardio_contra_o_ar.py:15-18,64-81,168-173`). Registro 10:44: três memórias quebravam, nenhuma após cura daquele trem; 48/48 conferências ficaram verdes no trem velho (`app/docs/RELATO.md:30833,30836`). Exceção à moratória por bug que trava pouso (`app/docs/BACKLOG.md:3445`). Contrato único, `bin/import_tardio_contra_o_ar.py` e `bin/tests/test_import_tardio_contra_o_ar.sh`, RED reproduz módulo novo importado tarde com símbolo ausente no módulo antigo em memória. Exigir vermelho, mantendo caso histórico. Leitores selo e montagem (`CLAUDE.md:151`, `app/docs/CORTES.md:4123`), escritores somente stdout/rc. L-107 (`app/docs/LEIS.md:135`), uma volta proposta, pouso próprio (`.claude/skills/raias-e-pouso/SKILL.md:48-49`). Nenhuma alteração em produto.
+- **3036, SELO-MAPA (real 3035): ESPERA PALAVRA.** Linha reposta (`app/docs/MAPA-JUIZES.md:174`), selo continua cego à atribuição `JUIZES['tela']` (`bin/tests/test_mapa_juizes.sh:26-43`, `app/core/juizes.py:756-773`). Uma linha perdida em 30/12, 15:09 registro (`app/docs/RELATO.md:31035`). Regenerar e comparar até liberação. ESMERIL reaberta exclusivamente para receita da prova (`app/docs/CORTES.md:5147,5157-5162`). Pergunta: libera a correção do selo para todas as famílias?
+
+Instrumentos não têm consulta ORM de pessoas/dias. Impacto indireto [nao medido], sonda de chamada, selo ou trem conforme cada instrumento.
 
 ## 01/01 23:15 · sessao f55623b40c89 · O280 · verificador · origem=Code
 
@@ -764,26 +777,4 @@ def _extras_legais(n):
 
 A unidade da base do reflexo também precisa de prova, especialmente com cotas de unidades diferentes, combinação já representada em `test_v3_ajustes_semanais.py:145-151`. Incidência desse segundo problema em produção [nao verificado].
 
-## 01/01 22:54 · sessao 97102c98d042 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:96
-
-- **Troca aplicada integralmente.** Os seis hashes coincidem com o anexo. Nenhuma discordância com a troca (`x_1_troca.patch`). [nao verificado]
-- **Teto:** produto **10/25**, testes **18/100**, conforme `git diff --numstat HEAD` (app/colaboradores/tests/test_gaveta_da_ficha.py:96; app/templates/ponto/_fech_linha.html:3).
-- A varredura de templates encontrou zero confirmações com nome de pessoa interpolado sem `escapejs` no padrão T-4 (app/colaboradores/tests/test_gaveta_da_ficha.py:106-107).
-
-**RED e mutantes**
-
-O RED detecta o apóstrofo que sobra fora da string JavaScript e a interpolação sem escape (app/colaboradores/tests/test_gaveta_da_ficha.py:96-107).
-
-Cinco mutantes previstos, retirando `escapejs` dos pontos alterados em cada arquivo:
-
-- `editar.html:234,256,263,288`
-- `gestao_usuarios.html:65,73`
-- `painel_colaborador.html:25`
-- `_fech_linha.html:3,63`
-- `flip_fila.html:17`
-
-Diff entregue na cópia, sem commit. Execução do RED, mutantes e suíte [nao verificado], conforme reservado à sessão. [nao verificado]
-
-_3236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
