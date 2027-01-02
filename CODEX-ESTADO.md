@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:32** · publicado em **02/01/2027 00:32** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:36** · publicado em **02/01/2027 00:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:36 · sessao e178d086c69f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: lotes (1) e (6) nas brechas | onde: x_1_aval.txt:13 (anexo fornecido) [nao verificado]
+
+**a) Conferência por lote**
+
+- (1) Verde. O objetivo complementa o desenho vigente. ADR/0004-piramide-dos-juizes-camada-aberta.md:17.
+- (2) Verde. A unificação preserva os efeitos distintos para folha e cobrança. app/ponto/turnos.py:2733,3027.
+- (3) Verde. O novo juiz resolve pergunta expressamente sem autoridade. app/core/juizes.py:378,520.
+- (4) Verde. A aposentadoria está expressamente autorizada. x_1_aval.txt:8,11. [nao verificado]
+- (5) Verde. As retiradas e a declaração nova têm aval literal. x_1_aval.txt:9,11. [nao verificado]
+- (6) Verde. O envelope de leitura é o previsto pela casa. .claude/skills/codex-e-agentes/SKILL.md:19.
+
+**b) Impacto**
+
+Nenhum lote autoriza mudança de valor pago, gravado de competência exportada, migration ou motor. O N4 altera o momento do aviso e seu carimbo de envio. x_1_aval.txt:16; app/ponto/management/commands/escalonar_chamados_supervisao.py:169,178. Impacto efetivo em produção [nao verificado].
+
+**c) Janela comercial**
+
+Não contraria L-060 nem L-101. O comando é classificado como alerta, roda a cada cinco minutos e preserva o SLA do N1. app/docs/LEIS.md:96,129; app/config/crons.py:425,2411; app/chamados/catalogo/motor.py:76.
+A cura também fecha FERI-11. app/docs/BACKLOG.md:3413.
+
+**Observação 1.** Converter somente a janela N4 para Brasília. `agora` também serve ao silêncio, idade, SLA e carimbos dos cinco níveis. app/ponto/management/commands/escalonar_chamados_supervisao.py:47,65,90,97,104,139,159,162,178,194.
+
+**d) Porta antiga**
+
+Único chamador encontrado fora dos testes: `diff_e3_sombra.py:144`. O comparador consta como instrumento de uma vez. app/config/crons.py:918.
+**Observação 2.** A proibição da Folha independe da existência da função. O selo examina nomes, imports e atributos por AST. app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:21,48. Adaptar também o teste que usa `mock.patch`. app/chamados/tests/test_e3_leitores_c17_chamadores.py:194.
+
+**e) Lista certa**
+
+**Observação 3.** A guarda usa os cinco pelo registro geral. `resumo_atestados`, `abono_oferecido_no_dia` e `escala_descreve_a_pessoa` possuem composições declaradas a reconciliar. app/core/tests/test_piramide_dos_juizes.py:45,56; app/core/juizes.py:1703,2092,2110.
+Os outros dois têm cadastro próprio de prazo, que sustenta o selo e deve permanecer. app/config/crons.py:2189,2316; bin/tests/test_papel_prazo_nao_deriva.sh:260.
+Nasceram por corte `turno_aberto_ha`, `lembrete_fim_turno`, `abono_oferecido_no_dia` e `escala_descreve_a_pessoa`. app/docs/CORTES.md:792,793,3426,3732. `resumo_atestados` está na base histórica. bin/tests/juizes_antes_da_trava.txt:43.
+**Observação 4.** As duas perguntas da tranca são K4 e K7. `tranca_viva` já é a consulta comum de K7. app/core/juizes.py:343,355; app/ponto/services/fechamento.py:1849,1855,1862.
+
+**f) Mão única**
+
+Lotes (2), (3), (4) e (5). O (4) também apaga arquivo de comando. (1) mão dupla e (6) leitura. bin/mao_unica.py:27,226,283.
+
+**g) Vez, ordem e teto**
+
+Corretos. (1) e (6) já nas brechas, depois dos sete lotes a ordem 3, 2, 5, 4, com alternância e prioridades herdadas. Tetos conferem, duas voltas, linhas retiradas não contam e saldo sai com AVISO. x_1_aval.txt:13-15; x_3_PIRAMIDE-FECHA-OS-LUGARES-0201-0010.txt:16.
+**Observação 5.** O lote documental fecha seu próprio marco, conforme L-106. A referência dos testes é a regra, conforme L-110. app/docs/LEIS.md:134,138.
+**Observação 6.** Data final anterior à inicial pode diferenciar a consulta antiga da Folha. O modelo recusa esse caso; contar o legado na sombra. app/ponto/models.py:936; app/folha/export.py:91; app/ponto/turnos.py:3027.
+**Observação 7.** Os arquivos x_1 a x_4 não estão na cópia. Conferi os três literais fornecidos. O registro de 06/12 existe em app/docs/PROMPTS.md:3602. Literal integral do x_4, hash Git e números das sondas [nao verificado].
+
+## 02/01 00:35 · sessao caf6461b9811 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/colaboradores/views_uniformes.py:117
+
+Cura entregue na cópia, sem commit. [nao verificado]
+
+### Decisões
+
+- **V-1:** lista e abertura automática compartilham a regra de supervisor. `views_uniformes.py:55`, `:117`.
+- **V-2:** pedidos encerrados continuam elegíveis à abertura. `views_uniformes.py:117`.
+- **V-3:** endereço sem supervisor conserva a abertura automática. `views_uniformes.py:117`.
+- **V-4:** permissões, gravação e abertura por clique preservadas. `views_uniformes.py:132`, `:154`, `:167`.
+- **V-5:** um mapa de donos e até uma consulta adicional por inspeção do código. `views_uniformes.py:50`, `:117`. Medição em execução [nao verificado].
+
+### Três mutantes a plantar
+
+| Defeito | Teste que pega | [nao verificado]
+|---|---|
+| Remover a condição de supervisor da abertura | `test_uniformes.py:91` |
+| Restringir a abertura aos pedidos abertos | `test_uniformes.py:91`, após Entregar |
+| Exigir supervisor para abrir pelo endereço do aviso | `test_smoke_uniformes.py:159` |
+
+**Teto medido pelo diff acumulado:** produto **40/40**, testes **70/70**. [nao verificado]
+
+Sintaxe Python e `git diff --check` conferidos. RED, mutantes e suíte aguardam certificação pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/views_uniformes.py:117, testemunha=estrutura.donos_dos_postos:242, RED=app/colaboradores/tests/test_uniformes.py:56, quem-mais-le=volta dos atos e endereço do aviso, juizes novos=0, padrao=Single Source of Truth.
 
 ## 02/01 00:32 · sessao 4dd318f98f86 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -1750,32 +1825,4 @@ Por leitura do código, os testes discriminam as duas mutações corretamente. [
 
 Execução dos testes e comportamento em produção [nao verificado]. [nao verificado]
 
-## 02/01 00:01 · sessao a9f7e772456f · - · - · origem=Ronald (tmux)
-
-**Inventário e defeitos entregues ao agente principal**, com referências e casos de teste propostos. [nao verificado]
-
-- Os totais de status usam os dias do próprio calendário. Furos lê o mesmo D4 e conta os irregulares. `app/colaboradores/services/calendario.py:1090–1107`, `app/relatorios/furos.py:146–188`.
-- A grade esconde os totais de ausências e previstos, apresenta HE zero sem lavratura e contém ações que não conferem os mesmos direitos das respectivas rotas. Os casos e a classificação foram enviados ao agente principal.
-- A legenda contém três descrições contrariadas por casos do código. `app/templates/colaboradores/partials/_calendario_legenda.html:4,19,26`.
-
-Execução dos casos, navegador e comportamento em produção [nao verificado]. Nenhum arquivo alterado e nenhum teste executado. [nao verificado]
-
-## 02/01 00:00 · sessao 2450c7b10379 · - · - · origem=Ronald (tmux)
-
-- Gaveta da ficha e ficha completa abrem o mesmo GET `colaboradores:calendario_ponto`, com `ver_cadastro`. `app/colaboradores/urls.py:34`, `views.py:51,562,1163,2257-2272`, `painel_colaborador.html:54,174-181`, `detalhe.html:170-186`.
-- Resolver oferece calendário da semana para HE e competência para os demais casos elegíveis, inclusive Folha sem casos. `app/chamados/views_resolver.py:594-608`. A seleção interna de caso recalcula o período, `app/templates/chamados/partials/_js_resolver_gaveta.html:327-331`.
-- Furos compartilha grade, legenda, produtor e status. `app/templates/relatorios/furos.html:36-45`, `app/relatorios/furos.py:140-188`. `nfuro` conta dias irregulares.
-- Cadastro x realidade, assinatura C5, abre ficha completa sem indicar o período. `app/escala/services/cadastro_realidade.py:19,829-831`, `app/templates/escala/cadastro_x_realidade.html:31`.
-- Ambas cascas carregam CSS, HTMX e gaveta (`app/templates/base.html:17,19,406`, `base_app.html:17,19,154`). Ficha completa e chamado aberto estendem `base.html` fixamente (`detalhe.html:1`, `detalhe_local.html:1`).
-- Volta do chamado pela pílula usa envelope com filtros atuais e destino validado. `calendario_partial.html:2-3`, `_calendario_grade.html:121`, `chamados/detalhe_local.html:12-13`, `app/core/templatetags/nav_extras.py:41-45`, `app/core/respostas.py:80-120`. Gaveta reabre aplicando os filtros, `_drawer_generico.html:128-156,177-200`.
-- T: Quinzena sem dia conserva dia antigo do envelope. Troca proposta `data_ini.day if modo == 'quinzena' else GET.get('dia')` em `app/colaboradores/services/calendario.py:1135`. Caso envelope antigo dia 20, quinzena 1–15 sem dia, voltar de chamado do dia 5; deve conservar primeira quinzena.
-- T: fetch da gaveta sem verificação da resposta nem tratamento de rejeição; 403 fica vazio com `data-loaded=1`. `_drawer_generico.html:191-200`. Adicionar verificação `r.ok` e mensagem de falha com possibilidade de recarregar.
-- T: títulos fixos da aba Espelho e do espelho na Resolver mentem após mudar período. `painel_colaborador.html:56`, `views.py:1259`, `_resolver_pessoa.html:229`. Trocar o texto fixo por “Espelho”, preservando título do período no próprio calendário.
-- T, fora da grade autorizada: flip, retratação e desfazer publicam envelope como texto solto, sem input, perdendo retorno ao calendário. `_calendario_grade.html:142,146`, `nav_extras.py:60-87`, `_posicao_volta.html:56-58`, `app/ponto/views.py:3541,3556,3567`. Links de ausência igualmente perdem período navegado, `_calendario_grade.html:110,156`.
-- B, direitos: geo oferecido sem `ver_painel_situacional` (`_calendario_grade.html:85-90`, `ponto/views.py:3517-3521`); Cobrar oferecido fora da supervisão na ficha (`_veredito_dia.html:64`, `chamados/views_cobrar.py:427-433`); Validar F1a oferecido sem permissões específicas fora da Resolver (`colaboradores/views.py:2297-2315`, `ponto/views.py:3648-3655`); link C5 disponível com `ver_escala` sem `ver_cadastro` (`escala/views.py:947-955`, `colaboradores/views.py:564-565`). Casos de teste isolam cada permissão.
-- Escritores de ações existentes: flip, retratar e desfazer em `ponto/views.py:3531-3568`; veredito/lote e F1a em `:3618-3703`; feriado em `:3744-3782`; cobrar em `chamados/views_cobrar.py:419-441`; troca em `ponto/views_troca_de_plantao.py:62,80,92,101,114`.
-- ADMIN é GET opcional cuja resposta é link Resolver?pessoa=ID somente com indicação de escala problemática. `colaboradores/views.py:2294-2296`, `chamados/views_resolver.py:75-85`.
-- Testes de volta existentes em `app/colaboradores/tests/test_volta_calendario_chamado.py:81,85,89,105,118,137,153,169,184`, `test_volta_calendario_drawer.py:21`.
-- Leitura estática concluída, execução dos casos [nao verificado].
-
-_3288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
