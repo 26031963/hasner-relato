@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (20:33 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (21:04 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -20303,6 +20303,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 21:04:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53c4b1c0b2 (252 car., na trilha privada)
+
 **01/01 21:01:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7d1c241b81 (901 car., na trilha privada)
 
 **01/01 20:56:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:247416e1f5 (606 car., na trilha privada)
@@ -33468,3 +33470,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:00 DESPACHO AEJ-GERADOR: dossiê da parte 2A, o número e o código, antes do construtor -> Codex
 - 21:02 colhido O280 laco_f9g/r.rc (21:01 rc=0): mesma classe, decisão B; a cura de ensaio acertava a folga posta à mão no feriado e errava o feriado devolvido por desfazer troca; os dois casos foram escritos na bateria do motor, para antes da 13, e entram no AVISO do fim; zero casos em produção
 - 21:02 DESPACHO O280: triagem do ponto segurado na 9b, pela lei viva e pelo laço -> Codex; com ela dizendo que segue, a 11a abre sobre a 9b
+- 21:07 LEITURA FINAL da junção do livro reprovou a árvore do c77: num passo só, processo que ainda não atendeu ninguém responderia erro em todo pedido entre a junção e a recarga; reproduzido sem banco em AEJ-GERADOR/troca_a_quente. Saída (b) do laudo, sem mudar linha aprovada: a tabela sobe no c77 e as portas no c78; decisão técnica de encaixe, contestável. A rodada b3 foi encerrada e a c1 largada com três elos
+- 21:07 colhido PILULA-UMA-MEDIDA r_tela3/r.rc (21:05 rc=0): a volta da tela com o código certo verde e os 13 defeitos pegos; commit refs/rescaldo/tela-tres-erros2 e leitura do Codex abertos
+- 21:07 colhido O280 triagem_f9g/r.rc (21:04 rc=0): segura; o feriado mexido à mão é regra do contrato com porta que o produz, e não sai por registro
+- 21:07 DESPACHO AEJ-GERADOR: leitura da tabela sozinha -> Codex | leitura final da tabela -> opus
