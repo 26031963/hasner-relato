@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:00** · publicado em **02/01/2027 09:01** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:24** · publicado em **02/01/2027 09:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:24 · sessao 0efa32059ca0 · - · - · origem=Ronald (tmux)
+
+- Cache de selo de pautas de 30 segundos, por usuário e processo. Em falta do cache, +2 SQL no superusuário sem grupos do teste, uma leitura de `ContadorPauta` e uma de `Setor`. `remetentes_de` retorna imediatamente para superusuário. `app/pautas/context_processors.py:13-35`, `app/pautas/services.py:42-48`, `418-422`, `499-505`, `app/folha/tests/test_gestao_folha.py:45-76`.
+- IA tem cache de 60 segundos, vencimento provoca HTTP GET, sem SQL diretamente. `app/core/context_processors_ia.py:13-29`, `app/core/views_ia.py:39-63`.
+- Badge de chamados consulta `PlacarNavbar` uma vez por request, com lavra a cada cinco minutos, sem cache TTL. `app/core/context_processors.py:104-120`, `app/core/models.py:509-520`.
+- R14 congela somente `timezone.now`, permitindo vencer TTL real. `app/folha/tests/test_gestao_folha.py:629-633`. Runner pode também congelar tudo por `CONGELAR_EM`, desconhecido na queda. `app/core/runner_quarentena.py:137-144`.
+- Cura mínima sugerida: `@freeze_time('2026-12-30 12:00:00')` antes de `app/folha/tests/test_gestao_folha.py:1025`, mantendo a igualdade exata. O SQL específico da queda permanece [nao verificado].
 
 ## 02/01 09:00 · sessao 337334de5446 · EVENTO-ADIADO-SEM-FIM · sonda · origem=Code
 
@@ -672,25 +680,4 @@ Consulta de vazamento entre contas historicamente inviável com os campos dispon
 
 Sonda de leitura, por competência `(2026,12)` e `(2027,1)`: `linhas=[l for r in RetratoFolha.objects.filter(ano=ano,mes=mes) for l in linhas_do_retrato(r,'bloqueado')]`; estratificar por `motivo_da_gestao(l)` e `responsavel_da_gestao(l,hoje=hoje)`; contar `len({l['colab'] for l in grupo})` e `len({(l['colab'],d) for l in grupo for d in l.get('datas') or []})`. Dias ausentes representam desconhecido; não identificam zero. Mede universo da foto, não falha de interface. [app/folha/models.py:404–465; app/folha/retrato_folha.py:137–150,1087–1138] Dado atual de produção [nao verificado]. Para colunas, `FechamentoMensal.objects.filter(ano=ano,mes=mes)` possui `colaborador`, `status`, `turnos_abertos`, campos de horas e dias previstos, mas não dia do ato. [app/ponto/models.py:424–505]
 
-## 02/01 07:19 · sessao 5a67701db8ae · - · - · origem=Ronald (tmux)
-
-**3620 — PILULA-MEDIDA-FILA** (BACKLOG local `app/docs/BACKLOG.md:3612`).
-
-| Item | Saída | Motivo | Fonte |
-|---|---|---|---|
-| 1. Guarda de medida | FATIA DE PILULA-UMA-MEDIDA | Expressão regular não alcança todas as formas de escrever medida | `app/core/tests/test_pilula_uma_medida.py:17-65` |
-| 2. Tamanho herdado, combos e campos | FATIA DE PILULA-UMA-MEDIDA | Teste confere família, mas tamanho só em peças específicas | `app/core/tests/test_pilula_uma_medida.py:136-155` |
-| 3. Segundo lote com Saúde visível | FATIA DE PILULA-UMA-MEDIDA | Teste recebe lote com Saúde oculta | `app/core/tests/test_modelo_da_casa.py:131-155` |
-| 4. Reversão isolada | FATIA DE PILULA-UMA-MEDIDA/TRES-TELAS | Lista fixa já contém quatro telas | `app/core/tests/test_modelo_da_casa.py:103-108` |
-| 5. `count_rejeitada` | FECHAR | Campo consumido em teste, nenhum dano demonstrado | `app/ponto/views.py:2393`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:183` |
-| 6. Reverter rejeição e Salvar período | FATIA DE PILULA-UMA-MEDIDA | Botões aparecem sem direito, portas recusam | `app/templates/ponto/partials/painel_ausencia.html:320-351`, `app/ponto/views.py:2793,2897` |
-
-Fatia 1 pousada em 31/12 às 10:19, fatia 2 às 10:20. Teto original de uma volta e 95/175 linhas somadas para fatia 1, duas voltas e 100/160 para fatia 2. `app/docs/BACKLOG.md:3128`, `app/docs/CORTES.md:4387-4429,4584-4585`.
-
-A guarda permanece incompleta, mas CSS atual segue 11/26/30 px e família herdada. `app/static/css/hasner-ponto.css:56,648-651`. A prova do lote usa 31/12 às 12h e 45 pessoas sintéticas, 30+15; integração executa filtro e paginação após chegada. `app/core/tests/test_modelo_da_casa.py:38,52-58,131-155`, `app/templates/colaboradores/partials/painel_situacional.html:115-155`. Caso real e horário [nao verificado], impacto [nao medido].
-
-Permissões: conta com leitura deveria ver zero botões pela L4; hoje vê um conforme o estado. Porta permanece protegida. `app/docs/LEIS-UI.md:39-45`, `app/ponto/views.py:2100-2126,2793,2897`. Sonda de exposição por mês, usando `U` de usuários ativos com `tem_acao(u,'ver_ausencias')` e sem `tem_acao(u,'editar_ausencias')`, forma `P={(a.colaborador_id,d) for a in ausencias_vigentes(ini,fim).filter(status__in=['rejeitada','aprovada']) if a.status=='rejeitada' or cobre_parte_do_dia(a) for d in dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim)}` se houver U. Conta `len({p for p,d in P}),len(P)`. Campos e juízes em `app/ponto/models.py:770-800`, `app/ponto/turnos.py:2807-2821,3056-3071,3629-3653`, `app/colaboradores/mixins.py:348-364`. Abertura efetiva histórica [nao verificado].
-
-Corte temporário até 03/01 às 21h registra prova adicional em fila; gaveta ganhou última volta restrita à foto e Supervisores. `app/docs/CORTES.md:4932-4945,5092`. TRES-TELAS liberou uma volta exclusivamente de teste e zero produto. `app/docs/CORTES.md:4973-4978`. Nenhuma abertura independente.
-
-_3534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

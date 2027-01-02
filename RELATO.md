@@ -34244,3 +34244,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:17 colhido ESMERIL-V2 suite_img7/r.rc (09:16 rc=1): bibliotecas novas, 23.920 testes, 3 de 4 partes verdes e um teste caído, a conta de consultas da Gestão da folha (18 contra 16); causa em leitura
 - 09:17 CORREÇÃO EVENTO-ADIADO-SEM-FIM: perguntado aos juízes, o que segura não é só resposta sem decisão; em quatro das cinco é cobrança de batida ausente em dia cuja escala foi refeita depois (16 chamados, dias 16 a 28/12), e na 1039 são duas respostas ligadas a outro dia (chamados 46391 e 46847); a espera é regra escrita na EVENTO-PRESO-PELA-CONVERSA, e quem resolve é o DP
 - 09:17 DESPACHO ESMERIL-V2: a classe do teste caído, sozinha, três vezes na imagem nova e uma na de hoje -> VM
+- 09:22 colhido ESMERIL-V2 r14_img7/r.rc (09:21 rc=0): a classe do teste caído passa sozinha, três vezes na imagem nova e uma na de hoje; a queda só aparece na suíte grande, causa em leitura
+- 09:22 DESPACHO ESMERIL-V2: causa da conta de consultas que caiu uma vez -> Codex leitura
