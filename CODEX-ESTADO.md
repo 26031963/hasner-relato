@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:19** · publicado em **02/01/2027 12:19** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:20** · publicado em **02/01/2027 12:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:20 · sessao 623eb814ff34 · - · - · origem=Ronald (tmux)
+
+- Bloqueios da 11a, 11b, fatia pequena, 12, quatro pinos novos e ensaio de retorno conferidos por leitura e enviados ao agente principal.
+- Col349 deve preservar 357 minutos comprovados com dia aberto. Col577 deve preservar 438 minutos, incluindo o caso noturno correspondente. (app/docs/PROMPTS.md:1358)
+- Os quatro pinos do calculador novo continuam presentes. (app/ponto/tests/test_o280_bateria_da_lei.py:3764,3962,5457,5558)
+- A justificativa aprovada com turno aberto continua deixando o abono indeterminado. (app/ponto/tests/test_v3_lavratura_dia.py:71)
+- Os resultados dos testes continuam [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum arquivo foi alterado. [nao verificado]
+
+## 02/01 12:19 · sessao 8cba64d7c3da · - · - · origem=Ronald (tmux)
+
+**detectar_ausencias — 300 s.** `call_command('detectar_ausencias')`. `app/config/crons.py:420`.
+
+- Lê pessoas ativas em empresa ativa, rollout, usuário numérico de 11 dígitos e vínculo vigente. Percorre hoje e ontem; células, escalas, folgas, feriados, ausências, substituições, chamados e perguntas. O pareamento lê histórico apurável inteiro, células e vínculos da extensão histórica, com margem. `app/colaboradores/queries.py:20,55`, `app/ponto/management/commands/detectar_ausencias.py:100,137,339,368`, `app/ponto/turnos.py:3261`.
+- Grava ChamadoColaborador, LogAuditoria, EventoCelula, DisputaSupervisao e PerguntaDisputa, podendo reconciliar chamados com pauta e ocorrência. Travas transacionais por pessoa e repasse. `app/chamados/models.py:1001,1065`, `app/chamados/services/disputa_emissao.py:1183,1286,1404`, `app/ponto/management/commands/detectar_ausencias.py:845`.
+- Linear em pessoas com históricos proporcionais fixos. Por histórico, cada segmento do vínculo filtra todas as batidas, e o pareador pode percorrer turnos acumulados para cada batida. `app/ponto/turnos.py:1298,1314,2072,2083`.
+- Mínimo adicional: escala saudável, dia trabalhado, célula com ata e entrada apagada, competência aberta, nenhuma batida de entrada ou chamado `batida_ausente` daquele dia, histórico anterior apurável. Sem cobertura, substituição, isenção ou feriado que suprima jornada. `app/ponto/management/commands/detectar_ausencias.py:100,308,349,368,429,607,625,641,676,750`, `app/chamados/services/disputa_emissao.py:1009,1404`.
+- Hora cara: 07:31–07:35 para turno iniciado às 07:00 e encerrado às 19:00, todos com entrada vencida e sem batida até o corte. Hora calma: 07:20, véspera encerrada. O teto é 30 minutos inclusive, e dia encerrado impede cobrança. `app/ponto/services/cartorio.py:934`, `app/ponto/turnos.py:2195`, `app/ponto/tests/test_prazo4_gate_de_instante.py:72`.
+- Push de supervisão no ciclo não flexível e de colaborador no novo fio. Dublês `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`, plantando setor/grupo/usuário supervisor e token fictício. FCM real abre arquivo de credencial e usa rede. `app/ponto/management/commands/detectar_ausencias.py:790,808`, `app/chamados/push_utils.py:89`, `app/chamados/services/disputa_emissao.py:2065`, `app/chamados/fcm_utils.py:10,49,108`. Processo filho [nao verificado].
+- Cobertura: contar pessoas efetivamente avaliadas, chamados abertos e perguntas criadas. Todos os N precisam pertencer à turma elegível no instante congelado. `app/ponto/management/commands/detectar_ausencias.py:326,444,460`.
 
 ## 02/01 12:19 · sessao 7277a8fe6e68 · - · - · origem=Ronald (tmux)
 
@@ -723,32 +743,4 @@ O campo separado é necessário. A prova deve morder tanto a cobrança indevida 
 - Exportação intermediária não pode ser apagada nem ter hash/conteúdo alterado. `app/folha/models.py:106-141,182-201`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`. Suspender emissão durante janela reversível é proposta. Marco final da reversibilidade requer palavra do Ronald, pois prazo escrito [nao verificado].
 - Referência histórica de 21 min por competência nas quatro empresas, incluindo regravação e medida da porta. Aproximadamente 63 min para três competências, além de reverter/deploy/foto/checagens. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-35`. Tempo real [nao verificado].
 
-## 02/01 12:04 · sessao 38213be36c68 · - · - · origem=Ronald (tmux)
-
-- Volta pelo `git revert` do commit exclusivo da troca e `bin/deploy.sh --sem-migrate`, com ensaio do dia verde, três HUP graciosos, confirmação da substituição dos workers e das três rotas. `.claude/skills/raias-e-pouso/SKILL.md:62-64`, `bin/deploy.sh:144-147,302-351,360-396`.
-- Regravar por empresa e competência aberta pelo comando `recalcular_fechamento --mes M --ano A --empresa E --apply`. O dry apenas conta. O arquivo JSON produzido depois do apply pode falhar sem desfazer o recálculo, exigindo fotografia independente anterior. `app/ponto/management/commands/recalcular_fechamento.py:108-131,194-246`.
-- Atenção: omitir `--motivo-exportada` não protege competência entregue comum. A L-113 revogou essa recusa e a guarda específica atual contém setembro. A F13 precisa provar proteção integral do seu escopo e impedir corrida com exportação. `app/ponto/services/fechamento.py:33-51,709-726,761-800,1123-1158`.
-- O orçamento documentado é 21 min por competência nas quatro empresas, incluindo medida da porta. Três competências representam 63 min estimados. Tempo efetivo da volta [nao verificado]. `app/docs/CORTES.md:1524-1528`.
-- Preservar entrada de batidas, drenar escritores antigos e conter emissão/aprovação de folha durante a reconciliação. HUP não interrompe comandos em curso. Mecanismo operacional completo [nao verificado]. `app/docs/LEIS.md:78`, `bin/deploy.sh:302-310`, `app/ponto/services/fechamento.py:2390-2437`.
-- Ensaio com `--refazer`, `--cobre`, `--conferir`, trava externa `--com-a-sombra` e três árvores indicadas por `SOMBRA_ARVORE` nas chamadas `--rodar`. Mesmo banco e instante. Cada chamada repõe a lavra do esmeril e seu hash deve permanecer igual entre pernas; restaurar o banco entre troca e volta falsearia a prova. `bin/sombra.sh:4-29,136-166,173-195,219-231,587-628`.
-- Encerramento da volta plena proposto no primeiro TXT vigente ou holerite entregue produzido pelo V3. Isso exige confirmação de Ronald, pois prazo específico não localizado [nao verificado]. `app/folha/export.py:726-759`, `app/docs/CORTES.md:1524-1532`.
-
-## 02/01 12:03 · sessao 9ff14dd3599c · O280 · sonda · origem=Code
-
-RESUMO: zero | proximo: a 11a segue | onde: app/ponto/calculador/ajustes_semanais.py:161
-
-1. **Horista:** `tipo_ciclo` ou `tipo_base` igual a `intermitente`. `app/ponto/calculador/regras.py:386`
-   - Exclui semanas com qualquer ciclo 12x36, 24x48 ou SDF. `app/ponto/calculador/ajustes_semanais.py:19`, `app/escala/models.py:461`
-   - A fórmula exige descanso conservado, dois repousos e todos os vínculos da semana horistas. `app/ponto/calculador/ajustes_semanais.py:152–162`
-
-2. **Sonda:** zero pessoas, zero vínculos e zero dias no recorte solicitado. Universo de 895 vínculos, 578 pessoas com batida e 54.772 batidas.
-   - Dos 9 vínculos horistas, todos são intermitentes e 8 pessoas têm batida. Fonte: dado raspado. [nao verificado]
-
-3. **Os critérios divergem.** O motor admite o ciclo intermitente no filtro semanal. `app/escala/models.py:461`
-   - A sonda aponta uma pessoa com vínculo de outro tipo e batida. Identidade e data da troca [nao verificado].
-   - O motor resolve o vínculo pela célula geradora de cada dia. `app/escala/alimentacao.py:289–306`
-   - Semana com vínculos horista e não horista impede a fórmula. `app/ponto/calculador/ajustes_semanais.py:148–162`
-
-O zero vale para o recorte do aval. Quantas das oito pessoas efetivamente alcançam a fórmula semanal do motor e em quantos dias [nao verificado].
-
-_3606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
