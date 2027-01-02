@@ -6,25 +6,22 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 14:31:02.** Transcript: `529b3ac0-4b23-4691-8ca8-8e14f50dfbca.jsonl` (1.0 MB). Acoes na janela: **18**.
+**Medido em 02/01/2027 14:36:15.** Transcript: `cdc4aac8-e558-4d37-ad86-3f1ad2c4d577.jsonl` (0.9 MB). Acoes na janela: **15**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
-| 14:30:53 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/CRON-NAO-CABE-SOMBRA-155-MIN/PROXIMO.md \| head -3 \| cut -c1-900; ls -la logs/CRON-NAO-CABE-SOMBRA-155-MIN \| tail -15; ls logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112; crontab -l 2>/dev/null \| grep -iE 'sombra\|ensaio' \| cut -c1-200` |
-| 14:30:52 | Bash |  | `cd /home/ronald/saas-hasner; date; echo "== espera_c82"; cat logs/ESMERIL-V2/troca/espera_c82/lanca.sh; echo "== quem cita c82/rodada_a"; grep -rlE 'c82/rodada_a' logs --include=*.sh --include=*.txt --include=LEIA* --include=PROXIMO.md 2>/dev/null \| grep -v '^logs/CENTRAL-DE-ACAO-LISTA-F5/c82/rodada_' \| head -20; echo "== pouso b"; sed -n '18,200p' logs/CENTRAL-DE-ACAO-LISTA-F5/c82/rodada_b/pous ...` |
-| 14:30:42 | Bash |  | `cd /home/ronald/saas-hasner; grep -n 'c81\\|22:30\\|2230\\|NE=\\|--ensaia' logs/CENTRAL-DE-ACAO-LISTA-F5/c82/rodada_a/pouso/lanca.sh \| cut -c1-420; echo "== copias"; for w in wt-c70g-3112 wt-c72f-0101 wt-c82-previa-0849 wt-c65h-3112; do echo "$w $(git -C /home/ronald/$w rev-parse --short HEAD) sujo=$(git -C /home/ronald/$w status --porcelain --untracked-files=no \| wc -l)"; done; echo "== quem us ...` |
-| 14:30:41 | Bash |  | `date && cp -p elos_82.py elos_82.py.antes_b && python3 - <<'E' import pathlib p=pathlib.Path('elos_82.py'); s=p.read_text(encoding='utf-8') a="RODADAS = {'a': [SUP, UNI, CUNI, VINC, HORA, ROBO, CURTO]}" assert s.count(a)==1 p.write_text(s.replace(a,"RODADAS = {'a': [SUP, UNI, CUNI, VINC, HORA, ROBO, CURTO], 'b': [SUP, UNI, CUNI, VINC, HORA, ROBO, CURTO]} # b: recibo do elo 7 acertado, sem a 11a do ...` |
-| 14:30:33 | Bash |  | `cd /home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F5/c82; cat rodada_a/pouso/lanca.sh \| cut -c1-700; echo; echo "=== diff c81 e vs c82 a"; diff <(sed 's/c81\/rodada_e/X/g' ../c81/rodada_e/pouso/lanca.sh) <(sed 's/c82\/rodada_a/X/g' rodada_a/pouso/lanca.sh) \| cut -c1-400 \| head -60` |
-| 14:30:32 | Bash |  | `cd /home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F5/c82; date; for f in suite elos akita host; do echo "== $f"; cat rodada_a/$f/lanca.sh; done; cat ar.txt topo_pedido.txt` |
-| 14:30:25 | Bash |  | `cd /home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F5/c82; cat arma82.py elos_82.py; cat rodada_a/elos.txt; ls -la rodada_a/*/; cat ../ferramentas_3112/recibos.sh` |
-| 14:30:24 | Skill |  | `relato-e-pendentes` |
-| 14:30:23 | Skill |  | `raias-e-pouso` |
-| 14:30:19 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c82/plano.txt; ls -la logs/CENTRAL-DE-ACAO-LISTA-F5/c82 logs/CENTRAL-DE-ACAO-LISTA-F5/c82/rodada_a \| head -60; date; tail -3 logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_e/host/carga.txt; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_e/suite/volta.log` |
-| 14:30:18 | Bash |  | `cd /home/ronald/saas-hasner; for o in O-PROJECOES ESMERIL-V2 CRON-NAO-CABE-SOMBRA-155-MIN GESTAO-DE-CAMPO-CELULAR PILULA-UMA-MEDIDA VINCULAR-UI IMPORT-TARDIO-PREMISSA-DO-TOPO SOMBRA-MEMORIA-COMPARTILHADA TEXTO-CRU-EM-COMANDO; do echo "=== $o"; head -c 1800 logs/$o/PROXIMO.md; echo; done` |
-| 14:30:12 | Bash |  | `cd /home/ronald/saas-hasner; grep -n -A12 'SessionStart\\|ORDEM-VIVA-1912-1012' app/docs/BACKLOG.md \| cut -c1-1200 \| head -60` |
-| 14:30:11 | Bash |  | `cd /home/ronald/saas-hasner; head -c 7000 logs/O280/PROXIMO.md; echo; echo =======AEJ; cat logs/AEJ-GERADOR/PROXIMO.md` |
-| 14:30:11 | Bash |  | `cd /home/ronald/saas-hasner; head -c 14000 logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md` |
-| 14:30:08 | Bash |  | `cd /home/ronald/saas-hasner; sed -n '/^# RELATO/,$p' app/docs/RELATO.md \| grep -n '^- [0-9][0-9]:[0-9][0-9]' \| head -25 \| cut -c1-900` |
-| 14:30:07 | Bash |  | `cd /home/ronald/saas-hasner; find logs -name PROXIMO.md -mmin -1500 -printf '%T+ %s %p\n' \| sort -r \| head -30; ls -la --time-sort=yes logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_e 2>/dev/null \| head; ls -lat logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_e/* \| head -50` |
-| 14:30:02 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; echo rc=$?; bin/trava_teste.sh --quem; git log -5 --format='%h %ad %s' --date=format:'%d/%m %H:%M'; ps -eo pid,etimes,args --sort=etimes \| grep -E 'codex\|suite.sh\|volta\|pouso\|comboio\|esteira' \| grep -v grep \| cut -c1-220 \| head -40` |
-| 14:30:00 | Bash |  | `cd /home/ronald/saas-hasner; date; wc -l app/docs/RELATO.md; head -c 9000 app/docs/RELATO.md` |
+| 14:36:12 | Bash | Espera o próximo resultado das obras, até 5 min | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:36:10 | Bash |  | `python3 - <<'E' import time p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read(); h=time.strftime('%H:%M') a='PAREI: ! CLEAR \| espera Ronald -- PRONTO PARA CLEAR (14:33' assert s.startswith(a) s=f'RESPONDIDA por /clear às {h} (retomada pelo HANDOFF): antes: '+s[len('PAREI: '):] open(p,'w',encoding='utf-8').write(s) print(s[:160]) E echo "retomada pelo HANDOFF: c81 com suíte na pista3 e bater ...` |
+| 14:36:00 | Bash |  | `sed -n 1,80p logs/AEJ-GERADOR/verif_fiscal2b/lanca.sh; echo; cat logs/O-PROJECOES/construtor_e1/LEIA.txt; ls logs/O-PROJECOES logs/O280/construtor_f11k; free -g \| head -2; df -h / \| tail -1` |
+| 14:35:59 | Bash |  | `F=logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112; cat $F/dl.py; echo ======; head -40 $F/estado.sh; echo =====; head -40 $F/estado.py; echo; echo "== BACKLOG ordem viva"; grep -n 'ORDEM-VIVA-TOPO' -A12 app/docs/BACKLOG.md \| cut -c1-500 \| head -40` |
+| 14:35:55 | Bash |  | `grep -nE '^- 1[34]:[0-9]{2}' app/docs/RELATO.md \| tail -12 \| cut -c1-400; find . -maxdepth 4 -name dl.py -not -path './node_modules/*' 2>/dev/null \| head; ls logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112 \| head -40` |
+| 14:35:54 | Skill |  | `fila-e-dossie` |
+| 14:35:53 | Skill |  | `relato-e-pendentes` |
+| 14:35:49 | Bash |  | `grep -n '^- [0-9][0-9]:[0-9][0-9]' app/docs/RELATO.md \| head -25 \| cut -c1-420; tail -6 app/docs/PROMPTS.md \| cut -c1-500` |
+| 14:35:48 | Bash |  | `R=logs/CENTRAL-DE-ACAO-LISTA-F5/c81/rodada_e; ls -la $R/suite $R/pouso; tail -5 $R/suite/*.out 2>/dev/null; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c82/plano.txt; timeout 20 ssh -o BatchMode=yes pista3 estado </dev/null \| tail -8; sed -n '/^AVISO\\|^ESPERANDO\\|^lei:\\|^PAREI/p' app/docs/RELATO.md \| head -40 \| cut -c1-260` |
+| 14:35:46 | Bash |  | `for o in CRON-NAO-CABE-SOMBRA-155-MIN CENTRAL-DE-ACAO-LISTA-F5 ESMERIL-V2 O280 AEJ-GERADOR GESTAO-DE-CAMPO-CELULAR SOMBRA-MEMORIA-COMPARTILHADA EVENTO-ADIADO-SEM-FIM PILULA-UMA-MEDIDA VINCULAR-UI TEXTO-CRU-EM-COMANDO ENTRADA-LOTE97-0201; do echo "=== $o"; head -c 1500 logs/$o/PROXIMO.md; echo; done` |
+| 14:35:41 | Bash |  | `ps -eo pid,etimes,args --sort=etimes \| grep -E 'volta-sozinha\|volta_sozinha\|comboio\|lanca\|espera\|suite.sh\|pouso\|codex\|acorda' \| grep -v grep \| cut -c1-220 \| head -40` |
+| 14:35:40 | Bash |  | `D=logs/CENTRAL-DE-ACAO-LISTA-F5; ls -lat $D \| head -20; ls -lat $D/c81 \| head -30; ls -la $D/c81/rodada_e $D/c81/rodada_e/host 2>/dev/null \| tail -30; ls -lat $D/c82 2>/dev/null \| head -20` |
+| 14:35:39 | Bash |  | `ls -t logs/*/PROXIMO.md \| head -14; for f in $(ls -t logs/*/PROXIMO.md \| head -8); do echo "=== $f ($(date -r $f '+%d/%m %H:%M'))"; tail -c 1800 $f; done` |
+| 14:35:33 | Bash |  | `python3 bin/rc_sem_colher.py; echo "rc=$?"; bin/trava_teste.sh --quem; git log --oneline -3; uptime` |
+| 14:35:33 | Bash |  | `date '+%d/%m %H:%M:%S' && head -c 9000 app/docs/RELATO.md` |
