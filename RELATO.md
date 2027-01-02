@@ -20304,6 +20304,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 21:56:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ce2be7ad04 (559 car., na trilha privada)
+
 **01/01 21:50:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:35a78e5f4f (440 car., na trilha privada)
 
 **01/01 21:10:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2536d9540c (363 car., na trilha privada)
@@ -33537,3 +33539,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:50 DESPACHO PILULA-UMA-MEDIDA: construtor_casa3 -> Codex; prova r_casa3 com 15 defeitos plantados
 - 21:52 colhido O280 r_m7/r.rc (21:52 rc=0): a 11a em cima da 9b nova, código certo verde na pista e os 33 defeitos plantados pegos; o construtor abre com a leitura verde da 9b
 - 21:53 DESPACHO ENTRADA-LOTE69-0101: 13 linhas do BACKLOG (hora extra na janela, intervalo sem previsto, saldos de leitura) -> Codex; entra na vez depois da bateria do c77
+- 21:55 colhido PILULA-UMA-MEDIDA r_casa3/r.rc (21:53 rc=0): a página da regularização dentro da casa, código certo verde e os 15 defeitos plantados pegos; espera o construtor para a leitura
