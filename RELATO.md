@@ -20384,6 +20384,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 13:54:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b22ae8c2f0 (228 car., na trilha privada)
+
 **02/01 12:52:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81ef32d57d (3273 car., na trilha privada)
 
 **02/01 12:13:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ffffde0945 (639 car., na trilha privada)
@@ -34506,3 +34508,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:13 colhido O280 r_f11i/r.rc (13:12 rc=1): 449 testes verdes e dois vermelhos, os dois no teste e não no programa: o cenário do dia misto não fecha sem pausa indenizável, e o B023 do ruff; os dois vão no acerto f11j, com a decisão mista da jornada; seis dos sete defeitos pegos pelo teste certo, e o da espera do mês se refaz porque o teste dele já caía
 - 13:40 LISTA-GRANDE-E-PREVIA-0201-1335 recebido 13:38: a regra L14 das listas grandes, que entra no LEIS-UI.md, e a medida de cinco telas na O-PROJECOES, com o c81 no ar e depois das doze rotinas; nenhuma tela muda
 - 13:40 DESPACHO LISTA-GRANDE-E-PREVIA-0201-1335: conferência e estudo das cinco telas -> Codex | L14 no LEIS-UI.md -> sessão, com a conferência verde | arquivo de teste das telas -> Codex construtor, com o c81 no ar | medida -> pista3
+- 13:53 retomada depois do clear; c80 com a bateria verde às 13:47 (150 selos, 168 defeitos pegos)
+- 13:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/host/r.rc (13:47 rc=0): 150 selos verdes na árvore de cima
+- 13:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/pouso/r.rc (13:47 rc=1): o pouso parou antes do primeiro merge; a leitura final do elo 2 não trazia o recibo do diff; nada mudou no ar
+- 13:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_e/pouso/r.rc (13:48 rc=2): caiu em cadeia com o c80; suíte, bateria e pouso do c81 se rearmam depois do c80
+- 13:53 DESPACHO GESTAO-DE-CAMPO-CELULAR: leitura final da trava da cerca (c80, elo 2) -> opus | leitura final de Validar e da trava dele (c81, elos 2 e 3) -> opus
+- 13:53 DECISÃO TÉCNICA CENTRAL-DE-ACAO-LISTA-F5: o elo 9 do c80 apontava a árvore com os mapas gerados e a leitura aprovou a de antes; a linha passa a citar a árvore lida; o pouso segue comparando o conteúdo dos dois
+- 13:53 colhido O280 construtor_f11j/r.rc (13:49 rc=0): jornada com blocos de decisões diferentes fica à espera; 4 linhas de programa e 12 de teste; commit em refs/rescaldo/f11j; sete checagens verdes
+- 13:53 O280: sorteio de 20.000 dias e 1.500 semanas na árvore da f11j com zero erro; antes do acerto eram 220 dias errados
+- 13:53 DESPACHO O280: prova r_f11j com nove defeitos plantados -> pista; leitura verif_f11j atrás dela -> Codex
+- 13:54 GESTAO-DE-CAMPO-CELULAR: leitura final da trava da cerca no opus, APROVADO na árvore de580dc939, bloqueia 0, fila 4 (final/laudo_trava_cerca.md), com o recibo do diff
+- 13:54 colhido O-PROJECOES estudo_telas/r.rc (13:51 rc=0): estudo das cinco telas pronto; duas puxam todo mundo sozinhas, o Painel Situacional e o Plano de Folgas; Central, Resolver e Folha nova paginam; 140 linhas de teste, cabe nas 150
+- 13:54 colhido LISTA-GRANDE-E-PREVIA-0201-1335 r.rc (13:49 rc=0): conferência verde, com recibo; a L14 entra no LEIS-UI.md depois do c80, que mexe no mesmo arquivo
+- 13:54 c80: os 13 elos com leitura final e recibo conferidos; pouso relançado
