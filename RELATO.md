@@ -34040,3 +34040,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:55 superado CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_a/elos/r.rc (03:53 rc=9): parado por mim, mesma razão; a suíte inteira dele segue até o fim na pista 3
 - 03:56 colhido PIRAMIDE-DOS-JUIZES verif_juiz2/r.rc (03:54 rc=0): datas da ausência, leitura do Codex sem bloqueio e três itens de fila; leitura final aberta
 - 03:56 DESPACHO GESTAO-DE-CAMPO-CELULAR: dois testes fora de transação, um da edição do posto (c79) e um do Validar (c81), dentro dos tetos de 90 e 210 linhas -> Codex construtor, espera a bateria do c78
+- 04:00 colhido ENTRADA-LOTE73-0201 r.rc (03:57 rc=0): os onze lugares com regra própria de feriado, competência e prazo: sete já perguntam ao juiz, um fecha no c81, um fecha sem dano, e dois esperam número da sonda
+- 04:00 colhido ENTRADA-LOTE74-0201 r.rc (03:57 rc=0): dezesseis linhas lidas, nenhuma obra nova; dez fechadas, uma espera número da sonda
+- 04:00 colhido ENTRADA-LOTE75-0201 r.rc (03:57 rc=0): dezessete linhas lidas e fechadas, nenhuma obra nova
+- 04:00 colhido PIRAMIDE-DOS-JUIZES final/laudo_juiz2.md: leitura final das datas da ausência APROVADA, bloqueia 0, fila 6; a medida de folha do c81 cobre o pedido de folha igual

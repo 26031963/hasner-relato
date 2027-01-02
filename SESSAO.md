@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 03:58:54.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (63.5 MB). Acoes na janela: **1428**.
+**Medido em 02/01/2027 04:00:48.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (63.6 MB). Acoes na janela: **1430**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:00:38 | Bash | Espera única pelos resultados das obras vivas | `cd /home/ronald/saas-hasner; sleep 20; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date; [ $r = 0 -o $ ...` |
+| 04:00:36 | Bash |  | `cd /home/ronald/saas-hasner; echo "== sobra da sonda"; pgrep -af "sonda_leitura\|LOTE74-0201/sonda" \| cut -c1-160; docker ps --format '{{.Names}} {{.Image}} {{.Status}}' \| grep -iE "sonda\|leitura\|second\|minute" \| head; python3 $PWD/logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/dl.py <<'E' colhido ENTRADA-LOTE73-0201 r.rc (03:57 rc=0): os onze lugares com regra própria de feriado, competênci ...` |
 | 03:58:33 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'P' import time R='/home/ronald/saas-hasner/'; p=R+'app/docs/BACKLOG.md'; h=time.strftime('%H:%M') L=open(p,encoding='utf-8').read().split('\n'); antes=len(L) M={ 75:{'O99':'FECHADA, sem obra; 61 dias de uma pessoa com vínculo de template errado seguem na lista do admin, e mexer em vínculo pede ! do Ronald', 'O100':'FECHADA, já faz: nome, versão vigente, hi ...` |
 | 03:58:19 | Bash |  | `cd /home/ronald/saas-hasner; mkdir -p logs/ENTRADA-LOTE74-0201/sonda; cat > logs/ENTRADA-LOTE74-0201/sonda/s.py <<'E' from datetime import date from django.db.models import Count from django.utils import timezone from colaboradores.models import Empresa, Colaborador from colaboradores.services.vinculo import vigencias_sobrepostas from ponto.models import Ausencia ids = list(Empresa.objects.filter( ...` |
 | 03:58:01 | Bash |  | `cd /home/ronald/saas-hasner; echo "== registra.py"; sed -n 1,40p logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/registra.py \| cut -c1-260; echo "== exemplo do lote 72"; git diff HEAD -- app/docs/BACKLOG.md \| grep "^+" \| grep -i "lote72\\|01/01.*ENTRADA" \| head -4 \| cut -c1-700; python3 bin/rc_sem_colher.py; cat logs/ENTRADA-LOTE76-0201/r.rc 2>/dev/null` |
