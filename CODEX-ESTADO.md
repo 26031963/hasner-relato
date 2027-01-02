@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:56** · publicado em **02/01/2027 05:56** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:58** · publicado em **02/01/2027 05:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:58 · sessao 54d7a7945d5c · FILA-POR-CAUSA-EM-LOTE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | proximo: reforçar o teste de partição e corrigir a mensagem | onde: app/chamados/tests/test_fila_por_causa.py:307
+
+## Bloqueadores
+
+**B1 — A mensagem promete uma constância de consultas que o código não garante.**
+
+A tranca faz uma consulta por combinação de empresa, mês e ano. Acrescentar chamados de novas competências ou empresas aumenta o número de consultas. A própria sonda registra 55 consultas na amostra e 57 na fila inteira. `app/chamados/juizes.py:1225-1229`, `x_5_comparacao.txt:6-7`.
+
+A mensagem deve declarar que foram eliminadas as consultas individuais de disputa e perguntas, mantendo o custo dependente das combinações de empresa e competência.
+
+**B2 — O teste admite uma regra de partição quebrada.** [nao verificado]
+
+Defeito a plantar em `app/chamados/services/fila_por_causa.py:221`:
+
+```python
+if pergunta.celula_id:
+    por_disputa[pergunta.disputa_id].append(pergunta)
+```
+
+Isso excluiria respostas válidas de perguntas sem célula. Todas as perguntas respondidas da classe nova têm célula. As perguntas sem célula dos testes anteriores estão sem resposta. A cobrança de 20 consultas também permaneceria intacta. `app/chamados/tests/test_fila_por_causa.py:215-218`, `app/chamados/tests/test_fila_por_causa.py:257-264`, `app/chamados/tests/test_fila_por_causa.py:307-326`.
+
+O mutante sobreviveria pela leitura estática. Execução do mutante [nao verificado].
+
+## 1–2. Mesma resposta e eleição da disputa
+
+| Caso | Verificação |
+|---|---|
+| Disputa própria e pelo destino | A própria aberta prevalece. `app/chamados/services/fio.py:177-182` |
+| Mais de uma própria aberta | Maior `aberta_em`, desempate pela maior PK. `app/chamados/services/fio.py:155-164` |
+| Mais de uma pelo destino | Prevalece a pergunta de maior PK. `app/chamados/services/fio.py:185-195` |
+| Disputa fechada | Excluída das duas eleições. `app/chamados/services/fio.py:145-154`, `:185-187` |
+| Pergunta sem célula | Continua elegível. A tranca lê `data_evento`. `app/chamados/juizes.py:373-377` |
+| Decisão por pergunta | Continua lendo a sequência de atos. `app/chamados/models.py:5058-5100` |
+| Competência trancada | Preserva o juiz e o toque humano posterior. `app/chamados/juizes.py:1225-1244` |
+| Sem empresa | O juiz devolve falso para a tranca. A FK é obrigatória no modelo. `app/chamados/juizes.py:1174-1178`, `app/colaboradores/models.py:323` |
+| Colaborador fora da fila | Carregado por `in_bulk`. `app/chamados/services/fila_por_causa.py:210-214` |
+| Chamado sem colaborador | A FK é obrigatória. `app/chamados/models.py:52` |
+
+A eleição unitária já delegava ao próprio leitor em lote. Portanto, compartilham o mesmo predicado e desempate. `app/chamados/services/fio.py:123-136`.
+
+Não encontrei mudança efetiva de causa nesses casos, considerando os registros estáveis durante a leitura. `app/chamados/services/fila_por_causa.py:215-244`.
+
+## 3. Perguntas carregadas
+
+- A consulta traz todas as perguntas das disputas eleitas, com campos completos e decisões carregadas. Preserva a ordenação por ID. `app/chamados/services/fila_por_causa.py:216-221`, `app/chamados/models.py:4456-4459`.
+- O juiz continua lendo resposta, validação, materialização e tranca pelo mesmo corpo. A sequência de decisões conserva o desempate por instante e PK. `app/chamados/models.py:2137-2151`, `:5091-5100`, `:5184-5198`.
+- A associação manual de `pergunta.disputa` usa a PK da própria FK. O colaborador também é identificado pela sua PK. Não identifiquei troca de empresa introduzida pela obra. `app/chamados/services/fila_por_causa.py:210-221`.
+- A eleição pelo destino já admitia uma disputa de outro colaborador. A existência de registros assim entre empresas na produção está [nao verificado]. `app/chamados/services/fio.py:185-195`.
+
+## 4. Tranca
+
+Correta quanto ao escopo. É aberta antes dos julgamentos e encerrada ao sair do `with`, inclusive por exceção. Todas as perguntas participam da carga, com a competência determinada pelo corte da empresa respectiva. `app/chamados/services/fila_por_causa.py:224-233`, `app/chamados/juizes.py:1224-1229`, `:1335-1359`.
+
+## 5. Falha da busca
+
+| Leitor | Consequência |
+|---|---|
+| Placar | Interrompe a lavra antes da gravação. `app/core/management/commands/lavrar_badge_navbar.py:64-93` |
+| Robô | A rota falha, mas o consumidor captura a exceção e devolve `sem_medida`. `app/api/views_mensageria.py:1612`, `mensageria/nucleo/ferramentas.py:1558-1566` |
+| Pré-fechamento | Interrompe a execução antes das pautas. `app/folha/management/commands/pre_fechamento.py:42-63` |
+| Comando | Propaga a exceção. `app/chamados/management/commands/fila_por_causa.py:12-13` |
+
+A navbar lê o placar lavrado e dispõe de caminhos alternativos. Não identifiquei uma tela comum que passe a cair diretamente por essa alteração. `app/core/context_processors.py:65-100`, `:137-162`.
+
+A propagação está expressamente autorizada em F-7. `x_1_pedido.md` ([nao verificado] quanto à execução).
+
+## 6. Outros leitores e `dias`
+
+**`dias` já existia na partição anterior.** O diff fornecido demonstra isso. A alteração passa a aproveitá-lo em `toques`, preservando a possibilidade de receber uma partição antiga sem essa chave. `x_4_commit.patch`, `app/chamados/services/fila_por_causa.py:233`, `:335-338`.
+
+- O robô retira `_particao` antes de serializar e guarda o JSON resultante por cinco minutos. `app/api/views_mensageria.py:1616`, `mensageria/nucleo/ferramentas.py:1465-1471`.
+- A pauta semanal também consome `toques`. `app/escala/services/fase_12x36.py:268`, `app/chamados/services/fila_por_causa.py:408-425`.
+- O placar do Code extrai apenas os números. `bin/placar_code.sh:217-225`.
+
+Não encontrei consumidor de produção que conte as chaves da partição ou serialize seu conteúdo integral.
+
+## 7. Testes [nao verificado]
+
+Há testes reais por identidade do chamado e gaveta esperada. O teste de custo cobra 20 consultas, com 4 e 16 chamados pertencentes a 3 e 12 disputas, e verifica uma chamada do juiz por disputa. `app/chamados/tests/test_fila_por_causa.py:266-305`, `:307-326`.
+
+Além de B2, a verificação coletiva usa comprimentos das gavetas. Uma troca de chamados entre gavetas que conserve os totais escaparia dessa asserção. `app/chamados/tests/test_fila_por_causa.py:322-324`.
+
+No dado fornecido, m1–m6 foram detectados. O resultado de m7–m9 está [nao verificado], pois o anexo traz somente a lista desses três.
+
+## 8. Mensagem e teto
+
+| Afirmação | Veredito |
+|---|---|
+| Antes consultava chamado por chamado | Correta. `x_4_commit.patch`, `app/chamados/services/fio.py:136` |
+| Levava de quatro a oito minutos | Compatível com o dado de origem fornecido. [nao verificado] independentemente |
+| Placar a cada cinco minutos | Correta. `app/config/crons.py:436` |
+| Robô desiste em 45 segundos | Correta. `mensageria/nucleo/core_client.py:249-251` |
+| Consultas não crescem com a fila | **Imprecisa. B1.** `app/chamados/juizes.py:1225-1229` |
+| Cada conversa aberta é julgada uma vez | Correta para as disputas eleitas. `app/chamados/services/fila_por_causa.py:224-227` |
+| Mesma causa, ordem e contagem | Confirmada na amostra fornecida. `x_5_comparacao.txt:9-11` |
+| Erro na busca derruba a conta inteira | Correta. `app/chamados/services/fila_por_causa.py:209` |
+
+**Teto aprovado**, pelo numstat fornecido em `x_4_commit.patch:14-15`.
+
+| Arquivo | Entradas | Teto | Saldo |
+|---|---:|---:|---:|
+| Produto | 36 | 45 | 9 |
+| Teste | 89 | 90 | 1 | [nao verificado]
+
+## Fila — 1 achado
+
+**Ordem em caso de empate.** A ordenação SQL anterior já não tinha desempate final por PK. A partição preserva a ordem recebida, mas a estabilidade entre consultas com empates está [nao verificado]. `app/chamados/services/painel.py:112`, `app/chamados/services/fila_por_causa.py:228-232`.
+
+A sonda fornecida é favorável à obra, com zero diferenças em 1.041 chamados, ordem e toques iguais, e 32,3 segundos para a fila inteira. `x_5_comparacao.txt:5-11`.
+
+Nenhum arquivo alterado. Nenhum teste ou acesso ao banco executado. [nao verificado]
 
 ## 02/01 05:56 · sessao d5725039164a · ENTRADA-LOTE80-0201 · leitura · origem=Code
 
@@ -680,130 +794,4 @@ Recontagem independente contra os pais e comparação do uso de `;` com a volta 
 
 Nenhum bloqueio constatado.
 
-## 02/01 05:15 · sessao f9f07a164116 · ENTRADA-DUAS-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: cura da memoria do banco de ensaio | onde: bin/sombra_db.sh:91
-
-## A — FERI-01
-
-**1. Resposta errada.** O robô atribui ao sistema uma cobrança legítima, indicando “Feriado que a grade nao leu”. A resposta efetivamente enviada a algum usuário está [nao verificado]. app/chamados/services/fila_por_causa.py:96,228-229
-
-Exemplo de teste: 10/12/2026, Londrina, plantão 12x36 das 07h às 19h. O juiz declara trabalho previsto. Se a pessoa bateu nos dois dias previstos vizinhos, a gaveta correta é `dia_sem_declaracao`, da supervisão. app/chamados/tests/test_jv1_volta4_posto_do_dia.py:17-20,149-157; app/chamados/services/fila_por_causa.py:252-255
-
-**2. Menor cura.** Consumir o mesmo predicado de `feriado_so_no_pagamento` da precedência, respeitando o previsto e o vínculo do dia. app/ponto/precedencia.py:403-445
-
-Já existe `vinculos_dos_dias`, leitor em lote usado pela própria partição. Completar a carga com `celulas_do_periodo` e `folgas_do_periodo`. app/escala/alimentacao.py:54,87,354; app/chamados/services/fila_por_causa.py:172-179
-
-O predicado `feriado_vira_folga` aceita feriados previamente carregados. A autoridade deve fornecer o resultado em lote, reaproveitando essas cargas. app/escala/models.py:1668-1691
-
-**3. Tempo.** A partição levou 331 segundos para 6.246 chamados, diante dos 45 segundos do cliente do robô. anexo x_1_gaveta_medida.txt:3-4; mensageria/nucleo/core_client.py:249
-
-- Consulta de disputa dentro do laço. Cura: `disputas_do_chamado_em_lote`, que já existe. app/chamados/services/fila_por_causa.py:207-226; app/chamados/services/fio.py:123-137,167-198
-- Respostas pendentes por disputa. Carregar perguntas, decisões e trancas em lote e julgar por disputa. app/chamados/models.py:2099-2152; app/chamados/juizes.py:1335-1358
-- Reaproveitar o mapa de dias da partição em `toques`. app/chamados/services/fila_por_causa.py:211,315-318
-- Tempo atribuído a cada trecho e duração após a cura [nao verificado].
-
-**4. Cruzamentos.**
-
-- PIRAMIDE-DOS-JUIZES: direto. FERI-01 está registrado como leitor divergente do juiz F2. app/core/juizes.py:323,501; app/docs/BACKLOG.md:2436,3403
-- AEJ-GERADOR: cruzamento direto [nao verificado]. app/docs/CORTES.md:4950,4965
-- CENTRAL-DE-ACAO-LISTA-F5: os contratos tratam de outros leitores e recortes. Cruzamento direto [nao verificado]. app/docs/CORTES.md:4799-4821
-- GESTAO-DE-CAMPO-CELULAR: cruzamento direto [nao verificado]. app/docs/CORTES.md:3617-3625,3154-3165
-
-### Entrada de obra A
-
-(1) Sistema erra a classificação. app/chamados/services/fila_por_causa.py:228-229
-
-(2) Pelo menos 60 chamados de 33 pessoas afetadas, entre 150 chamados de 95 pessoas na gaveta. Restantes, dias distintos, minutos por competência e conferência da competência anterior [nao verificado]. anexo x_1_gaveta_medida.txt:4-5
-
-(3) Cabe na correção do leitor existente, sem nova porta. app/core/juizes.py:501
-
-(4) Depende do F2 da PIRAMIDE. A P4 está fechada e os consertos exigem palavra específica. app/docs/CORTES.md:4701,4708,4714
-
-(5) Teto proposto de 90 linhas de produto, 100 de teste, duas voltas. CLAUDE.md:277-281 [nao verificado]
-
-(6) Levar à próxima colheita da dona, conforme a regra de revisão. CLAUDE.md:284-289
-
-**SAÍDA: ESPERA PALAVRA.** Destino proposto FATIA DE PIRAMIDE-DOS-JUIZES, sujeito à definição da dona e à medida restante. app/docs/CORTES.md:4701; CLAUDE.md:265-276
-
-### Pedido condicional do construtor A
-
-CASO-DE-ORIGEM — Plantão previsto no feriado cai na gaveta errada. anexo x_1_gaveta_medida.txt:5
-
-ARQUIVOS — `app/chamados/services/fila_por_causa.py`, `app/ponto/precedencia.py`, `app/core/juizes.py` e `app/chamados/tests/test_fila_por_causa.py:178-205`.
-
-decisoes — Consumir F2 em lote, baixar o leitor divergente do registro e medir a partição inteira. app/core/juizes.py:501; app/ponto/tests/test_contract_juiz_feriado.py:38-53
-
-RED — Plantão 12x36 previsto deve escapar da gaveta de feriado. Cai hoje pela condição da linha 228. Selar também feriado que suprime trabalho, exclusividade das gavetas e ausência de consultas por chamado. app/chamados/services/fila_por_causa.py:207-229; app/chamados/tests/test_fila_por_causa.py:124-135,178-205
-
-leitores — API, comando, ferramenta do robô e bloqueios do fechamento. app/api/views_mensageria.py:1602; app/chamados/management/commands/fila_por_causa.py:12; mensageria/nucleo/ferramentas.py:1448; app/chamados/services/fila_por_causa.py:349
-
-escritores — Indiretos do placar e pauta. app/core/management/commands/lavrar_badge_navbar.py:59-85; app/folha/management/commands/pre_fechamento.py:42-60
-
-perguntas de lei — 0. L-001 e L-002 já mandam ler a autoridade existente. app/docs/LEIS.md:59-60
-
-PROIBIDO — Segundo juiz, alteração de dinheiro, abertura da P4 por iniciativa própria. app/docs/CORTES.md:4714
-
-TETO — 90 linhas de produto, 100 de teste, duas voltas. Proposta pelas regras de CLAUDE.md:277-281. [nao verificado]
-
-## B — Memória do banco de ensaio
-
-**5. Menor cura.** Proponho 256 MiB (`268435456` bytes), em `SOMBRA_DB_SHM_BYTES`, junto de `SOMBRA_DB_MEM`, cujo teto atual é 3 GiB. bin/recursos.sh:71-79
-
-O pico de 49.524 kB deixa apenas 16.012 kB dos 65.536 kB disponíveis. O erro registra pedido de 32 MiB. A proposta dá aproximadamente cinco vezes o pico medido. Suficiência após a cura [nao verificado]. anexo x_2_memoria_do_ensaio.txt:1-3
-
-- Nascimento com `--shm-size "$SOMBRA_DB_SHM_BYTES"`. bin/sombra_db.sh:86-95
-- `--conferir` compara `HostConfig.ShmSize` em bytes, sai 1 quando divergir e informa a necessidade de recriação manual. bin/sombra_db.sh:57-83
-- Sob a trava do ensaio, o operador para e remove somente `sombra_db`, preserva `sombra_db_data`, executa novamente `bin/sombra_db.sh` e confere. O nascimento já monta esse volume nomeado. bin/sombra_trava.sh:21-39; bin/sombra_db.sh:46,88-94
-
-**6. Selo.** O bloco 5 já cobra cpuset, restart e memória no nascimento e ajuste. bin/tests/test_recursos_sourced.sh:88-105
-
-Linha RED proposta:
-
-```sh
-echo "$_j" | grep 'docker run' | grep -q -- 'shm-size "\$SOMBRA_DB_SHM_BYTES"' || _f5="$_f5 docker-run/shm"
-```
-
-Cai hoje porque o nascimento não contém a flag. bin/sombra_db.sh:91-94
-
-**7. Corte.** “Instrumento novo so por bug provado travando a fila.” app/docs/PROMPTS.md:3502
-
-O caso cabe na exceção. O erro de memória está no anexo, e o deploy exige ensaio verde. As seis horas de atraso informadas no enunciado estão [nao verificado] no anexo. app/docs/BACKLOG.md:3445; bin/deploy.sh:144-148
-
-### Entrada de obra B
-
-(1) Bug do instrumento provado. bin/sombra_db.sh:91-94; anexo x_2_memoria_do_ensaio.txt:1-3
-
-(2) Ensaio afetado e dois episódios em produção. Impacto por pessoa, dia e competência [nao verificado]. anexo x_2_memoria_do_ensaio.txt:2-4
-
-(3) Cabe no nascimento e na conferência existentes. bin/sombra_db.sh:57-109
-
-(4) Dependência de juiz de negócio [nao verificado].
-
-(5) Teto proposto de 25 linhas de produto, 15 de teste, uma volta. CLAUDE.md:277-281 [nao verificado]
-
-(6) Instrumento com pouso próprio. A revisão de obras de produto não se aplica. CLAUDE.md:284-289; app/docs/LEIS.md:133
-
-**SAÍDA: OBRA.** Exceção de bug que trava pouso. app/docs/PROMPTS.md:3502
-
-### Pedido do construtor B
-
-CASO-DE-ORIGEM — Ensaio vermelho por falta de memória compartilhada. anexo x_2_memoria_do_ensaio.txt:1-3
-
-ARQUIVOS — `bin/recursos.sh:78`, `bin/sombra_db.sh:57`, `bin/tests/test_recursos_sourced.sh:88`.
-
-decisoes — 256 MiB na fonte, flag no nascimento, conferência exata e recriação manual preservando volume. bin/sombra_db.sh:57-95
-
-RED — Cobrança da flag na criação e conferência recusando os 64 MiB atuais. bin/tests/test_recursos_sourced.sh:92-101
-
-leitores — Ensaio e sonda de leitura. bin/sombra.sh:108-118; bin/sonda_leitura.sh:98-105
-
-escritores — Nascimento do contêiner. bin/sombra_db.sh:86-95
-
-perguntas de lei — 0. Ajuste técnico do instrumento. CLAUDE.md:197-207
-
-PROIBIDO — Apagar automaticamente contêiner ou volume, tocar produção, contornar ensaio. bin/sombra_db.sh:18-21,46; bin/deploy.sh:144-148
-
-TETO — 25 linhas de produto, 15 de teste, uma volta. Proposta conforme CLAUDE.md:277-281. [nao verificado]
-
-_3435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
