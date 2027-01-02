@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:25** · publicado em **02/01/2027 10:25** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:29** · publicado em **02/01/2027 10:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:29 · sessao 494bb53e1a5a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 8 | proximo: devolver ao Ronald o envio com prévia antiga | onde: app/templates/chamados/painel_gestao.html:88
+
+**BLOQUEIA:** escolher A em Todos, abrir Cobrar todos enquanto a lista está presa, esperar a lista de A e confirmar. O envio conserva o recorte de Todos e pode cobrar B. A confirmação não confere novamente a lista. `painel_gestao.html:69-90`, `views_cobrar.py:166-178`.
+
+O mesmo vale para Validar em lote. A prévia conserva o supervisor antigo no formulário mesmo depois da troca da lista. É um gesto legítimo, com os donos dos postos fixos. `painel_gestao.html:17`, `painel_gestao.html:310`, `_lote_preview.html:21-28`.
+
+**1. Pedidos da lista.** A cura funciona para campo, X, pílula, página, busca, urgência e atualização. O endereço perde o supervisor anterior e recebe uma ocorrência do valor atual. `painel_gestao.html:313-316`, `painel_gestao.html:400-420`, `_lista_resumo.html:17`, `_filtro_campos.html:35-42`.
+
+Voltar pelo navegador tem prova anterior de ida e volta. A restauração com uma escolha ainda pendente fica [nao verificado]. `test_supervisor_grudado.py:121-137`.
+
+**2. Pendência.** Nasce da troca do campo ou do X, sobrevive ao abandono e ao erro sem swap. Só o swap da lista a encerra. O `hx-sync replace` cancela o pedido anterior. `painel_gestao.html:159`, `painel_gestao.html:176`, `painel_gestao.html:308-325`, `htmx-1.9.10.min.js:1`, `_vendo_so.html:5`.
+
+**3. Lotes.** Iniciados depois da resposta, os três usam o supervisor efetivo da lista. O arquivamento tem somente POST. A prévia aberta durante a pendência pode produzir o bloqueio acima. `painel_gestao.html:69-90`, `painel_gestao.html:378`, `views_arquivar.py:114-145`, `_lote_preview.html:22`.
+
+**4. Sem campo.** O `??` conserva o supervisor de `#filtros-efetivos`, igual ao comportamento anterior. Campo vazio continua significando Todos. `painel_gestao.html:314`.
+
+**5. Provas.**
+
+- O navegador realmente retém a entrega HTTP da lista. `navegador_com_portas.py:139-178`, `test_supervisor_grudado.py:167-173`.
+- O `subTest` registra as falhas e a transação interna desfaz a cena. `test_supervisor_grudado.py:160-161`.
+- Fila nova: falta exigir que o primeiro pedido tenha sido efetivamente retido e provar a confirmação do lote atravessando a troca da lista. `test_supervisor_grudado.py:168-175`.
+- Placar fornecido: cura_0 verde na prova 2. N1 a N5 falharam no teste novo, respectivamente 4, 4, 4, 3 e 4 vezes. `test_supervisor_grudado.py:155`. Execução independente [nao verificado]. [nao verificado]
+- G1, G2 e G3 atingiram os testes indicados no placar. `test_contract_um_escritor.py:37`, `test_regen_previsto_exato.py:312`, `test_cadastro_futuro_c5b.py:225`, `test_os6_botao_do_dia_c6.py:270-273`. [nao verificado]
+
+**6. Teto.** Contando as linhas adicionadas do x_7 fornecido, produto **159/160**, teste **285/285**. Numstat local [nao verificado]. [nao verificado]
+
+Fila 8 inclui os sete itens da leitura anterior e a lacuna do teste novo. O retorno pelo Resolver antes da resposta continua na fila. `painel_gestao.html:610-628`. [nao verificado]
+
+Banco, logs de produção e execução dos testes [nao verificado]. [nao verificado]
 
 ## 02/01 10:25 · sessao 45460c528e4a · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -672,17 +704,4 @@ RESUMO: achado | bloqueia 0 | fila 2 | proximo: aprovar a peça | onde: app/folh
 
 5. Sim. A mensagem corresponde à única linha acrescentada e ao resultado da prova apresentada. Duas falhas sem a cura e quatro sucessos com ela, nas duas imagens (anexos `x_1_diff.txt:5-28`, `x_2_prova.txt:1-7`). A identificação individual das duas consultas extras [nao verificado].
 
-## 02/01 09:27 · sessao efc0401f13a7 · ESMERIL-V2 · construtor · origem=Code
-
-RESUMO: achado | proximo: prova RED pelo Code | onde: app/folha/tests/test_gestao_folha.py:1025
-
-- **Cura aplicada:** `@freeze_time(LAVRADO)`. Diff de uma linha adicionada, nenhuma removida. [nao verificado]
-- **R2 preservada:** igualdade exata das consultas em `app/folha/tests/test_gestao_folha.py:1052,1062`.
-- **R3:** o freezegun congela `time.time()`, utilizado pelo `LocMemCache` para calcular e verificar a expiração. Assim, os 30 segundos do selo não transcorrem durante a medida (`app/pautas/context_processors.py:13,24-33`). Código-fonte das duas bibliotecas indisponível localmente [nao verificado].
-- **Mutante RED:** remover o decorador da linha 1025 e inserir a pausa de 31 segundos após o aquecimento. Resultado esperado de 18 contra 16 [nao verificado].
-
-Diff conferido e sintaxe válida. Sem execução da suíte, acesso ao banco ou commit. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_3558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
