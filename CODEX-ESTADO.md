@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:21** · publicado em **02/01/2027 01:21** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:22** · publicado em **02/01/2027 01:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:22 · sessao 9e518fe9481f · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: corrigir a retenção quando a entrada excluída encobre uma saída recusada | onde: app/ponto/calculador/he_diaria.py:169
+
+C = `app/ponto/calculador/`; T = `app/ponto/tests/`.
+
+**BLOQUEIO 1 — Q-1 ainda permite que minutos recusados voltem pela semana**
+
+- CLT, carga semanal de 2.520 min, quatro dias autorizados de 528 min. Segunda partida, grade 08–12/16–20, previsto 480, batidas 07–12/16:40–20:20, HE recusada.
+- Pela L-097, os 60 min da entrada já saíram. Os 20 min após a saída continuam no trabalhado, mas não geram HE. Trabalho de segunda = 460. Semana: 460+4×528−2.520−20 = **32 autorizados**. `app/docs/LEIS.md:117`.
+- Pelo código, base=440, fora=80, saldo=−40, sem_aval=40. Retido=max(0,40−60)=0. A semana responde **52 autorizados**, recuperando os 20 recusados. C/pausa_janela.py:121–126, C/he_diaria.py:129–151,169–171, C/ajustes_semanais.py:95–106.
+
+**Q-1 a Q-5 — casos pedidos**
+
+- Q-1: os casos originais fecham. 5×528−2.520=120; com saída tardia, 180−60=120; noite, 282,857−60=222,857; partida, 480+4×528−2.520=72. Contas da regra reproduzidas pelo código. C/he_diaria.py:169–171, T/test_v3_ajustes_semanais.py:126–142.
+- Q-2: 5×480÷6=400. A entrada excluída deixa zero trecho físico pendente, preservando o descanso. C/noturno.py:117, C/ajustes_semanais.py:122–124,161, T/test_v3_ajustes_semanais.py:143.
+- Q-3: 540−60=480 à espera da dobra, em ambas as rubricas, estado `consulta`. Com indenização indeterminada, valor vazio e consulta preservada. C/he_diaria.py:105–110, C/fechamento.py:59–67, T/test_o280_fechamento.py:193–199.
+- Q-4: saída às 07h, 480−420=60, todos noturnos. Saída às 09h, 600−420=180, repartidos em 120/120 e 60/60. Sem trecho atribuível, sai `duvida`. C/he_diaria.py:172–177, C/fechamento.py:64–65, T/test_o280_fechamento.py:200–209.
+- Q-5: 360 min na base ou 390 reais, piso de pausa 15 ou 60. A quantidade fica indeterminada e o reflexo conserva `consulta`. C/intrajornada.py:30–47, C/ajustes_semanais.py:81–85, C/fechamento.py:39,93.
+
+**Tentativas adicionais de derrubar**
+
+- Duas jornadas: a retenção recebe os blocos de cada jornada separadamente. Sem classificação individual, a porta mensal devolve dúvida. C/noturno.py:87–99, C/fechamento.py:138.
+- Entrada tolerada: 07:57 e saída 17:52, grade 08–17:48. Dos sete minutos tolerados, só quatro existem no trabalho. Semana: 124−4=120. C/noturno.py:108–116, C/ajustes_semanais.py:35–37.
+- Hora reduzida: CCT, partida 10–14/18–22, entrada 09h e saída 23h recusadas. Sem aval=60+60×8/7=128,571. Retido=68,571 legais, correspondentes a 60 de relógio. A subtração conserva a unidade usada na própria conta. C/he_diaria.py:129–151,169–171.
+- Pontas: a segunda retenção trabalha sobre a diferença física; a pausa já saiu. Trechos encostados são unidos. A retenção não pode ultrapassar os trechos disponíveis. C/he_diaria.py:62–67,167–171, C/pausa_janela.py:22–26.
+- Esperas: normal reparte HE50+HE100; folga comum concentra na própria rubrica; feriado e folga-feriado concentram em HE100. O subconjunto feriado é repetido deliberadamente. Nenhuma soma conjunta dessas duas chaves encontrada nos leitores desta volta. C/he_diaria.py:77–79, C/ajustes_semanais.py:118–124, C/fechamento.py:114.
+- `hes[0]`: grupos vazios saem antes. Cada grupo restante acrescenta um HE. Quantidade indeterminada impede resposta definitiva do dia. C/noturno.py:65–72,96–119.
+- Mês: a espera noturna indeterminada altera o estado de rubrica já sem valor. Nos caminhos examinados, nenhum valor anteriormente respondido desaparece. C/he_diaria.py:80,174–177, C/fechamento.py:59–67.
+- 12x36 preservada: 14×660=9.240; dobra de 660 quando cadastrada. C/ajustes_semanais.py:19–23, T/test_o280_fechamento.py:86–91.
+
+**Propriedades e teto**
+
+- Conhecido e espera são somados por rubrica. Repetição, inversão dos insumos e independência do previsto têm controles escritos. C/fechamento.py:43–46, T/test_o280_fechamento.py:57–65,214–218, T/test_v3_noturno_dos_julgados.py:166–168.
+- Teto conferido pelo patch fornecido: **35/35 produto, 43/45 testes**. Os dois hunks de testes apenas acrescentam casos, sem alterar expectativas antigas. Numstat independente [nao verificado]. [nao verificado]
+
+**FILA 2**
+
+1. Q-5: dois dias com consulta indeterminada repetem a causa literal na semana. As causas datadas permanecem, e o estado continua `consulta`. C/ajustes_semanais.py:81–93,163.
+2. FAMILIA: parcela de espera inferior a um segundo pode desaparecer na passagem ao mês. C/fechamento.py:66–67.
+
+Veredito por leitura e contas manuais. Execução da pista, hash independente e ocorrência em produção [nao verificado].
+
+## 02/01 01:22 · sessao f7d37d6a5e3f · - · - · origem=Ronald (tmux)
+
+**NE2 continua aberto.** `app/escala/services/fase_na_tela.py:25` repete a conta de `app/escala/models.py:1236`.
+
+- Extrair `EscalaColaborador.teto_da_ancora(hoje, data_inicio=None)` junto de `recusa_ancora_futura` e fazer ambos os caminhos consultarem esse método. São 6–7 linhas de produto estimadas, com alteração necessária em `models.py`, sem alteração de campos ou motor. `app/escala/models.py:1208-1243`, `app/escala/services/fase_na_tela.py:23-38`.
+- Preservar a leitura de relógio em `recusa_ancora_futura`, coberta pela catraca em `app/ponto/tests/test_cadastro_futuro_c5e.py:344,363`.
+- A porta do vínculo e o comando retroativo já consultam esse juiz. `app/colaboradores/services/vinculo.py:178`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185`.
+- O chat também consulta a porta. `app/colaboradores/services/troca_pelo_chat.py:58,72`.
+- Teste vermelho novo, estimado em 8–10 linhas, substitui o teto por uma data sentinela dois dias após hoje e verifica separadamente que `ancora_da_marcacao` a devolve e `recusa_ancora_futura` a aceita. As duas cópias atuais falham nesse experimento, por inspeção. `app/escala/services/fase_na_tela.py:23-38`, `app/escala/models.py:1232-1243`.
+- Defeitos plantados voltando à fórmula independente em cada leitor devem ser detectados pelo teste novo. Teto sempre hoje e teto exclusivo são cobertos pelos casos existentes. `app/escala/tests/test_ancora_no_futuro.py:29-64`.
+- Medida fornecida indica equivalência lógica, universo absoluto [nao verificado]. A consulta agregada e o censo detalhado foram enviados ao agente principal.
+- Nenhuma pergunta de lei pendente. `app/docs/LEIS-UI.md:23-29`, `app/docs/LEIS.md:162`, `app/escala/models.py:1221-1230`.
 
 ## 02/01 01:21 · sessao 0aca378e1314 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1206,62 +1262,4 @@ RESUMO: achado | bloqueia 1 | fila 1 | proximo: repetir a sonda com arquivos de 
 **5. O que a medida não enxerga**
 - TVs desligadas, navegadores instalados, acessos fora da amostra, falhas de JavaScript e sucesso da renderização. [nao verificado].
 
-## 02/01 00:52 · sessao d6b9c7bbc4a4 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: repetir sonda com logs e conferir revisão implantada | onde: app/templates/core/painel_tv.html:141
-
-**1. Números**
-
-- Arquivos lidos: 0. Acessos registrados: 0. Versões desconhecidas: 0. (Dado raspado fornecido.)
-- Chrome, Safari, Firefox e Edge abaixo dos limites indicados: 0 observados. (Dado raspado fornecido.)
-- Período coberto e dias sem acesso: [nao verificado].
-- Não houve acesso registrado. A ausência de acesso não prova que não existe TV antiga, especialmente porque nenhum arquivo foi lido. (Dado raspado fornecido.)
-
-**2. Rota e guarda**
-
-- Exige usuário autenticado, ativo, superusuário ou com permissão `ver_painel_situacional`. Supervisão, DP e TI recebem essa permissão por padrão. `app/core/views.py:776-780`, `app/colaboradores/mixins.py:348-426`.
-- Nenhuma segunda rota encontrada para a mesma tela. `app/core/urls.py:44`, `app/core/views.py:903`.
-
-**3. JavaScript**
-
-- A sintaxe mais recente é `?.` (ES2020). Chrome 80, Safari 13.1, Firefox 74 e Edge 80. `app/static/js/hasner-ui.js:66` (versões fornecidas, confirmação independente [nao verificado]).
-- Também usa `const`, funções seta, interpolação de strings, `closest` e `forEach`. São recursos anteriores. `app/static/js/hasner-ui.js:6-15,44-66`.
-
-**4. Dependência e custo**
-
-- A cópia examinada diverge da premissa. O painel tem JavaScript próprio e ainda não importa `hasner-ui.js`. Sua falha não afetaria esta versão. `app/templates/core/painel_tv.html:1-345`.
-- Custo para manter a independência ao aplicar o escape: aproximadamente 6 linhas de função local e 4 interpolações alteradas. `app/static/js/hasner-ui.js:81-86`, `app/templates/core/painel_tv.html:220-236`.
-- O painel também usa `padStart` e CSS Grid, cuja compatibilidade precisa ser considerada. `app/templates/core/painel_tv.html:34,328-330`.
-
-**5. Limites da medida**
-
-- TVs desligadas, navegadores reais, telas que renderizaram vazias, falhas de JavaScript e cobertura dos logs: [nao verificado].
-
-## 02/01 00:52 · sessao f81398eb261f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: prova r_uniformes4 e conferir numstat | onde: app/colaboradores/views_uniformes.py:117
-
-**1. Cura confirmada.** Com supervisor escolhido, a abertura automática exige simultaneamente visibilidade e pertencimento ao supervisor. Lista e Histórico compartilham essa regra. `views_uniformes.py:117`, `urls.py:10-13`.
-
-Sem supervisor, o comando de abertura sai independentemente da existência do pedido. A gaveta exige o recorte autorizado e devolve 404 quando não encontra o pedido. `views_uniformes.py:117`, `services/uniformes.py:235`.
-
-**2. Aberturas preservadas.** O recorte não restringe estado. Pedidos abertos, entregues e recusados continuam acessíveis para quem pode vê-los. `services/uniformes.py:60-67`.
-
-Pedir novo, Pedir repetido, Separar, Entregar e Recusar preservam a volta e a escolha do supervisor. `views_uniformes.py:34-38`, `:140-161`.
-
-**3. Consultas.** Para uma conta estável, a exigência já foi satisfeita ao entrar na página. O pior caso acrescenta quatro consultas, uma de Campo e três de perfil para gestor regional ou supervisor de posto. Supervisão acrescenta três, superusuário uma, escolha vazia nenhuma. `views_uniformes.py:48-51`, `mixins.py:150`, `:213`, `:252-265`, `:340-346`. Medição executada [nao verificado].
-
-**4. Teste vermelho pela leitura.** O pedido `sem` perde a visibilidade após a mudança de empresa do colaborador. A linha antiga ainda produziria `abrir_url` preenchida, contrariando a igualdade esperada com `''`. `tests/test_uniformes.py:225-250`.
-
-A junção do preparo preserva as cinco variáveis e suas inicializações. Nenhuma conferência desapareceu. `tests/test_uniformes.py:58-59`, `:250`.
-
-**5. Tetos.** Contagem do anexo x_4_peca.patch:1: produto **40/40**, teste **70/70**. O `git diff --numstat HEAD~1` falhou porque a cópia não contém `.git`. Confirmação independente [nao verificado]. [nao verificado]
-
-**Fila anterior**
-
-- `q=` ou `pedido=` vazio ainda suspende a escolha guardada. `views_uniformes.py:52`.
-- Navegação completa por mouse e teclado e futura peça 3 [nao verificado].
-
-Resultado da prova `r_uniformes4` [nao verificado].
-
-_3319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
