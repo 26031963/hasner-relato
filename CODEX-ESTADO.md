@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:33** · publicado em **01/01/2027 23:33** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:35** · publicado em **01/01/2027 23:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:35 · sessao 4524499a29af · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie da peca 1, manter 2 e 3 paradas | onde: app/docs/CORTES.md:3150
+
+**0 e a) Conferência por peça**
+
+- **Peça 1 — verde.** Os dois defeitos estão presentes na cópia. A emenda autoriza expressamente sua cura. app/ponto/services/geofence.py:433,452, app/ponto/signals.py:342, x_1_aval.txt:20 (anexo).
+- A reavaliação na transferência da pessoa continua somente registrada. app/docs/BACKLOG.md:3038.
+- **Peças 2 e 3 — corretamente paradas.** A cobertura no servidor deve anteceder as telas que gravam. A exceção anterior alcança somente telas de leitura. app/docs/CORTES.md:3150,3624.
+- A lei escrita já determina a ordem vigente. Somente uma nova emenda do Ronald pode dispensá-la. CLAUDE.md:201,207.
+- Fora dessa dependência, os novos atos e o acesso às fotos estão expressamente autorizados pelas emendas. x_1_aval.txt:20 (anexo).
+- A parada das peças 2 e 3 não impede a peça 1 de seguir. CLAUDE.md:198.
+
+**b) Leis de UI**
+
+- Os botões podem gravar pelos novos endereços autorizados. Os existentes conservam GET e HEAD. app/docs/CORTES.md:3620, x_1_aval.txt:22 (anexo).
+- Contagem e lista devem coincidir. Botão somente quando houver ação disponível. Ação lenta exige feedback e trava do botão. app/docs/LEIS-UI.md:12,23,39,56.
+- A confirmação deve usar o diálogo da casa. app/docs/LEIS-UI.md:87, app/templates/core/_dialogo.html:16.
+- A volta ao contexto já tem componente e caminho próprios. app/templates/core/gestao_campo.html:15,16.
+
+**c) Proibido**
+
+- Peça 1 cabe nos campos existentes e no juiz atual. app/ponto/models.py:65,72,94, app/ponto/services/geofence.py:95.
+- Peça 2 cabe nas coordenadas existentes e na porta de edição. app/colaboradores/models.py:265, app/colaboradores/services/estrutura.py:157.
+- Peça 3 cabe nos modelos, passos, fotos e avisos existentes. app/colaboradores/models.py:1181,1201, app/colaboradores/services/uniformes.py:166.
+- As duas cascas já carregam o mapa Google. Há também Leaflet local. app/templates/base.html:88, app/templates/base_app.html:80, app/templates/ponto/bater_ponto_v2.html:138.
+
+**d) Travas**
+
+- A ordem Posto → Colaborador já está expressa no código da gaveta GPS. É compatível com a ordem global do atendimento. app/chamados/services/acoes_chamado.py:55,65, app/chamados/models.py:3264.
+
+**e) Encerramento do GPS**
+
+- A edição do posto já dispara a reavaliação após o commit, com retratação e trilha pela porta existente. Nenhuma regra nova de encerramento é necessária. app/ponto/signals.py:350, app/ponto/services/geofence.py:452, app/chamados/reconciliador.py:562.
+- Permanecem as recusas por retenção, competência entregue e transição. app/chamados/reconciliador.py:595,605.
+
+**f) VEZ e TETO**
+
+- Corretos conforme o aval. Tetos 40/90, 190/210 e 200/220, duas voltas cada. x_1_aval.txt:22,25 (anexo).
+- O rito de cópia, certificação, leitura final e pouso está alinhado às regras. CLAUDE.md:150,175, .claude/skills/raias-e-pouso/SKILL.md:37,41,46.
+
+**Observações**
+
+1. A cópia ainda fecha pelo resultado da primeira avaliação. A cura precisa reler sob as travas. app/ponto/services/geofence.py:431,451.
+2. Se houver alteração em JS compartilhado ou template base, o clique do Ronald deve anteceder o pouso. .claude/skills/front-ui/SKILL.md:15.
+3. Política de conteúdo efetivamente servida e funcionamento do mapa no aplicativo [nao verificado].
+4. Reservar ao Ronald a liberação do B3 é mais restritivo que a regra geral, que prevê outras formas de liberação. .claude/skills/paradas-e-avais/SKILL.md:20.
+5. Medidas de produção, fila atual, comboio c78 e presença dos avais de 01/01 na cópia [nao verificado]. Conformidade efetiva com os tetos depende do futuro diff.
 
 ## 01/01 23:33 · sessao 1369119a9166 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -981,16 +1030,4 @@ Aviso da subida deve mencionar o reaparecimento de Último acesso. `app/template
 
 
 
-## 01/01 23:06 · sessao 77f136ae44b6 · - · - · origem=Ronald (tmux)
-
-- **3003 JA FAZ.** Brief vivo pelo mtime, herança de leitores/escritores, decisões velhas ignoradas. Brief anterior ilegível ainda recusa, conforme guarda vigente. Exemplo registrado em 26/11 às 10:0x, uma recusa. `bin/disjuntor.py:3153–3166,3204–3231,3253–3268`; `.claude/skills/fila-e-dossie/SKILL.md:32–37`; `app/docs/PROMPTS.md:3019`.
-- **3008 JA FAZ.** `!` e `lei:` reconhecidos no bloco inteiro. PAREI comum sem `!` e censo na segunda linha útil continuam listando pela regra vigente. Natureza do PAREI do ORACULO às 07:36 de 07/12 [nao verificado]. `bin/rc_sem_colher.py:729–733,801–817`; `bin/hook_stop_fila1.py:950–970,1732–1756`; `bin/tests/test_rc_sem_colher.sh:594–613,695–702`.
-- **3009(1) FECHAR.** Entregue em 07/12 às 10:12, 25+19 candidatos a pouso falso, um exemplo parcial REGISTRADO-INSTRUMENTO. `app/docs/RELATO.md:7751,7759,7762,7784`.
-- **3009(2) FECHAR.** Entregue junto, 603 linhas de gabarito, 887 divergências da comp11 às 09:50, dono por rubrica às 10:05. Comp12 e 01 [nao medido]. `app/docs/RELATO.md:7755,7764,7776,7784`. L-099 destina cadastro/batida ao admin e estrutura à dona (`app/docs/LEIS.md:124`; `app/ponto/management/commands/e6_oraculo.py:54`). Sonda de universo gravado em `DiaPago` e `FechamentoMensal`, eventos reais por rubrica e `datas_falta`, deduplicando pessoa/dia; campos em `app/ponto/models.py:341–363,431–452`; `app/folha/export.py:239–245,449–535,1231–1240`.
-- **3010(1) JA FAZ.** Dois recortes na pista3 e um na VM em 07/12 09:42. `app/docs/RELATO.md:7760`; `bin/suite.sh:368–390,678`.
-- **3010(2) LISTA AO DP.** PAR encerrada sem pouso, MOTOR absorvida pela DIA e congelada; débito do motor transferido ao O280. Regra de 17/12 18:05 manda jornada longa a aviso, teto de 26h mantido, 0 HE automática; comp12 5 pares/3 pessoas. Candidata de 07/12 05:39 pagava 432 min em cada um de quatro dias, correto 0 automático. `app/docs/RELATO.md:1541`; `app/docs/CORTES.md:1042,1136–1140,3693–3705`; `app/docs/BACKLOG.md:1951,2205`. Sonda somente leitura `teto_na_lista.medir(hoje=date(2027,1,1),competencias=2)` com contagem de distintos `colab` e `(colab,data)` por `competencia`, erro zero obrigatório. `app/ponto/services/teto_na_lista.py:39–97`; `app/ponto/models.py:27–28`.
-- **3011 JA FAZ.** Pousou 11/12 18:55 `e53f6d4ed`; primeira negativa real ainda [nao verificado], efeito constava zero. Confere o aval exigível mais recente, `confere.rc` rc=0/hash do relatório ou dispensa de Ronald. `app/docs/RELATO.md:8497,8943,12683`; `bin/disjuntor.py:3493–3533,3686–3740,3754–3818,3883–3948`.
-
-Instrumentos têm unidades de chamadas, obras, arquivos e recusas. Colabs/dias de produção [nao medido]; a sonda pertinente para cada instrumento é o seu contador de eventos na janela, sem consulta de modelo de folha, conforme os caminhos acima. Avais originais de 26/11 e 07/12 registrados em `app/docs/PROMPTS.md:3019,3619–3623`; literal correspondente em CORTES [nao verificado]. Nenhuma obra nova sugerida.
-
-_3249 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
