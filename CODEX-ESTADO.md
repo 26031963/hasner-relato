@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:15** · publicado em **02/01/2027 05:16** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:19** · publicado em **02/01/2027 05:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:19 · sessao 437da90a559a · SOMBRA-MEMORIA-COMPARTILHADA · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar RED e recriar o banco no pouso | onde: bin/sombra.sh:115
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+**Decisões**
+
+- S-1. Declarados 256 MiB, com data e pico medido. `bin/recursos.sh:81-84`
+- S-2. Acrescentado `--shm-size "$SOMBRA_DB_SHM_BYTES"`. `bin/sombra_db.sh:98`
+- S-3. Conferência em bytes, recusa abaixo do mínimo e instrução de cura manual preservando o volume. `bin/sombra_db.sh:64-71,88`
+- S-4. Ramo de `docker update` intacto. `bin/sombra_db.sh:103-106`
+- S-5. **Recriação obrigatória no mesmo ato do pouso.** Com 64 MiB, a guarda falhará e encerrará o ensaio antes do bloco. `bin/sombra.sh:86,113-117,455`
+- S-6. Três cobranças estáticas acrescentadas ao selo existente. `bin/tests/test_recursos_sourced.sh:97-100`
+
+**RED e mutantes a plantar**
+
+| Trecho literal | Troca | Selo que deve cair |
+|---|---|---|
+| `--shm-size "$SOMBRA_DB_SHM_BYTES"` (`bin/sombra_db.sh:98`) | Remover a linha | `bin/tests/test_recursos_sourced.sh:97` |
+| `{{.HostConfig.ShmSize}}` (`bin/sombra_db.sh:64`) | `{{.HostConfig.Memory}}` | `bin/tests/test_recursos_sourced.sh:99` |
+| `rc=1; }` (`bin/sombra_db.sh:71`) | `rc=0; }` | `bin/tests/test_recursos_sourced.sh:100` |
+
+As três cobranças encontram suas respectivas regras ausentes na BASE. RED e mordidas aguardam certificação pelo Code. [nao verificado]
+
+**Teto** (`git diff --numstat`)
+
+| Arquivo | Linhas inseridas |
+|---|---:|
+| `bin/recursos.sh` | 5 |
+| `bin/sombra_db.sh` | 6 |
+| `bin/tests/test_recursos_sourced.sh` | 6 |
+
+Produto **11/25**. Teste **6/15**. [nao verificado]
+
+`bash -n` e `git diff --check` passaram nos arquivos alterados. Suíte, mutantes e suficiência em execução [nao verificado]. [nao verificado]
+
+## 02/01 05:19 · sessao 61fcd53946a5 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: liberar cerca, depois Validar | onde: app/ponto/tests/test_reconciliar_geofence.py:141
+
+**1. Preservação dos casos**
+
+Conferidos os dois diffs do x_3. Nenhuma conferência perdida.
+
+| Caso | Conferência preservada | Prova |
+|---|---|---|
+| Cerca, seis chamados | Seis abertos antes do commit, seis estados finais e trilha dos resolvidos | `app/ponto/tests/test_reconciliar_geofence.py:144-158` |
+| Batidas retiradas e posto sem pino | Três cenários, resultado da simulação e estado gravado | `app/ponto/tests/test_reconciliar_geofence.py:133-140` |
+| Validar, portas | Texto, 405, três respostas 404 por posto, aviso e latitude | `app/core/tests/test_gestao_campo.py:304-310` |
+| Comprovante falso | Duas adulterações, mensagem, registro integral e ausência de trilha | `app/core/tests/test_gestao_campo.py:311-315` |
+| Mudança de dono | Transferência durante a trava, 404, latitude e acesso posterior | `app/core/tests/test_gestao_campo.py:316-322` |
+| Correção pela central | Redirecionamento, chamada única da trava, ausência de trilha e botão | `app/core/tests/test_gestao_campo.py:323-328` |
+| Limite de distância | Mesmas duas latitudes, resultados esperados e redirecionamentos | `app/core/tests/test_gestao_campo.py:329-333` |
+| Dois toques | Dois POSTs, parâmetros adulterados, registro integral, trilha única com autor e valores, desaparecimento do botão | `app/core/tests/test_gestao_campo.py:770-781` |
+
+O redirecionamento extraído para `_post_validar` conserva os argumentos do assert original. `app/core/tests/test_gestao_campo.py:59`
+
+**2. Sonda da trava**
+
+- A thread executa a consulta dentro de seu próprio `atomic`, com `nowait=True`, `no_key=True` e o PK recebido. O `finally` fecha sua conexão. `app/ponto/tests/test_reconciliar_geofence.py:14-18`, `app/chamados/tests/test_resolver_lavrado.py:119-123`
+- Cada tentativa começa registrada como `None`. Somente a exceção preenche o código SQL. Ambas as portas exigem lista não vazia e conjunto exatamente igual a `{'55P03'}`. `app/ponto/tests/test_reconciliar_geofence.py:154`, `app/core/tests/test_gestao_campo.py:776`
+- A sonda ocorre durante a classificação da cerca e durante a leitura do lugar no Validar, após a aquisição da respectiva trava. `app/ponto/services/geofence.py:501-513`, `app/core/views_gestao_campo.py:178-182`
+
+Os quatro defeitos plantados foram detectados pelos respectivos testes testemunhas, conforme `x_4_prova.txt:4-5` e `x_4_prova.txt:9-10`. [nao verificado]
+
+**3. Isolamento**
+
+As duas classes são `TransactionTestCase` e explicitam a ausência de bloco atômico na entrada dos testes testemunhas. Na cerca, a revisão é disparada pelo `on_commit` real. `app/ponto/tests/test_reconciliar_geofence.py:121-154`, `app/ponto/signals.py:337-348`, `app/core/tests/test_gestao_campo.py:766-776`
+
+As montagens recriam os registros necessários, inclusive usuário sistema, permissão e setores. A limpeza segue o ciclo de vida de `TransactionTestCase`. Ambos os relógios usam o decorador `freeze_time`, com escopo da classe. `app/ponto/tests/test_reconciliar_geofence.py:22-77`, `app/ponto/tests/test_reconciliar_geofence.py:121-125`, `app/core/tests/test_gestao_campo.py:64-80`, `app/core/tests/test_gestao_campo.py:766-769`, `app/colaboradores/tests/test_ligacao_conta.py:35-42`
+
+**4. Independência dos comboios**
+
+A dependência agora aponta do Validar para a cerca. A cerca usa `_em_conexao` de chamados. O x_4 registra a cura isolada da cerca com 97 testes verdes. `app/ponto/tests/test_reconciliar_geofence.py:7-18`, `app/core/tests/test_gestao_campo.py:5`, `x_4_prova.txt:2-3`
+
+Existência histórica de cada import na base `3ba7f482f8` [nao verificado]. A cópia não contém metadados Git.
+
+**5. Selo**
+
+As duas portas satisfazem o critério textual do selo, cada uma no seu app. O declarado permanece 5. `bin/tests/test_atomicidade_da_porta.sh:106-121`, `app/ponto/tests/test_reconciliar_geofence.py:122-151`, `app/core/tests/test_gestao_campo.py:767-774`
+
+O RED fornecido no x_2 lista somente a cerca entre essas duas portas. A contagem final efetivamente emitida pelo selo [nao verificado].
+
+**6. Mensagens**
+
+As duas mensagens correspondem ao comportamento demonstrado, inclusive aquisição da trava, entrada fora da transação do teste e preservação dos resultados. A afirmação de alterações exclusivamente em testes é sustentada pelos diffs fornecidos no x_3. `app/ponto/tests/test_reconciliar_geofence.py:141-158`, `app/core/tests/test_gestao_campo.py:770-781`
+
+**7. Tetos**
+
+| Comboio | Entradas por arquivo, conforme x_3 | Total |
+|---|---|---:|
+| Cerca | `test_reconciliar_geofence.py` 50 + `test_resolver_atos.py` 40 | **90/90** |
+| Validar | `test_gestao_campo.py` 63 + `test_smoke_validar_posto.py` 53 + `test_lugar_da_equipe.py` 85 + `test_medida_turno_do_par.py` 1 | **202/210** |
+
+Recontagem independente contra os pais e comparação do uso de `;` com a volta 1 [nao verificado]. As linhas alteradas nos dois diffs respeitam 140 colunas.
+
+Nenhum bloqueio constatado.
 
 ## 02/01 05:15 · sessao f9f07a164116 · ENTRADA-DUAS-0201 · leitura · origem=Code
 
@@ -848,81 +947,4 @@ Usei o anexo transcrito no pedido. O arquivo `x_1_linhas.md` não estava present
 
 [truncado em 20000 de 21384 caracteres]
 
-## 02/01 04:01 · sessao bc953a7f405b · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir os RED na BASE, plantar os seis mutantes e rodar a suíte | onde: app/ponto/livro_marcacao.py:66
-
-Diff entregue na cópia, sem commit. Os seis arquivos passaram pela análise sintática estática e pelo `git diff --check`. RED, mutantes e suíte [nao verificado]. [nao verificado]
-
-## Decisões aplicadas [nao verificado]
-
-- **V-1.** As duas linhas são impressas pelo vigia. O carimbo recebe `batida_sem_toque` com esperado zero e o resultado inteiro em `livro_da_marcacao`. O leitor continua sendo `bin/fio_estado.py:125`. (`app/chamados/management/commands/vigiar_fio_morto.py:115`, `:218`, `:304`, `:319`)
-- **V-2.** O começo passa a ser a primeira meia-noite local posterior ao primeiro toque. (`app/ponto/livro_marcacao.py:66`)
-- **V-3.** Livro vazio produz `comeco=None` e mede o dia inteiro. (`app/ponto/livro_marcacao.py:67`, `:76`)
-- **V-4.** A consulta pede somente a primeira chegada por chave primária. (`app/ponto/livro_marcacao.py:66`)
-- **V-5.** Os testes exercitam o livro vazio, a batida das 2h, o primeiro toque das 4h10 e o dia seguinte com uma batida sem toque. (`app/ponto/tests/test_livro_da_marcacao.py:331`)
-
-## Teto
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| `ponto/livro_marcacao.py:66` | 2 | 4 | −2 |
-| `chamados/management/commands/vigiar_fio_morto.py:218` | 8 | 1 | +7 |
-| `ponto/tests/test_livro_da_marcacao.py:94` | 58 | 74 | −16 |
-| `chamados/tests/test_e4a2_c5_memoria.py:146` | 1 | 0 | +1 |
-| `chamados/tests/test_o261_vigia_fio.py:953` | 5 | 1 | +4 |
-| `core/tests/test_fio_mudo_placar.py:165` | 13 | 2 | +11 |
-
-Com os saldos anteriores fornecidos no brief, o livro inteiro fica em **204/240 linhas de produto e 370/370 de teste**. [nao verificado]
-
-## Conferências preservadas
-
-| Casos | Onde continuam provados |
-|---|---|
-| Férias, desligado, situação inválida, tipo inválido e corpo malfeito nas duas APIs | `app/ponto/tests/test_livro_da_marcacao.py:94` |
-| Repetido, oposto colado, reenvio e chegadas sem hora | `app/ponto/tests/test_livro_da_marcacao.py:121`, `:133`, `:148` |
-| Hora da batida e comparação com e sem livro | `app/ponto/tests/test_livro_da_marcacao.py:154`, `:225` |
-| Navegador, pendências e todas as confirmações | `app/ponto/tests/test_livro_da_marcacao.py:169`, `:177`, `:189` |
-| Falha de gravação, imutabilidade e teto de consultas | `app/ponto/tests/test_livro_da_marcacao.py:235`, `:253`, `:265`, `:283` |
-| Hora anterior, confirmação tardia e motivos | `app/ponto/tests/test_livro_da_marcacao.py:296`, `:318` |
-| Contagem normal, tipo trocado, canal nulo e vazio | `app/ponto/tests/test_livro_da_marcacao.py:342` |
-
-O enxugamento reuniu quatro testes de recusas em subcasos e incorporou o teste de contagem normal ao caso de origem. Foram retiradas também preparações redundantes da consulta. Os seletores dos testes consolidados passam a ser os indicados acima. [nao verificado]
-
-## RED-CERTO
-
-- **Caso de origem.** A consulta simulada na BASE informa uma migration anterior ao primeiro toque. A regra antiga acusaria a batida das 2h. O teste exige zero naquele dia. (`app/ponto/tests/test_livro_da_marcacao.py:332`, `:339`)
-- **Carimbo.** Na BASE falta a chave `batida_sem_toque`. O subcaso exige o par medido/esperado `(2, 0)`, o livro completo e ausência de alarme. (`app/core/tests/test_fio_mudo_placar.py:168`)
-
-Execução dos RED [nao verificado].
-
-## Seis defeitos a plantar
-
-| Trecho literal | Troca | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| `+ timedelta(days=1)` (`ponto/livro_marcacao.py:67`) | Retirar o acréscimo | Primeiro dia acusa a batida das 2h (`ponto/tests/test_livro_da_marcacao.py:339`) |
-| `order_by('pk')` (`ponto/livro_marcacao.py:66`) | `order_by('chegada')` | Chegada anterior gravada com chave posterior altera o começo (`ponto/tests/test_livro_da_marcacao.py:296`) |
-| `if primeira_chegada else None` (`ponto/livro_marcacao.py:67`) | `if primeira_chegada else fim` | Livro vazio deixa de contar a batida (`ponto/tests/test_livro_da_marcacao.py:335`) |
-| `batida_sem_toque=livro['batida_sem_toque'],` (`chamados/management/commands/vigiar_fio_morto.py:304`) | `batida_sem_toque=0,` | Número medido incorreto (`core/tests/test_fio_mudo_placar.py:169`) |
-| `batida_sem_toque=0` (`chamados/management/commands/vigiar_fio_morto.py:115`) | `batida_sem_toque=1` | Esperado incorreto (`core/tests/test_fio_mudo_placar.py:169`) |
-| `gritou = [k for k in grita if d[k]]` (`chamados/management/commands/vigiar_fio_morto.py:225`) | `gritou = [k for k in grita if d[k]] + (['batida_sem_toque'] if livro['batida_sem_toque'] else [])` | Alarme indevido (`core/tests/test_fio_mudo_placar.py:165`) |
-
-Morte dos seis mutantes [nao verificado]. A certificação cabe ao Code e ao opus verificador.
-
-**Perguntas de lei** 0.
-
-LEI-AKITA: origem=app/ponto/livro_marcacao.py:63, testemunha=primeiro toque por chave, RED=app/ponto/tests/test_livro_da_marcacao.py:331 e app/core/tests/test_fio_mudo_placar.py:168, quem-mais-le=bin/fio_estado.py:125, juizes novos=0, padrao=n/a (medida).
-
-## 02/01 03:59 · sessao 632d21af775c · - · - · origem=Ronald (tmux)
-
-- **2682 — JA FAZ.** A prova escrita fixa 13/12/2026 às 08:03, toque E, servidor S. A tela confirma «Saída registrada às 08:03». Duplicidade e intervalo mostram o motivo retornado. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:92-166`, `app/templates/ponto/bater_ponto_v2.html:167-185`. A tela nativa e o impacto atual estão [nao verificado]. Teto zero.
-- **2688 — ESPERA PALAVRA.** O contrato permanece 19/20, com autorização apenas para auditoria. Pergunta ao Ronald: autoriza a catraca de relógio fora da borda como instrumento pós-20? `app/docs/CORTES.md:3746-3757`. Cruza `app/chamados/juizes.py:676` e `app/ponto/turnos.py:2195`. Falha atual [nao verificado], teto indefinido.
-- **2702 — JA FAZ.** A grade e o placar derivam do JSON. O conserto de 31/12 consta em `app/docs/GRADE-MESTRA.json:471`, `app/docs/GRADE-MESTRA.md:266`, `app/docs/CORTES.md:4973-4982`. Consulta somente leitura `python3 bin/placar_grade.py --conferir app/docs/GRADE-MESTRA.json`. Sem impacto de pessoas ou dias.
-- **2746 MSG-1 — ESPERA PALAVRA.** As portas web e API ainda abrem por caminhos distintos. A cobrança associada ao dia permanece registrada como fase futura. `app/chamados/views.py:212-231`, `app/api/views.py:2062-2127`, `app/docs/CORTES.md:2056`. Teto zero. Autoriza abrir MSG-1 após E4C D05 e RAIZ F1?
-- **2746 MSG-2 — JA FAZ.** Avisos e Chamados substituem o desenho original. `app/templates/core/dashboard_colaborador_v2.html:70-87`, `app/chamados/views.py:665-705`, `app/docs/CORTES.md:2046-2061`.
-- **2746 MSG-3 — JA FAZ no servidor Android 35; ESPERA PALAVRA no saldo nativo/iOS.** `app/api/painel_do_app.py:40-55`, `app/docs/CORTES.md:1958-1971`. Autoriza ampliar a fase nativa após confirmar o app 35?
-- **2746 MSG-4 — ESPERA PALAVRA.** Registro funcional sem caso ou dano medido, sem intenção de mídia persistida no modelo. `app/docs/PROMPTS.md:2105`, `app/chamados/models.py:1892-1918`. Autoriza abrir MSG-4 após medir os pedidos de mídia?
-
-Consultas ORM e limites de mensuração encaminhados ao agente principal. Nenhuma alteração ou execução de suíte. [nao verificado]
-
-_3416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
