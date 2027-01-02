@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 03:58** · publicado em **02/01/2027 03:58** (UTC-3)
+> Ultima resposta processada: **02/01/2027 03:59** · publicado em **02/01/2027 04:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 03:59 · sessao 632d21af775c · - · - · origem=Ronald (tmux)
+
+- **2682 — JA FAZ.** A prova escrita fixa 13/12/2026 às 08:03, toque E, servidor S. A tela confirma «Saída registrada às 08:03». Duplicidade e intervalo mostram o motivo retornado. `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:92-166`, `app/templates/ponto/bater_ponto_v2.html:167-185`. A tela nativa e o impacto atual estão [nao verificado]. Teto zero.
+- **2688 — ESPERA PALAVRA.** O contrato permanece 19/20, com autorização apenas para auditoria. Pergunta ao Ronald: autoriza a catraca de relógio fora da borda como instrumento pós-20? `app/docs/CORTES.md:3746-3757`. Cruza `app/chamados/juizes.py:676` e `app/ponto/turnos.py:2195`. Falha atual [nao verificado], teto indefinido.
+- **2702 — JA FAZ.** A grade e o placar derivam do JSON. O conserto de 31/12 consta em `app/docs/GRADE-MESTRA.json:471`, `app/docs/GRADE-MESTRA.md:266`, `app/docs/CORTES.md:4973-4982`. Consulta somente leitura `python3 bin/placar_grade.py --conferir app/docs/GRADE-MESTRA.json`. Sem impacto de pessoas ou dias.
+- **2746 MSG-1 — ESPERA PALAVRA.** As portas web e API ainda abrem por caminhos distintos. A cobrança associada ao dia permanece registrada como fase futura. `app/chamados/views.py:212-231`, `app/api/views.py:2062-2127`, `app/docs/CORTES.md:2056`. Teto zero. Autoriza abrir MSG-1 após E4C D05 e RAIZ F1?
+- **2746 MSG-2 — JA FAZ.** Avisos e Chamados substituem o desenho original. `app/templates/core/dashboard_colaborador_v2.html:70-87`, `app/chamados/views.py:665-705`, `app/docs/CORTES.md:2046-2061`.
+- **2746 MSG-3 — JA FAZ no servidor Android 35; ESPERA PALAVRA no saldo nativo/iOS.** `app/api/painel_do_app.py:40-55`, `app/docs/CORTES.md:1958-1971`. Autoriza ampliar a fase nativa após confirmar o app 35?
+- **2746 MSG-4 — ESPERA PALAVRA.** Registro funcional sem caso ou dano medido, sem intenção de mídia persistida no modelo. `app/docs/PROMPTS.md:2105`, `app/chamados/models.py:1892-1918`. Autoriza abrir MSG-4 após medir os pedidos de mídia?
+
+Consultas ORM e limites de mensuração encaminhados ao agente principal. Nenhuma alteração ou execução de suíte. [nao verificado]
+
+## 02/01 03:59 · sessao ae61689ad238 · - · - · origem=Ronald (tmux)
+
+- **2317 — JA FAZ**, classe do dia, ícone de quem decidiu e porta da HE. Saldos de identificação da origem da ausência e card de feriado ficam registrados, sem medida atual. `app/ponto/services/espelho.py:304`, `app/templates/ponto/espelho.html:181`, `app/docs/BACKLOG.md:2317`.
+- **2343 — FATIA DE CENTRAL-DE-ACAO-LISTA-F5/PIRAMIDE-DOS-JUIZES**. Silêncio vencido ainda diverge entre fila, verbo e consulta do colaborador. Parâmetros sem consumo são dívida L-111, sem caso demonstrado. `app/chamados/services/verbos.py:48`, `app/chamados/services/painel.py:193`, `app/chamados/services/janela_colab.py:76`.
+- **2363 — JA FAZ** para abono de ponta na data da jornada. Saldo D+1 fica na bateria da O280, já fechado pela triagem mais recente. Pouso c1d registrado, c23 sem pouso confirmado. `app/ponto/motor_calculo_v2.py:1346`, `app/docs/RELATO.md:18012`, `app/docs/BACKLOG.md:1358`.
+- **2441 — FECHAR** como entrada independente. Registro da cerca presente nas duas fontes, medição antes/depois [nao verificado]. `.claude/skills/infra-operacional/SKILL.md:14`, `app/docs/INFRA.md:14`, `bin/codex_pergunta.sh:787`.
+
+Sondas, exemplos, medidas históricas e ressalvas encaminhados ao agente principal. Nenhuma obra independente abre dentre os quatro itens.
 
 ## 02/01 03:58 · sessao ecc7ea5c33e0 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -690,106 +711,4 @@ Dentro do teto, excluídos os documentos derivados. Numstat independente [nao ve
 
 **Saldo:** os dois bloqueios são de fechamento do aval e certificação do teste. Nenhum erro novo de número, direito ou gravação foi demonstrado pela leitura do caminho de produto. `app/colaboradores/models.py:1152`, `app/colaboradores/services/uniformes.py:214`, `app/ponto/management/commands/escalonar_chamados_supervisao.py:172`.
 
-## 02/01 02:56 · sessao df2fd6229fa7 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED na BASE, mutantes e suíte | onde: app/folha/export.py:91
-
-Construção entregue na cópia, sem commit. Os sete arquivos passaram na análise sintática e o `git diff --check` passou. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega | Referência |
-|---|---|---|
-| A-1 | Oito delegações para `_q_cobertura`, cujo texto permanece idêntico à BASE. | `app/ponto/turnos.py:3012` |
-| A-2 | Preservados efeitos, tipos, recortes, exclusões, ordenação e desempate. Mantida a avaliação das consultas. | `app/ponto/turnos.py:2752,2771,2973,3084,3615` |
-| A-3 | A Folha passa a selecionar a ausência invertida, cuja expansão produz zero dia e zero minuto. | `app/folha/export.py:91,115,155` |
-| A-4 | Ausência sem fim de tipo não indeterminado continua ocupando somente o dia inicial. | `app/ponto/turnos.py:3016` |
-| A-5 | Zero juízes novos. | `app/core/juizes.py:199,200,266` |
-| A-6 | Três explicações de datas encurtadas, preservando os registros históricos e o corte de desempate. | `app/ponto/turnos.py:2748,2758,3610` |
-
-## Teto
-
-Medido por `git diff --numstat HEAD`.
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/ponto/turnos.py` | 9 | |
-| `app/folha/export.py` | 3 | |
-| `app/ponto/precedencia.py` | 2 | |
-| `app/relatorios/views.py` | 2 | |
-| `app/ponto/tests/test_ausencias_vigentes.py` | | 57 |
-| `app/folha/tests/test_r8_datas_invariantes.py` | | 22 |
-| `app/folha/tests/test_falta_coberta_por_abono.py` | | 11 |
-| **Total** | **16/40** | **90/90** |
-
-## RED entregues
-
-- `test_sete_leitores_perguntam_ao_juiz` — cada leitor encontra o registro com o juiz real e deve retornar vazio com `Q(pk__in=[])`. `app/ponto/tests/test_ausencias_vigentes.py:97`.
-- `test_absenteismo_pergunta_ao_juiz_de_datas` — a mesma prova pela rota do relatório. `app/folha/tests/test_falta_coberta_por_abono.py:279`.
-- `test_invertida_na_janela_sem_dias_nem_minutos` — competência 01/2027, ausência invertida por `QuerySet.update`, seleção esperada e nenhuma parcela de falta. `app/folha/tests/test_r8_datas_invariantes.py:58`.
-- `test_matriz_de_datas_por_leitor` — 14 combinações de datas e tipos, verificadas nos oito leitores por `subTest`, incluindo as duas bordas e os dois controles externos. `app/ponto/tests/test_ausencias_vigentes.py:108`.
-
-## Dez defeitos a plantar
-
-Nas oito restaurações, acrescentar o import local de `Q` quando necessário.
-
-| Nº | Trecho literal atual e substituição | Teste que deve morder | [nao verificado]
-|---:|---|---|
-| 1 | `app/ponto/turnos.py:2752` — `_q_cobertura(ini, fim)` → `Q(data__lte=fim) & (Q(data__gte=ini) \| Q(data_fim__gte=ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_do_periodo`. |
-| 2 | `app/ponto/turnos.py:2771` — `_q_cobertura(data_ref, data_ref)` → `Q(data=data_ref) \| Q(data__lte=data_ref, data_fim__gte=data_ref) \| Q(data__lte=data_ref, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `ausencia_cobre`. |
-| 3 | `app/ponto/turnos.py:2973` — `_q_cobertura(dia, dia)` → `Q(data=dia) \| Q(data__lte=dia, data_fim__gte=dia) \| Q(data__lte=dia, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `afastamentos_no_dia`. |
-| 4 | `app/ponto/turnos.py:3084` — `_q_cobertura(ini, fim)` → `Q(data__gte=ini, data__lte=fim) \| Q(data__lte=fim, data_fim__gte=ini) \| Q(data__lte=fim, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `ausencias_sobrepostas`. |
-| 5 | `app/ponto/turnos.py:3615` — `_q_cobertura(de, ate)` → `Q(data__lte=ate) & (Q(data__gte=de) \| Q(data_fim__gte=de) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_vigentes`. |
-| 6 | `app/folha/export.py:91` — `_q_cobertura(ini, fim)` → `Q(data__lte=fim) & (Q(data_fim__gte=ini) \| Q(data_fim__isnull=True, data__gte=ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | Sete leitores, subcaso `ausencias_na_janela`, e teste da invertida. |
-| 7 | `app/ponto/precedencia.py:294` — `_q_cobertura(ini, fim)` → `Q(data__gte=ini, data__lte=fim) \| Q(data__lte=fim, data_fim__gte=ini) \| Q(data__lte=fim, data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO)` | Sete leitores, subcaso `_ausencias_da_janela`. |
-| 8 | `app/relatorios/views.py:206` — `_q_cobertura(_ini, _fim)` → `Q(data__lte=_fim) & (Q(data__gte=_ini) \| Q(data_fim__gte=_ini) \| Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))` | `test_absenteismo_pergunta_ao_juiz_de_datas`. |
-| 9 | `app/ponto/turnos.py:3016` — `Q(data__lte=fim)` → `Q(data__lt=fim)` | Matriz, início igual ao fim da janela. |
-| 10 | `app/ponto/turnos.py:3016` — `Q(data_fim__gte=ini)` → `Q(data_fim__gt=ini)` | Matriz, término igual ao início da janela. |
-
-Os resultados dos RED, dos mutantes, da suíte e da sombra permanecem **[nao verificado]**. Cabem à sessão e ao verificador. [nao verificado]
-
-**LEI-AKITA:** origem=app/ponto/turnos.py::_q_cobertura, testemunha=_q_cobertura, RED=app/ponto/tests/test_ausencias_vigentes.py:97, quem-mais-le=folha/cobrança/calendário/absenteísmo/robô, juizes novos=0, padrao=Single Source of Truth.
-
-**AVISO AO RONALD:** a consulta da Folha passa a reconhecer o registro antigo invertido, com zero dia e zero minuto pela regra de expansão existente. `app/folha/export.py:91,115`. Impacto efetivo em produção [nao verificado].
-
-## 02/01 02:52 · sessao cf285cf04474 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir para a guarda e suíte do comboio | onde: mensageria/nucleo/ferramentas.py:182-187
-
-**1. Bloqueio fechado**
-
-- Porta indisponível ou antiga, sem `lote`: ambas devolvem somente `fonte`, `refs: []` e `erro`. Nenhum número. `mensageria/nucleo/ferramentas.py:182-187`.
-- A view tolera as chaves ausentes e não arma proposta. `mensageria/nucleo/views.py:154-158`.
-- O copiloto serializa o contexto e tem instrução explícita para dizer que a informação está indisponível quando recebe `erro`. A frase efetivamente produzida pelo modelo está [nao verificado]. `mensageria/nucleo/copiloto.py:133-136,367-381`.
-
-**2. Testes** [nao verificado]
-
-- Voltar com os zeros faz falhar a comparação do dicionário inteiro. `mensageria/nucleo/tests/test_contagem_do_lote.py:26-28`.
-- O teste de ausência de gravação em `MensagemSaida` voltou a exercer uma proposta com `refs=[10]`. `mensageria/nucleo/tests/test_proposta_lote.py:81-84`.
-
-**3. Mensagem do commit** [nao verificado]
-
-- Mesma lista, corte de 200, número e rótulo da Central: correto. `app/chamados/services/validacao.py:1608-1617`, `app/chamados/tests/test_fila_validar_lote.py:489-503`.
-- Contagem pelo tamanho do lote e separação dos casos sem classificação na proposta: correto. `mensageria/nucleo/ferramentas.py:197-199,1510-1514`.
-- Ausência de números quando falta a resposta: correto. `mensageria/nucleo/ferramentas.py:182-187`.
-- Uma classificação por pergunta: correto. `app/api/views_mensageria.py:556-561`, `app/chamados/services/validacao.py:1594-1601`.
-- Opções do aplicativo filtradas pela regra da resposta, preservando objeto e ordem nos formatos usuais: correto. `app/api/views.py:2529-2531`, `app/api/tests/test_hx_api_chamado_vivo.py:81-97`.
-- Código do Domínio formado por espaços conta como vazio: correto. `app/api/views_mensageria.py:1291-1293`, `app/colaboradores/services/cadastro.py:84-96`.
-
-**4. Tetos**
-
-- Recontagem do x_4 fornecido: produto **39/40**, testes **90/90**. Ambos dentro do teto. [nao verificado]
-- HEAD e `git numstat` independentes [nao verificado]. A cópia não contém `.git`.
-
-**5. Segunda volta**
-
-Nenhum defeito novo identificado nas três alterações do x_3. `mensageria/nucleo/ferramentas.py:182-187`, `mensageria/nucleo/tests/test_contagem_do_lote.py:28`, `mensageria/nucleo/tests/test_proposta_lote.py:83`.
-
-**Fila remanescente**
-
-1. Confirmação do chat usa colaboradores visíveis e a Central usa a fila global. Divergência anterior à peça. `app/core/views_ia.py:152-162`, `app/chamados/views_cobrar.py:465-468`.
-2. Lista de escolha iniciada por dicionário e seguida de texto pode derrubar a consulta. Existência desse formato no acervo [nao verificado]. `app/chamados/services/disputa_emissao.py:1620-1625`, `app/api/views.py:2529-2531`.
-
-RED, mutantes, suíte e impacto em produção [nao verificado]. [nao verificado]
-
-_3395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3397 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
