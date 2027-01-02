@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:24** · publicado em **02/01/2027 10:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:25** · publicado em **02/01/2027 10:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:25 · sessao 45460c528e4a · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 3 | proximo: fechar os caminhos de falha do banco e liberar o robô | onde: x_3_troca.txt:234-317
+
+**a) Regras vivas**
+
+- Banco autorizado expressamente pelo Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2: registro do public coerente com o dado fornecido. `scripts/backup_all.sh:7,22`.
+- Pirâmide: conserto específico autorizado pela emenda. `app/docs/CORTES.md:4702,4715`. Corte posterior de 02/01 [nao verificado].
+
+**b) Banco**
+
+- (a) Reserva, trava e impedimentos previstos. `x_6_lancador.txt:6-17`.
+- **Divergência 1:** se `lavrar_badge_navbar` nunca terminar, a espera interna ultrapassa a janela indefinidamente, sem emitir o AVISO exigido. `x_3_troca.txt:234-245`, `x_1_aval.txt:3`.
+- (b) Ambas as cópias integrais, conferidas e com tamanho registrado. `x_3_troca.txt:109-124`.
+- (c) Arquivo guardado, comparação de configuração e recriação isolada. `x_3_troca.txt:138-141,187-209,255-256`.
+- (d) Prazo de dois minutos e reversão previstos. `x_3_troca.txt:266-284`.
+- **Divergência 2:** na volta com banco respondendo, o roteiro termina sem conferir serviços, próxima batida e vigia. `x_3_troca.txt:280-292`, `x_1_aval.txt:7-8`.
+- **Divergência 3:** se o banco desaparecer após responder, `foto()` ainda pode lançar exceção antes de `quedas()`. Na volta, também há dois `inspect` separados. `x_3_troca.txt:61,284-295`.
+- Volta sem resposta: vermelho registrado para intervenção manual. `x_3_troca.txt:280-292`.
+- Os dois pontos da quinta conferência foram corrigidos nos caminhos indicados: contêiner ausente, consulta da batida sem resposta e vigia rc 124. `x_3_troca.txt:284-292,310-323`.
+- Diferenças de configuração, contagens, serviço mudo, batida ausente e vigia vermelho chegam à apuração final. `x_3_troca.txt:293-323`.
+
+**c) Proibidos**
+
+- Nenhum caminho explícito apaga volume, baixa versão ou recria outro serviço. Janela e marcador exclusivos impedem troca tardia ou repetida. `x_3_troca.txt:138-141,260-265`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, vínculo do dia em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9,33-45`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito compatível com `CLAUDE.md:150-177`. Contagem do AVISO atribuída à sessão. `x_1_aval.txt:13`.
+
+Anexos conferidos pelo texto fornecido. Originais dos anexos, reserva efetiva da VM, estado atual da produção e emissão dos AVISOS [nao verificado].
 
 ## 02/01 10:24 · sessao 54171d42c8af · O280 · verificador · origem=Code
 
@@ -651,36 +685,4 @@ Diff conferido e sintaxe válida. Sem execução da suíte, acesso ao banco ou c
 
 PERGUNTAS DE LEI: 0
 
-## 02/01 09:25 · sessao 9c39f6a08af9 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | proximo: congelar o relógio do R14 | onde: app/folha/tests/test_gestao_folha.py:1025
-
-**1. De onde podem vir as duas consultas**
-
-- O teste mede a página inteira, incluindo middlewares e processadores de contexto. `app/folha/tests/test_gestao_folha.py:78-83,1054-1061`, `app/config/settings/base.py:54-86`.
-- **Selo de pautas — 30 segundos**, em memória por processo e usuário. `app/pautas/context_processors.py:13-33`, `app/core/models.py:509-511`.
-- Quando vence, consulta `ContadorPauta` e `Setor`. O superusuário do teste não tem grupos e `remetentes_de` retorna diretamente. **Soma exatamente +2.** `app/pautas/services.py:42-48,418-422,499-505`, `app/folha/tests/test_gestao_folha.py:73`.
-- Estado da IA — 60 segundos. O vencimento provoca HTTP, sem SQL direto. `app/core/context_processors_ia.py:13-29`, `app/core/views_ia.py:39-63`.
-- Catálogo de ausências — 60 segundos, uma consulta quando vence. Participação nesta abertura [nao verificado]. `app/ponto/catalogo/ausencias.py:247-286`.
-- `lru_cache` da criptografia — sem prazo, máximo de 64 entradas, zero SQL. `app/core/crypto_fields.py:10-29`.
-- Sessão no banco e autenticação por requisição. Carimbo gravado no login. `app/config/settings/base.py:144`, `app/core/signals.py:77-98`.
-- Placar de chamados — leitura por requisição, lavra a cada cinco minutos. `app/core/context_processors.py:106-120`, `app/core/models.py:514-520`.
-- Consultas internas de tipos do Django (`ContentType`, `pg_type`), seus caches e eventual carimbo periódico de presença [nao verificado].
-
-**2. O relógio**
-
-- Sim. R14 fixa somente `timezone.now`. O selo de pautas pode vencer mesmo após o aquecimento, pois uma leitura válida não renova seus 30 segundos. `app/folha/tests/test_gestao_folha.py:629-633`, `app/pautas/context_processors.py:24-33`.
-- O runner permite congelamento global por `CONGELAR_EM`. Sua ativação na queda e o relógio interno do cache [nao verificado]. `app/core/runner_quarentena.py:137-144`.
-
-**3. Bibliotecas**
-
-- Django 5.2.20 é a biblioteca alterada diretamente envolvida em sessão, ORM e renderização. Mudança efetiva na quantidade de consultas pela atualização [nao verificado]. `app/requirements.txt:13`, `app/folha/views_gestao.py:331-356`.
-
-**4. Conclusão**
-
-- A expiração do selo de pautas explica precisamente 18 → 16. A ocorrência efetiva desse vencimento na suíte permanece [nao verificado]. [nao verificado]
-- Cura mínima proposta — acrescentar `@freeze_time(LAVRADO)` ao R14, preservando a igualdade exata das consultas. `app/folha/tests/test_gestao_folha.py:1025,1061`. Validação da cura [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-_3557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

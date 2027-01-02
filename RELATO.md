@@ -34314,3 +34314,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:18 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor7/r.rc (10:16 rc=1): o teste novo do navegador dava erro também com o código certo, por uma transação aberta em volta do Cobrar todos; a tela não mudou; teste acertado no teto (285 de 285), prova 2 largada
 - 10:18 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_sup4/r.rc (10:16 rc=2): a leitura não largou, espera a prova 2
 - 10:18 colhido O280 r_f11d4/r.rc (10:17 rc=0): 347 testes do motor novo verdes e os quatro defeitos pegos; leitura por outro Codex em curso
+- 10:22 colhido BANCO-E-ROBO-0201-1000 volta5/r.rc (10:21 rc=1): robô verde; no banco, dois pontos sobre falha dentro da falha (contêiner ausente na volta, batida que não responde), feitos e ensaiados às 10:22; 6ª conferência largada, com pedido de varredura completa
+- 10:22 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:22 rc=0): ensaio da troca refeito, 0,4 s fora
+- 10:25 colhido O280 verif_f11d/r.rc (10:24 rc=0): bloqueia 2, fila 4: a espera noturna passou a superar a espera do dia (criado nesta volta) e a ponta já paga pela pausa indenizada segura outros minutos (já existia); a peça fica guardada, como o aval manda; medida dos dois casos e decisão do laço antes do AVISO
+- 10:25 DESPACHO O280: decisão do laço e custo em linhas dos dois casos -> Codex leitura | medida dos dois casos na função real -> pista
