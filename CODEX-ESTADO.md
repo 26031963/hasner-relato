@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:42** · publicado em **02/01/2027 12:42** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:47** · publicado em **02/01/2027 12:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:47 · sessao 38ae8cd1f04c · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: seguir conforme decisão do LAÇO | onde: CLAUDE.md:277 [nao verificado]
+
+**Conferência item por item**
+
+1. **Verde.** Os 60 de fábrica contam como cadastro. Vale o maior entre cadastro e piso, respeitando a marca da escala. O caso col504 está amparado. `app/docs/PROMPTS.md:1221-1222,3652`; `app/docs/LEIS.md:79-81`.
+2. **Verde.** HE exclusivamente semanal toda a 50%, conforme o aval. O degrau diário permanece. `x_1_aval.txt:6`; `app/docs/CORTES.md:4995`.
+3. **Verde.** A exclusão da folga trabalhada é emenda expressa ao corte anterior. `x_1_aval.txt:7,10`; `app/docs/CORTES.md:4989`.
+4. **Verde.** O prazo da volta contempla folha, rescisão e holerite. `x_1_aval.txt:8`. [nao verificado]
+5. **Verde.** Jurídico pendente para 2 e 3, sem segurar a construção ou a 12. Retorno ao Ronald junto ao pedido da 13, se ainda pendente. `x_1_aval.txt:9`. [nao verificado]
+6. **Verde.** Encaixe nas fatias existentes é decisão técnica, respeitado o teto e o LAÇO. O rito corresponde ao aprovado. `CLAUDE.md:277-283`; `app/docs/CORTES.md:5009`.
+7. **Verde.** Todos os proibidos do aval estão contemplados. A proibição adicional de migration é coerente com o corte anterior. `x_1_aval.txt:12`; `app/docs/CORTES.md:4995`.
+
+**Observações**
+
+1. Explicitar no Pronto o registro dos **quatro pontos** no MAPA, como exige o aval. `x_1_aval.txt:13`.
+2. Preservar a tolerância de 10 minutos, a exceção SDF e a pergunta quando faltar batida de intervalo pré-assinalado. `app/docs/LEIS.md:79-81`.
+3. Preservar a autorização da HE, as exclusões 12x36 e SDF e a vedação de pagamento duplicado. `app/docs/CORTES.md:5001-5003`.
+4. Preservar integralmente o contrato de volta, incluindo o ensaio verde antes de abrir a 13. `x_3_aviso_e_avais_citados.txt:8`. [nao verificado]
+5. Na prova, manter as propriedades fixas, a igualdade campo a campo do dinheiro nas quatro competências e a medição de desempenho. `CLAUDE.md:43-59`; `app/docs/CORTES.md:3933-3934`.
+6. `ajustes_semanais.py` e `MAPA-MOTOR-V3.md` ausentes da cópia. Implementação atual dos pontos 2 e 3 no motor novo [nao verificado].
+7. Saldo dos tetos, resultado do LAÇO e identificação das seis pessoas [nao verificado]. O anexo informa seis pessoas em onze dias. `x_3_aviso_e_avais_citados.txt:2`.
+
+**Conferência do programa**
+
+- **Semanal_44:** confirmado. Todo excedente apurado é atribuído à HE50, respeitada a tolerância e excluídos os feriados. `app/ponto/motor_calculo_v2.py:3624-3650`.
+- **Degrau diário:** confirmado, 120 minutos. `app/ponto/calculador/periodo.py:170`; `app/ponto/calculador/he_diaria.py:140-151`.
+- **Reflexo do motor de hoje:** confirmado. A folga trabalhada fica em `periodos_ft`; as duas contas do reflexo somam `periodos`. `app/ponto/motor_calculo_v2.py:2948-2950,3101-3105,3974-3978`.
 
 ## 02/01 12:42 · sessao c1a81f6ef565 · O280 · verificador · origem=Code
 
@@ -812,37 +842,4 @@ Fontes do novo em `app/ponto/calculador/`: `intrajornada.py:25–37,51–57`, `n
 
 Dos quatro novos, F7e está respondido por `app/docs/CORTES.md:3640` e L-031/032; I28 pela L-097 (`LEIS.md:117`); B27 pela propriedade P3 (`bateria:5561–5566`). **Uma questão de lei permanece, F2b**, sobre o default 60. `BACKLOG.md:1775` e `escala/models.py:164–168,300–309,987–990`. A faixa já tem prova de 15 sem cadastro e 60 com cadastro em `test_v3_intrajornada_julgada.py:76–86`.
 
-## 02/01 12:10 · sessao 9da05cdbd503 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: registrar ressalvas e liberar | onde: app/chamados/services/fila_por_causa.py:248
-
-1. **Vínculo e praça.** A condição consulta exatamente `feriado_vira_folga`, usando o vínculo da data do fato e o município do posto desse vínculo. `app/chamados/services/fila_por_causa.py:165–182,248`.
-
-2. **Chave do mapa.** Todo par com dia apurado entra no mapa, inclusive quando o vínculo é inexistente, com valor `None`. Chamados sem dia dispensam a indexação. Solicitações continuam na gaveta própria. `app/escala/alimentacao.py:371–379`; `app/chamados/services/fila_por_causa.py:230–242`.
-
-3. **Consultas.** O carregador já traz `tipo_escala` e `posto__municipio` por `select_related`. O predicado recebe um conjunto de feriados, mesmo quando vazio, evitando a consulta individual. `app/escala/alimentacao.py:158–170`; `app/escala/models.py:1666–1695`.
-
-4. **Casos de fronteira.**
-
-   - 12x36 e intermitente seguem para os degraus inferiores.
-   - 5x2, 6x1 e semanal dependem de `trabalha_em_feriado`, inclusive aos sábados.
-   - Feriado coincidente com folga ordinária ainda pode receber a causa do feriado. É comportamento do predicado autorizado, pois ele desconhece a folga ordinária.
-   
-   `app/escala/models.py:88,1662–1695`.
-
-   As datas de início e término do vínculo são inclusivas. `app/escala/alimentacao.py:231–233,302–306`.
-
-5. **Partição e leitores.** O diff fornecido preserva a precedência, as chaves, os rótulos e uma inserção por chamado. `app/chamados/services/fila_por_causa.py:96–113,224–295`. Quadro e `toques` conservam seus contratos, assim como placar, robô e os produtores de pauta. `app/chamados/services/fila_por_causa.py:298–355,371–433`; `app/core/management/commands/lavrar_badge_navbar.py:64`; `app/api/views_mensageria.py:1606`; `app/folha/management/commands/pre_fechamento.py:46`; `app/escala/services/fase_12x36.py:268`. A periodicidade diária da pauta da supervisão está [nao verificado].
-
-6. **Passivo.** O diff x_4 retira exclusivamente a linha identificada. O contador permanece derivado da lista, com teto preexistente de 15, e a retirada elimina a isenção do arquivo na varredura de violações. `app/core/juizes.py:482,1495`; `app/ponto/tests/test_contract_juiz_feriado.py:106–118`; `app/ponto/tests/test_contract_juiz_celula.py:48–59`. Comparação independente contra a BASE [nao verificado].
-
-7. **Prova.** O teste cobre o plantão, o vínculo histórico, a escala semanal, a ausência de vínculo, a soma e a igualdade de consultas entre uma e quatro pessoas. Os cinco mutantes foram derrubados segundo x_6. Os três controles de abrangência geográfica permanecem. `app/chamados/tests/test_fila_por_causa.py:185–212,313–341`.
-
-8. **Fila de ressalvas.**
-
-   - **F1 — Contagem.** O diff x_4 contém 8 entradas de produto e 38 de teste, dentro dos tetos. A entrega x_5 informa 39 de teste. O `numstat` independente está [nao verificado]. [nao verificado]
-   - **F2 — Imprecisão da mensagem do commit.** A afirmação sobre quem tinha trabalho previsto exige a interpretação do predicado autorizado. O próprio teste cria células com `trabalha=True` que permanecem em `feriado_nao_lido`. Cabe precisar a redação, sem alterar a regra aprovada. `app/chamados/tests/test_fila_por_causa.py:260,329,339`.
-
-Quantidade efetiva de chamados que mudarão de causa em produção [nao verificado].
-
-_3618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3619 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
