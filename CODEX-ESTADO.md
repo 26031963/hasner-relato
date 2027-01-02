@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:24** · publicado em **02/01/2027 09:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:25** · publicado em **02/01/2027 09:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:25 · sessao 9c39f6a08af9 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: achado | proximo: congelar o relógio do R14 | onde: app/folha/tests/test_gestao_folha.py:1025
+
+**1. De onde podem vir as duas consultas**
+
+- O teste mede a página inteira, incluindo middlewares e processadores de contexto. `app/folha/tests/test_gestao_folha.py:78-83,1054-1061`, `app/config/settings/base.py:54-86`.
+- **Selo de pautas — 30 segundos**, em memória por processo e usuário. `app/pautas/context_processors.py:13-33`, `app/core/models.py:509-511`.
+- Quando vence, consulta `ContadorPauta` e `Setor`. O superusuário do teste não tem grupos e `remetentes_de` retorna diretamente. **Soma exatamente +2.** `app/pautas/services.py:42-48,418-422,499-505`, `app/folha/tests/test_gestao_folha.py:73`.
+- Estado da IA — 60 segundos. O vencimento provoca HTTP, sem SQL direto. `app/core/context_processors_ia.py:13-29`, `app/core/views_ia.py:39-63`.
+- Catálogo de ausências — 60 segundos, uma consulta quando vence. Participação nesta abertura [nao verificado]. `app/ponto/catalogo/ausencias.py:247-286`.
+- `lru_cache` da criptografia — sem prazo, máximo de 64 entradas, zero SQL. `app/core/crypto_fields.py:10-29`.
+- Sessão no banco e autenticação por requisição. Carimbo gravado no login. `app/config/settings/base.py:144`, `app/core/signals.py:77-98`.
+- Placar de chamados — leitura por requisição, lavra a cada cinco minutos. `app/core/context_processors.py:106-120`, `app/core/models.py:514-520`.
+- Consultas internas de tipos do Django (`ContentType`, `pg_type`), seus caches e eventual carimbo periódico de presença [nao verificado].
+
+**2. O relógio**
+
+- Sim. R14 fixa somente `timezone.now`. O selo de pautas pode vencer mesmo após o aquecimento, pois uma leitura válida não renova seus 30 segundos. `app/folha/tests/test_gestao_folha.py:629-633`, `app/pautas/context_processors.py:24-33`.
+- O runner permite congelamento global por `CONGELAR_EM`. Sua ativação na queda e o relógio interno do cache [nao verificado]. `app/core/runner_quarentena.py:137-144`.
+
+**3. Bibliotecas**
+
+- Django 5.2.20 é a biblioteca alterada diretamente envolvida em sessão, ORM e renderização. Mudança efetiva na quantidade de consultas pela atualização [nao verificado]. `app/requirements.txt:13`, `app/folha/views_gestao.py:331-356`.
+
+**4. Conclusão**
+
+- A expiração do selo de pautas explica precisamente 18 → 16. A ocorrência efetiva desse vencimento na suíte permanece [nao verificado]. [nao verificado]
+- Cura mínima proposta — acrescentar `@freeze_time(LAVRADO)` ao R14, preservando a igualdade exata das consultas. `app/folha/tests/test_gestao_folha.py:1025,1061`. Validação da cura [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 02/01 09:25 · sessao ea1cd406de76 · - · - · origem=Ronald (tmux)
+
+O vencimento do selo de pautas em 30 segundos explica exatamente duas consultas extras para o superusuário sem grupos (`app/pautas/context_processors.py:13-33`, `app/pautas/services.py:42-48,418-422,499-505`).
+
+A biblioteca Django participa diretamente do caminho. Mudanças internas de SQL, OIDs e `ContentType` entre versões permanecem [nao verificado].
+
+A menor correção proposta é congelar o relógio do método R14, em `app/folha/tests/test_gestao_folha.py:1025`, preservando a igualdade das medidas.
+
+## 02/01 09:24 · sessao 93ef9f82a679 · - · - · origem=Ronald (tmux)
+
+O cache de `badge_pautas` explica exatamente duas consultas adicionais. Tem prazo de 30 segundos, por usuário, em memória do processo. O superusuário sem setores paga um SELECT em `ContadorPauta` e outro em `Setor`, enquanto `remetentes_de` retorna sem SQL. `app/pautas/context_processors.py:13-33`, `app/pautas/services.py:42-47,418-422,499-505`, `app/core/models.py:509-511`.
+
+A confirmação da causa da falha exige o SQL capturado ou o relógio da execução [nao verificado]. O teste só simula `timezone.now`; o runner pode congelar a suíte inteira por `CONGELAR_EM`. `app/folha/tests/test_gestao_folha.py:629-633`, `app/core/runner_quarentena.py:137-144`.
+
+Sugestão local: estabilizar o prazo da cache durante o R14, mantendo seu `assertEqual` integral. `app/folha/tests/test_gestao_folha.py:1025,1061`.
 
 ## 02/01 09:24 · sessao 0efa32059ca0 · - · - · origem=Ronald (tmux)
 
@@ -649,35 +697,4 @@ Sondas exatas, referências dos modelos e limites de interpretação já remetid
 
 Consultas de alcance somente leitura encaminhadas à consolidação. Pessoas e dias reais por competência [nao medido]. Nenhuma obra independente abre desses dois itens.
 
-## 02/01 07:20 · sessao 64bfbb72c331 · - · - · origem=Ronald (tmux)
-
-Linha 3621 do anexo, atual `app/docs/BACKLOG.md:3613`. As três peças foram ao ar em 31/12, conforme `app/docs/BACKLOG.md:3037`.
-
-- **Defeitos ainda presentes no código:** remoção de bloco perde horas digitadas (`agenda_edit_dia.html:54-59,199-227`), resposta de agenda aceita HTML de sessão vencida (`agenda_modal.html:220-282`), erro atrasado pode aparecer sobre outra pessoa (`vincular.html:253-282`), prazo inclui releitura (`vincular.html:162-174,227-239`), botão de agenda sem função fora da tela Vincular (`painel_vinculo.html:264`, `vincular.html:253`). [nao medido] em produção.
-- **Guardas existentes:** cancelamento de busca e projeção pendentes, foco ao fechar, identificação da gravação, bloqueio concorrente e preservação de formulário sujo (`vincular.html:108-148,162-239`, `_fase_12x36.html:59-99`). Foco inicial e nome acessível ainda faltam no molde compartilhado (`core/_drawer_generico.html:4-9,40-46`), cruzando PILULA-UMA-MEDIDA.
-- **Provas adicionais:** lista com 500, consultas de gravação, gravação em Parcial/Pendente, colagem repetida, V7, nomes especiais nos filtros, contraste aprovado e testes sintéticos. Sem dano individual demonstrado, FECHAR pela entrada, `CLAUDE.md:255-283`. Aparência nova exige palavra (`CORTES.md:4939`). [nao verificado]
-- **Teto:** nenhuma volta nova. Regra original de 2 voltas por peça, com tetos 90/130, 60/100 e 190/260 (`CORTES.md:4683-4690`). A gaveta recebeu uma volta limitada às cinco trocas (`CORTES.md:4752`). O corte TELA-SO-DEFEITO-SEGURA vale para a peça 2 até 03/01 às 21h, com fila de provas fracas e uma volta adicional específica (`CORTES.md:4932-4945`).
-- **Sonda:** `AgendaDia.objects.filter(data__gte=i,data__lt=f,status='rascunho').order_by()` permite contar pessoas e pares pessoa/data distintos (`escala/models.py:1723-1739`). Mede exposição, pois horas digitadas sem gravação, foco e respostas de navegador não persistem. Dano de produção [nao verificado].
-
-## 02/01 07:19 · sessao 2f1ebf694bf1 · - · - · origem=Ronald (tmux)
-
-- **3120 — JA FAZ.** O navegador encerra após o veredito, recolhendo o grupo de processos. Prazo de 120 segundos preservado para falha real. Em 26/12 às 15:33, 536 quedas em 16 logs somavam 17h52min. Teto de duas voltas, já pousado. Sonda de pessoas/dias inaplicável a testes. `app/core/tests/smoke_processo.py:20-90`, `app/core/tests/smoke_feriado_chromium.js:56-75`, `app/docs/RELATO.md:26008`, `app/docs/BACKLOG.md:3115`.
-- **3124 — JA FAZ.** Página nova limpa armazenamento antigo e inicia conversa vazia. Confirmação exige resposta anterior na página e gasta uma proposta por vez. Corte de 27/12 às 10:55 registra sete perguntas de quatro contas em oito dias, zero minutos de folha. Pousado às 20:36, falta clique de Ronald. `app/templates/core/_copiloto.html:131-207`, `app/core/views_ia.py:251-268,951-963`, `app/docs/CORTES.md:2884-2899`, `app/docs/BACKLOG.md:3119`.
-- **3125 — FECHAR como obra.** A aba antiga conserva a conversa conforme aceite explícito de Ronald, sem prazo ou nova construção autorizada. As ações usam as guardas e a sessão vigente. Dano real [nao verificado]. `app/docs/CORTES.md:2889`, `app/core/views_ia.py:934-963`, `app/docs/BACKLOG.md:3120`.
-
-Consulta de vazamento entre contas historicamente inviável com os campos disponíveis. `LogAuditoria` permite contar apenas contas, colaboradores citados e dias de uso do intake, pela ação `ia_acao_turno`. `app/core/models.py:358-371`, `app/core/intake_conversa.py:80-87`. Nenhuma obra nova se abre nesses três itens.
-
-## 02/01 07:19 · sessao 4c2626c2d381 · - · - · origem=Ronald (tmux)
-
-**Folha 3106, 3109, 3138, 3139: nenhuma obra nova.** Todos os itens entregues ou substituídos por decisões posteriores. [app/docs/BACKLOG.md:3101,3104,3132–3133]
-
-- Etapa 1, itens 1–6: JA FAZ. Rota GET, retrato gravado, balcões, lista e gavetas. 581 pessoas, zero minutos em 25/12 18:41, 52/52 recortes iguais em 26/12. Teto original 1 volta. [app/folha/urls.py:8–12; app/folha/views_gestao.py:31–147,240–353; app/docs/CORTES.md:2137–2151; app/docs/RELATO.md:3584]
-- Etapa 2, A1/A2: JA FAZ, parte substituída pela etapa 4 (Raio-X, legenda, quadro Dias). PDF ajustado, escala, paginação, horas gravadas, TXT pelas portas existentes. Recalcular/Reavaliar aposentados após zero cliques 19–26/12. Teto 2 voltas por fatia. Parte B absorvida pelo TXT-RESCISAO-DOMINIO, fechado 29/12, 173 desligados, 72 recusados com motivo. [app/folha/views_retrato.py:446–476; app/folha/services/gestao_fechamento.py:101–136; app/templates/folha/_gestao_lista.html:25; app/docs/CORTES.md:2371–2373,3813; app/docs/BACKLOG.md:1560]
-- Etapa 3, itens 1–4 e 7: JA FAZ. Colunas, situação, pessoa aberta, aprovar/reabrir pelas portas existentes, menu único. Item 5 absorvido pela etapa 4. Item 6 FECHAR, elementos escondidos só registrados, apagar tela antiga espera aval. Teto 3 voltas itens 1–5, 1 volta item 7. Em 28/12, 1.842 linhas comparadas, zero diferenças fora das aceitas. Cruza PIRAMIDE pelo leitor `fechamento_lido`, `app/ponto/services/fechamento.py`. [app/folha/views_gestao.py:282–345; app/ponto/views.py:1483,1510; app/templates/base.html:137–142; app/docs/CORTES.md:3083–3103,3442–3459,3805–3827; app/docs/RELATO.md:459]
-- Etapa 4, itens 1–8: JA FAZ. Hora cinza, seis blocos, remoções, colunas, PDF, histórico junto do TXT e Rubricas em Configurações. Em 29/12 18:17, antigo 494 × 491, 336 × 337 e 44 × 34; esperado 16+136+136+41+2+5=336 bloqueados pela foto. Código usa um derivador, divergência atual [nao verificado]. Em 30/12 13:28 todas as 26 contas que editavam Folha abriam Configurações. [app/docs/CORTES.md:3828–3845; app/folha/views_gestao.py:286–345; app/folha/services/exportacoes.py:10–45; app/core/views_config.py:33–38; app/docs/RELATO.md:173]
-- Etapa 4, 9–10: JA FAZ a gaveta única, 30/12 13:38 censo 15 de 191 pessoas do Admin sem caso na competência 12, 111 se filtrasse motivo. Gaveta abre sem filtro, mesma função da Resolver. Marca Resolvido agora FECHAR por aceite explícito após última volta, 35 de 360 potenciais afetados em 30/12 17:14, lista muda ao recarregar. Cruza CENTRAL-DE-ACAO-LISTA-F5 por `app/chamados/views_resolver.py:531–562`. Teto 220/350 e 200/300, uma volta cada, última volta autorizada no item da marca. [app/docs/CORTES.md:3843–3848,4308; app/docs/RELATO.md:137,154,165; app/templates/folha/gestao.html:51–60]
-- Rubricas 3142: FECHAR entrada independente; FATIA DE ESCOPO-POR-BASE na virada Contas. Corte registra sem construir até virada. Hoje o botão existe sob editar_folha, volta Configurações. [app/docs/CORTES.md:3848; app/templates/core/config/hub.html:58; app/templates/folha/rubricas_quadro.html:4; app/core/views_config.py:38]
-
-Sonda de leitura, por competência `(2026,12)` e `(2027,1)`: `linhas=[l for r in RetratoFolha.objects.filter(ano=ano,mes=mes) for l in linhas_do_retrato(r,'bloqueado')]`; estratificar por `motivo_da_gestao(l)` e `responsavel_da_gestao(l,hoje=hoje)`; contar `len({l['colab'] for l in grupo})` e `len({(l['colab'],d) for l in grupo for d in l.get('datas') or []})`. Dias ausentes representam desconhecido; não identificam zero. Mede universo da foto, não falha de interface. [app/folha/models.py:404–465; app/folha/retrato_folha.py:137–150,1087–1138] Dado atual de produção [nao verificado]. Para colunas, `FechamentoMensal.objects.filter(ano=ano,mes=mes)` possui `colaborador`, `status`, `turnos_abertos`, campos de horas e dias previstos, mas não dia do ato. [app/ponto/models.py:424–505]
-
-_3535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
