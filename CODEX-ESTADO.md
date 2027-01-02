@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:14** · publicado em **02/01/2027 02:15** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:16** · publicado em **02/01/2027 02:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:16 · sessao 5707b1af99ba · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a devolução do foco e o GPS com longitude zero | onde: app/templates/core/_drawer_generico.html:113
+
+**Bloqueios**
+
+1. **F-1 ainda falha.** Abra e feche um posto sem alterar a equipe, vá à busca e pressione Esc. A gaveta já fechada devolve novamente o foco ao botão original, porque `gaveta.origemFoco` continua guardado. Isso interrompe quem estava na busca. `app/templates/core/_drawer_generico.html:103-145`.
+2. **T3 retira informação antes visível.** Um posto com latitude diferente de zero e longitude igual a zero perde a indicação de GPS na lista. O modelo aceita zero e o cálculo de distância distingue zero de `None`. O trecho anterior consta no x_5. `app/templates/colaboradores/partials/_postos_tabela.html:24-25`, `app/colaboradores/models.py:265-266`, `app/ponto/services/geofence.py:49-59`. Ocorrência em produção [nao verificado].
+
+**Foco e rolagem**
+
+- F-1: a busca pelo mesmo posto após redesenho está implementada nas duas telas. O observador recupera o foco após uma substituição do botão. `app/templates/core/_drawer_generico.html:114-134`.
+- O observador desliga após essa substituição ou quando alguém muda o foco ou clica enquanto o botão está conectado. Uma segunda substituição posterior fica sem essa proteção. `app/templates/core/_drawer_generico.html:121-134`.
+- Duas aberturas normais consecutivas têm desligamento pela entrada do foco no painel seguinte. Outros caminhos simultâneos [nao verificado]. `app/templates/core/_drawer_generico.html:45-48,126-134`.
+- F-2: o CSS limita os avisos a 40% da altura da janela e permite rolagem própria. O painel ocupa o espaço restante. O teste cobra os 30 avisos e metade da gaveta. `app/static/css/hasner-ponto.css:455-456,482-484`, `app/core/tests/test_smoke_gaveta_do_posto.py:63-65`. Medida efetiva no navegador [nao verificado].
+- Celular: a rolagem externa foi preservada e há teste do acesso ao fim de Dados. `app/static/css/hasner-ponto.css:490-494`, `app/core/tests/test_smoke_gaveta_do_posto.py:73-75`. Resultado visual [nao verificado].
+
+**Contratos e outras gavetas**
+
+- Ficha e ausência conservam `painel.origemFoco`. Histórico conserva seu tratamento próprio. `app/templates/core/_drawer_generico.html:113,136-137`, `app/templates/core/partials/_supervisores_script.html:721-726`.
+- Pôr mantém `colab_id` e `posto_de_<id>`; Tirar mantém `colab_id`; Trocar mantém `supervisor` e `visto`. `app/templates/colaboradores/partials/_gaveta_posto_script.html:113-115,161-162,197-230,319`.
+- Desativar e Reativar mantêm o POST e a confirmação. Editar ganha o contexto de retorno autorizado em T4. `app/templates/colaboradores/partials/painel_posto.html:32,135-144`, `app/templates/colaboradores/posto_form.html:17`.
+- Os direitos e escritores conferem com os patches fornecidos. `app/colaboradores/views.py:730-733,799-884,1063-1095`.
+
+**Mensagens dos commits** [nao verificado]
+
+- Forma: moldura, título, foco inicial, Editar no alto e tabelas da casa conferem. A afirmação sobre devolução do foco fica ressalvada pelo bloqueio 1. `app/templates/core/_drawer_generico.html:16-48`, `app/templates/colaboradores/partials/painel_posto.html:14-35,57,108-144`.
+- Defeitos: T1 confere quando o vínculo é aplicável; T2 remove as setas nos extremos; T3 tem o bloqueio 2; T4 preserva o endereço de retorno; T5 mostra a recusa antes da releitura. `app/colaboradores/services/vinculo.py:1243-1284`, `app/colaboradores/services/gaveta_posto.py:63-79`, `app/colaboradores/views.py:927,1071,1083`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:184-192`.
+- Contagem manual dos patches x_4 e x_5 — forma **90/90 produto, 110/110 testes**; defeitos **20/20 produto, 30/30 testes**. Acumulado **109/110 produto, 140/140 testes**. Conferência por `git diff --numstat` [nao verificado]. [nao verificado]
+
+**Testes** [nao verificado]
+
+- Pelos patches fornecidos, as conferências anteriores foram preservadas, com as adaptações autorizadas de Editar, moldura e setas. `app/colaboradores/tests/test_gaveta_da_ficha.py:82-84`, `app/colaboradores/tests/test_gaveta_do_posto.py:183-196,517-522`.
+- A cópia não contém metadados Git. Os comandos `git show HEAD~2` e `git diff --numstat` falharam. Comparação integral com o histórico [nao verificado].
+
+**Fila**
+
+1. T6 — resposta velha da semana. `app/templates/colaboradores/partials/_gaveta_posto_script.html:39-49`.
+2. B1 — abertura oferecida sem ambas as permissões. `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/colaboradores/views.py:720-723`.
+3. B2 — Pôr admite destino inativo. `app/colaboradores/views.py:809-845`.
+4. Observador permanece vivo indefinidamente se o usuário ficar parado e a lista não mudar. Observa todas as alterações de filhos do `body`. `app/templates/core/_drawer_generico.html:121-134`.
+5. Separar as provas da moldura. A matriz usa `subTest`, mas uma falha em Modelo impede Celular e Leitor; uma falha geométrica também impede a prova de foco na mesma cena. `app/core/tests/test_smoke_gaveta_do_posto.py:51-71,124-135`.
+
+Execução do navegador, RED, mutantes, suíte e dados de produção [nao verificado]. [nao verificado]
 
 ## 02/01 02:14 · sessao 7f76f425013d · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1856,16 +1901,4 @@ O censo dos leitores, comandos, testes e possível conflito com a obra DIA-DA-BA
 
 Resultados de testes e quantidade atual de registros invertidos em produção [nao verificado]. [nao verificado]
 
-## 02/01 01:46 · sessao b3311a0194d4 · - · - · origem=Ronald (tmux)
-
-A mudança possível é de conjunto de registros na Folha, nas ausências com `data_fim < ini <= data <= fim`. A regra compartilhada inclui o registro, mas `dias_da_ausencia` devolve zero dias e `_rateio_por_dia` devolve zero parcelas. Os efeitos previstos para dias e minutos permanecem iguais. `app/folha/export.py:91-128`, `app/ponto/turnos.py:3027-3032,3056-3072`.
-
-A medida real deve contar registros invertidos, pessoas distintas, diferença de consultas, dias por pessoa, multiplicidade por tipo, TXT e retidos. Em produção, todos esses números são [nao verificado].
-
-- Usar as janelas por empresa de `app/ponto/janelas.py:66-84`.
-- Delimitar competências abertas conforme `.claude/skills/dinheiro-e-exportacao/SKILL.md:29-35` e `app/ponto/services/fechamento.py:1910-1943`.
-- Repetir na mesma sombra, antes e depois, o método somente leitura de `app/folha/management/commands/simular_folha.py:120-155`, incluindo a comparação de retidos de `app/folha/management/commands/simular_folha.py:163-230`.
-
-A consulta ORM e os casos adicionais fora do lote foram enviados ao agente principal. Nenhum arquivo foi alterado.
-
-_3353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

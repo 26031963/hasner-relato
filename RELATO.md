@@ -33900,3 +33900,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:08 colhido PIRAMIDE-DOS-JUIZES r_lote7b/r.rc (02:00 rc=0): lote dos crons, oito de oito.
 - 02:08 colhido PIRAMIDE-DOS-JUIZES r_lote1b/r.rc (01:57 rc=0): Inteligência, três de três.
 - 02:08 DESPACHO PILULA-UMA-MEDIDA: leitura do Editar colaborador -> Codex | DESPACHO REGISTRO-DE-RECUSA-SEM-CPF: entrada -> Codex
+- 02:12 colhido PILULA-UMA-MEDIDA construtor_posto2/r.rc (02:07 rc=0): gravado em dois commits (a943bf88b3 forma 90/110 e 110/110; f4fa8dec06 defeitos 20/20 e 30/30) sobre o calendário final; prova r_posto2 e leitura verif_posto2 largadas.
+- 02:12 colhido PIRAMIDE-DOS-JUIZES verif_lote2c/r.rc (02:09 rc=0): o bloqueio já era assim no ar (app/ferias/views.py:840 de f600735826); triagem.md descarta, a mensagem do commit foi corrigida (6eda7a85b6).
+- 02:12 colhido PIRAMIDE-DOS-JUIZES juiz4_dossie/r.rc (01:54 rc=0): dossiê pronto.
+- 02:12 superado PILULA-UMA-MEDIDA r_posto1/r.rc (02:11 rc=9): prova da primeira volta, parada por mim; vale r_posto2.
+- 02:12 superado PILULA-UMA-MEDIDA r_casa8/r.rc (02:07 rc=9): prova da tentativa do registro dentro da regularização; vale r_casa9.
+- 02:12 DESPACHO PILULA-UMA-MEDIDA: leitura da gaveta do posto -> Codex | DESPACHO PIRAMIDE-DOS-JUIZES: leitura final dos lotes 2, 3 e 7 -> opus
+- 02:14 colhido REGISTRO-DE-RECUSA-SEM-CPF entrada/r.rc (02:12 rc=0): é obra; 23 de 91 linhas; teto 15 e 50, duas voltas; construtor1 largado; o contador que o robô lê devolve o mesmo campo.
+- 02:14 Lote 7 da pirâmide (crons) APROVADO na leitura final (final/laudo_lote7.md), bloqueia 0, fila 8; frase do aviso corrigida.
+- 02:14 DESPACHO REGISTRO-DE-RECUSA-SEM-CPF: construtor1 -> Codex | leitura final -> opus
+- 02:15 colhido PIRAMIDE-DOS-JUIZES r_lote3c/r.rc (02:14 rc=0): Holerites, dez de dez.
+- 02:15 Lote 3 da pirâmide (Holerites) APROVADO na leitura final (final/laudo_lote3.md), bloqueia 0, fila 7; aviso escrito em c80/avisos_das_subidas.txt sem a frase do lembrete automático, que não existe no cron.
+- 02:15 colhido PILULA-UMA-MEDIDA verif_editar1/r.rc (02:12 rc=0): bloqueia 1 (a recusa de conta protegida perde a volta), fila 6; cura na segunda volta.
+- 02:16 colhido PIRAMIDE-DOS-JUIZES construtor_lote5/r.rc (02:14 rc=0): gravado em 6b43c2bb30, 30/30 e 50/50; prova r_lote5 e leitura verif_lote5 largadas.
+- 02:16 DESPACHO PIRAMIDE-DOS-JUIZES: lote 6 (ponto e folha) -> Codex construtor | leitura do lote 5 -> Codex
