@@ -33921,3 +33921,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:19 DESPACHO PILULA-UMA-MEDIDA: laço da gaveta do posto -> Codex sonda (laco_posto3)
 - 02:20 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_e/akita/r.rc (02:19 rc=0): mensagens dos quatro elos verdes.
 - 02:20 DESPACHO PILULA-UMA-MEDIDA: fotos das três telas na pista (foto_0201)
+- 02:23 colhido REGISTRO-DE-RECUSA-SEM-CPF construtor1/r.rc (02:20 rc=0): gravado em b04412f07c, 7/15 e 50/50; máscara acertada pela sessão (CPF no fim da frase); prova e leitura largadas.
+- 02:23 colhido PIRAMIDE-DOS-JUIZES verif_lote5/r.rc (02:19 rc=0): bloqueia 1 (empate na competência aberta), triagem segue: é a letra do aval e em produção são 3 linhas ativas, zero empate.
+- 02:23 DESPACHO REGISTRO-DE-RECUSA-SEM-CPF: leitura da volta 1 -> Codex | leitura final -> opus
+- 02:24 DESPACHO PIRAMIDE-DOS-JUIZES: lote 4 (robô e aplicativo, menos a parte da conversa) -> Codex construtor | leitura final do lote 5 -> opus
+- 02:26 Lote 2 da pirâmide (Férias) REPROVADO na leitura final (final/laudo_lote2.md) por uma linha de teste; produto certo. Linha trocada de lugar e mensagem acertada em e9402637e5, 32/40 e 90/90; prova r_lote2d largada com a lista certa; r_lote2c superada.
+- 02:26 superado PIRAMIDE-DOS-JUIZES r_lote2c/r.rc (02:25 rc=9): parada por mim, trocada por r_lote2d.
+- 02:26 DESPACHO PIRAMIDE-DOS-JUIZES: releitura final do lote 2 -> opus independente
