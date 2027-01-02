@@ -33791,3 +33791,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:55 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_grudado2/r.rc (00:51 rc=0): bloqueia 2, mesma familia dos seis de antes, voltas e teto usados. LACO largado em laco_grudado2. PROXIMO: laco_grudado2/r.rc
 - 00:55 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO r_clique/r.rc (00:51 rc=0): o clique que troca de pagina, prova verde; o c78 so espera a bateria de selos
 - 00:55 colhido PIRAMIDE-DOS-JUIZES construtor_lote1/r.rc (00:53 rc=0): lote Inteligencia entregue, 65/65 e 100/100; conferir, commit, prova e leitura
+- 01:00 DECIDIDO PELA LEI PRINCIPIO e PARADA 3(c): supervisor escolhido segue no c79 com dois pontos na lista | contestável. colhido CENTRAL-DE-ACAO-LISTA-F5 laco_grudado2/r.rc (00:56 rc=0): segue, os dois achados são de recorte, sem gravação nem direito errado.
+- 01:00 colhido GESTAO-DE-CAMPO-CELULAR r_cerca1/r.rc (00:52 rc=0): a cerca fechou, treze de treze.
+- 01:00 colhido GESTAO-DE-CAMPO-CELULAR construtor_validar2/r.rc (00:56 rc=0): última volta de Validar conferida, 158 e 210 linhas, guardada em refs/rescaldo/validar2; faltam as checagens, a prova, a leitura e a medida em produção.
+- 01:00 colhido GESTAO-DE-CAMPO-CELULAR r_campo_uni/r.rc (00:54 rc=1): vermelho já curado no commit refeito; valem r_campo_uni2 e r_campo_uni3.
+- 01:00 colhido PIRAMIDE-DOS-JUIZES construtor_lote1/r.rc (00:53 rc=0): lote 1 conferido, 65 e 100 linhas, guardado em refs/rescaldo/piramide-lote1, prova em r_lote1.
+- 01:00 colhido PIRAMIDE-DOS-JUIZES verif_lote1/r.rc (00:58 rc=0): bloqueia 0, fila 5, no BACKLOG.
+- 01:00 colhido PILULA-UMA-MEDIDA verif_cal1/r.rc (00:57 rc=0): bloqueia 2; a volta está escrita em construtor_cal2 e espera a prova r_cal1, para levar tudo de uma vez.
+- 01:00 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO r_clique/r.rc (00:51 rc=0): verde, vai no c78.
+- 01:00 Texto cru APROVADO na segunda leitura final, sem bloqueio; a contagem de acessos da TV foi lida por mim, e o leitor não a conferiu.
+- 01:00 DESPACHO PILULA-UMA-MEDIDA: a gaveta do posto -> Codex construtor (construtor_posto1), em cima do calendário.
+- 01:00 DESPACHO O280: a volta dos quatro defeitos -> Codex construtor (construtor_f11c), atrás da conferência das duas respostas.
+- 01:01 colhido PILULA-UMA-MEDIDA r_trava2/r.rc (01:00 rc=0): a trava das dez telas fechou, cinco defeitos pegos e as duas partes certas verdes em cima do c78.
+- 01:01 colhido O280 e PIRAMIDE-DOS-JUIZES: conferência das duas respostas VERDE, três observações (logs/avais/DUAS-RESPOSTAS-0201-0055/r.md); o construtor da volta dos quatro defeitos abriu sozinho.
+- 01:02 colhido DUAS-RESPOSTAS-0201-0055 r.rc (01:00 rc=0): conferência verde, três observações.
