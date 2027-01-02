@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 13:50** · publicado em **02/01/2027 13:50** (UTC-3)
+> Ultima resposta processada: **02/01/2027 13:51** · publicado em **02/01/2027 13:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 13:51 · sessao 29b77bbd96dd · O-PROJECOES · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: construtor da medida das telas | onde: app/templates/escala/plano_folgas.html:68
+
+**Achados**
+
+1. O Plano de Folgas também entrega todas as pessoas do recorte ao navegador, inclusive linhas ocultas. `app/templates/escala/plano_folgas.html:68-87`.
+2. No Situacional, a busca por matrícula alcança a primeira resposta, mas pode perder pessoas nos lotes seguintes. `app/colaboradores/views.py:2987`, `:3145`.
+3. O x_2 informa sete empresas, três em operação, sem distribuir as pessoas entre elas. A proporção da maior empresa real é [nao verificado].
+
+## 1. Painel Situacional
+
+- **Endereço** `/colaboradores/painel-situacional/`, `colaboradores:painel_situacional`, login e `ver_painel_situacional`. Na abertura normal, `/` (`core:dashboard`) pede esse fragmento automaticamente. `app/colaboradores/urls.py:91`, `app/colaboradores/views.py:2922-2933`, `app/templates/core/dashboard2.html:19-23,43-48`.
+- **Preparo** `call_command('lavrar_placar_situacional','--apply')`. Grava PlacarSituacional global e por empresa. Sem placar, monta e conta todo o recorte ao vivo. Mesmo com placar, calcula plataformas da população inteira. `app/config/crons.py:430`, `app/core/management/commands/lavrar_placar_situacional.py:55-108`, `app/colaboradores/views.py:3024-3053`.
+- **Filtro pesado** `?periodo=30d&plataforma=app`, com plataforma povoada no cenário. Amplia a janela de batidas, monta toda a população antes do corte Python e, a cada lote, relê os IDs do recorte. Peso relativo [nao verificado]. `app/colaboradores/services/situacional.py:17,97-114,189-214`.
+- Qualquer praça, plataforma, busca ou `periodo` não vazio abandona o placar, inclusive `periodo=7d` explícito. Só empresa preserva o caminho lavrado. `app/colaboradores/views.py:3009-3015`.
+- Os cartões e a busca digitada na interface ainda escondem linhas localmente. `app/templates/colaboradores/partials/painel_situacional.html:43-62,252`.
+
+**Pedidos próprios**
+
+- `/colaboradores/painel-situacional/linhas/?offset=30`, depois 130, 230 etc. Um por sentinela, `load delay:150ms`, cresce com N. `app/templates/colaboradores/partials/_ps_lote.html:12`.
+- `/colaboradores/disponibilidade/` — uma vez em `load`, inclusive aba oculta, trabalho cresce com ativos. `app/templates/colaboradores/partials/painel_situacional.html:321`, `app/colaboradores/views.py:3218-3245`.
+- `/colaboradores/pendencias-disputa/` — uma vez em `load`, cresce com disputas e perguntas. `app/templates/colaboradores/partials/painel_situacional.html:325`, `app/chamados/relatorios_disputa.py:47-59`.
+- `/static/js/live-cell.js` — uma vez, se ainda indisponível. `app/templates/colaboradores/partials/painel_situacional.html:329`.
+- `/live-cell/colab-status/<id>%3A<periodo>/` — por linha registrada e visível, aproximadamente a cada 45s, com variação e teto de seis simultâneas. Quantidade efetiva depende da visibilidade e do registro das linhas. `app/templates/colaboradores/partials/_ps_linha.html:1`, `app/static/js/live-cell.js:10-38,58-85`.
+
+**Puxa todos? SIM.**
+
+- Primeira resposta traz 30, subsequentes trazem 100 até esgotar. Sem teto global. A paginação visual apenas esconde linhas. `app/colaboradores/views.py:3022,3068,3122,3164-3173`, `app/templates/colaboradores/partials/painel_situacional.html:130-145`.
+- Sem navegador, contar `tr.ps-row`, extrair e decodificar o `hx-get` da sentinela em cada resposta, pedir a URL com o mesmo cliente e repetir até a sentinela desaparecer. Conferir IDs únicos e `data-ps-total`. `app/templates/colaboradores/partials/_ps_linha.html:1`, `app/templates/colaboradores/partials/_ps_lote.html:11-12`, `app/templates/colaboradores/partials/painel_situacional.html:277`.
+- Se o universo operacional for exatamente 600, 1.800 e 5.000, serão respectivamente 6, 18 e 50 pedidos de lotes, deixando N linhas no DOM. Mais dois pedidos das abas. `app/colaboradores/views.py:3068,3167-3173`, `app/templates/colaboradores/partials/painel_situacional.html:321,325`.
+
+## 2. Central de Chamados
+
+- **Endereço** `/chamados/painel/`, `chamados:painel_gestao`, login e staff ou grupo `dp_rh`, `gestor`, `admin_ti`. `app/chamados/urls.py:27`, `app/chamados/views.py:44,55,848-855`.
+- **Preparo** `call_command('lavrar_perguntas_stale','--apply')` até drenar, teto padrão 500 por rodada. Depois `call_command('lavrar_he_pendente','--apply')` e `call_command('lavrar_badge_navbar','--apply')`. `app/config/crons.py:450,1713,436`, `app/chamados/management/commands/lavrar_perguntas_stale.py:35-67`.
+- Lê PlacarNavbar, vereditos lavrados e MetricaSnapshot de HE. A primeira resposta ainda calcula estados, fila e agrupamentos. Sem placar, recalcula equipe/aceite. Sem retrato HE, informa indisponibilidade. `app/core/management/commands/lavrar_badge_navbar.py:92`, `app/chamados/services/painel.py:226-316`, `app/ponto/services/gestao_he.py:502-535`.
+- **Filtro pesado candidato** `?status=historico&modo=resumo`, inclui todos os encerrados sem limite temporal e agrupa antes de paginar. Alternativa para o cenário com fila viva, `?q=<prefixo-sintetico-comum>`, três `icontains`. Ranking efetivo [nao verificado]. `app/chamados/services/painel.py:114-137,332-375,483-521`.
+- `status,verbo,urgencia,q,colab_id,empresa_id,praca_id,supervisor_id` ativos abandonam o placar preparado na abertura. `app/chamados/services/painel.py:261-264`.
+
+**Pedidos próprios**
+
+- `/chamados/propostas-da-lista/?colab_id=...` — após primeiro frame, uma vez para até 25 grupos, zero em lista vazia ou detalhada. Independente de N. `app/templates/chamados/partials/_lista_resumo.html:112-129`.
+- `/chamados/placar/?<filtros>` — próxima fronteira de 120s, depois a cada 120s enquanto visível. Filtrado recalcula, global lê lavrado, 304 possível. `app/templates/chamados/painel_gestao.html:261-272,323-327`, `app/chamados/views.py:993-1038`.
+- `/chamados/modal/<id>/` — uma vez, somente entrada direcionada a fio. `app/templates/chamados/painel_gestao.html:407-421`, `app/chamados/urls.py:54`.
+
+**Puxa todos? NÃO.** Limite de 25 grupos ou chamados por página, embora agrupe o universo no servidor. `app/chamados/services/painel.py:375,520-523`.
+
+## 3. Resolver
+
+- **Endereço** `/chamados/resolver/`, `chamados:resolver`, regra da Central mais `ver_saude_sistema`. `app/chamados/urls.py:32`, `app/colaboradores/mixins.py:368-371`.
+- **Preparo** `call_command('lavrar_he_pendente','--apply')` e `call_command('reconstruir_lista_resolver','--apply')`. Lê CasoResolverLavrado, controle AvisoResolver, retratos HE e decisões. Controle ausente, vencido após 25min, inválido ou divergente aciona fila viva. `app/config/crons.py:434,1713`, `app/chamados/services/resolver_lavrado.py:20-56,122-151`.
+- **Filtro pesado candidato** `?ver_todos=1`. Retira a janela inicial, incluindo casos antigos e sem dia. Nenhum filtro isoladamente invalida a lavra. Peso efetivo [nao verificado]. `app/chamados/views_resolver.py:144-174`, `app/chamados/services/resolver_lavrado.py:122-151`.
+- **Pedidos próprios** zero na abertura normal. Com `?pessoa=<id>`, `/chamados/resolver/<id>/` abre gaveta uma vez e pode antecipar a próxima pessoa em até três tentativas espaçadas em 60s. `app/templates/chamados/resolver.html:145-149`, `app/templates/chamados/partials/_js_resolver.html:283-311`.
+- **Puxa todos? NÃO.** 50 pessoas por página, avanço por ação. `app/chamados/views_resolver.py:454-464`, `app/templates/chamados/resolver.html:137-139`.
+
+## 4. Folha nova
+
+- **Endereço** `/folha/gestao/`, `folha:gestao_folha`, login e `ver_folha`. `app/folha/urls.py:8`, `app/folha/views_gestao.py:31,352-355`.
+- **Preparo** `call_command('lavrar_retrato_folha','--apply')`, após gravar os fechamentos do cenário. Lê RetratoFolha por empresa/competência e agrega motivos em memória. Sem retrato, aviso explícito. `app/config/crons.py:1791`, `app/folha/management/commands/lavrar_retrato_folha.py:175-189`, `app/folha/views_retrato.py:202-246`, `app/templates/folha/_gestao_lista.html:4`.
+- **Base** `?empresa=todas&mes=M&ano=A`, neutralizando a empresa preferida. `app/folha/views_retrato.py:163-174`.
+- **Filtro pesado candidato** `?empresa=E&mes=M&ano=A&modo=colunas&situacao=sem_ancora`. Calcula prontidão e classificação TXT ao vivo antes de paginar. Na ausência da fotografia de prontidão, recalcula grade. Peso efetivo [nao verificado]. `app/folha/views_gestao.py:282-289`, `app/ponto/services/fechamento_lista.py:85-103`, `app/folha/export.py:1290-1344`.
+- **Pedidos próprios** zero. Busca, cliques e submissões acionam HTMX/fetch. `app/templates/folha/gestao.html:36,171-211`, `app/templates/folha/_gestao_lista.html:11,29,56`.
+- **Puxa todos? NÃO.** Motivos fechados inicialmente, zero linhas de pessoas. Aberto um motivo, ou no modo colunas, pagina 50. `app/folha/views_gestao.py:87-105,180-184`.
+
+## 5. Plano de Folgas
+
+- **Endereço** `/escala/plano-folgas/?empresa=E&mes=M&ano=A`, `escala:plano_folgas`, login e `ver_escalas`, usuário sem recorte de posto. Sem empresa, abre sem grade. `app/escala/urls.py:8`, `app/escala/views_plano_folgas.py:28-71`.
+- **Preparo** `call_command('lavrar_foto_folgas','--apply')`, seguido de `call_command('gerar_celulas')`. Foto cobre competências corrente e seguinte. Gerador permite `ini='AAAA-MM-DD',fim='AAAA-MM-DD'` para o mês escolhido. `app/config/crons.py:492-493`, `app/escala/management/commands/lavrar_foto_folgas.py:59-82,140-166`, `app/ponto/management/commands/gerar_celulas.py:330-353`.
+- Lê vínculos, CelulaDia, FolgaDia inclusive histórica e feriados. Monta a grade vínculo×dia ao vivo. Sem célula, calcula previsão quando possível, ou sinaliza ausência de previsão. `app/escala/views_plano_folgas.py:74-129`, `app/escala/models.py:1361-1370`.
+- **Filtro** maior custo estrutural com empresa inteira e mês de 31 dias. Segunda medida com `&posto=P` do maior posto plantado, que reduz trabalho. `&ec=V` apenas seleciona visibilidade. `app/escala/views_plano_folgas.py:44-48,81-117`, `app/templates/escala/plano_folgas.html:68-87`.
+- **Pedidos próprios** zero. Fetch somente mediante Aplicar, mudanças de recorte por ação. `app/templates/escala/plano_folgas.html:12-32,194-201`.
+- **Puxa todos? SIM**, todos os vínculos da empresa/recorte, mesmo ocultos. As 30 sugestões do seletor são limite visual. `app/templates/escala/plano_folgas.html:68-87,322-333,368-378`.
+- **Empresa** escolher a maior das três operacionais do cenário após plantio. Quantidades em 600, 1.800 e 5.000 e fatia da maior real [nao verificado]. O x_2 não fornece essa distribuição.
+
+## 6. Desenho da medida — 150 linhas de teste, zero de programa [nao verificado]
+
+Proposta em `app/chamados/tests/test_projecoes_telas.py`, reutilizando o plantador de `test_projecoes_escala.py`, previsto no x_2. Molde existente de ensaio explícito em `app/chamados/tests/test_resolver_lavrado.py:127,873-899`.
+
+| Linhas propostas | Responsabilidade |
+|---:|---|
+| 30 | Tabela de rotas, filtros e preparações |
+| 25 | Cronômetro, consultas, bytes e JSON |
+| 30 | Seguir sentinelas e contar linhas/pedidos |
+| 25 | `ensaio_telas`, tamanho pelo ambiente, label explícito |
+| 30 | `test_telas_com_gente`, cinco subtestes |
+| **140** | Total estimado [nao verificado] |
+
+- Uma linha JSON por combinação, 30 medidas, com `tela,pessoas,filtro,segundos,consultas,bytes,pedidos_sozinhos,linhas_no_navegador`. Primeira resposta cronometrada isoladamente, recorrências registradas como frequência e alcance. Proposta conforme x_1 [nao verificado].
+- Teste pequeno exige HTTP 200 e testemunha de população. Na Folha, contador positivo e abertura do primeiro motivo povoado. `app/folha/tests/test_gestao_folha.py:246-262`.
+- Cortar primeiro repetições, percentis e parser genérico. Preservar as 30 medidas, contagem do Situacional e teste pequeno. Proposta [nao verificado]. [nao verificado]
+
+## 7. Moldura comum e neutralização
+
+- Badges de chamados e pautas vêm no HTML inicial. Preparar `lavrar_badge_navbar --apply` e `lavrar_pautas --apply`. Sem lavra, chamados recalcula e pautas retorna zero. `app/core/context_processors.py:65-119`, `app/pautas/context_processors.py:16-35`, `app/config/crons.py:436,442`.
+- `/hora/` uma vez ao abrir. `/sw.js` no registro/atualização e a cada 15 minutos, foco ou retorno da conexão. Estáticos dependem do cache. Independentes de N. `app/static/pwa.js:11-27,83-95,359-365`.
+- IA consulta serviço remoto `/api/status/` com cache de 60s. Usar dublê da porta de rede igualmente nas cinco telas. `app/core/context_processors_ia.py:22-34`, `app/core/views_ia.py:39-64`.
+- **Cache quente** padronizar cache frio ou aquecido por rodada. **DEBUG** usar `override_settings(DEBUG=False)`, pois CI e produção divergem. `app/config/settings/ci.py:3`, `app/config/settings/prod.py:4`.
+- **Consultas** contador inteiro por `connection.execute_wrapper`, sem deque de consultas. `app/chamados/tests/e4b_c4_medir_queries.py:49-68`.
+- **Conexão e compilação** aquecer conexão e template fora do cronômetro, limpar caches de dados conforme protocolo e usar relógio monotônico real. Proposta [nao verificado].
+- **Preferência** usuário staff novo, praça vazia, empresa explícita na Folha e estado local limpo. `app/colaboradores/views.py:2937-2942`, `app/folha/views_retrato.py:165-167`, `app/templates/colaboradores/partials/painel_situacional.html:26-28`.
+
+**Resultado temporal:** nenhuma das cinco faixas de passagem de 1 segundo está verificada. A medida futura usa exclusivamente o cenário inventado, conforme x_1. Nenhum arquivo alterado.
 
 ## 02/01 13:50 · sessao 828f1bbd8e72 · - · - · origem=Ronald (tmux)
 
@@ -795,16 +899,4 @@ As cinco têm `depende=()` e dispensam arquivo de sinal. Chamar diretamente os c
 - A justificativa aprovada com turno aberto continua deixando o abono indeterminado. (app/ponto/tests/test_v3_lavratura_dia.py:71)
 - Os resultados dos testes continuam [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum arquivo foi alterado. [nao verificado]
 
-## 02/01 12:19 · sessao 8cba64d7c3da · - · - · origem=Ronald (tmux)
-
-**detectar_ausencias — 300 s.** `call_command('detectar_ausencias')`. `app/config/crons.py:420`.
-
-- Lê pessoas ativas em empresa ativa, rollout, usuário numérico de 11 dígitos e vínculo vigente. Percorre hoje e ontem; células, escalas, folgas, feriados, ausências, substituições, chamados e perguntas. O pareamento lê histórico apurável inteiro, células e vínculos da extensão histórica, com margem. `app/colaboradores/queries.py:20,55`, `app/ponto/management/commands/detectar_ausencias.py:100,137,339,368`, `app/ponto/turnos.py:3261`.
-- Grava ChamadoColaborador, LogAuditoria, EventoCelula, DisputaSupervisao e PerguntaDisputa, podendo reconciliar chamados com pauta e ocorrência. Travas transacionais por pessoa e repasse. `app/chamados/models.py:1001,1065`, `app/chamados/services/disputa_emissao.py:1183,1286,1404`, `app/ponto/management/commands/detectar_ausencias.py:845`.
-- Linear em pessoas com históricos proporcionais fixos. Por histórico, cada segmento do vínculo filtra todas as batidas, e o pareador pode percorrer turnos acumulados para cada batida. `app/ponto/turnos.py:1298,1314,2072,2083`.
-- Mínimo adicional: escala saudável, dia trabalhado, célula com ata e entrada apagada, competência aberta, nenhuma batida de entrada ou chamado `batida_ausente` daquele dia, histórico anterior apurável. Sem cobertura, substituição, isenção ou feriado que suprima jornada. `app/ponto/management/commands/detectar_ausencias.py:100,308,349,368,429,607,625,641,676,750`, `app/chamados/services/disputa_emissao.py:1009,1404`.
-- Hora cara: 07:31–07:35 para turno iniciado às 07:00 e encerrado às 19:00, todos com entrada vencida e sem batida até o corte. Hora calma: 07:20, véspera encerrada. O teto é 30 minutos inclusive, e dia encerrado impede cobrança. `app/ponto/services/cartorio.py:934`, `app/ponto/turnos.py:2195`, `app/ponto/tests/test_prazo4_gate_de_instante.py:72`.
-- Push de supervisão no ciclo não flexível e de colaborador no novo fio. Dublês `chamados.push_utils._enviar_push_usuario` e `chamados.fcm_utils.push_fcm`, plantando setor/grupo/usuário supervisor e token fictício. FCM real abre arquivo de credencial e usa rede. `app/ponto/management/commands/detectar_ausencias.py:790,808`, `app/chamados/push_utils.py:89`, `app/chamados/services/disputa_emissao.py:2065`, `app/chamados/fcm_utils.py:10,49,108`. Processo filho [nao verificado].
-- Cobertura: contar pessoas efetivamente avaliadas, chamados abertos e perguntas criadas. Todos os N precisam pertencer à turma elegível no instante congelado. `app/ponto/management/commands/detectar_ausencias.py:326,444,460`.
-
-_3626 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
