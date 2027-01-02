@@ -1,6 +1,6 @@
 RESPONDIDA por clear_auto às 14:18 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:16 02/01): c80 no ar; a sonda do motor, a prova e a leitura do livro correm soltas; o c81 espera a resposta das duas pistas, no aviso logo abaixo; o próximo passo está no PROXIMO.md de cada obra
 AVISO AO RONALD (14:17 02/01): O C80 ESTÁ NO AR, treze peças, das 13:54 às 14:15, nenhum erro nas telas. Nenhum valor de folha muda.
-PRECISO DE UMA COISA SUA, E É ELA QUE SOLTA O C81: as duas pistas de teste têm uma lista antiga dos arquivos de tela, e a suíte do c81 cai nisso. Entre na pista3 e cole a linha de baixo; depois, a mesma linha na pista 2. A resposta certa é 1 nas duas. Me diga "deu 1 nas duas".
+RESPONDIDA por Ronald às 14:22 ("deu 1 nas duas"; a suíte do c81 foi solta no mesmo minuto): antes: PRECISO DE UMA COISA SUA, E É ELA QUE SOLTA O C81: as duas pistas de teste têm uma lista antiga dos arquivos de tela, e a suíte do c81 cai nisso. Entre na pista3 e cole a linha de baixo; depois, a mesma linha na pista 2. A resposta certa é 1 nas duas. Me diga "deu 1 nas duas".
   ssh saas 'tar -C saas-hasner/app -cf - staticfiles' | tar -C ~/pista/repo/app -xf - && grep -c gestao-campo-lugar ~/pista/repo/app/staticfiles/staticfiles.json
 O QUE MUDOU:
 (1) INTELIGÊNCIA responde com uma conta só. Dois números mudam na tela: Férias em 30 dias dava sempre zero, e agora mostra quem entra; Sem ausência no período vai até o dia escolhido, ou até hoje.
@@ -20400,6 +20400,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 14:23:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4c0efac89d (396 car., na trilha privada)
+
 **02/01 14:19:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e5e2c61684 (1414 car., na trilha privada)
 
 **02/01 14:08:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2e0a97daf8 (941 car., na trilha privada)
@@ -34561,3 +34563,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:15 a L14, lista grande e prévia, entrou no LEIS-UI.md (aval LISTA-GRANDE-E-PREVIA-0201-1335)
 - 14:15 colhido O280 familia_f11j/r.rc e medida_f11k/r.rc (14:15 rc=1): não valem, a cópia da árvore estava sem a pasta staticfiles; pasta criada e as duas relançadas, uma atrás da outra
 - 14:15 colhido AEJ-GERADOR checa_p2b/r.rc (14:13 rc=0): as sete checagens verdes na base do c81; a prova corre nas pistas
+- 14:21 retomada depois do clear automático; c80 no ar; a bateria do c81 corre na VM desde 14:15 e a suíte dele espera a resposta das duas pistas
+- 14:21 colhido O280 familia_f11j/r.rc (14:17 rc=0): um caso real da família de menos de um segundo, em 11/2026; noite e dia zero, 12/2026 e 01/2027 zero; controle certo
+- 14:21 colhido O280 caso_col218/r.rc (14:20 rc=0): col218, 14/11/2026, 1,1 segundo de extra à espera de decisão; o mês mostra o segundo e dá por respondido o reflexo dele no descanso, 0,2 segundo
+- 14:21 DECIDIDO PELA LEI V3-MENOS-DE-UM-SEGUNDO-0101-1710 item (2) e V3-PORTA-DA-TROCA-V2-0201-1210 item (5): apareceu em batida gravada, a 11a fica guardada e volta ao Ronald em AVISO | contestável
+- 14:21 colhido O280 medida_f11k/r.rc (14:19 rc=0): quem a 11b alcança, 609 pessoas, só leitura: fora do emprego no mês inteiro, 362 em 11 e 372 em 12; dúvida de vínculo hoje em 74 e 58; dia com extra a 50 e a 100, 5 pessoas em 11 e 8 em 12
+- 14:21 colhido AEJ-GERADOR r_fiscal2/r.rc (14:18 rc=1): 1.753 testes verdes e os 25 defeitos pegos; o rc=1 é da minha lista, que pedia um arquivo de teste apagado de propósito no c81 (81d2fa9828); o grupo 2 se refaz em r_fiscal2b
+- 14:21 colhido AEJ-GERADOR verif_fiscal2/r.rc (14:18 rc=2): não abriu por causa da lista; vale verif_fiscal2b
+- 14:21 DESPACHO O280: ensaio do conserto em cópia, com uma e com três linhas (logs/O280/ensaio_f11l) -> pista, para levar o tamanho ao aviso | AEJ-GERADOR: leitura verif_fiscal2b -> Codex, depois da bateria do c81
+- 14:22 Ronald respondeu "deu 1 nas duas": a lista dos arquivos de tela está em dia nas duas pistas; suíte do c81 solta (c81/rodada_e/suite/estaticos_ok.txt); a bateria já corre desde 14:15, e o pouso sai sozinho com as duas verdes
+- 14:23 colhido AEJ-GERADOR r_fiscal2b/r.rc (14:23 rc=0): o grupo 2 com a lista certa, 498 testes verdes; a prova da parte 2A fica com os seis grupos verdes e os 25 defeitos pegos; a leitura verif_fiscal2b espera a bateria do c81
