@@ -1,3 +1,4 @@
+RESPONDIDA por clear_auto às 14:51 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:47 02/01): o aval do jurídico está registrado; a conferência dele e a leitura única dos pareceres e das convenções estão armadas no Codex, junto com a conferência do motor novo, o conserto da 11a, a 11b e os dois papéis, e largam sozinhas quando a bateria do c81 soltar a VM, perto das 15:05; a prova, a leitura e a medida do dinheiro da 11a estão montadas; o c81 sobe sozinho, com o c82 armado atrás; o próximo passo está no PROXIMO.md de cada obra
 RESPONDIDA por /clear às 14:43 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:40 02/01): o aval do motor novo está registrado; a conferência, o conserto da 11a, a 11b e os dois papéis estão armados e largam sozinhos quando a bateria do c81 soltar a VM, perto das 15:05; o c81 corre nas duas pistas e sobe sozinho, com o c82 armado atrás; o próximo passo está no PROXIMO.md de cada obra
 RESPONDIDA por /clear às 14:36 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:33 02/01): o c81 corre nas duas pistas e sobe sozinho; o c82, seis peças, está armado atrás dele, e o ensaio reduzido sobe sozinho depois das 22:30; o motor novo espera uma letra, no AVISO das 14:26, logo abaixo; o próximo passo está no PROXIMO.md de cada obra
 RESPONDIDA por /clear às 14:30 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (14:26 02/01): a suíte do c81 corre na pista3 e a bateria na VM, e ele sobe sozinho com as duas verdes; a leitura do livro 2A sai sozinha depois da bateria; o motor novo espera uma letra, no AVISO logo abaixo; o próximo passo está no PROXIMO.md de cada obra
@@ -20408,6 +20409,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 14:47:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f18872095 (5949 car., na trilha privada)
+
 **02/01 14:23:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4c0efac89d (396 car., na trilha privada)
 
 **02/01 14:19:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e5e2c61684 (1414 car., na trilha privada)
@@ -34597,3 +34600,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:39 O-PROJECOES: pedido do construtor das cinco telas escrito (construtor_e2), à espera do arquivo das doze rotinas; etapa 1, nada medido ainda, falta o c81 no ar
 - 14:43 retomada pelo HANDOFF: c81 com a suíte na pista3 desde 14:22 e a bateria na VM desde 14:15; c82 armado atrás; conferência do MOTOR-NOVO-NAO-PARA, construtor_f11l, construtor_f11k, dossie_pequena, casos_12 e verif_fiscal2b armados, esperam a bateria; enquanto isso a sessão monta a prova e a leitura da 11a com o conserto
 - 14:45 O280: prova, leitura e medida do dinheiro da 11a com o conserto montadas (r_f11l, verif_f11l, dinheiro_sombra/f11l); largam com monta_f11l.sh depois de lido o diff do construtor
+- 14:47 recebido JURIDICO-JA-RESPONDIDO-0201-1455 (Ronald), registrado em PROMPTS, CORTES, LEIS e BACKLOG; o aval novo entrou no anexo dos papéis dossie_pequena e casos_12 antes de eles largarem
+- 14:47 DESPACHO JURIDICO-JA-RESPONDIDO-0201-1455: conferência -> Codex | leitura única dos pareceres 03 e 04, do dossiê v3 e das três convenções -> Codex leitura, atrás da conferência | MAPA-MOTOR-V3.md, três lugares -> sessão, depois da leitura
