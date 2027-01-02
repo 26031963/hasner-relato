@@ -34350,3 +34350,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:43 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_sup4/r.rc (10:43 rc=0): decisão B: a volta está gasta e o Pronto cobre o gesto; peça guardada em refs/rescaldo/supervisor7, AVISO no topo com uma letra; Uniformes e Uniformes no celular esperam
 - 10:45 colhido BANCO-E-ROBO-0201-1000 volta9/r.rc (10:44 rc=1): robô verde; no banco, duas quedas separadas contavam o tempo bom do meio; agora soma só os trechos sem resposta, com seis casos de conta e três ensaios às 10:45; 10ª conferência largada
 - 10:45 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:45 rc=1): vermelho esperado, é o ensaio em que o banco de mentira some depois do ato
+- 10:49 colhido BANCO-E-ROBO-0201-1000 volta10/r.rc (10:48 rc=1): robô verde; no banco, a sonda podia parar antes de ver a volta; agora espera a resposta, com dois casos novos e três ensaios; 11ª conferência largada
+- 10:49 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:49 rc=1): vermelho esperado, é o ensaio em que o banco de mentira some depois do ato
