@@ -33721,3 +33721,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:21 DECIDIDO PELA LEI corte SUPERVISOR-NO-CELULAR-0101-2315, linha TETO (o que segura a peça 1): erro engolido no evento da cerca já existia, e o modo que não grava não grava; os dois à lista | contestável
 - 00:21 DESPACHO GESTAO-DE-CAMPO-CELULAR: leitura final da cerca -> opus
 - 00:21 DESPACHO TEXTO-CRU-EM-COMANDO: commit 2281541b35, árvore igual à provada; leitura da peça -> Codex; leitura final -> opus depois dela
+- 00:22 superado TEXTO-CRU-EM-COMANDO verif1/r.rc (00:22 rc=0): o Codex respondeu sem rodar nenhum comando; relançada em verif1b
