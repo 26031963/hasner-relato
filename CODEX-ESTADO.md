@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 08:40** · publicado em **02/01/2027 08:40** (UTC-3)
+> Ultima resposta processada: **02/01/2027 08:44** · publicado em **02/01/2027 08:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 08:44 · sessao 88acdcfadbe5 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: colher a prova na pista | onde: app/colaboradores/views.py:405
+
+**1. Os Status APP concordam nos sete casos.**
+
+| Caso | Gaveta e Vincular | Prova |
+|---|---|---|
+| Sem conta | Sem login, vermelho | painel_colaborador.html:137, painel_vinculo.html:98 |
+| Conta ligada | Nome, verde | painel_colaborador.html:130-133, painel_vinculo.html:93-94 | [nao verificado]
+| Conta bloqueada | Bloqueado + nome, vermelho | painel_colaborador.html:134-135, painel_vinculo.html:95-96 |
+| Celular com token válido, sem navegador | Instalado | canal.py:22-23, painel_vinculo.html:111-112 |
+| Navegador ativo, sem aparelho | desde dd/mm/aaaa | views.py:340,405 |
+| Inscrição desligada, sem token | Não instalado | views.py:340,405 |
+| Token só com espaços, sem navegador ativo | Não instalado | canal.py:22-25 |
+
+**2.** Zero consultas adicionais. A inscrição já foi lida e o juiz recebe sempre um conjunto ou uma tupla. `views.py:333-340,405`, `core/canal.py:22-30`.
+
+**3.** Os dois leitores de produção encontrados passam o contexto correto. `views.py:393-405,1233-1235`.
+- O teste sintético da fase omite `tem_app` e `colab_user`. Exibe Sem login e Não instalado. `test_fase_12x36_tela.py:897-898`. [nao verificado]
+- **Fila 1.** O teste de situação cria contas reais, mas omite esses campos e exibe Sem login. Isso já ocorria na BASE. `test_selo_situacao_e_lampada.py:63-66,119-130`. [nao verificado]
+- A renderização sintética da ficha foi corrigida com `is_active=True`. Sem esse atributo, exibiria Bloqueado. `test_gaveta_da_ficha.py:167`, `painel_colaborador.html:130-137`.
+
+**4.** Onboarding, instalação e último acesso podem coexistir com a conta bloqueada. O desligamento bloqueia a conta e preserva esses registros. `desligamento.py:250-253`, `credenciais.py:192-208`.
+- **Fila 2.** A aba Mensagens ainda pode dizer “No app dele agora” por mensagens não lidas, mesmo com acesso bloqueado. Condição anterior à peça. `painel_colaborador.html:188-189`, `pergunta_no_app.py:143-166`. Ocorrência entre os 310 desligados [nao verificado].
+
+**5.** O teste novo exige texto e marcação vermelha para Bloqueado nas duas respostas. `test_gaveta_da_ficha.py:134-143`, `hasner-ponto.css:475`. [nao verificado]
+- Na BASE, o caso do celular falha em `painel_vinculo.html:109-112`; os dois bloqueados falham em `painel_colaborador.html:130-133` e `painel_vinculo.html:93-94`. Os outros dois casos já passariam.
+- **Fila 3.** O `replace('✓ ', '')` esconde sinais de certo indevidos. A comparação textual também aceita cores erradas nos casos comuns. `test_gaveta_da_ficha.py:131-132`.
+
+**6.** A mensagem do commit confere com o diff fornecido. A mudança de produto é de leitura e apresentação. `views.py:405`, `painel_colaborador.html:130-137`, `painel_vinculo.html:93-115`. [nao verificado]
+
+Hash e execução dos testes [nao verificado]. [nao verificado]
 
 ## 02/01 08:40 · sessao 416b16cbac24 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -619,93 +653,4 @@ O anexo registra as 11 linhas como fechadas, mas a situação dos respectivos it
 
 Não concluí a leitura dos arquivos necessária para emitir o parecer, as consultas de produção e o pedido do construtor.
 
-## 02/01 07:15 · sessao f6ec320e536f · ENTRADA-LOTE94-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/chamados/services/fio.py:538-544
-
-**ENTRADA-LOTE94-0201 — 02/01/2027.** Os números abaixo seguem o anexo. As referências ao BACKLOG seguem a numeração da cópia. A identidade Git do hash e o estado atual de produção estão [nao verificado].
-
-**Convenção das sondas:** executar separadamente para `(m,a) = (12,2026),(1,2027)`. `J(c)=janela_fechamento(m,a,c.empresa)`. Para um conjunto `S` de pares pessoa/dia, `N(S)=(len({p for p,d in S}),len(S))`. Na Gestão de campo, `D` contém as datas do mês civil. Todas as sondas ficam propostas, sem execução. `app/ponto/janelas.py:21-76`, `CLAUDE.md:261-267`.
-
-## Entrada de cada linha
-
-**2964 — FOLGA-NO-RESOLVER-DIA.** Ainda consta EM VOO, mas a cópia já oferece abono, exige motivo, resolve o dia e protege o Desfazer de mês trancado. Caso de teste de 23/12, jornada 08h–17h, falta de 480 minutos, passa a zero desconto com fechamento do fio. Produção [nao verificado]. `app/docs/BACKLOG.md:2959`, `app/ponto/services/veredito_celula.py:510-572`, `app/ponto/services/ausencia.py:1309-1328`, `app/ponto/tests/test_folga_no_resolver_dia.py:23-115`.
-- Medida de 28/12 às 16h52: quatro colaboradores, 4.800 minutos na comp. 12. Teto consumido de uma volta, mais uma para Desfazer. Ronald marca o tipo no cadastro. Cruza calendário da PILULA, fechamento da PIRÂMIDE e modelo do AEJ. `app/docs/CORTES.md:3421-3435,3796`, `app/ponto/models.py:611-656`.
-- Sonda da oferta atual: `N({(c.pk,d['data']) for c in Colaborador.objects.all() for d in contexto_calendario(c,{'modo':'competencia','mes':m,'ano':a},com_abono=True,datas_em_aberto=NAO_PERGUNTADO)['dias'] if d.get('abono_oferecido_no_dia')})`. `app/colaboradores/services/calendario.py:397-426,1054-1083`.
-- **Troca de folga:** três dias na comp. 11, sete na 12. Só registro até novo pedido de Maurício. Sonda: no calendário da competência, ampliado seis dias nas pontas, contar pares com `status=='falta'` e outro dia `status=='folga_trabalhada'` da mesma pessoa a até seis dias. Mede candidatos. Alteração de escala exige `!`. **Ronald autoriza abrir a troca de folga por outro dia após pedido de Maurício?** `app/docs/CORTES.md:3431-3433`, `app/ponto/status_dia.py:142-160`, `CLAUDE.md:193-196`.
-
-**2984 — O199.** O defeito permanece na cópia. A resposta `FOLGA_CONTESTA` pode ficar inválida e sem botão. A porta de aceite da folga já cadastrada também antecede a guarda de entrega. Caso de teste de 04/10, jornada 08h–17h, quatro perguntas, decisão em 07/10 às 15h. Código atual oferece zero botões nesse caminho, quando deveria oferecer uma decisão que resolvesse o dia. `app/chamados/services/fio.py:538-544`, `app/chamados/services/materializacao.py:1031-1034`, `app/chamados/services/validacao.py:555-579,807-813`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:62-126`.
-- Medida de 22/12 às 17h50: três botões mortos em 525. Pessoas e dias [nao medido]. Sonda `Q=PerguntaDisputa.objects.filter(conversa=False,resposta_colab='FOLGA_CONTESTA',respondida_em__isnull=False)` e `N({(p.colaborador_id,p.data_evento) for p in Q if p.data_evento and competencia_do_fato(p.disputa.colaborador,p.data_evento)==(m,a) and pergunta_viva(p) and not pode_validar_pergunta_no_fio(p,RespostaParaTela(p),estado_aplicacao_no_fio(p.disputa,p))})`. Sem dia fica em grupo separado. Conferir `checar_declaracao(...,tipo='folga')` para distinguir recusa legítima. `app/docs/BACKLOG.md:2979`, `app/chamados/models.py:3030-3077`, `app/ponto/services/fechamento.py:2015-2022`, `app/ponto/services/declarar_dia.py:135-160`.
-- Cruza PIRÂMIDE, CENTRAL-RESOLVER e calendário. Teto de duas voltas mais uma esgotado. Dado de escala e competência entregue exigem `!`. Encerrada pela opção (b), até novo aval. **Ronald autoriza reabrir o Aceitar folga, com a guarda de dia e entrega antes do carimbo?** `app/chamados/services/resolver_caso.py:102-112`, `app/docs/CORTES.md:1469-1478`, `CLAUDE.md:193-196`.
-
-**3009 — FECHAMENTO-ONDE-RESOLVER.** Fechada em 26/12. A Folha Gestão lê o retrato e oferece Resolver ou Ficha conforme permissão. A gaveta apresenta as portas aplicáveis. Ritmo diário dispensado pelo corte. Medida de 25/12 às 18h41: 581 colaboradores, zero minuto. Teto original de uma volta. Erro atual com dia e horário [nao verificado]. `app/docs/BACKLOG.md:3004`, `app/docs/CORTES.md:2137-2152`, `app/folha/views_gestao.py:260-270`, `app/templates/folha/_retrato_o_que_fazer.html:67-85`.
-- Sonda do universo bloqueado: `L=recortar([l for ls in RetratoFolha.objects.filter(ano=a,mes=m).values_list('linhas',flat=True) for l in ls],{'f':['bloqueado']}); N({(l['colab'],d) for l in L for d in l.get('datas') or []})`. Pessoas com datas ausentes ficam separadas. Cruza gaveta e Resolver, já absorvido, sem nova volta. `app/folha/models.py:404-452`, `app/folha/retrato_folha.py:782-810`, `app/templates/folha/_gestao_lista.html:35-36`.
-
-**3049 — CADASTRO X REALIDADE.** Atalho no Plano já existe. Conteúdo integrado segue registrado. A lista e o PDF próprios continuam disponíveis pela L-040. Impacto específico [nao medido], erro com dia e horário [nao verificado]. Cruza leitura de escala e motor, sem necessidade demonstrada de escrever vínculo. Teto novo ausente. `app/escala/views.py:521-523,937-958`, `app/docs/LEIS.md:90`, `app/docs/CORTES.md:4182-4204`.
-- Sonda da lista atual: `P=set(dias_na_lista(lista()))|set(dias_da_pauta_dp(lista())); C=Colaborador.objects.select_related('empresa').in_bulk({c for c,d in P}); N({(c,d) for c,d in P if c in C and J(C[c])[0]<=date.fromisoformat(d)<=J(C[c])[1]})`. Mede o retrato disponível hoje. **Ronald autoriza integrar Cadastro x realidade ao Plano usando a lista única?** `app/escala/services/cadastro_realidade.py:1015,1417-1447`, `app/colaboradores/models.py:285,323`.
-
-**3050 — CARTÕES EM LOTE.** Geração de PDF já funciona, formulário ainda tem apresentação própria. Dano da UI [nao medido], caso com dia e hora [nao verificado]. Cruza leitor de cartões do motor novo. Teto novo ausente. Registro de 30/12 até outra palavra. **Ronald autoriza adequar Cartões em lote ao padrão da casa?** `app/templates/relatorios/espelho_lote.html:5-80`, `app/relatorios/lote_espelho.py:188-258`, `app/docs/CORTES.md:4180`.
-- Sonda `LoteEspelho.objects.filter(ano=a,mes=m).values('alvo','data_ini','data_fim','empresa_id','total','placar')`. Contar pares dos IDs em `alvo` nas datas solicitadas, usando a janela da empresa quando faltam datas. Lotes de empresa inteira têm `alvo=[]`, impossibilitando censo histórico completo. `app/relatorios/models.py:116-142`, `app/relatorios/lote_espelho.py:201-208`.
-
-**3052 — EMOJI VIRA ÍCONE.** Inventário concluído em 31/12 às 10h57: 57 telas, 285 pontos, 71 arquivos. Ainda há emoji literal no fio, contrário à L10 da UI. Não existe medida fornecida de pessoas/dias, nem exemplo de uso com horário. Cruza abas da CENTRAL e supervisor. Cada tela espera sua autorização, sem teto global. Os modelos consultados não demonstram registro de impressão de emoji [nao verificado]. `app/docs/BACKLOG.md:3047`, `app/templates/chamados/fio_colaborador.html:119,130,214`, `app/docs/LEIS-UI.md:121`, `app/docs/CORTES.md:4180`.
-
-**3073 — GESTÃO DE CAMPO PAINEL.** Fechada em 25/12. Painel, ligação, gaveta e PDF existem. O teste de 24–26/12 distingue atos às 09h de pessoa ligada e conta sem ligação, preservando a autoria. Sem erro atual provado nesse contrato. Medida de 24/12: 27 contas ativas, nenhuma ligada, zero minuto de folha. Smoke de Ronald pendente. `app/docs/BACKLOG.md:3068`, `app/docs/CORTES.md:1940-1943`, `app/core/tests/test_painel_campo.py:586-600`.
-- Sonda `N({(p,d) for d in D for (t,p),x in dia_a_dia(d).items() if t=='pessoa' and (x['atos'] or x['efeitos'])})`. Cruza estrutura compartilhada com GESTÃO-DE-CAMPO-CELULAR e gaveta do posto. Teto original duas voltas, ampliado para três escritas no dia da conta, dispensa até 26/12 às 18h58. `app/core/atos_de_gestao.py:703-747`, `app/core/views_gestao_campo.py:29-56`, `app/docs/CORTES.md:1950-1952,2002-2009`.
-
-**3074 — APP RECEBE A TELA.** Fechada em 24/12 às 21h46. Ambos os kernels chamam `tela_do_app`. Android 35 reconhecido pelo User-Agent. Em teste com duas batidas em 24/12, a última saída às 12h resulta corretamente em “Última batida: saída às 12:00”. Smoke do app real [nao verificado]. Impacto registrado zero minuto, teto duas voltas, dispensa até 26/12 às 18h58. `app/api/views.py:395-397`, `app/api/views_core.py:373-375`, `app/core/utils.py:68-80`, `app/api/tests/test_painel_do_app.py:214-233`, `app/docs/CORTES.md:1958-1972`.
-- Sobra relacionada: o horário no ícone Escala usa o modelo, enquanto Minha Escala lê o dia da célula. A divergência ainda é possível. Sonda `N({(v.colaborador_id,d) for v in EscalaColaborador.objects.filter(ativa=True).select_related('colaborador__empresa','tipo_escala') for d in D if v.eh_dia_trabalho(d) and v.tipo_escala.marcos_do_dia(d)[:2]!=v.marcos_do_dia(d)[:2]})`. Mede candidatos com vínculo atual, uso histórico [nao medido]. Cruza PIRÂMIDE e motor novo. Saldo separado. `app/docs/BACKLOG.md:3070`, `app/api/views_core.py:252-280`, `app/escala/views.py:50-64`, `app/escala/models.py:1368-1404`.
-
-## 3076 — saldo do painel, item por item
-
-Sondas comuns: `V= _com_agendamento(LogAuditoria.objects.filter(modelo='Ausencia',acao='criar',valor_depois__tipo='ferias',criado_em__date__in=D))`. Para cada registro, a pessoa autora vem de `LigacaoConta` pelo mesmo `usuario_id`, `inicio<=criado_em` e `fim` nulo ou maior que `criado_em`. Conta sem titular fica separada. `app/core/models.py:349-370`, `app/colaboradores/models.py:672-705`, `app/core/atos_de_gestao.py:559-575,640-655`.
-
-- **P1 F1:** corrigido, POST gravado e falha de releitura têm mensagens distintas. **F3:** absorvido pela habilitação da conta pela própria tela. **F4:** cartão mostra situação, gaveta ainda pode mostrar somente “Acesso bloqueado” para pessoa afastada. Exposição atual `supervisores(postos_com_equipe())`, filtrando `situacao` e `motivo` preenchidos. Uso e histórico de erros da UI [nao medido]. `app/templates/core/partials/_supervisores_script.html:181-206`, `app/core/views_supervisao_campo.py:46-90,210-254`, `app/templates/core/partials/_supervisor_gaveta.html:5`, `app/docs/CORTES.md:3656-3663`.
-- **P1 F5:** quatro provas pendentes na próxima fatia. Conteúdo individual [nao verificado]. **F8:** ligação protegida por trava, restrição e idempotência. Sem produtor mostrado. Sonda de candidatos `LigacaoConta.objects.filter(inicio__date__in=D).values_list('usuario_id','colaborador_id','inicio')`, agrupada por conta e milissegundo. Não detecta cliques absorvidos. **N1:** eventual retirada da tabela em revert exige migration e `!`. `app/docs/BACKLOG.md:3071`, `app/colaboradores/services/estrutura.py:549-568`, `app/colaboradores/models.py:672-705`.
-- **P2 exclusão de período:** ainda erra. No cenário de 23/12 às 09h, lançamento de 15 dias de férias, cancelar às 11h preserva um ato. Excluir depois o período cancelado faz a prova do agendamento desaparecer e o ato cair de um para zero. Certo seria preservar um. Produção [nao medido]. Sonda `V.filter(agendamento__isnull=False).exclude(agendamento__in=AgendamentoFerias.objects.values('pk'))`, contando titulares/dias pelo vínculo histórico. `app/core/tests/test_painel_campo.py:446-454,514-519`, `app/ferias/services.py:881-894`, `app/core/atos_de_gestao.py:323-326,559-575`.
-- **P2 borda de 30 segundos:** teste lido confirma inclusão aos 30s e exclusão aos 31s. Zero caso informado. Sonda de candidatos: em `V`, comparar `criado_em` com `AgendamentoFerias.criado_em` do mesmo `agendamento` e `agendado_por_id=usuario_id`, filtrando diferença entre 30 e 31 segundos. `app/core/tests/test_painel_campo.py:533-545`, `app/ferias/models.py:313-335`.
-- **P2 trilha anterior a 14/11:** ainda encolhe. Teste simula lançamento às 09h de 15 dias, 04–18/01, que cai para 12 e depois sete dias após mudança das ausências. Certo seria conservar os 15. Sonda de oportunidade `LogAuditoria.objects.filter(modelo='AgendamentoFerias',acao='editar',criado_em__date__in=D)` cruzada com `AgendamentoFerias.criado_em__date__lt=date(2026,11,14)`, pelo `objeto_id`. Contagem exata perdida quando a chave antiga desaparece [nao medido]. `app/core/tests/test_painel_campo.py:521-531`, `app/core/atos_de_gestao.py:559-575`, `app/ferias/views.py:708-748`.
-- **P2 provas:** solicitação aprovada, lote, gozo histórico, cron e própria conta por `editar_agendamento` seguem para a dona. Há prova de edição por outra conta e pela própria conta em outra porta. Cobertura restante [nao verificado]. `app/core/tests/test_painel_campo.py:496-513`, `app/docs/BACKLOG.md:3071`.
-- **Dia F1:** filtro ainda omite férias sem prova. Zero em 645 conta-dias de 120 dias. Sonda `V.filter(do_agendamento=False)` por conta e dia, consultando `dia_a_dia(d,('conta',u))` e contando os casos sem `atos`, `efeitos` nem `por_pessoa`. `app/core/atos_de_gestao.py:323-326,721-740`, `app/docs/BACKLOG.md:3071`.
-- **Dia F2:** contagem por conta correta, frase pode ser mais explícita. Em teste, 23/12 às 09h conta uma atividade e às 14h–15h conta duas. Sonda em `dia_a_dia(d,('conta',u))` com `por_pessoa` preenchido. **F3:** há prova parcial de efeitos do sistema, prova do nome com marcação [nao verificado]. Sonda dos dias com `atos` e `efeitos` positivos na mesma pessoa. `app/core/views_painel_campo.py:144`, `app/core/tests/test_painel_campo.py:633-655`, `app/core/atos_de_gestao.py:718-740`.
-- **Dia F4:** ainda arredonda. Exemplo lógico, desligar às 00:00:30 apresenta “até 00:00”, embora tenham decorrido 30 segundos. Produção [nao medido]. `N({(l.colaborador_id,timezone.localdate(l.fim)) for l in LigacaoConta.objects.filter(fim__date__in=D,colaborador_id__isnull=False) if time(0)<timezone.localtime(l.fim).time()<time(0,1)})`. `app/core/atos_de_gestao.py:679-685`, `app/colaboradores/models.py:672-686`.
-- **F6:** diagnóstico ainda duplica o juiz de perfil e pode classificar conta de campo como admin. Sonda atual `N` não é possível por dias, pois histórico de execução [nao verificado]. Contar usuários de colaboradores cujo resultado da expressão na linha 53 difere de `is_admin_user(u)`. Fatia ESMERIL-V2. `app/colaboradores/management/commands/diagnostico_login.py:53`, `app/api/login_helpers.py:95-105`, `app/docs/BACKLOG.md:3071`.
-
-O saldo cruza GESTÃO-DE-CAMPO-CELULAR pela estrutura, CENTRAL pela gaveta Histórico, PIRÂMIDE pelas férias e AEJ pelo modelo de ligações. O corte de 25/12 permitiu retirar peças de tela enganosas, com teto original de três escritas. Novas escritas de vínculo ou migration exigem `!`. Os demais tetos novos estão [nao verificado]. `app/core/views_gestao_campo.py:29-56`, `app/templates/chamados/painel_gestao.html:373`, `app/docs/CORTES.md:2002-2009`, `CLAUDE.md:193-196`.
-
-**3119 — PERGUNTA CHEGOU E VIU.** Fechada em 26/12. Guarda uma linha por pergunta, primeira chegada e primeira exibição. No caso do corte, chegou às 07h03 e exibição com relógio às 07h02 resulta corretamente nas duas horas às 07h03. A migração já existe. Medida registrada de 25/12 às 19h28: 553 colaboradores, zero minuto. Primeiras duas linhas em 26/12 às 11h22min09s. `app/chamados/models.py:5637-5643`, `app/chamados/services/pergunta_no_aparelho.py:40-56`, `app/docs/CORTES.md:2175-2193,2321-2328`, `app/docs/BACKLOG.md:3114`.
-- Sonda por empresa `P=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=janela_fechamento(m,a,e)); T=PerguntaNoAparelho.objects.filter(pergunta_id__in=P.values('pk'))`. Aplicar `N` aos pares `pergunta__colaborador_id,pergunta__data_evento` de `T`, de `T.filter(viu_em__isnull=False)` e de `T.filter(viu_em__lt=F('chegou_em'))`. Medir tempo de `/api/me/` com volume permanece [nao medido]. Para isso o corte pede log de acesso. Cruza leitores da CENTRAL e Gestão de campo. Teto original e voltas adicionais já consumidos. `app/chamados/models.py:3030-3077,5637-5643`, `app/core/views_gestao_campo.py:188`, `app/chamados/services/fio.py:769`, `app/docs/CORTES.md:2193,2254-2265,2321-2328`.
-
-## Fecho
-
-| BACKLOG do anexo | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| 2964 | Abono e Desfazer | JA FAZ | Caminhos implementados na cópia | `app/ponto/services/veredito_celula.py:510` |
-| 2964 | Troca de folga | ESPERA PALAVRA | Corte exige novo pedido | `app/docs/CORTES.md:3431` |
-| 2984 | Aceitar folga | ESPERA PALAVRA | Encerramento exige aval novo | `app/docs/CORTES.md:1469` |
-| 3009 | Onde resolver | JA FAZ | Absorvida pela Folha Gestão | `app/docs/BACKLOG.md:3004` |
-| 3049 | Cadastro x realidade | ESPERA PALAVRA | Integração somente registrada | `app/docs/CORTES.md:4182` |
-| 3050 | Cartões em lote | ESPERA PALAVRA | Nova autorização de tela | `app/docs/CORTES.md:4180` |
-| 3052 | Inventário de emojis | FECHAR | Lista entregue, cura pelas donas | `app/docs/BACKLOG.md:3047` |
-| 3073 | Painel | JA FAZ | Implementado, smoke pendente | `app/docs/BACKLOG.md:3068` |
-| 3074 | Tela do app | JA FAZ | Servidor implementado, smoke pendente | `app/api/views_core.py:373` |
-| 3076 | P1 F1 | JA FAZ | Mensagem distingue gravação de releitura | `app/templates/core/partials/_supervisores_script.html:181` |
-| 3076 | P1 F3 | JA FAZ | Absorvido pela habilitação de conta | `app/core/views_supervisao_campo.py:210` |
-| 3076 | P1 F4 | FECHAR | Gaveta parcial, dano em produção desconhecido | `app/templates/core/partials/_supervisor_gaveta.html:5` |
-| 3076 | P1 F5 | FATIA DE GESTÃO-DE-CAMPO | Provas da próxima fatia | `app/docs/BACKLOG.md:3071` |
-| 3076 | P1 F8 | FECHAR | Sem produtor, ligação protegida | `app/colaboradores/services/estrutura.py:549` |
-| 3076 | N1 | ESPERA ! | Condicional a revert com migration | `app/colaboradores/models.py:672` |
-| 3076 | P2 excluir período | FECHAR | Sem incidência comprovada em produção | `app/core/atos_de_gestao.py:559` |
-| 3076 | P2 30 segundos | JA FAZ | Borda testada, zero casos | `app/core/tests/test_painel_campo.py:533` |
-| 3076 | P2 trilha antiga | FECHAR | Incidência desconhecida | `app/core/tests/test_painel_campo.py:521` |
-| 3076 | P2 cinco provas | FATIA DE GESTÃO-DE-CAMPO | Cobertura pertence à dona | `app/docs/BACKLOG.md:3071` |
-| 3076 | Dia F1 | FECHAR | Zero em 645 conta-dias | `app/docs/BACKLOG.md:3071` |
-| 3076 | Dia F2 | FECHAR | Contagem correta, sem dano medido | `app/core/atos_de_gestao.py:718` |
-| 3076 | Dia F3 | FATIA DE GESTÃO-DE-CAMPO | Completar provas na dona | `app/core/tests/test_painel_campo.py:649` |
-| 3076 | Dia F4 | FECHAR | Arredondamento sem incidência medida | `app/core/atos_de_gestao.py:679` |
-| 3076 | F6 | FATIA DE ESMERIL-V2 | Juiz duplicado já encaminhado | `app/docs/BACKLOG.md:3071` |
-| 3119 | Chegou e viu | JA FAZ | Registro e leitores implementados | `app/chamados/services/pergunta_no_aparelho.py:40` |
-| 3119 | Medida de volume | FATIA DE PERGUNTA-CHEGOU-E-VIU | Medição pendente, cura ainda sem indicação | `app/docs/BACKLOG.md:3114` |
-
-**Nenhuma obra independente abre.** Os defeitos demonstrados aguardam palavra, possuem dona ou carecem de incidência em produção que justifique construção. Não há pedido de construtor a emitir pela ENTRADA-DE-OBRA. `CLAUDE.md:261-283`.
-
-_3532 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
