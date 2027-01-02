@@ -20326,6 +20326,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 03:09:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc2f9f5089 (778 car., na trilha privada)
+
 **02/01 02:41:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3e099bd2f0 (5061 car., na trilha privada)
 
 **02/01 02:19:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6404ac823 (2853 car., na trilha privada)
@@ -33996,3 +33998,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:05 DESPACHO PILULA-UMA-MEDIDA: leitura final do calendário da pessoa (final/q_cal.md) -> opus
 - 03:05 A prova r_juiz2 pegou os 11 defeitos e achou 8 testes com dublê que quebravam pelo import dentro da função; import levado ao topo, regravado em 00c8b3634f, prova r_juiz2b em curso.
 - 03:05 superado PIRAMIDE-DOS-JUIZES r_juiz2/r.rc (03:04 rc=9): parada por mim; os 11 defeitos foram pegos, vale r_juiz2b.
+- 03:11 colhido PILULA-UMA-MEDIDA r_posto3/r.rc (03:08 rc=0): gaveta do posto provada, 18 defeitos pegos; entra no c81.
+- 03:11 PIRAMIDE-DOS-JUIZES: dia útil APROVADO no opus (final/laudo_juiz3.md, bloqueia 0, fila 2); falta a corrida verde de r_juiz3c (3 de 4). F2: conferindo se o mapa de juízes do c80 ficou velho.
