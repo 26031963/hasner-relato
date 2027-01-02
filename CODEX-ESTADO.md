@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:56** · publicado em **02/01/2027 06:57** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:00** · publicado em **02/01/2027 07:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:00 · sessao cbb34ca7f12e · IMPORT-TARDIO-PREMISSA-DO-TOPO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: seguir para pouso | onde: bin/import_tardio_contra_o_ar.py:208
+
+**1. O bloqueio fechou nos dois sentidos.**
+
+- Falso verde: o fecho conserva os imports internos do módulo velho, alcançando a tela que ele ainda pode carregar. `bin/import_tardio_contra_o_ar.py:208`.
+- Falso vermelho: o corpo novo de um módulo já carregado fica fora do julgamento daquele servidor. `bin/import_tardio_contra_o_ar.py:213-216`.
+- Os dois defeitos plantados foram rejeitados respectivamente pelos casos i e j. `x_3_defeitos.txt:4-5`.
+
+**2. Cada servidor usa o corpo certo.**
+
+- `b` fecha os imports de topo do commit no ar, separadamente por URL. `bin/import_tardio_contra_o_ar.py:206-207`.
+- Em `t`, a união de dicionários dá precedência ao corpo velho dos módulos de `b`. Os demais recebem topo e corpo novos. A subtração de `b` deixa somente os módulos lidos tarde. `bin/import_tardio_contra_o_ar.py:208`.
+- `boot` e `tarde` guardam os pares por servidor. O julgamento exige `m in t` naquele mesmo par. Um módulo pode, portanto, ter corpo velho na UI e novo no core. `bin/import_tardio_contra_o_ar.py:209-218`.
+
+**3. Regressão em caso real.**
+
+- Procurei nas portas de upload de foto e de disputa. Não encontrei resposta errada nova demonstrável. `app/api/views_core.py:842`, `app/api/views.py:869`, `app/chamados/views_disputa_admin.py:11`.
+- Das 38 peças fornecidas, duas foram acusadas e 36 ficaram verdes. As duas acusações foram consideradas corretas no dado fornecido. `x_5_pecas.txt:1-38`.
+- A equivalência da corrida sem argumento é compatível com o código e com a medição informada. `bin/import_tardio_contra_o_ar.py:231-246`. Comparação executada nesta cópia [nao verificado].
+
+**4. Os casos novos do selo.**
+
+- g: prova que o topo novo não altera o fecho da subida. `bin/tests/test_import_tardio_contra_o_ar.sh:73-74`.
+- h: prova a recusa quando nenhum fecho de subida existe. `bin/tests/test_import_tardio_contra_o_ar.sh:79`.
+- i: prova que a aresta interna velha continua alcançando a tela, mesmo apagada do disco novo. `bin/tests/test_import_tardio_contra_o_ar.sh:75-76`.
+- j: prova que o import interno novo do módulo carregado não é julgado. `bin/tests/test_import_tardio_contra_o_ar.sh:77`.
+- k: exercita tanto o caminho relativo até a tela quanto o import relativo que deve ser acusado. `bin/tests/test_import_tardio_contra_o_ar.sh:53,78`.
+
+Os cinco defeitos correspondentes foram rejeitados, e ambas as curas passaram. `x_3_defeitos.txt:2-6,11-13`.
+
+**5. Tetos e mensagem.**
+
+- Instrumento: **90/90** linhas acrescentadas pelo diff fornecido. `x_1_diff.txt:13`.
+- Selo: **36/45** linhas acrescentadas. `bin/tests/test_import_tardio_contra_o_ar.sh:44-79`.
+- A comparação direta contra `f600735826` ficou [nao verificado]. A cópia não contém histórico Git.
+- A mensagem descreve a mudança implementada. Os 48 verdes históricos continuam [nao verificado]. A acusação da peça 2 consta em `x_5_pecas.txt:2`.
+
+**Fila — 1 item**
+
+- Acrescentar um caso com o mesmo módulo tendo corpos internos diferentes nos dois servidores. O caso d prova a separação pelo topo, enquanto i e j provam a conservação do corpo velho. `bin/tests/test_import_tardio_contra_o_ar.sh:68-77`.
+
+Limite da conferência: solicitei por engano uma janela de 149 linhas, cuja saída foi truncada. Nenhum arquivo foi alterado. [nao verificado]
 
 ## 02/01 06:56 · sessao 06a61b607157 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -572,12 +617,4 @@ O anexo informa 15 linhas do BACKLOG. A classificação definitiva exige conferi
 
 
 
-## 02/01 06:39 · sessao a585e99ca84f · ENTRADA-LOTE87-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: [nao verificado]
-
-A leitura do commit não foi executada. Assim, não há fundamento para declarar obra aberta, confirmar as consultas pelos modelos ou emitir pedido de construtor. [nao verificado]
-
-O anexo contém 16 linhas, com registros históricos de fechamento, absorção e pendências. A situação atual de cada uma permanece [nao verificado].
-
-_3480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
