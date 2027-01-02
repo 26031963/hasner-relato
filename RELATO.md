@@ -34227,3 +34227,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_e/akita/r.rc (07:47 rc=0): selo das mensagens verde na árvore de 19 peças, a4eec18c43; a conferência das peças segue
 - 08:08 PRODUÇÃO: o vigia das pautas caiu às 08:05 pela memória de 64 MB do banco, a mesma queda do ensaio; AVISO no topo
 - 08:08 CORREÇÃO: a medida da madrugada, de que um lote de 500 pessoas não usaria essa memória, estava errada, a lista de pessoas veio repetida; com pessoas distintas o lote não resolve, e nenhum construtor abriu
+- 08:23 superado CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_d/elos/r.rc (08:20 rc=0): 120 de 120 verdes; a rodada_e aproveita as 108 dos dezoito primeiros elos, que são os mesmos commits
+- 08:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_e/elos/r.rc (08:23 rc=0): 114 de 114 verdes nas 19 peças; falta a suíte e a bateria, depois do c80 no ar
+- 08:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/ensaio_de_novo/r.rc (08:24 rc=1): 82 comandos, um erro, o vigia das pautas pela memória de 64 MB; dados sem divergência; o próximo ensaio espera a letra das 06:52
