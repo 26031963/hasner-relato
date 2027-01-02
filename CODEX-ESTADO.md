@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 22:50** · publicado em **01/01/2027 22:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 22:51** · publicado em **01/01/2027 22:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 22:51 · sessao 402534d082de · - · - · origem=Ronald (tmux)
+
+- **2936 – FECHAR.** Fechamento registrado em `app/docs/BACKLOG.md:2935`. O lavrador confere novamente as decisões vigentes antes de publicar e repete se mudaram (`app/ponto/services/he_pendente_lavrado.py:186-233`). O segundo cron virou vigia em 24/11 (`app/ponto/management/commands/recusar_ponta_pequena.py:9-22`; `app/config/crons.py:1718-1733`). Ocorrência atual [nao medido].
+- **2939 – JA FAZ parcialmente.** Data/hora do lote e relavra individual aparecem (`app/templates/ponto/gestao_he.html:53-56`); aviso específico de pouso/escala posterior [nao verificado]. Caso histórico col830, 15/11, 06:50–18:53, retrato mostrou 713 min e espelho zero (`app/docs/RELATO-ARQUIVO.md:48549`). Sonda de leitura: por empresa e janela, comparar `L.ler(e,m,a)[0]` com `L.apurar(e,m,a,decisoes=L._decisoes_da_janela(e,i,f))`, por par colaborador/data e minutos; comparar `CelulaDia.regenerada_em` ao carimbo do lote (`app/escala/models.py:1976-2026`). Cruza `app/ponto/views.py:946-980` com livro dos toques.
+- **2947a – JA FAZ.** Pousada 22/12, 50 perguntas/27 pessoas e três voltas (`app/docs/BACKLOG.md:2984`). `classe_do_lote` aceita somente irmã única por elo de origem (`app/chamados/services/validacao.py:1502-1546`). **2947b – JA FAZ** para novos atos com célula; legado sem FK conserva S139 (`app/chamados/services/materializacao.py:758-781`). Complemento de sonda arquivado (`app/docs/BACKLOG.md:2990`); linha geral mede (`:2663`). **2947c – FECHAR**, sem prova ou caso (`:2985`). Para medir b, filtrar `Batida.objects.filter(colaborador__empresa=e,pergunta_origem__data_evento__range=(i,f),pergunta_origem__motivo__in=('intervalo_saida','intervalo_volta'),retratada_em__isnull=True).select_related('pergunta_origem')` e aplicar `divergencia_declarado_x_gravado(p,b.timestamp,b.tipo)` (`materializacao.py:821-831`; `app/ponto/models.py:26-78`).
+- **2948 – LISTA AO DP.** Caso 40588, perguntas emitidas 23/11 12:36, DNA 07–11/12–19, regeneração 12:42, sem pausa, duas perguntas indevidas contra zero correto (`app/docs/RELATO-ARQUIVO.md:57271`). Em 20/12 foram 54 perguntas/9 pessoas/31 dias, zero exportado (`app/docs/RELATO.md:4999`). Passivo específico fechado em 01/01 (`app/docs/BACKLOG.md:2953`); RAIZ genérica ainda ESPERA PALAVRA para reavaliar perguntas após censo, teto proposto duas voltas (`:2173`). Cortes indexados `app/docs/PROMPTS.md:2942,3411`; literal em CORTES [nao verificado]. Consulta `PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,f),motivo__in=('intervalo_saida','intervalo_volta'),celula__isnull=False).select_related('celula__escala_geradora__tipo_escala','disputa')`; aplicar `pergunta_viva(p)` e estratificar célula sem pares em `dna['marcos']` ou `celula.escala_geradora.tipo_escala.intervalo_indenizavel` (`app/chamados/juizes.py:963`; `app/chamados/models.py:3037-3073`; `app/escala/models.py:164,1133,1950-2026`).
+- **2974 – ESPERA ! e lista ao DP.** Col174, 14/11, pausa 02–03, menos 60 min trabalhados e 68,6 noturnos; col474, 17/12, pausa 21–22, menos 60 trabalhados (`app/docs/RELATO.md:979-980,14524`). Uma pessoa, um dia, zero no TXT da 12, quatro dias de três pessoas a conferir (`:943`). Corte TETO-PAUSA-BATIDA recusa ! para descanso (`app/docs/CORTES.md:1259`); A-12-SAI retira prazo, conserva ! (`:3400-3410`); DIA congelada e dívida do v2 destinada ao v3 (`:3691-3707,3750`). Guarda atual já rejeita novo desconto quando o juiz reconhece a pausa batida do turno (`app/ponto/motor_calculo_v2.py:2194-2256`). Caso atual [nao verificado]. Teto uma volta conforme `RELATO.md:943`.
+- **2975 – ESPERA ! para recálculo, medida sem obra.** Exige comparação antes de recalcular a 10 (`app/docs/RELATO.md:14518`). Baseline b1 mediu apenas 11/12, respectivamente 130/406 e 137/404 pessoas/dias (`:14443`). Corte `MANHA-SEIS-RESPOSTAS-2912-0645`, item 3, deixa porta da 10 como está por pagamento manual (`app/docs/CORTES.md:3767`). Comparação entre código anterior e atual [nao verificado], cópia anterior indisponível.
+- **B motor 2974/2975:** por colaborador de cada empresa, `aut=autoridade_do_periodo(c,i,f)`; `D={t.data_turno for t in turnos_do_colab(c,i,f) if any(timezone.localtime(z).date()>t.data_turno for _,z in intervalos_do_turno(t))}`; contar pares `(c.pk,aut.resultado.dia_da_jornada[id(p)])` onde `p.pausa_pre_assinalada_min is not None` e dia pertence a D. Sonda da classe, sem escrita (`app/ponto/services/espelho.py:997,1057`; `app/ponto/turnos.py:499,1993`; `app/ponto/motor_calculo_v2.py:267,325`). Usar janela por empresa `janela_fechamento(m,a,e)` (`app/ponto/janelas.py:66`), para 12/2026, 01/2027 e 10/2026 na última linha. Contar pessoas e pares únicos; diferença monetária requer confronto com referência anterior pela mesma autoridade.
 
 ## 01/01 22:50 · sessao 0695de3cc055 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -796,144 +806,4 @@ Em todas, repetir para `(m,a)=(12,2026),(1,2027)`. `ini,fim=janela_fechamento(m,
 
 **Nenhuma obra independente abre.** Sem pedido de construtor neste lote. CLAUDE.md:260-283.
 
-## 01/01 21:21 · sessao 6a3fe538f75b · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: confirmados os três defeitos da gaveta e a página solta | proximo: RED do item (10), seguido do item (8) | onde: app/colaboradores/views.py:1171, app/colaboradores/views.py:1233, app/colaboradores/views.py:3349
-
-## PEÇA 1 — A gaveta da ficha
-
-**1. Origem dos dados errados**
-
-- Login lê `colab_user.username`. PWA / App lê `push_sub` e `push_sub.criado_em`. Último acesso lê `colab_user.last_login`. `app/templates/colaboradores/partials/painel_colaborador.html:130-162`
-- A view deixa os dois primeiros objetos fora do contexto. O template cai sempre nos estados negativos. `app/colaboradores/views.py:1233-1254`
-- A mesma gaveta atende Colaboradores, Postos, Benefícios, Gestão da Folha, Retrato e Raio-X. `app/templates/colaboradores/partials/_lista_tabela.html:17`, `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/colaboradores/beneficios_lista.html:86`, `app/templates/folha/_gestao_lista.html:36`, `app/templates/folha/_retrato_lista.html:61`, `app/templates/folha/_retrato_raiox.html:68`
-
-**2. A fonte que já existe**
-
-- Login é a relação `Colaborador.usuario`, facultativa, com `auth.User`. O Vincular e a Gestão de Usuários já exibem essa conta. `app/colaboradores/models.py:353`, `app/colaboradores/views.py:336`, `app/templates/colaboradores/gestao_usuarios.html:47`
-- A ficha completa consultada não apresenta um campo de login explícito. `app/templates/colaboradores/detalhe.html:1-191`
-- Instalado tem autoridade em `canal_de_push`: token FCM não vazio ou assinatura Web Push ativa. Assinatura inativa e token só de espaços ficam fora. `app/core/canal.py:19-30`, `app/core/tests/test_canal_de_push.py:31-47`
-- Acrescentar `usuario` ao `select_related`, buscar uma única vez a assinatura ativa mais recente e alimentar `canal_de_push` com o resultado dessa busca. Mostrar a data da assinatura quando disponível. Para FCM sem assinatura, mostrar Instalado. `app/colaboradores/views.py:335`, `app/colaboradores/views.py:1166`, `app/core/canal.py:19`
-- `no_app` responde pelas perguntas e mensagens pendentes. Sua projeção continua sendo chamada uma vez, conforme os selos existentes. `app/chamados/services/pergunta_no_app.py:154-172`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:46-58`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:213-225`
-
-**3. Total de batidas**
-
-- Hoje: `total_batidas = Batida.objects.filter(colaborador=colab).count()`. `app/colaboradores/views.py:1171`
-- A ficha conta `batidas_apuraveis`, entre 2000 e 2100 UTC, excluindo as retratadas. `app/colaboradores/services/detalhe.py:46-54`, `app/ponto/turnos.py:3126-3159`
-- Extrair desse serviço uma função que devolva o mesmo queryset. A ficha usa o queryset para total e GPS. A gaveta usa seu `.count()`. Preservar exatamente a janela existente. `app/colaboradores/services/detalhe.py:49-54`
-- O total da ficha alimenta ainda a barra superior e o contexto do detalhe. O da gaveta alimenta o cabeçalho comum. `app/colaboradores/services/detalhe.py:121`, `app/colaboradores/services/detalhe.py:152`, `app/templates/colaboradores/partials/painel_colaborador.html:8`
-- `batidas_mes` também consulta o universo cru, mas não encontrei consumidor de produção desse contexto. Seu recorte mensal fica fora desta cura. `app/colaboradores/views.py:1174-1178`, `app/colaboradores/views.py:1249`
-- O caso informado de 328 contra 323 é compatível com cinco batidas retratadas. As cinco não foram conferidas em produção. [nao verificado]
-
-**4. Censo e guardas**
-
-- Retirar exatamente a linha de `bin/esmeril_batida_censo_de_hoje.txt:66`:
-  `colaboradores/views.py:947  em painel_colaborador()  nao e modulo de apuracao`
-- A linha 67 corresponde à outra leitura crua. Atualizar o subtotal de legítimos pela retirada da primeira. `bin/esmeril_batida_censo_de_hoje.txt:4`, `bin/esmeril_batida_censo_de_hoje.txt:67`
-- O selo `bin/tests/test_esmeril_batida_censo.sh:38-64` vigia o crescimento de escritas, leituras cruas em apuração e órfãos.
-- Atenção ao registro em `app/core/juizes.py:910-911`. A impressão literal desaparecerá. Reancorar em `batidas_mes`, preservando o pendente mensal e ajustando seu motivo. A guarda exige que toda impressão registrada exista. `app/core/tests/test_contract_juiz_tela.py:33-38`
-- Preservar os selos de total, GPS, mapa cru e projeção do aplicativo. `app/colaboradores/tests/test_detalhe_total_apuravel.py:48-58`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:46-72`
-
-**5. RED e três defeitos plantados**
-
-- Em `test_gaveta_da_ficha.py`, trocar a injeção artificial de login e push pela criação dos registros reais. Hoje o HTML positivo é fabricado no próprio teste. `app/colaboradores/tests/test_gaveta_da_ficha.py:110-114`
-- Conferir pela porta real uma pessoa com login e FCM, uma com login e PWA ativa e outra sem nenhum dos dois.
-- Criar duas batidas válidas e uma retratada. Exigir total 2 no cabeçalho da gaveta e na ficha, pela mesma pessoa. `app/colaboradores/tests/test_detalhe_total_apuravel.py:33-50`
-- Plantar separadamente três defeitos: omitir `colab_user`, considerar apenas PWA e voltar à contagem crua. Cada um precisa derrubar o teste por asserção. `CLAUDE.md:22-24` [nao verificado]
-
-**6. Só registrar — Vincular**
-
-- A pílula Aplicativo usa login, onboarding e presença em `colabs_com_push`, conjunto formado exclusivamente por assinaturas PWA ativas. `app/colaboradores/views.py:61-72`, `app/colaboradores/views.py:118-120`, `app/colaboradores/views.py:130-139`
-- Consulta proposta para medir pessoas afetadas:
-  - Universo: `Colaborador.objects.filter(situacao='ativo')`.
-  - Obter `web = com_webpush(ids)` uma vez.
-  - Contar pessoas fora de `web` para as quais `canal_de_push(c, com_webpush=web)` é verdadeiro.
-  - Dentro desse grupo, contar aquelas com `usuario_id` e `onboarding_completo`, que passariam de Parcial para OK. `app/core/canal.py:12-30`, `app/colaboradores/views.py:65-72`
-- Contagem efetiva de pessoas em produção: [nao verificado].
-
-## PEÇA 2 — A regularização
-
-**7. As três entradas**
-
-| Entrada | Caminho atual |
-|---|---|
-| Cadastro x realidade | Link GET direto para `/colaboradores/colab/<cid>/regularizar/`. `app/escala/services/cadastro_realidade.py:906`, `app/templates/escala/cadastro_x_realidade.html:31` |
-| Diagnóstico da escala | Publica a ação Corrigir tipo com o mesmo endereço, devolvido pela API do diagnóstico. `app/ponto/services/diagnostico_escala.py:221-224`, `app/api/views_mensageria.py:2025-2027` |
-| Painel Situacional | O Painel carrega por HTMX. A linha abre a gaveta por `abrirDrawer`, que faz GET por `fetch`. A gaveta revela o formulário embutido, cujo envio é POST normal. `app/templates/colaboradores/partials/botao_painel_situacional.html:33`, `app/templates/core/_drawer_generico.html:29`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:20-24`, `app/templates/colaboradores/partials/_form_regularizar.html:2` |
-
-Todas as saídas atuais da view:
-
-| Condição | Resposta atual |
-|---|---|
-| Sem autenticação | Desvio de `login_required`. `app/colaboradores/views.py:3307` |
-| Sem permissão | 403, texto simples. `app/colaboradores/views.py:3317-3318` |
-| Pessoa inexistente | 404. `app/colaboradores/views.py:3319` |
-| Categoria inválida | 400, perde o formulário. `app/colaboradores/views.py:3322-3324` |
-| Data ou hora inválida | `ValueError` sem tratamento, caminho de erro 500. `app/colaboradores/views.py:3337-3339` |
-| Nenhum item | 400, texto simples. `app/colaboradores/views.py:3341-3342` |
-| Vínculo encerrado | 400 com o motivo. `app/colaboradores/views.py:3346-3348` |
-| Gravado | 302 para o Painel Situacional, que é um parcial sem menu. `app/colaboradores/views.py:3349`, `app/colaboradores/views.py:3057` |
-| GET autorizado | Formulário isolado, sem menu. `app/colaboradores/views.py:3350-3353` |
-
-**8. Desenho proposto**
-
-- Criar uma página mínima que estenda `base_tpl` e inclua o formulário existente. A casa já escolhe a casca adequada por esse contexto. `app/core/context_processors.py:200-216`
-- O formulário compartilhado leva um campo oculto `contexto_volta`, capturado na abertura com `envelope_volta`, `herdar=True` e `da_pagina_pai=True`. Padrão `/`, o Início. `app/core/templatetags/nav_extras.py:60-73`, `app/core/urls.py:21`
-- Na gaveta, conservar a abertura interna e o POST normal. A origem é a página que contém o Painel. O parcial do Painel jamais deve ser o destino fixo após gravar. `app/templates/core/dashboard2.html:19-24`, `app/templates/colaboradores/partials/botao_painel_situacional.html:28-37`
-- Na recusa, renderizar a página com motivo, categoria, observação e todas as linhas digitadas. Preservar inclusive os valores inválidos em campos que os permitam exibir. `app/core/respostas.py:123-140`, `app/core/respostas.py:195-207`
-- Capturar `ValueError` da conversão de data e hora e devolver pela mesma resposta de recusa. `app/colaboradores/views.py:3337-3339`
-- Ao gravar, usar `resposta_acao` com `volta_padrao` apontando ao Início, mensagem com número de itens registrados e indicação de confirmação pendente. A casa já entrega a mensagem após redirecionamento. `app/core/respostas.py:178-192`, `app/templates/base.html:328`
-- O escritor existente cria regularização, itens e chamado numa transação. A regularização nasce aguardando confirmação. `app/chamados/services/regularizacao_ext.py:234-260`, `app/chamados/models.py:5518`
-- Usar `recusas=()` na resposta de validação para evitar introduzir uma nova gravação de recusa crítica. `app/core/respostas.py:164-171`
-
-**9. A entrada de `ponto/`**
-
-É possível cumprir sem tocar esse caminho. O diagnóstico já entrega o endereço publicado correto. Sua visita GET passa a receber a página completa pela alteração na view de Colaboradores. `app/ponto/services/diagnostico_escala.py:43`, `app/ponto/services/diagnostico_escala.py:222`, `app/colaboradores/urls.py:97`
-
-A autoridade `destino_volta` valida o destino interno, aceita a origem da página pai e preserva filtros. Origem ausente ou externa deve resultar no Início. O contexto real de navegação do consumidor do diagnóstico não foi observado. `app/core/respostas.py:51-118`
-
-**10. Os testes existentes** [nao verificado]
-
-- `test_regularizacao_criar_view.py:34-51` prova categoria, chamado, dois itens e permissão. Aceita 200 ou 302 no sucesso e 302 ou 403 no bloqueio. A nova volta 302 é compatível.
-- `app/chamados/tests/test_bug138_regularizacao_pela_porta.py:41-69` prova chamado no fio, clique duplo e nota da recusa pela outra porta de regularização. Não exige destino nem código HTTP específico.
-- `app/core/tests/test_selo_volta_ao_contexto.py:332-347` reserva a leitura do Referer a `destino_volta`. O teste de diagnóstico em `:555-588` preserva origem e filtros dos links de chamado.
-- Transferir `colab_regularizar` de `_PENDENTES_HTTP` para `_MIGRADAS`. O censo continua com 75 identidades e a saída passa pela autoridade. `app/core/tests/test_selo_volta_ao_contexto.py:56-71`, `app/core/tests/test_selo_volta_ao_contexto.py:638-663`
-- `app/escala/tests/test_o261_v_fase_na_lista.py:192-203` exige o endereço exato da regularização para o dia de dono BATIDA. Preservá-lo.
-- `app/colaboradores/tests/test_j2_politica_dp.py:50-57` exige que a permissão continue barrando o perfil indevido.
-- Nenhuma incompatibilidade identificada com essas asserções. Execução dos testes após a cura: [nao verificado]. [nao verificado]
-
-**11. RED e quatro defeitos plantados**
-
-- Ampliar `app/chamados/tests/test_regularizacao_criar_view.py:34` com abertura das três entradas, página com menu, sucesso com destino e mensagem, origem externa ou ausente, recusas preservando os campos, data inválida e hora inválida.
-- Exigir zero regularizações novas em cada recusa. Confirmar o gravado pelo objeto real já usado no teste. `app/chamados/tests/test_regularizacao_criar_view.py:39-51`
-- Plantar separadamente: servir o parcial isolado, redirecionar ao Painel solto, perder os valores na recusa e retirar o tratamento de `ValueError`. `app/colaboradores/views.py:3324-3353`
-
-**Estimativa de tamanho por arquivo** — [nao verificado] até existir o diff.
-
-| Peça | Arquivo | Linhas acrescentadas previstas |
-|---|---|---:|
-| 1 | `services/detalhe.py` | 6 |
-| 1 | `views.py` | 7 |
-| 1 | `painel_colaborador.html` | 2 |
-| 1 | `test_gaveta_da_ficha.py` | 30–35 |
-| 1 | `core/juizes.py` e censo | 2 + 1 |
-| 2 | `views.py` | 24 |
-| 2 | `regularizar.html` | 5 |
-| 2 | `_form_regularizar.html` | 10 |
-| 2 | `services/drawer.py` | 1 |
-| 2 | `test_regularizacao_criar_view.py` | 55–65 |
-| 2 | `test_selo_volta_ao_contexto.py` | 2 |
-
-Peça 1 estima 15 linhas de produto mais três de registro e censo. Caso estas também contem no teto, será preciso reduzir três linhas antes de pousar. Peça 2 estima 40 de produto e até 67 de teste. [nao verificado] [nao verificado]
-
-As duas são **mão dupla** pelos caminhos propostos, sem alteração em `ponto/` ou `folha/`. `CLAUDE.md:162-177`, `bin/mao_unica.py:233-251`
-
-Conferência visual nas duas cascas, a 1920 e 1366, com mouse e teclado, integra o Pronto informado. A prova nas duas cascas consta também de `.claude/skills/front-ui/SKILL.md:15-18`.
-
-**12. Perguntas de lei**
-
-Zero. As autoridades existentes resolvem os dois desenhos. `app/core/canal.py:19`, `app/colaboradores/services/detalhe.py:49`, `app/core/respostas.py:80`
-
-Nenhum arquivo alterado nesta leitura. Nenhuma consulta ao banco ou teste executado. [nao verificado]
-
-_3212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
