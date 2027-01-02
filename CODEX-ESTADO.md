@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:48** · publicado em **01/01/2027 23:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:50** · publicado em **01/01/2027 23:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:50 · sessao 85aac8d42245 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/geofence.py:423
+
+Cura construída na cópia solicitada, com o HEAD na BASE original e sem commit. Os quatro arquivos compilam em memória e `git diff --check` passou. Execução dos testes e certificação [nao verificado]. [nao verificado]
+
+## D-1 a D-9
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Cada batida consulta `posto_para_calculo` e o juiz existente. `app/ponto/services/geofence.py:441` e `:461` |
+| D-2 | Exclui retiradas pela autoridade `batidas_apuraveis`. Chamado sem ocorrência restante permanece vivo. `app/ponto/services/geofence.py:440-459` |
+| D-3 | Ocorrência legada conserva posto da ficha e precisão desconhecida. `app/ponto/services/geofence.py:441` |
+| D-4 | Posto ausente ou sem pino impede encerramento. `app/ponto/services/geofence.py:457-459` |
+| D-5 | Transação por chamado, postos em PK crescente, trava da pessoa pela porta única, releitura e retratação sob trava. `app/ponto/services/geofence.py:450-468` |
+| D-6 | Julgamento compartilhado entre aplicação e leitura. Sem `aplicar`, usa `nullcontext`. `app/ponto/services/geofence.py:450-467` |
+| D-7 | Seleção inclui substituições de pessoas de outros postos. A ocorrência vinculada é conferida antes de encerrar. `app/ponto/signals.py:343-347`, `app/ponto/services/geofence.py:459` |
+| D-8 | Preserva retorno, recusas, nota e auditoria. `app/ponto/services/geofence.py:463-479` |
+| D-9 | Evento limitado à edição do posto. `app/ponto/signals.py:332-348` |
+
+## RED-CERTO
+
+Motivos esperados por leitura da BASE. Vermelhos executados [nao verificado].
+
+| Caso | Motivo do vermelho na BASE | Teste | [nao verificado]
+|---|---|---|
+| Origem inteira | Encerra indevidamente o quarto chamado, julgando-o pela ficha. | `app/ponto/tests/test_reconciliar_geofence.py:128` |
+| Pessoa de outro posto | O evento deixa seu chamado fora da seleção. | `app/ponto/tests/test_reconciliar_geofence.py:128` |
+| Retirada fora, outra dentro | A retirada continua sustentando a acusação. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
+| Todas retiradas | Encerra mesmo sem batida de pé. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
+| Posto efetivo sem pino | Usa o pino da ficha e encerra. | `app/ponto/tests/test_reconciliar_geofence.py:147` |
+| Edição concorrente | A segunda conexão consegue adquirir a trava do posto durante o encerramento. | `app/chamados/tests/test_resolver_atos.py:533` |
+| Pino alterado durante a espera | O julgamento antigo prevalece. | `app/chamados/tests/test_resolver_atos.py:579` |
+| Transferência durante a espera | Encerra sem conferir a dependência do novo posto. | `app/chamados/tests/test_resolver_atos.py:579` |
+
+Proteções existentes preservadas por leitura:
+
+- Ocorrência legada e precisão desconhecida. `app/ponto/tests/test_reconciliar_geofence.py:76`
+- Recusa por competência entregue. `app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524`
+
+## Oito mutantes para a sessão plantar
+
+| Mutante | Trecho literal e troca |
+|---|---|
+| M1 — Julgar pela ficha | `b.posto_para_calculo if b else ch.colaborador.posto` → `ch.colaborador.posto`. `app/ponto/services/geofence.py:441` |
+| M2 — Contar retiradas | `batidas_apuraveis(None, batidas=dados.values())` → `dados.values()`. `app/ponto/services/geofence.py:440` |
+| M3 — Encerrar sem batida de pé | Suprimir `or not occ`. `app/ponto/services/geofence.py:457` |
+| M4 — Soltar antes de encerrar | Mover o bloco iniciado por `ok, motivo = _rec.retratar_com_motivo(...)` para fora do `with transaction.atomic()`. `app/ponto/services/geofence.py:468` |
+| M5 — Pessoa antes do posto | Mover `PerguntaDisputa.trava_na_ordem(...)` para antes do `select_for_update(no_key=True)`. `app/ponto/services/geofence.py:452-454` |
+| M6 — Evento sem substitutos externos | Suprimir `\| Q(colaborador_id__in=instance.batidas_como_efetivo.values('colaborador_id'))`. `app/ponto/signals.py:344` |
+| M7 — Não reler os postos | Mover `occ = ocorrencias_de_pe(ch)` para antes das travas e usar esse `occ` também na descoberta dos postos. `app/ponto/services/geofence.py:452-456` |
+| M8 — Aceitar posto sem trava | Suprimir `or (aplicar and p.pk not in travados)`. `app/ponto/services/geofence.py:458` |
+
+Morte dos oito mutantes [nao verificado].
+
+## Idas ao banco
+
+Contagem estática para os querysets dos leitores de produção, que carregam a pessoa e o posto antecipadamente.
+
+- **Seleção do evento:** uma consulta com subconsulta. `app/ponto/signals.py:343-346`
+- **Dry-run:** até uma consulta por chamado. `app/ponto/services/geofence.py:436-442`
+- **Apply:** até sete consultas por chamado até o julgamento, incluindo duas leituras das batidas, uma trava dos postos, três consultas da porta global e uma releitura do chamado. `app/ponto/services/geofence.py:452-461`, `app/chamados/models.py:3312-3356`
+
+Consultas internas da retratação e contagem efetiva em execução [nao verificado].
+
+## Teto
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/ponto/services/geofence.py` | 35 |
+| `app/ponto/signals.py` | 5 |
+| **Produto** | **40/40** |
+| `app/ponto/tests/test_reconciliar_geofence.py` | 50 |
+| `app/chamados/tests/test_resolver_atos.py` | 40 |
+| **Teste** | **90/90** | [nao verificado]
+
+Medido por `git diff --numstat HEAD`. Funções de teste alteradas ou novas têm entre 12 e 40 linhas. Novos `except` **0**, novos `fallback` **0**. O tratamento legado D-3 está explícito em `app/ponto/services/geofence.py:441`.
+
+LEI-AKITA: origem=app/ponto/services/geofence.py:423, testemunha=app/ponto/models.py:103 e app/ponto/services/geofence.py:101, RED=app/ponto/tests/test_reconciliar_geofence.py:128, quem-mais-le=app/ponto/signals.py:347 e app/ponto/management/commands/reconciliar_geofence.py:34, juizes novos=0, padrao=Single Writer Principle.
+
+**PERGUNTAS DE LEI: 0.**
+
+## 01/01 23:50 · sessao 780284813290 · - · - · origem=Ronald (tmux)
+
+- **3063 | (1)–(5) | ESPERA PALAVRA.** Prova por entrada já pousada, saldo reservado à reabertura do selo. Regex própria, recibo estrito, testes de cadeia incompletos, restrições do host e timeout permanecem. Dúvida executa tudo. Consulta de pessoas/dias inaplicável. `app/docs/BACKLOG.md:3062-3063`, `bin/tests/test_censo_antes_da_vaga.sh:252-346,730-752,885-910`, `bin/rc_sem_colher.py:190`, `app/docs/CORTES.md:1214-1224`. Conduta já consta de `CLAUDE.md:151-155`, `.claude/skills/suite-e-pistas/SKILL.md:21-26`, `bin/volta_intermediaria.sh:2-12`. Autoriza reabrir o selo para tratar esse saldo?
+- **3064 | Concorrência | FATIA DE O280.** Células e feriados carregados antes do laço; erro efetivo [nao verificado]. Sonda de candidatos `CelulaDia.objects.filter(data__range=(d0,d1)).filter(Q(regenerada_em__isnull=False)|Q(editada_em__isnull=False)).values('colaborador_id','data').distinct()`. Coincidência temporal com leitura não demonstrável pelo modelo. `app/ponto/services/fechamento.py:833-851,866-901`, `app/escala/models.py:1978-2029`.
+- **3064 | Documentação | FECHAR.** Última batida já chega de fora, com memo opcional; comentário incompleto sem erro demonstrado. `app/ponto/calculador/nucleo.py:398-410`, `app/ponto/services/fechamento.py:345-348,870-872`, `app/ponto/motor_calculo_v2.py:567,854`. Sobras do motor congeladas pelo `app/docs/CORTES.md:3695-3702`; tocar v2 exige `!`.
+- **3078 | Botões holerite | FECHAR.** Ambos ainda combinam indicador e desabilitação. Uma volta consumida, dependência da concorrência fechada. `app/templates/holerite/_celula_lista.html:31,39`, `app/docs/BACKLOG.md:3078-3079`. Botão da folha **JA FAZ**, somente desabilitado, `app/templates/folha/_gestao_lista.html:30`.
+- **3079 | FECHAR.** Corrida persiste, mas em 28/12 a medida fornecida registra zero concorrências e duplicatas. Reabre com dez pessoas avisadas duas vezes. `app/holerite/servicos.py:92-115,134-154`, `app/holerite/views.py:605-618,635-649,734-748`. Consulta de duplicatas exatas inviável: aviso individual sobrescrito e auditoria agregada. Sonda de risco dos lotes por interseção de `EnvioHolerite.alvo` para pares de mesma empresa/competência cujos intervalos `iniciado_em`/`concluido_em` se sobrepõem. Mapear IDs para `Holerite.colaborador_id`. `app/holerite/models.py:104-108,129-136,243-263`.
+- **3086 | Escala junto | JA FAZ.** Grava vínculo desde amanhã. `app/colaboradores/views.py:796-849`, `app/colaboradores/services/vinculo.py:1238-1296`, `app/docs/CORTES.md:4452-4469`. Frase antiga ainda diz apenas cadastro, `app/templates/colaboradores/partials/painel_posto.html:90`.
+- **3086 | Por dia/período, desfazer colocação, casos, histórico, mesmas telas móveis | ESPERA PALAVRA.** Corte exige novo desenho/resposta, sem data de liberação. Desfazer atual é do supervisor e celular tem leitura própria. `app/docs/CORTES.md:2082-2095,3613-3627`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:283-295`, `app/core/views_gestao_campo.py:127-156`. Cruza aparência e GESTAO-DE-CAMPO-CELULAR. Autoriza o desenho das operações restantes da gaveta? Sonda de atos existentes, sem aferir demanda reprimida, `HistoricoVinculo.objects.filter(data__range=(d0,d1),motivo='vinculo').values('colaborador_id','data').distinct()`, `app/colaboradores/models.py:550-585`. Escala/vínculo gravados exigem `!` conforme `CLAUDE.md:193-196`.
 
 ## 01/01 23:48 · sessao bbadcce755c6 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -970,42 +1062,4 @@ A contagem acumulada cabe integralmente no teto devido às reescritas das linhas
 
 RED executado na BASE, morte dos mutantes, suíte e navegador aguardam certificação pela sessão [nao verificado]. [nao verificado]
 
-## 01/01 23:20 · sessao 00b672abc794 · - · - · origem=Ronald (tmux)
-
-- **3019, DIETA (real 3018): JA FAZ.** Cabeçalho vigente em `bin/codex_pergunta.sh:970-971`, selos `bin/tests/test_codex_pergunta.sh:1456-1465`. Antes, 20,5k caracteres/sed, pico 142k, 695M em 173 sessões (`app/docs/BACKLOG.md:3018`). Registro pouso 13/12 14:06 `app/docs/RELATO.md:10271`.
-- **3020, MENOS-E-MAIS (real 3019): JA FAZ.** Item 2 incorporado em `CLAUDE.md:179-184`. Item 1 pousou (`app/docs/BACKLOG.md:3024`). Registro pouso conjunto 11/12 18:56 `app/docs/RELATO.md:8945`.
-- **3021, ENTRADA (real 3020): JA FAZ.** Todos os textos vivem em `CLAUDE.md:46-49,222-233,250-291`. Aplicação a todas as obras [nao verificado].
-- **3022, CODEX-EFFORT (real 3021): FECHAR ou ESPERA PALAVRA.** Aval de 11/12 18:35: sonda/censo medium, demais high. Hoje ambos os ramos enviam high (`bin/codex_pergunta.sh:1149,1159`). Dano [nao medido]. Sem vaga própria. Moratória restringe obras novas (`app/docs/BACKLOG.md:3445`), não comprova suspensão literal desta antiga. Se retomada, rito pétreo antigo (`CLAUDE.md:348-352`), uma volta.
-- **3023, CANÁRIO (real 3022): FECHAR a entrada independente.** Itens 1 e 3 medidos em 12/12: 39 e 195 chamadas, zero inválidas (`app/docs/RELATO.md:9202,9287-9299`). Item 2 isolado, até três voltas, execução [nao verificado] (`app/docs/BACKLOG.md:3022`).
-- **3024, UPDATE (real 3023): JA FAZ, saldo de rito.** `app/docs/CORTES.md:1025` registra rito permanente. Dois selos e três chamadas; 26/12 19:23 registro de 0.177.3 já usado, faltam três selos (`app/docs/RELATO.md:653`). Reversão e fumaça [nao verificado].
-- **3035, IMPORT-TARDIO (real 3034): OBRA.** Em 30/12, um trem reprovado. O selo ignora import de topo (`bin/import_tardio_contra_o_ar.py:15-18,64-81,168-173`). Registro 10:44: três memórias quebravam, nenhuma após cura daquele trem; 48/48 conferências ficaram verdes no trem velho (`app/docs/RELATO.md:30833,30836`). Exceção à moratória por bug que trava pouso (`app/docs/BACKLOG.md:3445`). Contrato único, `bin/import_tardio_contra_o_ar.py` e `bin/tests/test_import_tardio_contra_o_ar.sh`, RED reproduz módulo novo importado tarde com símbolo ausente no módulo antigo em memória. Exigir vermelho, mantendo caso histórico. Leitores selo e montagem (`CLAUDE.md:151`, `app/docs/CORTES.md:4123`), escritores somente stdout/rc. L-107 (`app/docs/LEIS.md:135`), uma volta proposta, pouso próprio (`.claude/skills/raias-e-pouso/SKILL.md:48-49`). Nenhuma alteração em produto.
-- **3036, SELO-MAPA (real 3035): ESPERA PALAVRA.** Linha reposta (`app/docs/MAPA-JUIZES.md:174`), selo continua cego à atribuição `JUIZES['tela']` (`bin/tests/test_mapa_juizes.sh:26-43`, `app/core/juizes.py:756-773`). Uma linha perdida em 30/12, 15:09 registro (`app/docs/RELATO.md:31035`). Regenerar e comparar até liberação. ESMERIL reaberta exclusivamente para receita da prova (`app/docs/CORTES.md:5147,5157-5162`). Pergunta: libera a correção do selo para todas as famílias?
-
-Instrumentos não têm consulta ORM de pessoas/dias. Impacto indireto [nao medido], sonda de chamada, selo ou trem conforme cada instrumento.
-
-## 01/01 23:15 · sessao f55623b40c89 · O280 · verificador · origem=Code
-
-TRIAGEM: segue | onde: app/ponto/calculador/ajustes_semanais.py:141
-
-**1. A leitura da lei se sustenta.**
-
-- Extra diária comum em relógio, conforme `app/docs/CORTES.md:4638` e `app/ponto/calculador/he_diaria.py:120-129`.
-- Extra semanal em minutos legais, conforme `app/docs/CORTES.md:4997`.
-- Reflexo de um sexto do total semanal, conforme `app/docs/CORTES.md:4989` e `app/docs/LEIS.md:912`.
-- A soma nas unidades pagas decorre da leitura conjunta dessas regras. A citação literal de D-5 e D-9 no contrato está [nao verificado].
-
-**2. Mensalista: conta certa.**
-
-- Trabalho legal: 2.580 + 180/7 = 2.605,714286. Extra semanal: 2.605,714286 − 2.520 − 68,571429 = 17,142857. (`ajustes_semanais.py:27-40,86-105`)
-- Base: 60 + 17,142857 = **77,142857**. Reflexo: base ÷ 6 = **12,857143**. (`ajustes_semanais.py:118-156`)
-
-**3. Os dois casos estão escritos com gabarito.** (`x_4_casos.md:26-27`)
-
-- A cura do horista produz (2.468,571429 − 68,571429)/6 = **400**, preservando a base do mensalista, conforme o patch fornecido (`x_6_cura_ensaiada_na_11a.patch:12-17,35`). Execução do ensaio [nao verificado].
-
-**4. Nenhum bloqueio restante comprovado nesta triagem.**
-
-- O único chamador fora dos testes publica o resultado no comando de comparação (`app/ponto/management/commands/diff_calculador.py:114-117`). O PRINCIPIO admite encaminhar esse saldo à bateria (`CLAUDE.md:166-174,269-271`).
-- O horista tem cura prevista antes da fatia 13 e zero casos informados na sonda (`x_4_casos.md:22-27`). Incidência histórica [nao verificado].
-
-_3255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
