@@ -33986,3 +33986,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:55 colhido PORTA-SEM-LOGIN verif1/r.rc (02:52 rc=0): bloqueia 0, fila 4; prova r1 em curso.
 - 02:56 Pirâmide, lote 6: leitura final no opus APROVADO, bloqueia 0, fila 6 (final/laudo_lote6.md); falta a folha igual antes e depois, que entra na mesma medida do lote das datas da ausência, depois das 04:45. Mensagem completada, mesma árvore.
 - 02:56 Medido em produção, só leitura, 02:56: a consulta de quem já bateu leva 0,6 s para 559 pessoas e levaria 0,03 s com uma linha; foi para a LISTA-PENDENCIAS da pirâmide.
+- 03:01 A bateria de host do c78 largou às 03:00, com o ensaio da noite já terminado; o Codex novo (construtor_juiz5 e verif_juiz2) espera por ela.
+- 03:01 colhido PIRAMIDE-DOS-JUIZES construtor_juiz2/r.rc (02:56 rc=0): datas da ausência, 16/40 e 90/90, gravado em 1f2f23ce37; prova r_juiz2 (11 defeitos) em curso e leitura verif_juiz2 na vez. Medido em produção, só leitura: nenhuma ausência com o fim antes do começo, em 5.871.
+- 03:01 colhido PIRAMIDE-DOS-JUIZES verif_juiz3/r.rc (03:00 rc=0): bloqueia 2, os dois curados: o teste da janela ficou com o fuso fixo, e o registro de 24/09 e a FERI-11 se encerram no marco do pouso. Regravado em a20a3662fe, prova r_juiz3c; os 11 defeitos foram pegos em r_juiz3.
+- 03:01 superado PIRAMIDE-DOS-JUIZES r_juiz3/r.rc (03:00 rc=9): parada por mim depois dos 11 defeitos pegos; vale r_juiz3c.
+- 03:01 DECIDIDO PELA LEI TRAVA JUIZ-NOVO: no lote 5, a pergunta do dia_do_fato fica escrita junto da função e não vira juiz da lista, porque a frase de nascimento do aval só vale para dia_util e motivo_que_barra_ato_humano | contestável
+- 03:01 superado PIRAMIDE-DOS-JUIZES r_juiz3b/r.rc (03:00 rc=9): parada por mim, o teste mudou; vale r_juiz3c.
