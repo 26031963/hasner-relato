@@ -20304,6 +20304,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 22:13:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60279446e3 (574 car., na trilha privada)
+
+**01/01 22:12:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0ff7eb9789 (405 car., na trilha privada)
+
+**01/01 22:12:14 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8f9adaebc3 (946 car., na trilha privada)
+
 **01/01 22:01:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fd6684c604 (737 car., na trilha privada)
 
 **01/01 21:56:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ce2be7ad04 (559 car., na trilha privada)
@@ -33546,3 +33552,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:06 CENTRAL-DE-ACAO-LISTA-F5, supervisor escolhido: os testes novos, com navegador, verdes na pista; três testes antigos pediram acerto (dois listavam os filtros do endereço, um dublê não conhecia os nomes novos) e o botão Validar em lote voltou a ser o de antes; ensaio sup1d com 110 e 188 linhas; prova com 24 defeitos plantados em r_sup1d; Uniformes tem construtor armado em construtor_sup2, com 39 e 72, e espera a base
 - 22:06 PILULA-UMA-MEDIDA: fotos da gaveta da ficha, antes e depois, em logs/PILULA-UMA-MEDIDA/foto_0101: antes Sem login, Não instalado e 9 batidas; depois o login, o aplicativo e 6, a mesma conta da ficha
 - 22:06 RETOMA-VAGA: os construtores armados esperam a bateria do c77, que reservou a máquina; nenhum fica sem despacho
+- 22:13 DESPACHO PISTA-PESO: a pista 2 voltou inteira pelo aviso do Ronald das 22:10 (o antivírus do servidor Windows, já desligado); uma prova pequena nela desde 22:09 (volta_pista2_0101), sem nenhum job preso de antes
+- 22:13 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: o supervisor escolhido, ensaio sup1e = sup1d mais uma linha de teste antigo, que esperava o endereço sem o campo novo (110 de 150 e 189 de 260); o grupo que caiu se refaz na pista 2 (r_sup1e) logo depois da prova pequena
