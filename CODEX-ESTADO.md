@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 22:48** · publicado em **01/01/2027 22:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 22:50** · publicado em **01/01/2027 22:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 22:50 · sessao 0695de3cc055 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: um bloqueio procede | proximo: C, subir só o apóstrofo | onde: app/templates/ponto/espelho.html:206
+
+**1. Mesma classe? NÃO.**
+
+- Anterior: “O ouvinte do posto não devolve o foco”. `x_1_leitura_anterior.md:5`.
+- Atual: “Falta aguardando decisão fica amarela no Espelho”. `x_2_leitura_de_agora.md:5`.
+- A pendência da cor já aparecia na fila anterior, sem bloquear aquela leitura. `x_1_leitura_anterior.md:23`.
+
+**2. Os dois bloqueios**
+
+- **Falta aguardando decisão — defeito real.** Antes, o Espelho mostrava laranja (`#9a3412`, fundo `#ffedd5`) com “Falta (Aguardando decisao do DP)”. A peça passa a aceitar o amarelo do juiz, contrariando T-1. `app/templates/ponto/espelho.html:206`, `app/ponto/models.py:712`, `app/ponto/services/dia_decidido.py:475-481`, `x_3_contrato.md:44`.
+- **Atraso aprovado — comportamento previsto.** T-1 inclui expressamente atrasos e saídas antecipadas que descontam o dia inteiro. `x_3_contrato.md:44`.
+- Antes, esse atraso aparecia laranja (`#c2410c`, borda `#fdba74`), com “Atraso” no chip e “Atraso (desconta …)” no título. Com a peça, fica vermelho. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/ponto/catalogo/ausencias.py:90,144`, `app/ponto/services/dia_decidido.py:48,255-257`.
+- Quantidade de pessoas atingidas pela regressão da pendência [nao verificado].
+
+**3. DECIDIDO PELA LEI: C | contestável**
+
+- A LEI-AKITA 2 e 4 manda ler a autoridade existente. O juiz já distingue ausência decidida de pedido pendente. `CLAUDE.md:14-21`, `app/ponto/services/dia_decidido.py:474-488`.
+- **A não cabe:** existe regressão de tela e descumprimento de T-1. `CLAUDE.md:167-168`.
+- **B não cabe:** seriam duas substituições de linha, dentro do teto numérico de produto. Porém, a construção inicial e a volta única prevista já ocorreram. O contrato esgotou suas voltas. `x_3_contrato.md:7,11`, `CLAUDE.md:277-281`.
+- O aval extraordinário vale para a fatia 3, especificamente a gaveta da Ausência. Seu alcance não inclui esta peça. `app/docs/CORTES.md:4932,4935,4938,4943`.
+- Portanto, reduzir o escopo conforme a ENTRADA-DE-OBRA, item (5). `CLAUDE.md:280-281`.
+
+**Retirar:**
+
+- `app/templates/colaboradores/partials/_calendario_grade.html:110` — restaurar as cores anteriores.
+- `app/templates/ponto/espelho.html:206` — restaurar as cores anteriores.
+- `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:74,222-230` — retirar somente o import e o RED da cura retirada.
+
+Os dez escapes são independentes da cor. Permanecem em `app/templates/colaboradores/editar.html:234,256,263,288`, `app/templates/colaboradores/gestao_usuarios.html:65,73`, `app/templates/colaboradores/partials/painel_colaborador.html:25`, `app/templates/ponto/_fech_linha.html:3,63` e `app/templates/ponto/flip_fila.html:17`.
+
+**4. Prova**
+
+- Permanecem os cinco mutantes do apóstrofo, t7 a t11. Saem t1 e t13, exclusivos da cor. `x_6_placar.txt:8-15`.
+- Refazer os cinco mutantes restantes, os oito grupos `cura_*`, a leitura e a suíte na árvore reduzida. O placar anterior serve como prova histórica. `x_6_placar.txt:1-15`, `CLAUDE.md:175-178`. [nao verificado]
+- Resultado na árvore reduzida [nao verificado].
+
+## 01/01 22:50 · sessao 6877a0e2fe47 · - · - · origem=Ronald (tmux)
+
+Abono, linhas do anexo 2969–2970, atuais `app/docs/BACKLOG.md:2968–2969`:
+
+- **JA FAZ:** OPUS 3 e 4. Resolver em lote entrega o aviso e há teste de ausência com fim nulo (`app/ponto/views.py:3680,3719–3722`, `app/ponto/tests/test_aviso_abono_portas_f2.py:180,434`).
+- **FECHAR:** OPUS 1, 2, 8, 9, 10 e G2 1–4. Permanecem custos, riscos ou falhas estáticas, sem dano atual medido. OPUS 1 teve custo abaixo do teto de 30 segundos (`app/docs/RELATO.md:17169`).
+- **JA FAZ:** OPUS 5, vigia semanal intencional (`app/ponto/services/vigia_ausencia.py:50–75`).
+- **ESPERA PALAVRA:** OPUS 6–7, caso sejam mantidos no Esmeril. O corte de 29/12 autoriza somente leitura e exige nova palavra para construir (`app/docs/CORTES.md:3746–3752`). Sem impacto comprovado, cabe fechar pela entrada.
+
+Os predicados, modelos, medidas e cruzamentos específicos foram enviados ao agente principal. O literal 1145 está referenciado em `app/docs/PROMPTS.md:3418`, mas seu arquivo e os dois laudos citados estão ausentes. [nao verificado]
+
+## 01/01 22:50 · sessao c26e2fd4d9d2 · - · - · origem=Ronald (tmux)
+
+| Linha anexo | Item | Saída | Motivo | Prova |
+|---|---|---|---|---|
+| 2977 | 1 | FECHAR | Consulta repetida, sem dano demonstrado. | calendario.py:874 |
+| 2977 | 2 | FECHAR | Lacuna de teste, juiz correto. | drawer.py:131; escala/alimentacao.py:248 |
+| 2977 | 3 | FECHAR | 85–169 ms, sem regressão, 20/12. | RELATO.md:4995 |
+| 3001 | Trilha/julgamento | FECHAR | Falha possível, ocorrência histórica medida zero. | RELATO.md:15074; celula.py:467–488 |
+| 3002 | Reversão | FECHAR | Colisão possível, nenhuma perda medida. | censo_fase_12x36.py:398 |
+
+Teto zero para as entradas encerradas, pela CLAUDE.md:255–283. Em eventual reabertura da regeneração, alteração de dado de escala/vínculo ou competência exportada exige `!` (CLAUDE.md:193–196). O comando de cura permanece reservado ao Ronald, exclusivamente competência 11/2026 (CORTES.md:965).
+
+Consultas e ressalvas detalhadas já enviadas ao agente principal. Nenhum arquivo alterado.
 
 ## 01/01 22:48 · sessao b48ba0a5706f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -872,192 +936,4 @@ Zero. As autoridades existentes resolvem os dois desenhos. `app/core/canal.py:19
 
 Nenhum arquivo alterado nesta leitura. Nenhuma consulta ao banco ou teste executado. [nao verificado]
 
-## 01/01 21:21 · sessao c480dcb57f46 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar o aval | onde: app/docs/CORTES.md:5141
-a) Nenhuma divergência encontrada nas regras conferidas.
-A aprovação responde ao aviso previsto no corte anterior (app/docs/CORTES.md:5141).
-A busca de Postos por acento continua somente registrada (app/docs/CORTES.md:5133).
-b) O registro descrito cumpre o Pronto e respeita o Proibido, conforme o anexo fornecido [nao verificado na cópia].
-O rito anterior permanece válido (app/docs/CORTES.md:5136-5137).
-Observação 1 — Dispensa literal do leitor compatível com CLAUDE.md:239-242.
-Observação 2 — AVISO das 20:47 e os dois avais posteriores de 01/01 [nao verificado].
-Observação 3 — Subida c76 e estado do comboio c77 [nao verificado].
-
-## 01/01 21:21 · sessao 727a3c331884 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: a Central já tem o recorte necessário; falta compartilhar a escolha e transportar o recorte da própria aba | proximo: RED da sessão e dos três caminhos | onde: app/chamados/views.py:850
-
-# Dossiê — CENTRAL-DE-ACAO-LISTA-F5
-
-Escopo dos itens (1) a (7) de x_1_aval.txt, com as emendas dos dois avais anteriores. Sem escrita nesta leitura. O hash informado não pôde ser confirmado por Git, pois a cópia não contém `.git` [nao verificado].
-
-## 1. Como é hoje
-
-- A Central tem Supervisor entre Praça e Urgência. O campo é `f-supervisor`, parâmetro `supervisor_id`, com Todos (`''`), Sem supervisor (`sem`) e nomes em ordem alfabética. app/templates/core/_filtro_campos.html:33; app/chamados/views.py:877.
-- O posto considerado é o da ficha da pessoa. Sem posto, posto inativo ou sem dono entra em Sem supervisor. Valor torto ou supervisor sem postos produz lista vazia. app/chamados/services/painel.py:114; app/colaboradores/services/estrutura.py:242,260.
-- Valor ausente das opções aparece como Supervisor fora da lista. A página cheia monta as opções; a resposta parcial devolve a lista. app/chamados/views.py:873,881.
-- A Central começa em Todos. Resolver e Uniformes ainda não têm esse campo. app/chamados/views.py:864; app/templates/chamados/resolver.html:38; app/colaboradores/views_uniformes.py:96.
-
-**Funções a reaproveitar**
-
-| Função | Local |
-|---|---|
-| `donos_dos_postos(postos_ids)` | app/colaboradores/services/estrutura.py:242 |
-| `recorte_supervisor(valor)` → postos e subconsulta de pessoas | app/colaboradores/services/estrutura.py:260 |
-| `postos_e_donos(postos_ids=None)` | app/core/views_supervisao_campo.py:24 |
-| `supervisores(linhas, *, com_equipe=False, com_situacao=True)` | app/core/views_supervisao_campo.py:56 |
-| `ler(dados, leitor=None)` e `aplicar(linhas, filtro, leitor=None, estados_do_valor=None)` | app/core/filtro.py:74,171 |
-| `montar_qs_filtrado(f_urgencia='', f_q='', f_colab='', f_empresa='', f_praca='', f_supervisor='', *, leve=False, recorte=None)` | app/chamados/services/painel.py:114 |
-
-A lista de opções deve continuar incluindo pessoas com conta Campo ativa, mesmo sem posto, e donos de postos sem essa conta. Usar `supervisores` com `com_situacao=False`. app/core/views_supervisao_campo.py:56,86.
-
-## 2. Sessão
-
-- Proposta de função comum `supervisor_da_tela(request, *, link_externo=False)` em `app/core/filtro.py:74`. Chave única `supervisor_escolhido`. Decisão de implementação [nao verificado].
-- Ordem de leitura: casca app mantém comportamento atual; supervisor explícito no pedido prevalece, inclusive vazio; link externo direcionado sem supervisor abre em Todos; abertura comum sem supervisor lê a sessão. x_1_aval.txt:5,8.
-- Gravar somente na porta da lista, após verificar a permissão existente, quando receber `X-Supervisor-Escolha: 1` com o valor explícito. O campo e o X são os dois emissores. A casa já usa cabeçalhos próprios em app/chamados/views.py:62 e app/templates/chamados/partials/_js_resolver_gaveta.html:113.
-- Todos é `supervisor_id=`. Preservar valor cru, pois `cf.ler` descarta `todos` e espaços. Esses valores tortos devem continuar produzindo recorte vazio. app/core/filtro.py:84; app/colaboradores/services/estrutura.py:262.
-- Casca nativa: usar `modo_app(request)`, inclusive na Central, que hoje estende diretamente `base.html`. Resolver e Uniformes usam `base_tpl`. app/core/utils.py:84; app/core/context_processors.py:200; app/templates/chamados/painel_gestao.html:1; app/templates/chamados/resolver.html:1; app/templates/colaboradores/uniformes/lista.html:1.
-- O logout chama `django.contrib.auth.logout(request)` e redireciona ao login. A eliminação da chave pelo logout deve ser provada pelo teste, pois a implementação interna do Django não está na cópia. app/core/views.py:6,86.
-- Motor de sessão DB, idade configurada de 18 horas em produção. Uma escrita de sessão por gesto efetivamente alterado é o orçamento esperado; SQL exato [nao verificado]. app/config/settings/base.py:144; app/config/settings/prod.py:49.
-- Outros escritores da sessão: login e credenciais, entrada WebView, comunicados, IA, holerites e confirmação de batidas. app/core/signals.py:84; app/core/credenciais.py:540; app/core/views.py:1281; app/comunicados/views.py:158; app/core/views_ia.py:247,266; app/holerite/views.py:1267,1707; app/ponto/views.py:340; app/ponto/services/triagem_batida.py:496.
-- Duas abas implicam concorrência sobre a mesma sessão. Provar que pedidos comuns não escrevem e que uma resposta demorada não restaura escolha antiga. Revisão final no Opus pelo critério de concorrência. CLAUDE.md:175; .claude/skills/cura-e-selos/SKILL.md:57.
-
-## 3. Endereços dos pedidos
-
-Na tabela, **explícito** significa transportar `supervisor_id=A`, `B`, `sem` ou `supervisor_id=` da própria tela. A marca de gravação fica reservada ao campo e ao X. x_1_aval.txt:7-8.
-
-| Tela / pedido | Local | Leva hoje? | Mudança |
-|---|---|---|---|
-| Central, lista e troca de filtros | app/chamados/views.py:850; app/templates/chamados/painel_gestao.html:385 | Sim | Explícito; marcar mudança do campo |
-| Central, pílulas, Mensagens e Equipe | app/chamados/services/painel.py:249,299 | Sim | Usar recorte efetivo |
-| Central, paginação resumo/detalhada | app/templates/chamados/partials/_lista_resumo.html:12; app/templates/chamados/partials/_paginacao_chamados.html:6 | Sim | Manter explícito |
-| Central, alternar resumo/detalhada | app/templates/chamados/painel_gestao.html:357 | Parcial | Conservar vazio ao montar URL |
-| Central, placar automático e ETag | app/templates/chamados/painel_gestao.html:264; app/chamados/views.py:990 | Sim | Sem gravação de sessão |
-| Central, fio e atualização após ato | app/templates/chamados/painel_gestao.html:465,498; app/chamados/views.py:1074 | Resumo sim | Transportar também na detalhada e retorno |
-| Central, Cobrar TODOS prévia/envio | app/templates/chamados/painel_gestao.html:63; app/chamados/views_cobrar.py:154 | Sim | Preservar valor explícito e envelope |
-| Central, arquivar lote | app/chamados/views_arquivar.py:113 | Sim | Preservar |
-| Central, Arquivados e Validar em lote | app/chamados/views_arquivar.py:174; app/chamados/views_cobrar.py:456 | Não | Transportar contexto; universos próprios atuais |
-| Central, atos individuais por ID | app/templates/chamados/partials/_lista_chamados.html:115; app/templates/chamados/painel_gestao.html:499 | Parcial | Recorte no retorno à lista |
-| Resolver, lista, filtros, busca e atualização | app/templates/chamados/partials/_js_resolver.html:120,228 | Não | FormData e URL explícitos |
-| Resolver, lados, motivos e Folha já entregue | app/chamados/views_resolver.py:286 | Não | Explícito nas pílulas e no endereço de destino |
-| Resolver, página, período e anteriores | app/chamados/views_resolver.py:176,459 | Não | Incluir no recorte assinado |
-| Resolver, gaveta e próxima pessoa | app/templates/chamados/resolver.html:116; app/templates/chamados/partials/_js_resolver.html:283,313 | Não | Reusar `busca` efetiva |
-| Resolver, caso/dia/pergunta/HE decidida | app/templates/chamados/partials/_resolver_pessoa.html:9,25,41,54 | Não | Transportar na navegação interna |
-| Resolver, conversa, calendário, atos e releitura | app/templates/chamados/partials/_resolver_pessoa.html:29,127,154,228; app/templates/chamados/partials/_js_resolver_gaveta.html:105 | Não | Contexto da gaveta no pedido e releitura |
-| Resolver, Validar várias | app/chamados/views_resolver.py:347,384 | Não | Oferta assinada com recorte explícito |
-| Resolver, Cobrar todos prévia/envio | app/chamados/views_resolver.py:416; app/chamados/views_cobrar.py:154 | Não | Filtros assinados com supervisor |
-| Uniformes, lista/barra | app/colaboradores/views_uniformes.py:45,79 | Não | Mesmo filtro cumulativo |
-| Uniformes, página e PDF | app/templates/colaboradores/uniformes/lista.html:40; app/colaboradores/views_uniformes.py:100 | Não | `base` inclui explícito |
-| Uniformes, Abertos/Histórico/Pedir/Peças | app/colaboradores/views_uniformes.py:86 | Não | `extra` inclui explícito |
-| Uniformes, gaveta e foto | app/templates/colaboradores/uniformes/lista.html:23; app/templates/colaboradores/uniformes/_gaveta.html:5 | Não | Contexto explícito |
-| Uniformes, Separar/Entregar/Recusar | app/templates/colaboradores/uniformes/_gaveta.html:16,22; app/colaboradores/views_uniformes.py:140 | Não | Preservar na gravação e volta |
-| Uniformes, buscar pessoa, tamanho, Pedir e Peças | app/templates/colaboradores/uniformes/_pedir.html:4,9,15; app/templates/colaboradores/uniformes/_pecas.html:4,6,18 | Não | GET/POST e retorno explícitos |
-
-## 4. Links externos e ida e volta
-
-- Central: `colab_id`, `chamado_id`, `pergunta_id`, `foco`, `pauta`, `q` e `_abrir_volta`. Geradores em app/chamados/services/tarefa_do_dia.py:925; app/folha/views.py:788; app/escala/services/cadastro_realidade.py:15; app/templates/ponto/espelho.html:251; app/templates/core/_painel_card.html:45; app/templates/core/_copiloto.html:566.
-- Resolver: `pessoa`, `q`, `dia` legado e endereço direto da pessoa com `caso`, `pergunta`, `olhar`, `escala_admin`, `folha`. app/chamados/views_resolver.py:155,435,531; app/colaboradores/views.py:2289.
-- Uniformes: `pedido` abre gaveta e `q` busca. A pílula do Painel gera `estado=pedido` e contexto de volta. app/colaboradores/views_uniformes.py:102,127; app/colaboradores/services/uniformes.py:257.
-- Proposta de marca na URL `entre_centrais=1`. No botão Resolver, retirar `f-supervisor` do laço e apagar expressamente `volta.searchParams.delete('supervisor_id')`. Marcar os dois endereços, manter `history.replaceState` e os demais filtros atuais. app/templates/chamados/painel_gestao.html:597.
-- Conservar a marca nos caminhos internos da Resolver e utilizá-la no Voltar à Central, inclusive com busca. Preservar o mecanismo existente de contexto externo. app/templates/chamados/resolver.html:26; app/core/templatetags/nav_extras.py:42; app/core/respostas.py:80.
-- A seta do navegador recupera o endereço da Central sem supervisor. A casa já recarrega páginas restauradas pelo navegador. app/static/pwa.js:467; app/templates/base.html:20.
-- A gaveta aberta pela Folha usa a competência própria, sem consultar escolha da sessão. app/chamados/views_resolver.py:538,550; app/templates/folha/_gestao_lista.html:35; app/templates/folha/_gestao_colunas.html:17.
-
-## 5. Resolver — um único recorte
-
-- Autoridade é o posto do caso, apresentado em `apresentar_linhas(casos, *, agora)`. app/chamados/services/resolver.py:59,292.
-- Ponto único `no_recorte(casos, entradas, empresa='')` com leitor opcional de supervisor pelo mapa de donos. O mesmo aplicador da casa cruza os demais filtros. app/chamados/services/resolver.py:105; app/core/filtro.py:171.
-- Vivo: aplicar antes do cálculo caro do dia e da classificação dos entregues. Lavrado: aplicar ao posto do caso adaptado, antes de separar entregues e vivos. app/chamados/services/resolver.py:151,182; app/chamados/services/resolver_lavrado.py:59,122,146.
-- Repassar o mesmo mapa para apresentação, lista, gaveta e HE decidida. app/chamados/views_resolver.py:200,480,560,572; app/chamados/services/resolver.py:312; app/chamados/services/resolver_lavrado.py:182.
-- `Validar várias` recebe a oferta das linhas já recortadas e confirma pelas referências assinadas. Manter a identidade e as permissões existentes. app/chamados/views_resolver.py:347,384.
-- Cobrança: carregar os donos uma vez antes de `_ids_no_recorte`, passar esse mapa até `_cobrar_pessoa` e usar novamente na releitura sob trava de cada pessoa. app/chamados/views_cobrar.py:56,67,91,182,227.
-- Prévia antiga: falta `supervisor_id` dentro de `entradas` nos dois envelopes assinados. Exigir presença inclusive quando vazio. Responder com o JSON existente, “Abra a prévia novamente.”, antes de selecionar ou enviar. app/chamados/views_resolver.py:416,455; app/chamados/views_cobrar.py:168,237.
-- Manter o caminho curto de `_ids_no_recorte` para filtros efetivamente vazios, mesmo que o envelope contenha `supervisor_id=''`. app/chamados/views_cobrar.py:57.
-- Parâmetros novos opcionais preservam os consumidores da Gestão de campo e da lavra. app/core/views_gestao_campo.py:81; app/chamados/services/lista_resolver_lavrada.py:145.
-
-## 6. Uniformes
-
-Usar o posto gravado no pedido, independentemente do posto atual da ficha. Aplicar supervisor também ao conjunto que alimenta a barra e ao PDF. app/colaboradores/views_uniformes.py:21,47,65,79; app/colaboradores/services/uniformes.py:231.
-
-- O PDF deve receber o nome pelo mesmo mapa de opções e conservar os números do recorte. app/colaboradores/views_uniformes.py:55,65; app/core/relatorio_pdf.py:64.
-- Preservar supervisor em `base` e no `extra` navegável, inclusive vazio. O `extra` do formulário continua sem duplicar o campo select. `_voltar` conserva a escolha ao reabrir pedido ou Peças. app/colaboradores/views_uniformes.py:77,96,127.
-- Pílula Uniformes do Painel mantém sua contagem atual. Meus permanece fora. app/colaboradores/services/uniformes.py:255; app/colaboradores/views_uniformes.py:214.
-
-## 7. Aviso e X
-
-- Central, junto ao título, atualizar pelo `dataset` do recorte publicado pela lista após o swap. Uma escolha pendente ainda não deve alterar o aviso. app/templates/chamados/painel_gestao.html:13,311,337; app/chamados/tests/test_central_supervisor.py:63.
-- Resolver, junto ao título da resposta reconciliada com a lista. app/templates/chamados/partials/_js_resolver.html:75.
-- Uniformes, junto ao título, incluído na troca OOB. app/templates/colaboradores/uniformes/lista.html:7,9.
-- O X esvazia o select e dispara sua mudança marcada. Sem supervisor apresenta “Vendo só: sem supervisor”. Todos esconde o aviso. O Limpar comum conserva supervisor. app/core/filtro.py:239,306; app/chamados/views_resolver.py:508; x_1_aval.txt:9.
-- Opt-in no componente compartilhado e no aplicador. Usar `supervisor_id` cru. Retirar o chip duplicado do supervisor em Uniformes, mantendo seu nome no PDF. app/templates/core/_filtro_campos.html:33,90; app/templates/core/_filtro_ativos.html:15; app/core/filtro.py:37,252.
-- LEIS-UI cobra mesmo universo de lista/contador/ação, filtro cumulativo, PDF padrão e mudança visual autorizada. app/docs/LEIS-UI.md:12,23,69,95,203.
-- Contrato cobra opt-in, AND, X isolado, preservação do foco, OOB e zero consultas no aplicador. app/core/tests/test_contract_filtro_universal.py:110,148,216,290,331,350.
-
-## 8. Consultas
-
-Orçamento de SELECTs adicionais, estimado estaticamente [nao verificado]. O mapa é local ao pedido HTTP.
-
-| Caminho | Aumento esperado |
-|---|---|
-| Central cheia | 0; eliminar a segunda leitura de donos com `recorte` já disponível |
-| Central parcial, placar e cobrança | 0; já recortam supervisor |
-| Resolver lista cheia | Até +3 (mapa, ligações Campo e contas); em lista não vazia, +2 |
-| Resolver gaveta | 0 com casos; até +1 se precisar do mapa para recorte vazio |
-| Resolver Cobrar | +1 com supervisor ativo por prévia/envio inteiro; 0 em Todos |
-| Uniformes lista, barra e PDF | Até +4 fixos; um mapa atende tudo |
-| Uniformes gravações | 0 consultas novas de supervisor; transportar valor no contexto |
-
-Fontes: app/core/views_supervisao_campo.py:24,56; app/colaboradores/services/estrutura.py:242,465; app/chamados/services/painel.py:209; app/chamados/services/resolver.py:294.
-
-Atenção ao perfil legado `supervisor_posto`: Uniformes já pode ler donos duas vezes pela autorização. Para cumprir uma leitura total na lista, repassar o mapa aos leitores existentes de visibilidade, conservando exatamente seus predicados. app/colaboradores/mixins.py:225,263; app/colaboradores/services/uniformes.py:60; app/colaboradores/tests/test_uniformes.py:230.
-
-## 9. Censo de provas
-
-**Seis exigidos pelo aval, mais a volta**
-
-- app/chamados/tests/test_contract_filtros_painel.py:21,43,77 — nove campos, disparadores, placar e recorte efetivo.
-- app/chamados/tests/test_central_supervisor.py:33,63,80,93 — combinações, inválido, ETag, custo, arquivar e navegador.
-- app/chamados/tests/test_resolver_lista.py:119,187,360,416 — limpar, filtros, somas, autoridade e consultas; atualizar expectativa do mapa único.
-- app/chamados/tests/test_resolver_cobrar_massa.py:100,145,317 — prévia, mudança de recorte, releitura sob trava, concorrência e reserva.
-- app/colaboradores/tests/test_uniformes.py:230,254,327,371 — permissão, custo, PDF, barra e cascas.
-- app/core/tests/test_contract_filtro_universal.py:36,110,148,232,350 — campo opcional e contrato compartilhado.
-- app/chamados/tests/test_smoke_central_abre_resolver.py:56,85 — trocar exigência antiga por marca e retorno com escolha atual.
-- app/chamados/tests/test_resolver_mais_portas.py:300,337,353 — manter URLs das portas, autoridade, contexto e retorno.
-
-**Demais provas relacionadas localizadas**
-
-- Central: app/chamados/tests/test_central_filtro.py:53,106; test_central_rapida.py:253; test_e5b_cobrar_massa.py:105,129; test_smoke_central_limpa.py:212,383; test_painel_gestao_caracterizacao.py:58,187; test_profile_placar_rodinha.py:81 — filtros, hashes, rede, contadores e custo.
-- Selos Central: app/chamados/tests/test_selo_painel_oferece_cobrar.py:237,321; test_fila_validar_lote.py:417; test_contract_juiz_chamado.py:63; test_contract_origem_do_catalogo.py:50; test_badge_topo_coerente.py:61; test_aceite_placar_vivo.py:16; test_ui_fatia0.py:27; test_ui_fatia2_taxonomia.py:66 — portas, JS, rótulos, números e controles.
-- Resolver: app/chamados/tests/test_resolver.py:147,196,364,612; test_resolver_lavrado.py:51,390; test_resolver_lavrado_leitura_pagina.py:94,184; test_resolver_gaveta.py:118,224; test_resolver_validacao_lote.py:88,363; test_resolver_atos.py:736; test_resolver_conversa.py:53; test_porta_chamado_e3.py:148 — equivalência, caso, HE, validação, autoridade e ausência de escrita indevida.
-- Navegador Resolver: app/core/tests/test_smoke_resolver.py:358; test_smoke_resolver_lista.py:229,622; test_smoke_resolver_espera.py:117,251; test_smoke_resolver_proxima_guardada.py:101; test_smoke_resolver_portas.py:250; test_largura_cheia_campo_resolver.py:71 — navegação, gavetas, cache, rede e largura.
-- Uniformes: app/colaboradores/tests/test_smoke_uniformes.py:111,175; test_smoke_uniformes_pessoa.py:29; test_uniformes_pessoa.py:52; test_chokepoint_cadastro_gate.py:92 — gravações, cascas, Meus e escritores.
-- Selos compartilhados: app/core/tests/test_contract_busca.py:44; test_tripwire_contagem_de_pendencia.py:87; test_medida_turno_do_par.py:352,382; test_selo_volta_ao_contexto.py:349,689; test_tripwire_modo_app.py:50; test_modelo_da_casa.py:103; test_pilula_uma_medida.py:136; test_contract_template_bem_formado.py:162 — busca, autoridade, relógio, contexto, casca e estrutura.
-- A contagem congelada de ligações inclui `montar_qs_filtrado → recorte_supervisor → donos_dos_postos → esta_desligado`, uma ligação em cada trecho. Registrar diferença somente se efetivamente mudar e conferir a guarda. app/core/juizes.py:2424,2434; app/core/tests/test_piramide_dos_juizes.py:59,137.
-
-Exaustividade dos testes que chegam indiretamente a essas funções [nao verificado]. [nao verificado]
-
-## 10. RED, Pronto e defeitos plantados
-
-| Caso / entrada | Resposta e prova | Defeito a plantar |
-|---|---|---|
-| 1. Escolher A na Central; abrir as outras telas | Ambas em A; navegador, 1920/1366, mouse/teclado. x_1_aval.txt:4,23 | Ignorar sessão em uma tela |
-| 2. Trocar para B na Resolver; Voltar e seta | Central em B mesmo com `q`; testar os dois caminhos. app/templates/chamados/painel_gestao.html:597 | Deixar A na URL de volta |
-| 3. X; sair e entrar | Três telas em Todos; repetir para Sem supervisor. x_1_aval.txt:6,9 | Manter chave antiga |
-| 4. A na Resolver, casos A/B/sem dono | Lista, motivos, entregues, próxima pessoa e Validar várias coerentes; vivo/lavrado/HE decidida. app/chamados/services/resolver.py:105 | Omitir o filtro na lavra |
-| 5. Cobrar A, inclusive prévia antiga | Somente A; mudar posto entre prévia/envio; captura de envio e recusa da prévia antiga. app/chamados/views_cobrar.py:56,168 | Retirar recorte da releitura |
-| 6. B guard
-
-[truncado em 20000 de 23926 caracteres]
-
-## 01/01 21:20 · sessao efd7522c2a33 · - · - · origem=Ronald (tmux)
-
-- **2863 CRONS** — FECHAR. Marca retirada, borda usa `timezone.localdate()` e não importa testes. Sem medida individual aplicável. `app/core/management/commands/crons.py:41-55`, `app/docs/BACKLOG.md:891`.
-- **2866 FUNIL** — FECHAR entrada agregada. Em 05/11 foram conferidos 91 procedentes, nenhum travava fila 1. Cinco itens de motor exigem `!`. Catálogo individual e impacto atual [nao verificado]. `app/docs/RELATO-ARQUIVO.md:55325-55331`.
-- **2869 F-346** — Não abriu em 19/12, com zero sobreposições em 109 pessoas. Contador de órfãs e tratamento de `ValidationError` já existem. Corrida entre ciclos, trilha, relógio e lacunas de selo não têm dano atual provado. Confirmação preservada intencionalmente pelo teste existente. `app/docs/RELATO.md:7033-7036`, `app/ferias/services.py:135-165`, `app/ferias/views.py:741-757`, `app/ferias/test_remarcar_limpa_janela_f346.py:107-118`.
-- **2873 TOAST** — Produto implementa fronteira de 200 caracteres. Selo ainda incompleto. Ramo `metodo` protegido previamente por `@require_POST`. ESPERA PALAVRA para fatia ESMERIL, conforme corte vigente. `app/templates/core/_dialogo.html:61-74`, `app/core/tests/test_toast_le_o_motivo.py:25-43`, `app/escala/views_wizard.py:168-185`, `app/docs/CORTES.md:3751`.
-
-Consultas, exemplos e cruzamentos foram encaminhados ao agente principal. Nenhum desses itens abre obra independente.
-
-_3209 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
