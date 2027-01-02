@@ -33695,3 +33695,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:06 colhido PILULA-UMA-MEDIDA leva2/caca_posto/r.rc (00:04 rc=0): gaveta do posto, 6 defeitos só de tela, entram na peça, e 2 de direito e gravação, só fila
 - 00:06 DESPACHO TRES-TELAS-CACA-E-MODELO-0101-2345: a lista da L13 -> Codex construtor (construtor_trava)
 - 00:06 DESPACHO CELULAR-NAO-ESPERA-COBERTURA-0101-2350: Validar o lugar do posto -> Codex construtor; a medida em produção -> Codex sonda antes de subir
+- 00:08 colhido O280 r_f11b3/r.rc (00:06 rc=0): a segunda volta do mês fechado: 2.572 testes verdes nos três blocos, os doze defeitos pegos pelo teste certo; leitura largada em verif_f11b
+- 00:08 DESPACHO PIRAMIDE-FECHA-OS-LUGARES-0201-0010: conferência do aval -> Codex | o lote 1, Inteligência, conferido no código do dia -> Codex leitura
+- 00:08 DESPACHO SUPERVISOR-NO-CELULAR-0101-2315: a peça Validar -> Codex construtor, armado à espera da prova da cerca
