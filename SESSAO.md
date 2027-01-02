@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 04:21:17.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (65.8 MB). Acoes na janela: **1485**.
+**Medido em 02/01/2027 04:26:30.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (65.8 MB). Acoes na janela: **1487**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:23:52 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/blkla6x7t.output; python3 bin/rc_sem_colher.py; echo "juiz $?"; python3 -I logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/estado.py 8 \| tail -5 \| cut -c1-220 python3 -I - <<'P' import pathlib,time,re U=pathlib.Path('/home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F5/c78/rodad ...` |
+| 04:23:49 | Bash | Espera única pelos resultados das obras vivas | `cd /home/ronald/saas-hasner; sleep 20; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date; [ $r = 0 -o $ ...` |
 | 04:18:24 | Bash |  | `cd /home/ronald/saas-hasner; pgrep -af "hook_stop_fila1" \| head -3 \| cut -c1-120; python3 -I - <<'P' import pathlib,time U=pathlib.Path('/home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F5/c78/rodada_c/host') print('bateria', (U/'arvore_na_largada.txt').read_text().strip(), 'veredito', (U/'r.rc').read_text().strip() if (U/'r.rc').exists() else 'em curso') P for p in $(pgrep -f "^bash [^ ]*log ...` |
 | 04:18:22 | Bash | Espera única pelos resultados das obras vivas | `cd /home/ronald/saas-hasner; sleep 20; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date; [ $r = 0 -o $ ...` |
 | 04:18:20 | TaskStop |  | `-` |
