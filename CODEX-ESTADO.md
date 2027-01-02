@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 03:59** · publicado em **02/01/2027 04:00** (UTC-3)
+> Ultima resposta processada: **02/01/2027 04:01** · publicado em **02/01/2027 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 04:01 · sessao bc953a7f405b · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os RED na BASE, plantar os seis mutantes e rodar a suíte | onde: app/ponto/livro_marcacao.py:66
+
+Diff entregue na cópia, sem commit. Os seis arquivos passaram pela análise sintática estática e pelo `git diff --check`. RED, mutantes e suíte [nao verificado]. [nao verificado]
+
+## Decisões aplicadas [nao verificado]
+
+- **V-1.** As duas linhas são impressas pelo vigia. O carimbo recebe `batida_sem_toque` com esperado zero e o resultado inteiro em `livro_da_marcacao`. O leitor continua sendo `bin/fio_estado.py:125`. (`app/chamados/management/commands/vigiar_fio_morto.py:115`, `:218`, `:304`, `:319`)
+- **V-2.** O começo passa a ser a primeira meia-noite local posterior ao primeiro toque. (`app/ponto/livro_marcacao.py:66`)
+- **V-3.** Livro vazio produz `comeco=None` e mede o dia inteiro. (`app/ponto/livro_marcacao.py:67`, `:76`)
+- **V-4.** A consulta pede somente a primeira chegada por chave primária. (`app/ponto/livro_marcacao.py:66`)
+- **V-5.** Os testes exercitam o livro vazio, a batida das 2h, o primeiro toque das 4h10 e o dia seguinte com uma batida sem toque. (`app/ponto/tests/test_livro_da_marcacao.py:331`)
+
+## Teto
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| `ponto/livro_marcacao.py:66` | 2 | 4 | −2 |
+| `chamados/management/commands/vigiar_fio_morto.py:218` | 8 | 1 | +7 |
+| `ponto/tests/test_livro_da_marcacao.py:94` | 58 | 74 | −16 |
+| `chamados/tests/test_e4a2_c5_memoria.py:146` | 1 | 0 | +1 |
+| `chamados/tests/test_o261_vigia_fio.py:953` | 5 | 1 | +4 |
+| `core/tests/test_fio_mudo_placar.py:165` | 13 | 2 | +11 |
+
+Com os saldos anteriores fornecidos no brief, o livro inteiro fica em **204/240 linhas de produto e 370/370 de teste**. [nao verificado]
+
+## Conferências preservadas
+
+| Casos | Onde continuam provados |
+|---|---|
+| Férias, desligado, situação inválida, tipo inválido e corpo malfeito nas duas APIs | `app/ponto/tests/test_livro_da_marcacao.py:94` |
+| Repetido, oposto colado, reenvio e chegadas sem hora | `app/ponto/tests/test_livro_da_marcacao.py:121`, `:133`, `:148` |
+| Hora da batida e comparação com e sem livro | `app/ponto/tests/test_livro_da_marcacao.py:154`, `:225` |
+| Navegador, pendências e todas as confirmações | `app/ponto/tests/test_livro_da_marcacao.py:169`, `:177`, `:189` |
+| Falha de gravação, imutabilidade e teto de consultas | `app/ponto/tests/test_livro_da_marcacao.py:235`, `:253`, `:265`, `:283` |
+| Hora anterior, confirmação tardia e motivos | `app/ponto/tests/test_livro_da_marcacao.py:296`, `:318` |
+| Contagem normal, tipo trocado, canal nulo e vazio | `app/ponto/tests/test_livro_da_marcacao.py:342` |
+
+O enxugamento reuniu quatro testes de recusas em subcasos e incorporou o teste de contagem normal ao caso de origem. Foram retiradas também preparações redundantes da consulta. Os seletores dos testes consolidados passam a ser os indicados acima. [nao verificado]
+
+## RED-CERTO
+
+- **Caso de origem.** A consulta simulada na BASE informa uma migration anterior ao primeiro toque. A regra antiga acusaria a batida das 2h. O teste exige zero naquele dia. (`app/ponto/tests/test_livro_da_marcacao.py:332`, `:339`)
+- **Carimbo.** Na BASE falta a chave `batida_sem_toque`. O subcaso exige o par medido/esperado `(2, 0)`, o livro completo e ausência de alarme. (`app/core/tests/test_fio_mudo_placar.py:168`)
+
+Execução dos RED [nao verificado].
+
+## Seis defeitos a plantar
+
+| Trecho literal | Troca | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| `+ timedelta(days=1)` (`ponto/livro_marcacao.py:67`) | Retirar o acréscimo | Primeiro dia acusa a batida das 2h (`ponto/tests/test_livro_da_marcacao.py:339`) |
+| `order_by('pk')` (`ponto/livro_marcacao.py:66`) | `order_by('chegada')` | Chegada anterior gravada com chave posterior altera o começo (`ponto/tests/test_livro_da_marcacao.py:296`) |
+| `if primeira_chegada else None` (`ponto/livro_marcacao.py:67`) | `if primeira_chegada else fim` | Livro vazio deixa de contar a batida (`ponto/tests/test_livro_da_marcacao.py:335`) |
+| `batida_sem_toque=livro['batida_sem_toque'],` (`chamados/management/commands/vigiar_fio_morto.py:304`) | `batida_sem_toque=0,` | Número medido incorreto (`core/tests/test_fio_mudo_placar.py:169`) |
+| `batida_sem_toque=0` (`chamados/management/commands/vigiar_fio_morto.py:115`) | `batida_sem_toque=1` | Esperado incorreto (`core/tests/test_fio_mudo_placar.py:169`) |
+| `gritou = [k for k in grita if d[k]]` (`chamados/management/commands/vigiar_fio_morto.py:225`) | `gritou = [k for k in grita if d[k]] + (['batida_sem_toque'] if livro['batida_sem_toque'] else [])` | Alarme indevido (`core/tests/test_fio_mudo_placar.py:165`) |
+
+Morte dos seis mutantes [nao verificado]. A certificação cabe ao Code e ao opus verificador.
+
+**Perguntas de lei** 0.
+
+LEI-AKITA: origem=app/ponto/livro_marcacao.py:63, testemunha=primeiro toque por chave, RED=app/ponto/tests/test_livro_da_marcacao.py:331 e app/core/tests/test_fio_mudo_placar.py:168, quem-mais-le=bin/fio_estado.py:125, juizes novos=0, padrao=n/a (medida).
 
 ## 02/01 03:59 · sessao 632d21af775c · - · - · origem=Ronald (tmux)
 
@@ -592,123 +657,4 @@ Recebi as onze linhas do censo. A leitura da cópia e das leis não foi executad
 
 O anexo registra os trechos históricos, mas não contém a contagem de pessoas e dias em produção. Para todos os itens, o impacto permanece [nao medido].
 
-## 02/01 03:00 · sessao 560430d4060a · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: fechar o registro do corte e fixar o fuso do teste | onde: app/docs/PENDENTES_RONALD.json:622, app/chamados/tests/test_porta_chamado_ciclo.py:494
-
-## 1. Decisões do pedido
-
-| Decisão | Veredito | Prova |
-|---|---|---|
-| U-1 | Cumprida | `app/core/feriados.py:108` |
-| U-2 | Cumprida | `app/colaboradores/models.py:1152`, `app/colaboradores/services/uniformes.py:214` |
-| U-3 | Cumprida | `app/ponto/management/commands/escalonar_chamados_supervisao.py:25` e `:53` |
-| U-4 | Cumprida | `app/core/feriados.py:57` e `:101` |
-| U-5 | Condições e carimbos preservados, com ressalva na questão 7. | `app/ponto/management/commands/escalonar_chamados_supervisao.py:100`, `:114`, `:149`, `:188` |
-| U-6 | Registro de código cumprido. Fechamento documental pendente. | `app/core/juizes.py:329`, `app/docs/PENDENTES_RONALD.json:622` |
-| U-7 | Literal no código cumprido. | `app/core/juizes.py:329` |
-
-**Bloqueio 1.** O item (3) do aval exige retirar o registro aberto em 24/09. Ele continua aberto, assim como FERI-11. Também falta inscrever o corte autorizado em `CORTES.md`, exigido pela trava de juiz novo. O construtor corretamente reservou essa tarefa à sessão, mas o lote ainda precisa dela para pousar. `app/docs/PENDENTES_RONALD.json:622`, `app/docs/BACKLOG.md:3413`, `bin/tests/test_juiz_novo_tem_corte.sh:47` e `:81`.
-
-## 2. Números do mês e do uniforme
-
-A fórmula anterior e a atual são equivalentes para as datas dos dois consumidores. Procurei um contraexemplo nos casos pedidos. `app/core/feriados.py:110`, `app/colaboradores/models.py:1158`, `app/colaboradores/services/uniformes.py:214`.
-
-| Caso | Resultado antes e depois |
-|---|---|
-| Setembro de 2026, sem feriado | 22 |
-| Com feriado nacional em segunda | 21 |
-| Feriado no sábado | 22 |
-| Dezembro, feriado municipal sem município | 23 |
-| Município correspondente | 22 |
-| Município diferente | 23 |
-
-Prova dos números esperados em `app/colaboradores/tests/test_dia_util_pelo_feriado.py:27`.
-
-- Estadual desconta somente quando a UF corresponde. `app/core/feriados.py:62`.
-- Calendário vazio continua válido e não provoca nova consulta. `app/core/feriados.py:82` e `:111`.
-- Uniforme conserva o intervalo `(pedido_em, hoje]` e reutiliza o calendário carregado pelo chamador. `app/colaboradores/services/uniformes.py:215` e `:240`.
-- VA exibido no financeiro é calculado pelo valor mensal multiplicado pelos ativos. Sua fórmula também permanece intacta. `app/inteligencia/views.py:83`.
-
-Nenhuma divergência numérica encontrada por leitura. Resultado em produção [nao verificado].
-
-## 3. Fuso do aviso
-
-O único chamador de `_em_janela_comercial` fornece `timezone.now()`. Com `USE_TZ=True`, o instante possui fuso. Não encontrei caminho ativo que entregue `dt` sem fuso. `app/config/settings/base.py:95`, `app/ponto/management/commands/escalonar_chamados_supervisao.py:35` e `:53`.
-
-O cron pertence ao host e dispara nos minutos 02, 07, ..., 57, durante todas as horas. O código registra que o horário local do host correspondia ao de São Paulo em 17/11. O fuso efetivo atual do host é [nao verificado]. `app/config/crons.py:425`, `:2115`, `bin/gerar_estado.py:250`.
-
-A janela comercial agora depende da zona padrão do Django, independentemente do fuso do agendador. `app/ponto/management/commands/escalonar_chamados_supervisao.py:27`.
-
-## 4. Outros leitores
-
-Não encontrei outro consumidor que reproduza integralmente o predicado comercial de `dia_util`. Os candidatos encontrados respondem a outras perguntas.
-
-| Local | Pergunta |
-|---|---|
-| `app/escala/models.py:1093`, `:1100`, `:1117`, `:1120`, `:1125` | Dia de trabalho conforme a escala. Outra. |
-| `app/escala/models.py:1662` | Feriado transforma o dia em folga daquele vínculo. Outra. |
-| `app/ponto/motor_calculo_v2.py:1081` | Folga semanal da jornada. Outra. |
-| `app/ponto/management/commands/gerar_batidas_smoke_motor.py:143` | Dia de trabalho numa escala simulada. Outra. |
-| `app/escala/services/meio_periodo.py:91`, `:172` | Meio período no sábado ou domingo. Outra. |
-| `app/ponto/management/commands/fechar_chamados_meio_periodo.py:69` | Seleção de chamados de fim de semana. Outra. |
-| `app/config/crons.py:2506` | Compatibilidade com o agendamento do cron. Outra. |
-| `app/core/management/commands/pipeline_placar.py:34` | Disparos esperados do cron. Outra. |
-| `bin/trava.sh:29` | Janela de deploy financeiro, distinguindo sábado e domingo. Outra. |
-| `app/templates/escala/wizard_tipo_escala.html:290` | Cadastro de horários por dia da semana. Outra. |
-| `app/templates/escala/plano_folgas.html:288` | Conferência de folga no domingo. Outra. |
-| `app/templates/colaboradores/partials/_calendario_grade.html:69` | Separação visual da semana. Outra. |
-| `app/templates/core/exclusao_dados.html:43` | Informação textual sobre prazo LGPD. Nenhuma contagem. |
-
-A mensageria delega a pergunta sobre meio período ao core. `mensageria/nucleo/ferramentas.py:2081`, `mensageria/nucleo/core_client.py:202`, `app/api/views_mensageria.py:1390`.
-
-Ocorrências de `date__week_day` ou `__week_day` no código de produto não foram localizadas [nao verificado por execução].
-
-## 5. Registro e mapas
-
-O registro está coerente. A composição declarada existe na chamada `dia_util → eh_feriado`. Ambas são autoridades de camada 1, combinação permitida para perguntas distintas. `app/core/juizes.py:1532`, `:1606`, `:1657`, `app/core/feriados.py:111`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:62`.
-
-Os três documentos derivados concordam quanto às famílias alteradas. Feriado/prazo tem 7 juízes, 1 pergunta sem juiz e 10 pendentes. Tela tem 13, 1 e 104. `app/docs/MAPA-JUIZES.md:202`, `app/docs/MAPA.md:101`, `app/docs/ARQUITETURA.mmd:377` e `:388`.
-
-O fechamento do corte continua sendo o bloqueio 1.
-
-## 6. Testes [nao verificado]
-
-| Teste | Resultado previsto contra a BASE | [nao verificado]
-|---|---|
-| Janela comercial | Falha em 05h, 07h59, 16h, 17h59 e feriado nacional. |
-| Duas disputas | Falha por realizar zero consultas de feriado. |
-| Mês | Falha porque a autoridade simulada não controla a contagem. |
-| Uniforme | Falha pelo mesmo motivo. |
-| Contrato e pirâmide | Falham pela ausência da delegação, inscrição e camada. |
-
-Provas em `app/chamados/tests/test_porta_chamado_ciclo.py:488` e `:514`, `app/colaboradores/tests/test_dia_util_pelo_feriado.py:43`, `app/colaboradores/tests/test_uniformes.py:140`, `app/ponto/tests/test_contract_juiz_feriado.py:89`, `app/core/tests/test_piramide_dos_juizes.py:132`. Execução [nao verificado].
-
-**Bloqueio 2.** O teste fixa UTC-3, mas deixa livre `settings.TIME_ZONE`. A régua de relógio desloca essa configuração para `Pacific/Kiritimati`. [nao verificado]
-
-Exemplo determinístico. O subcaso de 04/01 às 08h de Brasília congela 11h UTC. Na zona da sonda, corresponde a 05/01 às 01h, fechando a janela quando o teste espera aberta. O teste precisa fixar a configuração de fuso junto do instante. `app/chamados/tests/test_porta_chamado_ciclo.py:490` e `:494`, `bin/regua_relogio.sh:19` e `:37`.
-
-Os instantes dos testes novos estão congelados. Não identifiquei dependência da data real de execução nas suas asserções. `app/chamados/tests/test_porta_chamado_ciclo.py:495` e `:513`, `app/colaboradores/tests/test_uniformes.py:141`, `app/colaboradores/tests/test_dia_util_pelo_feriado.py:45`.
-
-08h, 18h e a independência do N5 já eram verdes na BASE e servem como controles. `app/chamados/tests/test_porta_chamado_ciclo.py:490` e `:506`.
-
-## 7. Mensagem do commit [nao verificado]
-
-- **Das 5h às 15h de Brasília** — correta para UTC-3. O limite superior é exclusivo. `app/ponto/management/commands/escalonar_chamados_supervisao.py:28` e regra anterior fornecida em x_3.
-- **Fila 1.** A frase «há mais de quatro horas» é imprecisa. Exatamente quatro horas já habilitam N4. `app/chamados/catalogo/motor.py:79`, `app/ponto/management/commands/escalonar_chamados_supervisao.py:172`.
-- **Fila 2.** Os demais níveis mantêm seus horários na execução normal. Entretanto, a nova consulta de feriado ocorre antes do laço inteiro. Uma falha nessa consulta interromperia também os outros quatro níveis. Ocorrência efetiva [nao verificado]. `app/ponto/management/commands/escalonar_chamados_supervisao.py:53`, `app/core/feriados.py:82`.
-
-## 8. Tetos
-
-Pela primeira coluna do numstat fornecido em x_3:
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 24 | 35 |
-| Teste | 70 | 70 | [nao verificado]
-
-Dentro do teto, excluídos os documentos derivados. Numstat independente [nao verificado].
-
-**Saldo:** os dois bloqueios são de fechamento do aval e certificação do teste. Nenhum erro novo de número, direito ou gravação foi demonstrado pela leitura do caminho de produto. `app/colaboradores/models.py:1152`, `app/colaboradores/services/uniformes.py:214`, `app/ponto/management/commands/escalonar_chamados_supervisao.py:172`.
-
-_3397 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
