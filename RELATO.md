@@ -1,3 +1,7 @@
+AVISO AO RONALD (05:56 02/01): PRECISO DO SEU SIM PARA RECRIAR O BANCO DE ENSAIO. É o conserto do ensaio que caiu esta madrugada. Está pronto: 12 linhas de código e 7 de teste, cinco defeitos plantados pegos, leitura final aprovada. O banco de ensaio passa de 64 para 256 MB de memória para consultas em partes.
+POR QUE PERGUNTO: esse tamanho só muda recriando o contêiner `sombra_db`, que não fui eu que criei. Os dados ficam num disco à parte, que não é tocado, e a produção não para. Leva cerca de dois minutos, com o ensaio parado.
+RESPOSTA, uma letra: (a) PODE RECRIAR, depois que o comboio c78 subir, guardando os dados: é o que eu recomendo; (b) NÃO AGORA: fica como está, e o ensaio pode cair de novo em qualquer noite e segurar a subida do dia seguinte.
+
 AVISO AO RONALD (05:20 02/01): O ROBÔ CHAMA DE "FERIADO QUE A GRADE NÃO LEU" O PLANTÃO QUE A PESSOA TINHA DE FAZER. Quando alguém pergunta ao robô por onde começar, ele separa os chamados por causa. Todo chamado em dia de feriado cai nessa causa, que é culpa do sistema, mesmo que a pessoa estivesse escalada. Hoje são 150 chamados de 95 pessoas; li 60, de 33 pessoas, e nos 60 havia trabalho previsto. O certo seria a causa do dia, por exemplo "dia sem declaração", que é da supervisão. Não muda folha, e a tela da Resolver não usa essa separação.
 RESPOSTA, uma letra: (a) CONSERTAR agora, numa volta, até 25 linhas de produto e 40 de teste: a causa passa a perguntar a quem já sabe se o feriado dispensava a pessoa; é o que eu recomendo. Pergunto porque o conserto é da obra dos juízes, e você mandou que os consertos dela esperem a sua palavra. (b) FICA NA FILA.
 SEM PERGUNTA, e já em obra: a mesma separação demora de 4 a 8 minutos, e o robô desiste em 45 segundos. Por isso "por onde começo?" nunca tem resposta. O placar do topo também usa essa conta, a cada 5 minutos, e ela ocupa o sistema quase o tempo todo. O resultado não muda, só a demora.
@@ -20334,6 +20338,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 06:03:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d7735f63e7 (446 car., na trilha privada)
+
 **02/01 05:39:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d5f6329914 (1096 car., na trilha privada)
 
 **02/01 04:57:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a12e1ffe15 (1310 car., na trilha privada)
@@ -34128,3 +34134,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:51 PUXADA PIRAMIDE-DOS-JUIZES -> vaga livre: construtor_juiz4b, volta 2 de 2 do lote 4; FILA-POR-CAUSA-EM-LOTE na outra vaga (construtor3)
 - 05:51 DESPACHO ENTRADA-LOTE80-0201: 15 linhas da fila antiga -> Codex leitura
 - 05:55 colhido FILA-POR-CAUSA-EM-LOTE construtor3/r.rc (05:52 rc=0): 36 de 45 e 89 de 90 linhas; na fila real, 6.241 chamados em 32 s contra 298 s do placar de hoje, e 0 de 1.041 em causa diferente; prova r3 com nove defeitos e leitura do Codex em curso
+- 05:56 colhido PIRAMIDE-DOS-JUIZES construtor_juiz4b/r.rc (05:53 rc=0): a conferência da Folha voltou; 9 de 10 e 60 de 60 linhas; prova curta r_juiz4c com dois defeitos
+- 05:56 colhido SOMBRA-MEMORIA-COMPARTILHADA laudo_memoria1: APROVADO, bloqueia 0, fila 5; merge e recriação do contêiner no mesmo ato, depois do c78; espera o sim do Ronald
+- 05:58 colhido ENTRADA-LOTE80-0201 r.rc (05:56 rc=0): 15 linhas lidas, nenhuma obra abre; duas esperam palavra, duas vão à lista do DP
+- 05:58 PUXADA IMPORT-TARDIO-PREMISSA-DO-TOPO -> vaga livre: construtor1, o conferente passa a ver o módulo lido tarde
+- 06:01 colhido FILA-POR-CAUSA-EM-LOTE r3/r.rc (05:58 rc=0): 209 testes verdes e os nove defeitos pegos
+- 06:01 colhido FILA-POR-CAUSA-EM-LOTE verif1/r.rc (05:58 rc=0): dois pontos; a frase do commit corrigida, e o teste que falta vai à fila, com 20 chamados reais conferidos; vai no c81
+- 06:01 colhido PIRAMIDE-DOS-JUIZES r_juiz4b/r.rc (05:58 rc=0): três corridas limpas e sete defeitos pegos
+- 06:01 colhido PIRAMIDE-DOS-JUIZES r_juiz4c/r.rc (05:58 rc=0): a conferência da Folha, limpa e com os dois defeitos pegos
+- 06:01 colhido PIRAMIDE-DOS-JUIZES r_juiz3d/r.rc (05:59 rc=0): o lote do dia útil, com os onze defeitos pegos
+- 06:03 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_b2/suite/r.rc (06:02 rc=0): a inteira do comboio c80 verde, 23.958 testes; falta a conferência dos elos, em curso, e a bateria depois das 09:20
+- 06:03 DESPACHO ENTRADA-LOTE81-0201 e ENTRADA-LOTE82-0201: 30 linhas da fila antiga -> Codex leitura
