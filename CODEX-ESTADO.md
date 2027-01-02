@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:16** · publicado em **01/01/2027 21:15** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:17** · publicado em **01/01/2027 21:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:17 · sessao 8762919c0ae0 · - · - · origem=Ronald (tmux)
+
+Central conferida e referências enviadas ao agente principal. Os pontos decisivos são:
+
+- Reaproveitar `recorte_supervisor`, `donos_dos_postos`, `postos_e_donos` e `supervisores`, compartilhando a leitura dos donos. `app/colaboradores/services/estrutura.py:242-270`, `app/core/views_supervisao_campo.py:24-86`.
+- Marcar exclusivamente a mudança do campo e o X, pelo cabeçalho HTMX. Preservar `supervisor_id=` em Todos ao alternar o modo. `app/templates/core/_filtro_campos.html:33-38`, `app/templates/chamados/painel_gestao.html:304-308,357`.
+- Retirar o supervisor do endereço da Central na ida para Resolver e marcar ambos os endereços. `app/templates/chamados/painel_gestao.html:595-613`.
+- Provar a volta com a escolha atual, inclusive restauração pelo navegador. O teste existente exige o endereço antigo. `app/chamados/tests/test_smoke_central_abre_resolver.py:74-85`.
+- Arquivados e Validar em lote da Central são portas avulsas de universo próprio, atualmente sem recorte de supervisor. `app/chamados/views_arquivar.py:174-201`, `app/chamados/views_cobrar.py:456-474`.
+- Estimativa da Central de 13 a 24 linhas de produto, além do helper compartilhado, e 32 a 60 de teste [nao verificado]. [nao verificado]
+
+## 01/01 21:16 · sessao 2d674f4cecf4 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie do item (10) | onde: app/colaboradores/views.py:1171
+
+**a) Conferência por assunto**
+
+- **(10) Verde.** A gaveta conta batidas brutas e omite os dados de login e aplicativo. A correção usa fontes existentes. `app/colaboradores/views.py:1171`, `app/colaboradores/views.py:1233`, `app/colaboradores/services/detalhe.py:49`, `app/core/canal.py:19`.
+- **(8) Verde.** A página solta está registrada na fila. A própria view contém a gravação, a permissão e o retorno que precisam ser tratados. `app/docs/BACKLOG.md:3598`, `app/colaboradores/views.py:3308`.
+- **(1) a (7) Verde.** As emendas expressas autorizam a escolha na sessão e sua extensão às três telas. O contorno azul continua valendo. `app/docs/CORTES.md:4804`, `app/docs/CORTES.md:3890`, `app/docs/CORTES.md:4883`, `CLAUDE.md:214`.
+
+**b) LEIS-UI**
+
+- L1, L2 e L6 exigem recorte coerente entre lista, contadores e ações, com componente e aplicador comuns. Compatível com o aval. `app/docs/LEIS-UI.md:12`, `:23`, `:68`.
+- A volta ao contexto deve usar o juiz existente `destino_volta`. `app/docs/CORTES.md:1021`, `app/core/respostas.py:80`.
+- O X é permitido. Deve produzir a ação anunciada e, se for ícone, seguir a L10. `app/docs/LEIS-UI.md:39`, `:121`.
+- Limpar normalmente apaga todos os filtros. O item (4) autoriza expressamente preservar Supervisor nas duas telas. `app/core/filtro.py:306`, `app/core/tests/test_contract_filtro_universal.py:232`.
+- A aparência está autorizada nos limites escritos. L12 e L13 são respeitadas. `app/docs/LEIS-UI.md:203`, `:216`.
+
+**c) Caminhos proibidos**
+
+- **(8) Sim.** As três entradas chegam à mesma porta. É possível corrigir formulário, recusa e retorno em colaboradores, usando o juiz de destino existente. `app/ponto/services/diagnostico_escala.py:222`, `app/escala/services/cadastro_realidade.py:906`, `app/colaboradores/urls.py:97`.
+- **(1) a (7) Sim.** Os pontos de intervenção estão em chamados, colaboradores, core e seus templates. `app/chamados/views_resolver.py:144`, `app/chamados/services/resolver_lavrado.py:122`, `app/chamados/views_cobrar.py:56`, `app/colaboradores/views_uniformes.py:45`.
+
+**d) Sessão**
+
+- Sim, é uma gravação na tabela de sessões existente. O aval autoriza expressamente essa única escrita nos itens (1) e (2) e no Proibido. `app/config/settings/base.py:144`, `CLAUDE.md:214`.
+
+**e) VEZ e TETO**
+
+- Corretos conforme o aval fornecido. Primeiro (10), depois (8), depois (1) a (7), respeitando as vagas e o comboio montado. Tetos respectivos de 15/35, 40/70 e 150/260, com 1, 1 e 2 voltas. `CLAUDE.md:214`, `:277`, `.claude/skills/raias-e-pouso/SKILL.md:44`.
+
+**Observações**
+
+1. O aval literal foi lido pelo anexo da mensagem. Sua presença na cópia, o hash Git e o estado do c77 estão [nao verificado].
+2. Os números de produção, a contagem de pessoas do Vincular e a marcação RESPONDIDA do item (9) estão [nao verificado].
+3. O cumprimento dos tetos depende do diff do construtor. [nao verificado].
+4. A regra do B3 também admite liberação por opus independente em caso de ERRO-BOBO. A sessão pode reservar a liberação ao Ronald. `.claude/skills/paradas-e-avais/SKILL.md:23`.
+5. Se houver alteração em JavaScript comum ou template base, observar o portão de smoke nas duas cascas. `.claude/skills/front-ui/SKILL.md:15`.
+
+**Os três assuntos seguem.** `CLAUDE.md:214`.
 
 ## 01/01 21:16 · sessao 1a664dba36e0 · ENTRADA-LOTE66-0101 · leitura · origem=Code
 
@@ -775,99 +827,4 @@ Consultas somente de leitura, referências complementares e limites encaminhados
 
 Consultas, exemplos e referências completos enviados à consolidação. Nenhum corte específico de espera por palavra foi encontrado para os itens 2801/2802 [nao verificado].
 
-## 01/01 20:55 · sessao f5beb609f40f · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 7 | proximo: corrigir repouso de célula editada em feriado | onde: app/ponto/calculador/cadastro.py:69
-
-**BLOQUEIO**
-
-1. D-4. Escala antiga 6x1, domingo de folga fixa, feriado na quinta, vínculo que trabalha em feriados. Quinta transformada em folga por edição humana. Cinco dias trabalhados, 120 extras autorizadas. Esperado 120×2/5 = **48**. Publicado 120×1/5 = **24**. O cálculo aritmético ignora a edição humana, embora ela seja a autoridade do dia. `cadastro.py:67-69`, `escala/models.py:1363-1367`, `ponto/portas/celula.py:799-808`, `ajustes_semanais.py:152-154`.
-
-**CONTRATO**
-
-- D-1. Cumpre por leitura. Nove campos, competência herdada, uma resposta por semana. Teste repete com mapas invertidos. `ajustes_semanais.py:16,129,160-161`, `test_v3_ajustes_semanais.py:53-54`. [nao verificado]
-- D-2. Domingo escolhe a fórmula. Cadastro ausente deixa resultado nulo. `ajustes_semanais.py:137-146`, `test_v3_ajustes_semanais.py:213`.
-- D-3. Origem correta. Terça com 120 extras, 120/6 = 20. `ajustes_semanais.py:149-154`, `test_v3_ajustes_semanais.py:201-202`.
-- D-4. Bloqueio acima. Folga marcada em feriado e admissão receberam as curas esperadas. `test_v3_cadastro_por_dia.py:120-122`, `test_v3_ajustes_semanais.py:212`.
-- D-5. Gabarito simples correto. 60 diários + 120 semanais = 180; reflexo 30. Composição das pendências permanece encaminhada à 11a. `ajustes_semanais.py:118-144`, `test_v3_ajustes_semanais.py:219`.
-- D-6. Falta, suspensão ou duas faltas produzem uma perda semanal, reflexo zero. Atraso de seis minutos conserva. `ajustes_semanais.py:135-147`, `test_v3_ajustes_semanais.py:204-207`.
-- D-7. Sumiço e turno aberto deixam base conhecida de 120, descanso e reflexo nulos. Falta decidida prevalece. `ajustes_semanais.py:145-147`, `test_v3_ajustes_semanais.py:207-211`.
-- D-8. SDF e ciclos excluídos com causa. `ajustes_semanais.py:19-24,132-134`, `test_v3_ajustes_semanais.py:226-227`.
-- D-9. Horista nos gabaritos corretos. 2.400/6 = 400; (2.700−180)/6 = 420. `ajustes_semanais.py:155-159`, `test_v3_ajustes_semanais.py:228-232`.
-- D-10. Semana vazia conservada, 0/6 = 0. `ajustes_semanais.py:145-154`, `test_v3_ajustes_semanais.py:210`.
-- D-11. Uma resposta adicional por semana, porta incluída no selo. `diff_calculador.py:116-117`, `test_s5b_porta_unica.py:68-91`.
-- D-12. Parcial. Comparações diretas de minutos ainda presentes, conforme FAMILIA. `ajustes_semanais.py:119,141,144,154`.
-
-**ORIGEM, ESPERA E BASE**
-
-- Origem antiga confirmada, 120×2/5 = 48. Com falta na quinta, zero nas duas fórmulas. `motor_calculo_v2.py:3964-3989`, `test_v3_ajustes_semanais.py:202-205`.
-- Pendências isoladas de 120 comuns dão 20. Pendência isolada de folga dá zero. Feriado com falha de consulta pode ficar pendente. `test_v3_ajustes_semanais.py:220-223`, `he_diaria.py:88-101`.
-- Pendências juntas, em qualquer posição, com todas as decisões pendentes: cinco dias de 528, 60 extras comuns, 120 de folga e 120 de feriado. Excedente 420. Reflexo pendente (420−240)/6 = 30. Autorizando tudo, 60 diários + 120 semanais dão os mesmos 30. `ajustes_semanais.py:94-105,118-144`.
-- Contracaso já destinado à 11a. Segunda com 120 pendentes, sexta recusada e sábado com 60 pendentes. Publica 120/6 = 20; autorizando as pendências, 180/6 = 30. `ajustes_semanais.py:94-105,144`, `x_6_leitura_anterior.md:5`.
-- Cotas de folga e dobra autorizadas ficam fora da base. Intervalo indenizado sai dos trechos disponíveis à semana. 2.580 trabalhados, 60 indenizados, extra semanal zero. `ajustes_semanais.py:31-39,118`, `test_v3_ajustes_semanais.py:130-133`.
-
-**DIVISÃO ANTIGA E VIRADA**
-
-- Folga fixa e mensal são reconhecidas. Folga mensal em feriado também. Feriado que suprimiu trabalho fica fora. Célula editada em feriado falha no caso do bloqueio. `escala/models.py:1094-1117,1598-1609,1655-1660`, `cadastro.py:69`.
-- Dia trabalhado, inclusive folga trabalhada, entra no divisor. Feriado parado em dia previsto fica fora de ambos. Domingo feriado originalmente de folga permanece repouso. `ajustes_semanais.py:151-154`.
-- Dia abonado integralmente em dia previsto fica fora dos dois lados. 120×2/4 = 60. `test_v3_ajustes_semanais.py:208-210`.
-- Admissão e desligamento filtrados pela lavratura. Exemplo de admissão corrigido, 120/4 = 30. Intermitente tem cadastro sem dia previsto e os dias trabalhados são retirados dos repousos. `lavratura_dia.py:45-47`, `test_v3_ajustes_semanais.py:212`, `escala/models.py:1079-1082`.
-- Campo novo sem consulta adicional por leitura. Tipo de escala carregado, folgas em mapa e feriados em conjunto. `cadastro.py:21-22,34-45,69`, `escala/models.py:1573-1580,1690-1692`.
-- Virada preserva seleção, ordem e conteúdo das linhas diárias por leitura estática. Faltas, abonos e justificativas carregados desde `lo`. `diff_calculador.py:85-105`, `pontualidade.py:22-68`, `lavratura_dia.py:45-47`.
-- `_fora_da_semana` preserva a precedência anterior de ciclo sobre SDF e a classificação do ciclo misto. `ajustes_semanais.py:19-24,59-62`, `x_1_peca.patch:19`.
-- Único chamador de produto localizado no comando. Selo captura chamadas diretas e apelidos comuns. Atribuição anotada escapa. `diff_calculador.py:116`, `test_s5b_porta_unica.py:68-100,685-706`.
-- Teto informado, 74/75 produto e 66/66 teste. `x_7_construtor.md:9-19`. Numstat independente [nao verificado]. [nao verificado]
-- Placar fornecido registra 24 defeitos plantados capturados. `x_5_placar.txt:4-28`. Execução independente [nao verificado].
-
-**FILA — 7**
-
-1. Testar mudança de quantidade de repousos durante a semana. `ajustes_semanais.py:137`.
-2. Testar ordem e competência de várias semanas. `test_v3_ajustes_semanais.py:195-197`.
-3. Teste recompõe a lavratura e mascara eventual entrega de `{}` pelo comando. `test_v3_ajustes_semanais.py:50-54`. [nao verificado]
-4. Cobrir apelido por atribuição anotada no selo. `test_s5b_porta_unica.py:703-706`.
-5. Identificar mistura de SDF com escala semanal na causa. `ajustes_semanais.py:24`.
-6. Acrescentar férias, afastamento, desligamento e semana inteira fora do vínculo aos gabaritos. `test_v3_ajustes_semanais.py:208-213`.
-
-**FAMILIA**
-
-7. Comparações diretas de restos inferiores a um segundo. `ajustes_semanais.py:119,141,144`, `pontualidade.py:73`.
-
-## 01/01 20:53 · sessao 7efda8845397 · AEJ-GERADOR · verificador · origem=Code
-
-TRIAGEM: segue | onde: app/ponto/services/aviso_da_batida.py:68
-
-**1. O fato existe.** As duas APIs chamam `aviso_do_dia` sem passar a data compensada. A função consulta `timezone.localdate()` e pode encontrar a licença do dia seguinte. Muda o campo `aviso` da resposta, preservando o horário da marcação. `app/ponto/services/aviso_da_batida.py:68-89`, `app/api/views_core.py:811-822`, `app/api/views.py:828-839`.
-
-A reprodução específica da virada permanece [nao verificado].
-
-**2. O aval autoriza exatamente esse caso.** O item (2) diz: “As outras leituras do relogio no mesmo pedido podem ver os milesimos que o livro gastou, ate na virada do dia” e “Nao se muda codigo por causa delas.” `x_3_aval_ultima_volta.txt:6`.
-
-O aval posterior mantém essa autorização. Seu item (5) exige compensar a hora da batida. A EMENDA preserva a prova anterior e termina com “O resto vale.” O TETO restringe o bloqueio a “batida ou resposta diferente na prova do item (3)”. `x_4_aval_toda_confirmacao.txt:9,12,16`.
-
-Revogação do item (2) [nao verificado]. O texto dos dois avais sustenta sua manutenção.
-
-**3. O tamanho.** Os onze minutos são artificiais. A medição fornecida registra:
-
-- Geral: p95 de 2,89 ms.
-- Linhas do livro: p95 de 3,87 ms.
-- Primeira confirmação: p95 de 1,42 ms.
-- Pior tempo observado: 15,63 ms, correspondente aos últimos 0,01563 segundo antes da meia-noite. `x_5_tempo_medido.txt:8-11`.
-
-A rede já introduz espera no `fetch`. A configuração do servidor registra inclusive um incidente histórico com fila de 30 segundos. `app/templates/ponto/bater_ponto_v2.html:393-396`, `app/gunicorn.conf.py:6-21`. Latência atual da rede, fila atual e limite máximo real do livro [nao verificado].
-
-**4. A hora gravada fica compensada, inclusive na virada**, pela subtração da duração medida após o `atomic`. `app/ponto/livro_marcacao.py:25-40`, `app/api/views.py:530`, `app/api/views_core.py:508`, `app/ponto/services/triagem_batida.py:645`.
-
-`test_RED_hora_da_batida_sem_o_tempo_do_livro` prova 660 segundos de demora nas três portas. `test_RED_com_e_sem_o_livro` compara respostas completas com relógio parado e tipo e horário com demora. `app/ponto/tests/test_livro_da_marcacao.py:152-165,242-250`. Teste específico atravessando meia-noite [nao verificado].
-
-**5. As nove linhas da fila:**
-
-- **1, 2 e 9:** contagens informativas e subida do vigia. O aval declara que “numero informativo do vigia nao seguram”. `x_4_aval_toda_confirmacao.txt:7,16`.
-- **3:** conflito possível de unicidade, mas o formulário examinado não envia hora do aparelho. Produtor real que perca toque assim [nao verificado]. `app/templates/ponto/triagem/apto.html:86-103`, `app/ponto/models.py:132-136`.
-- **4 e 5:** primeiro acesso destinado à parte 3. Problema efetivo com sessões antigas [nao verificado]. `x_4_aval_toda_confirmacao.txt:10`.
-- **6:** transação externa pode desfazer a inserção. Produtor normal nessa condição [nao verificado]. `app/ponto/livro_marcacao.py:38-39`.
-- **7:** presença efetiva de dado pessoal [nao verificado]. `app/ponto/livro_marcacao.py:29-35`.
-- **8:** a medição fornecida atende ao limite de 20 ms. `x_5_tempo_medido.txt:8-11`.
-
-Nenhum bloqueio da fila ficou demonstrado pelos critérios dos dois avais. `x_3_aval_ultima_volta.txt:14`, `x_4_aval_toda_confirmacao.txt:16`.
-
-_3182 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3184 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
