@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:22** · publicado em **02/01/2027 01:22** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:23** · publicado em **02/01/2027 01:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:23 · sessao 23b6cc88f7d5 · - · - · origem=Ronald (tmux)
+
+NK31 segue aberto. `empates()` considera todas as aplicações ativas, enquanto o juiz exige datas de vigência presentes e intervalo inclusivo. `app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:279-294`.
+
+**Brief**
+
+`leitores:`
+
+- `app/core/views_config.py:377-390` — entrega o dia da consulta e recebe os empates.
+- `app/templates/core/config/aplicacoes.html:67-84` — alerta e marca as linhas empatadas.
+- `app/core/regua_cct.py:433-447` — preserva a seleção vigente para folha.
+
+`escritores:`
+
+- `app/core/services/aplicacao_convencao.py:100-157` — cadastro e desativação.
+- `app/core/views_config.py:275-332` — grava as datas da convenção.
+
+`decisoes:`
+
+- Aplicação ativa vencida, futura ou sem uma das datas fica fora do empate.
+- Duas aplicações ativas vigentes do mesmo nível geram um alerta, com as duas linhas marcadas.
+- A view entrega hoje, pelo relógio local, ao serviço. Extrair o predicado puro do juiz, mantendo também seu uso original. `app/core/regua_cct.py:279-294`, `app/config/settings/base.py:95-97`.
+
+RED na `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:91`: testar data vencida, futura, ausente e limites inclusivos. Plantar retirada do predicado, limites exclusivos, uso de data diferente de hoje e inclusão das linhas vencidas nos badges.
+
+Os testes atuais dos alarmes O223 e O309 usam vigência fixa até 31/01/2028. Em 02/01/2027, devem preservar suas respostas. Fixar o relógio nos casos que dependem de hoje. `app/core/tests/test_o223_porta_humana_da_aplicacao.py:58,140-166`, `app/core/tests/test_o309_a_tela_da_aplicacao_diz_o_piso_legal.py:34,91-129`. Execução [nao verificado].
+
+Estimativa de produto, 5 linhas em `regua_cct.py`, 4 no serviço, 3 na view e 1 no BACKLOG. Testes, 17–24 linhas. [nao verificado]. [nao verificado]
+
+A sonda fornecida registra zero divergências e universo zero. A quantidade atual de pessoas permanece [nao verificado]. A consulta de produção proposta foi enviada ao agente principal, com contagem exclusiva de níveis, badges e pessoas associadas.
+
+A pergunta sobre a data de referência do aviso de `app/docs/BACKLOG.md:1830` está respondida pelo aval fornecido. A seleção histórica da aplicação permanece objeto de outra obra bloqueada por lei, `app/docs/BACKLOG.md:1865`, `app/docs/RELATO.md:17810`.
 
 ## 02/01 01:22 · sessao 9e518fe9481f · O280 · verificador · origem=Code
 
@@ -1234,32 +1267,4 @@ RESUMO: verde | fila 3 | proximo: leitura final e conferência do verde integral
 
 Fila anterior de três pontos mantida. Anexo x_2_leitura_anterior.md, seção 5.
 
-## 02/01 00:52 · sessao a42dd14bc6a8 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
-
-RESUMO: achado | bloqueia 1 | fila 1 | proximo: repetir a sonda com arquivos de acesso disponíveis | onde: app/core/urls.py:44
-
-**1. Números da sonda**
-- Zero arquivos lidos, zero linhas examinadas e zero acessos registrados. [dado fornecido]
-- Chrome, Safari, Firefox, Edge e demais navegadores: zero acessos observados em qualquer versão, inclusive abaixo dos limites indicados. [dado fornecido]
-- Período coberto e dias sem acesso: [nao verificado]. A sonda não examinou nenhum arquivo.
-- A ausência de acessos observados não prova que não existe TV antiga. [nao verificado]
-
-**2. Rota e guarda**
-- Exige usuário autenticado, ativo, superusuário ou com permissão `rbac_ver_painel_situacional`. app/core/views.py:776-780; app/colaboradores/mixins.py:348-366.
-- Supervisão, DP e TI recebem essa permissão por padrão. Permissões efetivas em produção [nao verificado]. app/colaboradores/mixins.py:395-426.
-- Encontrei uma única rota para a tela, com filtro opcional de empresa. app/core/urls.py:44; app/core/views.py:789-795.
-
-**3. Compatibilidade**
-- A sintaxe mais recente é `?.` (ES2020). Chrome 80, Safari 13.1, Firefox 74 e Edge 80, conforme os limites fornecidos. app/static/js/hasner-ui.js:66.
-- Também existem `const`, funções de seta e template literals (ES2015), além das APIs `closest` e `NodeList.forEach`. app/static/js/hasner-ui.js:6-15,44,55-66.
-
-**4. Divergência importante**
-- Nesta cópia, o painel ainda é independente de `hasner-ui.js` e interpola texto diretamente no HTML. A correção descrita não consta da cópia examinada. app/templates/core/painel_tv.html:192-242.
-- Se o arquivo falhar, a versão examinada não perde funcionalidades por essa dependência. Desacoplá-la custa zero linhas. app/templates/core/painel_tv.html:1-345.
-- Na versão corrigida, caso dependa apenas de `hxEsc`, bastariam aproximadamente seis linhas de função local e a retirada da importação. [nao verificado]. Referência: app/static/js/hasner-ui.js:81-88.
-- O próprio painel já usa `padStart` e `NodeList.forEach`, outro limite de compatibilidade para TVs antigas. app/templates/core/painel_tv.html:269,289,328-330.
-
-**5. O que a medida não enxerga**
-- TVs desligadas, navegadores instalados, acessos fora da amostra, falhas de JavaScript e sucesso da renderização. [nao verificado].
-
-_3321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
