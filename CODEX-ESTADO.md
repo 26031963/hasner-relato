@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:53** · publicado em **02/01/2027 11:54** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:01** · publicado em **02/01/2027 12:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:01 · sessao 76dfc2a2aade · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 4 | proximo: corrigir a vigia e repetir o ensaio | onde: x_3_troca.txt:169-478
+
+**Os seis pontos da 4ª rodada**
+
+1. Fechou a releitura combinada. `processos()` é chamado novamente junto ao ato. x_3_troca.txt:326-335.
+2. Fechou o caso ensaiado. A rede voltou no contêiner anterior. x_5_ensaio.txt:20-91.
+3. Fechou. A vigia manda voltar independentemente das conferências. x_3_troca.txt:275-288.
+4. **Não fechou (D1).** `quedas()` guarda os trechos antes de esperar, mas `visto` é registrado depois. Uma queda durante essa espera pode ficar fora da lista. A segunda espera também ocorre com a vigia desligada. x_3_troca.txt:169-189,470-475.
+5. **Não fechou (D2).** As religadas entram na soma dos segundos, mas ficam fora da apuração das rotinas caídas. x_3_troca.txt:172,417-429.
+6. **Não fechou (D3).** `caiu` registra os segundos antes da espera das rotinas e termina sem encerrar a vigia. Se a exceção ocorrer após desligá-la, a própria volta fica sem acompanhamento. x_3_troca.txt:42-52,294-300,373-377.
+
+**Demais conferências**
+
+- **(a)** Reserva, trava e impedimentos contemplados. x_6_lancador.txt:10-20; x_3_troca.txt:113-130.
+- **(b)** As duas cópias integrais, conferência, hora e tamanho estão contemplados. x_3_troca.txt:133-150.
+- **(c) D4.** Se a conferência final detectar configuração diferente da autorizada, o roteiro registra erro, mas pode deixar o banco novo nessa condição. x_3_troca.txt:395-402,453-454,472-478.
+- **(d/e)** Batida verdadeira e vigia pela porta dos crons contempladas no percurso normal. x_3_troca.txt:461-469; x_4_alvo.txt:56-58; bin/cron_run.sh:11-25.
+- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. Janela e marca exclusiva contempladas. x_3_troca.txt:163-166,314-337.
+
+**Observações**
+
+- O ensaio a 256 MB com vigia completo permanece [nao verificado].
+- A dupla recusa de rede deixa comando pronto para recuperação. x_3_troca.txt:345-377.
+- Reserva efetiva às 20:30 e publicação do AVISO no RELATO [nao verificado].
+- Arquivos `x_*` ausentes da raiz da cópia. Revisão feita pelos anexos raspados.
+
+**A revisão vermelha impede a largada.** x_6_lancador.txt:8-9.
 
 ## 02/01 11:53 · sessao 3d8f781d4da0 · O-PROJECOES · sonda · origem=Code
 
@@ -883,36 +913,4 @@ RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da sonda e 
 
 Originais dos anexos ausentes da cópia, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado]. Conferência dos anexos feita pelo texto fornecido.
 
-## 02/01 10:48 · sessao a84e6031af7b · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da medição e liberar o robô | onde: x_3_troca.txt:291-320
-
-**a) Regras vivas**
-
-- Banco: ato expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2: registro da situação da cópia permitido. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
-- Pirâmide: emenda expressa suficiente para este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
-
-**b) Roteiro do banco**
-
-- (a) Impedimentos, reserva e espera pelo contador contemplados. `x_3_troca.txt:258-293`, `x_6_lancador.txt:8-17`.
-- (b) Duas cópias integrais, com tamanho, hora e conferência. `x_3_troca.txt:112-127`.
-- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
-- (d) Reversão, serviços e batida contemplados. `x_3_troca.txt:291-329`.
-- (e) **O defeito da nona conferência foi corrigido.** Os 100 segundos saudáveis ficam fora da soma e da seleção das rotinas caídas. `x_3_troca.txt:147-167,304-315`, `x_5_ensaio.txt:7-11`.
-- **Divergência restante:** após `responde()` confirmar a recuperação, `para.set()` pode encerrar a sonda antes de ela registrar a resposta. A última quebra fica sem o instante de recuperação, subestimando os segundos parados e o intervalo das rotinas caídas. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:291-320`.
-- A reserva pode ser criada alguns segundos depois das 20:30, pela espera de cinco segundos. O cumprimento efetivo pela sessão está [nao verificado]. `x_6_lancador.txt:8-15`.
-
-**c) Proibidos**
-
-- Nenhum caminho explícito apaga volume, baixa versão, para outro serviço ou permite segunda troca. Início limitado até 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
-- Rito e medição pela função real compatíveis. `CLAUDE.md:29,150-177`.
-- Observação: o passivo nesta cópia está em `app/core/juizes.py:501`.
-
-Originais dos anexos, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado].
-
-_3584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
