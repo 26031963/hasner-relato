@@ -34031,3 +34031,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:36 DESPACHO ENTRADA-LOTE74-0201: dezesseis linhas de telas do DP, ausência, vínculo e cobrança -> Codex leitura
 - 03:36 DESPACHO ENTRADA-LOTE75-0201: dezessete linhas de folha, TXT, ponto e chamados -> Codex leitura
 - 03:36 DESPACHO ENTRADA-LOTE76-0201: dezesseis linhas de folga, célula, feriado previsto, telas e datas -> Codex leitura
+- 03:45 RETOMA-VAGA e COLHE-AUTO recebidos de novo: nada parado para colher; zero construtor porque a VM é da bateria do c78 desde 03:00, e Codex novo espera por ela; três construtores e cinco leituras já armados largam sozinhos quando ela acabar
