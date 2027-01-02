@@ -20305,6 +20305,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 22:47:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:61fb4291ad (853 car., na trilha privada)
+
 **01/01 22:34:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:deabbd436b (1470 car., na trilha privada)
 
 **01/01 22:32:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ace5df36bd (730 car., na trilha privada)
@@ -33575,3 +33577,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:34 clear nao dado, seguiu
 - 22:34 CENTRAL-DE-ACAO-LISTA-F5: ensaio de junção do c78 sobre o topo do c77: gaveta da ficha, página da regularização e supervisor escolhido encaixam sem conflito; os dois erros de tela batem com a gaveta só num arquivo de teste, e os dois lados ficam; plano em c78/plano.txt, entra quem tiver leitura verde
 - 22:41 colhido PILULA-UMA-MEDIDA foto_0101c/r.rc (22:40 rc=0): as duas fotos da recusa da regularização em 6 s; a que faltava está em foto_0101/depois
+- 22:41 superado PILULA-UMA-MEDIDA foto_0101b/r.rc (22:41 rc=1): cancelada por mim; o roteiro de fotos prendia na página da recusa, a foto saiu pela foto_0101c
+- 22:43 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup1g/r.rc (22:43 rc=0): o supervisor escolhido, código certo verde e os três defeitos que tinham escapado agora pegos; com os de antes, os 24 de 24. Falta um grupo de testes de navegador (r_sup1f2) para abrir a leitura
