@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 07:07** · publicado em **02/01/2027 07:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:10** · publicado em **02/01/2027 07:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:10 · sessao 246d2a3fd0ef · - · - · origem=Ronald (tmux)
+
+- **2572 — JA FAZ.** Cura disponível no motor v2; conjunto vazio injetado impede dobra e retenção indevida. Caso de teste de 21/04/2026, 07h–19h: 12h trabalhadas, zero HE100. `app/ponto/motor_calculo_v2.py:4072`, `app/ponto/tests/test_s6_intermitente_feriado.py:55`, `app/core/juizes.py:507`.
+- **2587 — JA FAZ, recorte K1.** Obra original fechada em 21/12, cadastro e cobrança pousados em 23/12. Limite posterior preserva dia e HE como estavam. `app/docs/BACKLOG.md:2243`, `app/docs/LEIS.md:647`, `app/folha/services/competencia_paga.py:22`.
+- **2606 — JA FAZ.** Segunda fatia pousada e presente no código. Teste de 13/12: saída de intervalo 13h01, retorno correto 14h01. Clique humano em produção [nao verificado]. `app/docs/RELATO.md:3812`, `app/ponto/services/veredito_celula.py:456`, `app/ponto/tests/test_veredito_view.py:429`.
+
+Sondas somente leitura, referências, medidas e cruzamentos transmitidos ao agente principal. Nenhuma obra independente abre por estes três itens.
+
+## 02/01 07:10 · sessao e38c41fe7e0c · - · - · origem=Ronald (tmux)
+
+- **3501 — JA FAZ.** Absorvida pelo corte TELA-JUIZ-DESTINO-0312-2200 em `app/docs/CORTES.md:1021`. O juiz está registrado em `app/core/juizes.py:770-771` e é chamado pela tag de navegação, pelas pontes WebView e pelas portas de volta (`app/core/templatetags/nav_extras.py:44`, `app/core/views.py:1266`, `app/api/views.py:3031`). Impacto em pessoas e dias [nao medido]. Os modelos de auditoria e token não armazenam o destino de navegação (`app/core/models.py:349-417`). Teto adicional de zero voltas.
+- **3502 — ESPERA PALAVRA.** O botão permanece direcionado ao Dashboard (`app/templates/ponto/batidas_offline_pendentes.html:12`). O grupo Ponto contém quatro opções, sem endereço próprio (`app/templates/base.html:237-241`). O censo de 17/12 às 04:15 confirmou a falta de pai único (`app/docs/RELATO.md:15146`). A condição de pausa está em `app/docs/BACKLOG.md:3496`, com aval registrado em `app/docs/PROMPTS.md:2743`. Pergunta: Ronald, o Painel de Gestão é o pai de Ponto para a seta Up de Offline? Teto proposto de uma volta, sem migration nem escrita de dados.
+- **Sonda 3502.** Para cada `(y,m)` em `((2026,12),(2027,1))`, consultar `Batida.objects.filter(origem='offline_pendente',aprovada=False,timestamp__year=y,timestamp__month=m)`, contar colaboradores distintos e pares colaborador/data mediante `TruncDate('timestamp')`. Mede o universo pendente, sem provar cliques errados (`app/ponto/models.py:27-28,50,68`, `app/ponto/views.py:454-459`). Impacto real [nao medido].
 
 ## 02/01 07:07 · sessao 4894948dbdc5 · ENTRADA-LOTE92-0201 · leitura · origem=Code
 
@@ -641,44 +655,4 @@ RESUMO: verde | fila 0 | proximo: concluir a prova na pista | onde: app/chamados
 
 Resultado da execução na pista [nao verificado].
 
-## 02/01 06:53 · sessao d74c80f9d945 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir freezegun e rodar na pista | onde: app/chamados/tests/test_fila_por_causa.py:97
-
-- **J-1.** Decorador transferido para `_Base`, com uma linha adicionada e uma removida. Teto respeitado. (`app/chamados/tests/test_fila_por_causa.py:97,248`)
-- **J-2.** O feriado usa `self.DIA`, os toques usam semanas derivadas dessa data e o lote usa datas fixas. Nenhum ajuste adicional necessário pela leitura. (`app/chamados/tests/test_fila_por_causa.py:186,225,235,249-250`)
-- **J-3.** `FormaDaParticaoTest` e `GavetaDeSobraTest` consultam apenas constantes. (`app/chamados/tests/test_fila_por_causa.py:44-94`)
-
-**RED por leitura:** na BASE, três subclasses herdavam a preparação com relógio real. O mutante é devolver o decorador à classe do lote, restaurando essa falha. (`app/chamados/tests/test_fila_por_causa.py:119,132,182,209,248`)
-
-O freezegun está declarado em `app/requirements.txt:43`, mas não foi localizado no ambiente Python disponível. A implementação de `setUpClass` e `tearDownClass` permanece [nao verificado].
-
-Diff entregue na cópia. Suíte e banco não executados. Sem commit. [nao verificado]
-
-## 02/01 06:50 · sessao 5ec0a8562495 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: congelar o relógio da classe _Base | onde: app/chamados/tests/test_fila_por_causa.py:118
-
-**1. Gaveta do posto — correta.**
-
-- A classe congela em 02/01/2027 às 12h UTC. `hora(8)` corresponde a 23/12/2026 às 8h de Brasília. A ligação já está vigente no instante congelado. (`app/core/tests/test_smoke_gaveta_do_posto.py:91`, `app/chamados/tests/test_resolver.py:43`, `app/core/tests/test_painel_campo.py:34-40`).
-- A conta é criada sem fim de vigência e continua habilitando Ana a receber o posto. (`app/colaboradores/tests/test_ligacao_conta.py:35-42`, `app/colaboradores/services/estrutura.py:441-444,465-484`).
-- A prova mantém as duas portas, duas cascas, teclado, celular, leitor, identificação da supervisora e 30 avisos. Nenhum caso foi retirado. (`app/core/tests/test_smoke_gaveta_do_posto.py:63-85,121-134`).
-
-**2. Selo — verde pela regra implementada.** [nao verificado]
-
-- Varredura estática de 2.858 arquivos. Encontrei 422 nomes soltos e 422 na lista, com diferença vazia nos dois sentidos. (`app/core/tests/test_selo_teste_sem_relogio.py:24-74`).
-
-**3. Retirada prematura — bloqueia.**
-
-- O único nome retirado foi `test_fila_por_causa.py`. O selo aceita a retirada porque qualquer ocorrência de `freeze_time` dispensa o arquivo inteiro. (`app/core/tests/testes_sem_relogio.txt:77-79`, `app/core/tests/test_selo_teste_sem_relogio.py:28-35`).
-- Entretanto, `_Base` ainda chama `timezone.localdate()` sem congelamento. Três classes herdam essa preparação. Somente `ParticaoEmLoteTest` está decorada com `freeze_time`. (`app/chamados/tests/test_fila_por_causa.py:97-118,131,181,208,247-248`).
-- A retirada satisfaz o varredor, mas contraria a regra declarada da lista. (`app/core/tests/testes_sem_relogio.txt:1-3`).
-
-**4. Mensagem do commit — fila 1.** [nao verificado]
-
-- A afirmação de que a fila por causa parou de ler a hora real precisa ser corrigida. (`x_1_diff.txt:9`, `app/chamados/tests/test_fila_por_causa.py:118`).
-
-Resultado da execução na pista [nao verificado]. Sem contá-lo como falta.
-
-_3497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
