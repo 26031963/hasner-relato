@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:21** · publicado em **01/01/2027 23:21** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:22** · publicado em **01/01/2027 23:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:22 · sessao b6fca3b61ee1 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: quatro pontos de interpolação relatados [nao verificado] | proximo: revisar o escape contextual e os testes de segurança | onde: app/templates/ponto/fila_justificativas.html:68 [nao verificado]
+
+- **A.** Verificar a codificação do parâmetro `status` antes de inseri-lo em JavaScript. [nao verificado]
+- **B.** Verificar o tratamento de nomes nas três telas indicadas e substituir inserções de texto em `innerHTML` por `textContent`, quando aplicável. [nao verificado]
+- Para valores estruturados em JavaScript, considerar `json_script`. [nao verificado]
+
+A leitura do repositório não foi realizada. Permissões, entradas de dados, ocorrências adicionais, testes existentes e critérios de ENTRADA-DE-OBRA permanecem [nao verificado]. [nao verificado]
+
+## 01/01 23:22 · sessao 21cabbc91b0a · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: aval define os quatro casos e o ato de validar; censo do código e MEDIR pendentes | proximo: conferir a cópia | onde: [nao verificado]
+
+O anexo contém os requisitos da peça, mas não contém os resultados numéricos da sonda MEDIR. [nao verificado]
+
+Não é possível confirmar consultas, índices, testes, precisão dos campos ou contagem de chamados somente pelo anexo. [nao verificado] [nao verificado]
+
+## 01/01 23:21 · sessao af0d77daeb59 · O280 · verificador · origem=Code
+
+TRIAGEM: bloqueia 11 | onde: app/ponto/calculador/fechamento.py:62
+
+**O280 — 11a, triagem por leitura.** C = `app/ponto/calculador`, T = `app/ponto/tests`. Os D-1 a D-13 seguem a identificação do anexo x_1_leitura.md. Seu literal integral [nao verificado].
+
+**Consulta comum:** contar colaboradores distintos por competência, usando o universo de `app/ponto/services/fechamento.py:511-572`. Para casos derivados, carregar somente os campos abaixo e aplicar os juízes existentes em `C/cadastro.py:27` e `C/dia_e_pares.py:75`.
+
+- Cadastro: `EscalaColaborador(colaborador_id, tipo_escala_id, data_inicio, data_fim, ativa, posto_id)`, `CelulaDia(data, trabalha, dna, escala_geradora_id)` — `app/escala/models.py:1130,1975`.
+- Batidas e decisões: `Batida(colaborador_id, timestamp, tipo, is_intervalo)` e `DecisaoHE(colaborador_id, data, estado, origem, revogada_em)`, pelo predicado de `C/dia_e_pares.py:94` — `app/ponto/models.py:25,1359,1389`.
+- Convenção, carga e feriado: `AplicacaoConvencao(empresa_id, praca_id, sindicato_id, ativo)`, `CargaSemanal(inicio, fim, minutos_semana, repousos_semana, posto_id, ativo)` e `Feriado(data, abrangencia, uf, municipio)` — `app/core/models.py:8,122,190`.
+
+| Nº | Conferência e obrigação | Produção e consulta mínima | Destino e troca (produto/teste) | [nao verificado]
+|---|---|---|---|
+| 1 | **Confirma.** Corte 1 vira 2 e fevereiro retorna 02/01–01/02. D-1, caso de origem expressamente aprovado na 11a. `app/ponto/janelas.py:27,62` | [nao verificado]. Contar colaboradores com `empresa__dia_inicio_competencia=1`. O formulário atual limita a 2. `app/colaboradores/models.py:46`; `app/colaboradores/views.py:601` | **CURA AGORA.** Admitir corte 1 por parâmetro explícito no juiz das janelas, usado pelo motor novo, inclusive na classificação da folga. Fevereiro deve retornar 01–28/02. Retirar a injeção de janela do teste mensal civil. **11/1**, estimativa. `C/fechamento.py:119`; `C/dia_e_pares.py:111`; `T/test_o280_fechamento.py:51` |
+| 2 | **Confirma.** Em fevereiro civil, corte 21, a competência que começou em 21/01 pode ficar incompleta na carga. D-1/D-3, alimentação da fatia 2. A dúvida fica explícita. `C/dia_e_pares.py:111`; `C/he_diaria.py:100` | [nao verificado]. O uso de janela injetada não é dado de cadastro. Para a borda real, contar pessoas com folga trabalhada cuja competência oficial não esteja inteiramente carregada. | **CASO ESCRITO — 11b.** Folga autorizada de 240 minutos na borda, com escala certa na competência oficial, responde 240 de folga trabalhada. A carga deve alcançar a competência necessária ao juiz. `C/he_diaria.py:102-111` |
+| 3 | **Confirma.** 480+4×528−2.520=72; `_retidos(-48)` retira indevidamente 480. D-4 e segundo achado do adendo da 11a. `C/he_diaria.py:62-67,99`; `C/ajustes_semanais.py:95` | [nao verificado]. Contar pessoas com feriado previsto em dobra, decisão negativa, trabalho inferior ao previsto e excedente semanal positivo. | **CURA AGORA.** Trocar `not sobra(minutos)` por `sobra(minutos) <= 0` em `_retidos`; acrescentar −48 ao teste já existente. **0/0**. `T/test_o280_fechamento.py:132` |
+| 4 | **Confirma.** 420×8/7+60+4×525−2.520=120. A indenização e a espera ocupam 05–06; a união desconta apenas 60 e deixa outros 60 para a semana. D-4, adendo da 11a. `C/he_diaria.py:164`; `C/noturno.py:101`; `C/ajustes_semanais.py:36` | [nao verificado]. Contar pessoas com jornada noturna sem prorrogação, pausa indenizada e HE pendente que se sobreponham, com excedente semanal. `app/core/models.py:75`; `app/escala/models.py:164` | **CURA AGORA.** Antes de reservar os minutos sem aval, excluir de `livres` os trechos de `_pausa(livres,intra.indenizado,janela)`. Os outros 60 físicos passam a ocupar trecho distinto. Plantar a semana descrita. **0/4**, estimativa. `C/he_diaria.py:163-164` |
+| 5 | **Confirma com precisão.** HE100 tem valor indeterminado, mas espera zero; os 60 pendentes foram atribuídos à classe errada. D-2, 11a. O degrau já foi consumido pelos 120 declarados. `C/he_diaria.py:150-164`; `C/fechamento.py:62` | [nao verificado]. Contar CCT com extra declarada, cota HE50 consumida e excesso pendente além de 120. `app/escala/models.py:139-147`; `app/colaboradores/models.py:151` | **CURA AGORA.** Publicar a espera de HE100 por jornada, calculada após o degrau remanescente; somá-la em `Noturno` e repartir a espera em `_dia`. Reutilizar o teste de HE pendente. **2/3**, estimativa. |
+| 6 | **Confirma.** 5×528−2.520=120; a classe convencional é `None`, mas HE50 recebe 120 conhecidos e HE100 responde zero. D-2, 11a. `C/ajustes_semanais.py:96-114`; `C/fechamento.py:85-89` | [nao verificado]. Contar CCT com `s.autorizada>0` e `s.classe is None`, pela semana julgada. | **CURA AGORA.** Quando houver excedente sem classe, deixar HE50, HE100 e seus subconjuntos noturnos indeterminados, sem subtotal atribuído; conservar os 120 na semana. A definição da classe exige resposta do dono, pois `app/docs/CORTES.md:4995-5001` não a determina. **2/3**, estimativa. |
+| 7 | **Confirma.** 2.640−2.520=120 pendentes; a falha da consulta vira decisão ausente na HE semanal e no reflexo. D-2, vedação expressa do aval, item (2). `C/dia_e_pares.py:99`; `C/noturno.py:115`; `C/fechamento.py:39,84` | [nao verificado]. Falha transitória da consulta não consta de `DecisaoHE`. Sem consulta de cadastro capaz de contar sua ocorrência histórica. | **CURA AGORA.** Transportar a falha em `TrabalhoSemana`, registrar sua causa nos trechos semanais pendentes e aproveitar a causa diária no reflexo. Estender o teste dos três estados. **2/3**, estimativa. `T/test_o280_fechamento.py:155` |
+| 8 | **Confirma a soma vazia**, mas há distinção de vigências. Sem vínculo durante o emprego existe dia lavrado em dúvida; sem nenhum dia dentro das datas de emprego, não há previsto exigível. `C/lavratura_dia.py:46`; `C/fechamento.py:43,101,110` | [nao verificado]. Contar separadamente `data_admissao>fim` ou `data_demissao<inicio` e pessoas empregadas sem vínculo julgado. `app/colaboradores/models.py:326-327` | **CASO ESCRITO — 11b/12a.** Pessoa fora do período de emprego, sem batidas, tem zero movimento e nenhuma exigência. Pessoa empregada sem vínculo tem dúvida de cadastro; o universo e a causa devem distinguir os dois casos. |
+| 9 | **Confirma.** Saída órfã não forma par; a soma dá zero, apesar da dúvida registrada pelo juiz. D-8/D-2, 11a. `C/dia_e_pares.py:49`; `C/fechamento.py:53-57` | [nao verificado]. Contar pessoas com `saida orfa` em dia sem vínculo, mas com vínculo em outro dia da competência. | **CURA AGORA.** Considerar também `saida orfa` e marca sem par na determinação de trabalho indeterminado do órfão. Estender o RED de hora sem vínculo. **0/2**, estimativa. `T/test_o280_fechamento.py:115` |
+| 10 | **Confirma.** A folga de 240 é retirada de trabalhado e depois sua rubrica própria é zerada pela isenção. D-9, 11a. `C/fechamento.py:66-73` | [nao verificado]. Contar `isento_ponto=True` com folga trabalhada autorizada. `app/colaboradores/models.py:296` | **CURA AGORA.** Restringir `propria` aos não isentos. Preservar trabalho efetivo e zerar os eventos de ponto do isento. Acrescentar o isento ao teste de folga. **0/1**, estimativa. `T/test_o280_fechamento.py:138` |
+| 11 | **Confirma.** Semana de horista indeterminada devolve `horista=None` sem a causa que faria `_semana` transportar a rubrica. D-2, 11a. `C/ajustes_semanais.py:143-154`; `C/fechamento.py:93` | O anexo x_6 registra 11 horistas em 13 vínculos, todos intermitentes. Quantos têm semana indeterminada [nao verificado]. Contar `tipo_ciclo` ou `tipo_base='intermitente'` com descanso indeterminado. `C/regras.py:386` | **CURA AGORA.** Emitir causa específica quando houver horista e descanso indeterminado. Acrescentar prova mensal de que a rubrica permanece em dúvida. **1/2**, estimativa. |
+| 12 | **Confirma.** No ciclo com turno aberto, cotas vazias mais espera nula dão `ha=False`, logo reflexo zero. D-2/D-10, 11a. `C/noturno.py:70`; `C/fechamento.py:81-83` | [nao verificado]. Contar ciclos 12x36/24x48 com HE indeterminada. `app/escala/models.py:461` | **CURA AGORA.** Considerar HE50/100 indeterminada no predicado `ha` da cíclica. Preservar reflexo zero para SDF, cuja parcela fixa já o contém. **0/2**, estimativa. `app/docs/CORTES.md:5000` |
+| 13 | **Confirma por leitura.** O selo não recolhe o apelido de atribuição anotada. D-13, 11a. `T/test_s5b_porta_unica.py:94,706` | Sem consulta de pessoas possível. É guarda estrutural. Execução do mutante [nao verificado]. | **CURA AGORA.** Incluir `ast.AnnAssign` e seu alvo na coleta, com mutante correspondente. **0/0 no teto**, pela exclusão expressa do selo no aval, emenda. |
+| 14 | **Confirma.** A lista mensal não contém HE total. A1/A5; contrato mensal e diário da 11b. `C/fechamento.py:29-31` | A ausência é estrutural para toda resposta candidata. Quantidade de pessoas [nao verificado]. | **CASO ESCRITO — 11b.** Dia com 120 HE50 e 60 HE100 responde HE total de 180. Mês e ajuste conservam essa soma e sua indeterminação quando faltar resposta. |
+
+**1. Teto.** As curas somam aproximadamente **18 linhas de produto e 21 de teste**, contra as 13 e 1 restantes. Com x_5, o teto necessário estimado é **210/220**, dentro da margem de 15% do aval (anexo x_3, item TETO). Os 205/200 originais não comportam todas as curas. O numstat exato [nao verificado]. [nao verificado]
+
+**2. Números errados publicados como certos.** Prioridade aos pontos **1, 3, 4, 6, 9, 10, 11 e 12**. O 5 publica quantidade de espera na rubrica errada; o 7 publica estado incorreto; o 13 dá proteção estrutural incompleta. `C/fechamento.py:39-110`; `C/he_diaria.py:67,164`; `T/test_s5b_porta_unica.py:706`.
+
+**3. Comboio.** O ponto 3 nasce em `_retidos`, acrescentado pela 11a. O ponto 4 alcança a conta semanal da 9a e seu reflexo na 9b: o minuto pendente já podia reaparecer antes da 11a. **Segura a 11a e a peça 9a/9b se a árvore que sobe contiver o defeito**. A fatia 7 isolada pode seguir. A ausência de pagamento atual não dispensa a prova pela regra. `app/docs/CORTES.md:3932-3933,5001,5010`; `C/ajustes_semanais.py:36,95,139`. A composição efetiva do comboio e seu pouso [nao verificado].
+
+Leitura somente. Nenhum arquivo alterado, banco consultado ou teste executado. Hash Git e presença efetiva dos casos em produção [nao verificado]. [nao verificado]
+
+## 01/01 23:21 · sessao 60eae959c2e3 · - · - · origem=Ronald (tmux)
+
+- 3040/1 — **ESPERA PALAVRA**. Calendário ainda usa 418 px de grade para tela de 375 px. Defeito registrado em 30/12, população afetada [nao medido]. `app/templates/chamados/partials/_resolver_pessoa.html:33-44`, `app/docs/BACKLOG.md:3593`, `app/docs/CORTES.md:4180`.
+- 3040/2 — **JA FAZ**. Ambos os passos no ar em 31/12, às 10:15 e 10:18, com 426 escalas e 577 pessoas. `app/docs/BACKLOG.md:3040`, `app/escala/views.py:388-487`.
+- 3040/3–7 — **ESPERA PALAVRA**, conforme a ordem e condições do corte `app/docs/CORTES.md:4180`. Evidências atuais de telas separadas ou antigas em `app/templates/relatorios/index.html:133-210`, `app/templates/chamados/regularizacao_editar.html:46-75`, `app/docs/BACKLOG.md:1326,2747,3141`.
+- 3040/8 — **JA FAZ** o registro dos emojis, 57 telas, 285 pontos, 71 arquivos, 31/12 às 10:57. A cura espera autorização por tela. `app/docs/BACKLOG.md:3047`, `app/docs/CORTES.md:4180`.
+- 3043 — **ESPERA PALAVRA**. Backend oferece anexo em chamado visível de `ausencia_colab`, mas o botão nativo [nao verificado]. `app/api/views.py:1045-1065,1155,3076-3133`, `app/docs/CORTES.md:4241`.
+- 3044 — **ESPERA PALAVRA**. Medida de 30/12 às 15:07: 19 grupos, 41 escalas, 213 pessoas. Igualdade integral [nao verificado]. Wizard ainda grava e confirma sem aviso de duplicidade. `app/escala/views_wizard.py:124-160`, `app/escala/services/cadastro_tipo.py:392-423`, `app/docs/CORTES.md:4197`.
+
+Consultas e cruzamentos detalhados enviados ao agente principal. Nenhuma gravação realizada.
 
 ## 01/01 23:21 · sessao 9c11c16107c7 · - · - · origem=Ronald (tmux)
 
@@ -568,171 +634,4 @@ def _extras_legais(n):
 
 **6. Perguntas ao dono: zero.** A leitura conjunta resolve a unidade. Incidência histórica [nao verificado]. Nenhum arquivo alterado.
 
-## 01/01 23:02 · sessao a93877d72d89 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão certificar REDs, mutantes e suíte | onde: app/colaboradores/views.py:3340
-
-Troca aplicada. Os hashes dos seis arquivos resultantes coincidem integralmente com `x_1_troca.patch`. Nenhuma divergência de linha identificada. [nao verificado]
-
-### Decisões
-
-- **R-1:** página com `base_tpl` e formulário compartilhado. `app/templates/colaboradores/regularizar.html:1`
-- **R-2:** retorno pela autoridade existente, preservando o envelope. `app/colaboradores/views.py:3320`
-- **R-3:** sucesso com nome, dias e confirmação pendente. `app/colaboradores/views.py:3343`
-- **R-4:** observação integral na recusa e aparada na gravação. `app/colaboradores/views.py:3323`, `:3340`
-- **R-5:** data ou hora inválida tratada antes da gravação. `app/colaboradores/views.py:3331`
-- **R-6:** permissão 403 preservada. `app/colaboradores/views.py:3317`
-
-### Teto conferido
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| `colaboradores/views.py` | 22 |
-| `colaboradores/services/drawer.py` | 1 |
-| `_form_regularizar.html` | 8 |
-| `regularizar.html` | 8 |
-| **Produto** | **39/40** |
-| `test_regularizacao_criar_view.py` | 59 |
-| `test_selo_volta_ao_contexto.py` | 2 |
-| **Testes** | **61/70** | [nao verificado]
-
-### Mutantes a certificar
-
-- Servir novamente o parcial isolado ou redirecionar ao Painel. `app/chamados/tests/test_regularizacao_criar_view.py:74`, `:77`
-- Descartar os valores na recusa ou retirar o tratamento de `ValueError`. `app/chamados/tests/test_regularizacao_criar_view.py:98-109`
-- Aparar a observação na recusa. `app/chamados/tests/test_regularizacao_criar_view.py:102`
-- Gravar a observação com os espaços das pontas. `app/chamados/tests/test_regularizacao_criar_view.py:46`
-
-`git diff --check HEAD` passou. Suíte, RED executado, mutantes e prova no navegador ficam para certificação da sessão [nao verificado]. Entrega na cópia, sem commit. [nao verificado]
-
-## 01/01 22:58 · sessao 76656159b7b5 · O280 · verificador · origem=Code
-
-TRIAGEM: bloqueia 1 | onde: app/ponto/calculador/ajustes_semanais.py:141
-
-**1. O fato existe.**
-
-- Trabalho semanal legal = 2.400 + 60 × 8/7 = 2.468,571429 minutos. Extra diária publicada = 60 minutos. Excedente semanal = zero. (`noturno.py:77`, `he_diaria.py:120-129`, `ajustes_semanais.py:86-95`) [nao verificado]
-- Motor: (2.468,571429 − 60)/6 = **401,43**. Regra: (2.468,571429 − 68,571429)/6 = **400**. (`ajustes_semanais.py:158`, `app/docs/CORTES.md:4989`)
-
-**2. Tamanho.**
-
-- A sonda informa 426 tipos, 1.695 vínculos, 11 horistas em 13 vínculos, todos intermitentes nos dois atributos. Zero horistas em escala semanal. (`x_6_casos_escritos.md:24`, anexo)
-- O juiz considera `tipo_base` OU `tipo_ciclo`. A distribuição fornecida é compatível com ele. Implementação da sonda e incidência histórica [nao verificado]. (`regras.py:386-387`)
-
-**3. A outra mistura alcança mensalistas.**
-
-- Caso montado: 5x2, 13h–22h24, uma hora de intervalo, segunda autorizada até 23h24. Trabalho legal = 2.580 + 180/7 = 2.605,71 minutos. (`noturno.py:77`, `ajustes_semanais.py:86`)
-- Extra diária em relógio = 60. Extra semanal legal = 2.605,71 − 2.520 − 68,57 = 17,14. (`he_diaria.py:120-129`, `ajustes_semanais.py:27-40,94-105`)
-- Reflexo publicado = (60 + 17,14)/6 = **12,86**. Se ambas entrarem em minutos legais, será **14,29**. (`ajustes_semanais.py:118,139-156`) [nao verificado]
-- D-5 identifica as classes das extras. O aval determina minutos legais para a apuração semanal. A unidade de composição do reflexo misto permanece sem resposta inequívoca. (`x_3_contrato.md:42`, anexo, `app/docs/CORTES.md:4997-4999`)
-- x_6 registra o caso, mas deixa sua resposta numérica para depois. Incidência em mensalistas [nao verificado]. (`x_6_casos_escritos.md:27`, anexo)
-
-**4. Pela lei.**
-
-- A peça calcula em memória e o único chamador de produto publica no comando de comparação. Nenhuma gravação de dinheiro ou alteração de competência foi encontrada nesse caminho. (`ajustes_semanais.py:124-161`, `diff_calculador.py:114-121`)
-- D-9 fica cumprido no escopo reduzido, com a exceção e o gabarito de 400 escritos antes da fatia 13. (`CLAUDE.md:170,250-253`, `x_6_casos_escritos.md:26`, anexo)
-- O bloqueio restante é a redução da segunda classe sem resposta fechada nem medida própria. MENOS-E-MAIS permite encaminhá-la à bateria. LACO-MEDE-IMPACTO ainda exige demonstrar seu tamanho. (`CLAUDE.md:171,179-182,250-272`)
-
-## 01/01 22:58 · sessao ce06804fe6a1 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/colaboradores/tests/test_uniformes.py:56
-
-Diff entregue na cópia, sem commit. Sintaxe Python e `git diff --check` conferidos. REDs e suíte [nao verificado]. [nao verificado]
-
-| Decisão | Implementação | Mutante a plantar |
-|---|---|---|
-| U-1 | Escolha da sessão após autorização. `app/colaboradores/views_uniformes.py:52` | `supervisor = request.GET.get('supervisor_id', '')` |
-| U-2 | Recorte pelo posto do pedido, compartilhado pela lista e barra. `app/colaboradores/views_uniformes.py:55` | Trocar `p.posto_id` por `p.colaborador.posto_id` no leitor. |
-| U-3 | Valor inválido produz recorte vazio. `app/colaboradores/views_uniformes.py:53` | `supervisor = '' if supervisor == 'torto' else supervisor` |
-| U-4 | Campo comum com opções e cabeçalho de escolha. `app/templates/core/_filtro_campos.html:33` | Retirar `hx-headers='{"X-Supervisor-Escolha":"1"}'`. |
-| U-5 | Aviso atualizado junto da lista, com X. `app/templates/colaboradores/uniformes/lista.html:8` | Retirar `,#uniformes-aviso` do `hx-select-oob`. |
-| U-6 | Supervisor explícito nos endereços e retornos. `app/colaboradores/views_uniformes.py:36` | Substituir a leitura do endereço por `request.session.get('supervisor_escolhido', '')`. |
-| U-7 | Nome do supervisor no PDF. `app/colaboradores/views_uniformes.py:71` | Substituir o texto do chip por `'texto': supervisor`. |
-| U-8 | Mapa único de donos, reaproveitado na visibilidade legada. `app/colaboradores/mixins.py:232` | Restaurar `donos = estrutura.donos_dos_postos(candidatos)` incondicionalmente. |
-
-**REDs preparados**
-
-- A, B, sem supervisor, valores inválidos, Histórico, PDF, sessão e Separar. `app/colaboradores/tests/test_uniformes.py:56`
-- Consultas com 1 e 12 postos e preservação da visibilidade legada. `app/colaboradores/tests/test_uniformes.py:290` e `app/colaboradores/tests/test_uniformes.py:266`
-- Percurso existente no navegador, incluindo escolha, pílula, aviso e X. `app/colaboradores/tests/test_smoke_uniformes.py:112`
-
-**Teto conferido pelo `git diff --numstat HEAD`**
-
-| Medida | Entregue | Teto |
-|---|---:|---:|
-| Produto | 36 | 39 |
-| Testes | 65 | 65 | [nao verificado]
-| Maior linha acrescentada | 178 | 200 |
-
-Nenhum caso solicitado ficou fora do diff. A execução dos testes, dos mutantes e a conferência visual ficam pendentes de certificação [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/views_uniformes.py:47, testemunha=colaboradores.services.estrutura.donos_dos_postos, RED=app/colaboradores/tests/test_uniformes.py:56, quem-mais-le=pílula Uniformes do Painel, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-## 01/01 22:56 · sessao 950ecb741f33 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-TRIAGEM: bloqueia 5 | onde: app/chamados/views_cobrar.py:467
-
-| Ponto | Fato, origem e aval | Dano | Veredito |
-|---|---|---|---|
-| 1. Validar em lote | Confirmado. Já era global ontem. A escolha guardada agrava o desencontro. O aval exige «cada uma [...] gravando e cobrando no seu» (x_2_aval.txt:23). | A prévia mostra pessoas de B e permite validá-las com A escolhido. app/chamados/views_cobrar.py:467-501. | **SEGURA** |
-| 2. Validar várias | Confirmado. O envelope protege referências e identidade da resposta, mas não o dono atual. Defeito desta peça. «Validar varias [...] na previa e no envio» (x_2_aval.txt:10). | Validação fora do recorte após transferência. app/chamados/views_resolver.py:402-408; app/chamados/services/disputa_vista.py:120. | **SEGURA** |
-| 3. Fio aberto | Confirmado. Já ocorria ontem. O nome da pessoa continua visível. O aval anterior retirou expressamente a referência ao botão de cobrança individual (x_3_aval_do_filtro_de_ontem.txt:22). | Cobra a pessoa cujo fio o operador abriu deliberadamente. app/templates/chamados/painel_gestao.html:490; app/chamados/views_cobrar.py:145. | **FILA** |
-| 4. Lista pronta | Confirmado se a transferência não gerar aviso de reconstrução. O posto antigo já existia na fotografia, mas agora determina o recorte. «Vale igual quando a tela le a tabela pronta [...] e quando consulta ao vivo» (x_2_aval.txt:10). | Lista, contagem e gaveta divergem. app/chamados/services/resolver_lavrado.py:79,142-146; app/chamados/views_resolver.py:564. | **SEGURA** |
-| 5. Link externo | Confirmado. Ontem `colab` já era ignorado como filtro. Agora a escolha guardada pode esconder a pessoa. «Link vindo de fora que aponta uma pessoa [...] abre como hoje, sem o supervisor» (x_2_aval.txt:8). | Caso apontado pode desaparecer. app/templates/ponto/partials/painel_justificativa.html:86; app/chamados/views.py:859,866. | **SEGURA** |
-| 6. Arquivados | Confirmado. Ontem a consulta já era global. A peça passa o supervisor, mas a consulta não o aplica. «A tela leva o dela em tudo o que pede» (x_2_aval.txt:8). | Gaveta mostra arquivados de B com A escolhido. app/templates/chamados/painel_gestao.html:372; app/chamados/views_arquivar.py:184-200. | **SEGURA** |
-
-**Trocas propostas**
-
-**1. Validar em lote — 10 linhas de produto, mais 5 compartilhadas com o ponto 2.**
-
-- app/templates/chamados/painel_gestao.html:16 — trocar a URL fixa da prévia por `'{% url "chamados:lote_preview" %}?' + supervisorDaCentral()`.
-- app/chamados/views_cobrar.py:467 — trocar `f = fila_validar_classificada()` por estas cinco linhas.
-  ```python
-  from chamados.models import perguntas_respondidas_a_validar
-  supervisor = request.GET.get('supervisor_id', '')
-  corte = estrutura.recorte_supervisor(supervisor)
-  pessoas = set(corte[1].values_list('pk', flat=True)) if corte else None
-  f = fila_validar_classificada(None if pessoas is None else [p for p in perguntas_respondidas_a_validar() if p.disputa.colaborador_id in pessoas])
-  ```
-- Acrescentar `'supervisor_id': supervisor` ao contexto em app/chamados/views_cobrar.py:469 e o campo oculto correspondente em app/templates/chamados/partials/_lote_preview.html:21.
-- app/templates/chamados/painel_gestao.html:306 — acrescentar `&& !e.detail.elt.closest('[data-lote-previa]')` à condição que sobrescreve o supervisor. Linha da peça, custo zero.
-- app/chamados/views_cobrar.py:501 — trocar a chamada por `corte = estrutura.recorte_supervisor(request.POST.get('supervisor_id', ''))` e `r = validar_lote_tela_com_trilha(request, refs, pessoas=corte[1] if corte else None)`.
-- Teste previsto, +15 linhas. Prévia de A com sessão em B, envio incluindo referência de B e conferência dos carimbos. Deve pegar tanto a prévia global quanto o envio sem recorte. app/chamados/tests/test_fila_validar_lote.py:391-432.
-
-**2. Validar várias — 13 linhas de produto, mais a troca compartilhada.**
-
-- app/chamados/views_resolver.py:8 — acrescentar `parse_qs` e `urlsplit` ao import.
-- Antes de `escolhidas`, em app/chamados/views_resolver.py:402, inserir:
-  ```python
-  pessoas = None
-  if chamado is None:
-      consulta = parse_qs(urlsplit(recorte).query, keep_blank_values=True)
-      if 'supervisor_id' not in consulta:
-          return JsonResponse({'ok': False, 'erros': ['Abra a prévia novamente.']}, status=403)
-      corte = estrutura.recorte_supervisor(consulta['supervisor_id'][0])
-      pessoas = corte[1] if corte else None
-  ```
-- app/chamados/views_resolver.py:404 — após selecionar os itens, restringi-los às referências de `PerguntaDisputa.objects.filter(pk__in=[i[0] for i in selecionados], disputa__colaborador_id__in=pessoas)` quando `pessoas is not None` (4 linhas). Na chamada da linha 408, acrescentar `pessoas=pessoas`.
-- **Troca compartilhada** em app/chamados/services/validacao.py:1269,1351 — acrescentar `pessoas=None` à assinatura e substituir as duas linhas da releitura sob trava por `qs = PerguntaDisputa.objects.filter(pk=perg.pk)`, `if pessoas is not None:`, `    qs = qs.filter(disputa__colaborador_id__in=pessoas)` e `perg = qs.select_related('disputa').prefetch_related('decisoes').first()`. São 5 linhas. Reutiliza o juiz existente e a consulta sob trava.
-- Teste previsto, +18 linhas. Transferência entre oferta e prévia, transferência antes da confirmação e envelope antigo sem supervisor. Verificar ausência de carimbos indevidos. app/chamados/tests/test_resolver_validacao_lote.py:193-207.
-
-**4. Lista pronta — 4 linhas de produto.** Antes de `_adaptar`, em app/chamados/services/resolver_lavrado.py:142, inserir:
-```python
-if entradas.get('supervisor_id') and universo is None:
-    postos_atuais = dict(Colaborador.objects.filter(pk__in={l.colaborador_id for l in linhas}).values_list('pk', 'posto_id'))
-    if any(postos_atuais.get(l.colaborador_id) != l.posto_id for l in linhas):
-        return None, None
-```
-O retorno já aciona a leitura viva. Teste previsto, +10 linhas. Lavrar, transferir sem nova lavra e conferir lista, contagens e gaveta de A e B. app/chamados/views_resolver.py:449-451; app/chamados/tests/test_supervisor_grudado.py:153.
-
-**5. Link externo — 1 linha de produto.** Acrescentar `'colab'` à tupla da linha 859, já introduzida pela peça. Na linha 866, trocar `request.GET.get('colab_id', '')` por `request.GET.get('colab_id', request.GET.get('colab', ''))`. Teste previsto, +1 linha, ampliando o teste existente para conferir também `f_colab` e preservar a sessão em B. app/chamados/tests/test_supervisor_grudado.py:43.
-
-**6. Arquivados — 2 linhas de produto.** Em app/chamados/views_arquivar.py:184, acrescentar `from chamados.services.painel import montar_qs_filtrado` e trocar `ChamadoColaborador.objects.filter(` por `montar_qs_filtrado(f_supervisor=request.GET.get('supervisor_id', ''), leve=True).filter(`. Teste previsto, +8 linhas. Conferir A, B, Todos e valor torto, preservando arquivados antigos no recorte correspondente. app/chamados/tests/test_f9_busca_historico.py:51.
-
-**Teto:** +35 de produto e estimativa de +52 de teste. Total conjunto previsto de **184/150 e 312/260**. Sobram apenas 1 linha de produto e zero de teste antes das trocas. **Não cabe. Volta ao Ronald.** x_2_aval.txt:21. Contagem definitiva dos testes e execução das curas [nao verificado]. [nao verificado]
-
-Ocorrências e impacto em produção [nao verificado]. Os três anexos de leitura e aval estavam disponíveis no texto fornecido, mas ausentes como arquivos locais.
-
-_3239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
