@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:14** · publicado em **02/01/2027 05:15** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:15** · publicado em **02/01/2027 05:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:15 · sessao f9f07a164116 · ENTRADA-DUAS-0201 · leitura · origem=Code
+
+RESUMO: achado | proximo: cura da memoria do banco de ensaio | onde: bin/sombra_db.sh:91
+
+## A — FERI-01
+
+**1. Resposta errada.** O robô atribui ao sistema uma cobrança legítima, indicando “Feriado que a grade nao leu”. A resposta efetivamente enviada a algum usuário está [nao verificado]. app/chamados/services/fila_por_causa.py:96,228-229
+
+Exemplo de teste: 10/12/2026, Londrina, plantão 12x36 das 07h às 19h. O juiz declara trabalho previsto. Se a pessoa bateu nos dois dias previstos vizinhos, a gaveta correta é `dia_sem_declaracao`, da supervisão. app/chamados/tests/test_jv1_volta4_posto_do_dia.py:17-20,149-157; app/chamados/services/fila_por_causa.py:252-255
+
+**2. Menor cura.** Consumir o mesmo predicado de `feriado_so_no_pagamento` da precedência, respeitando o previsto e o vínculo do dia. app/ponto/precedencia.py:403-445
+
+Já existe `vinculos_dos_dias`, leitor em lote usado pela própria partição. Completar a carga com `celulas_do_periodo` e `folgas_do_periodo`. app/escala/alimentacao.py:54,87,354; app/chamados/services/fila_por_causa.py:172-179
+
+O predicado `feriado_vira_folga` aceita feriados previamente carregados. A autoridade deve fornecer o resultado em lote, reaproveitando essas cargas. app/escala/models.py:1668-1691
+
+**3. Tempo.** A partição levou 331 segundos para 6.246 chamados, diante dos 45 segundos do cliente do robô. anexo x_1_gaveta_medida.txt:3-4; mensageria/nucleo/core_client.py:249
+
+- Consulta de disputa dentro do laço. Cura: `disputas_do_chamado_em_lote`, que já existe. app/chamados/services/fila_por_causa.py:207-226; app/chamados/services/fio.py:123-137,167-198
+- Respostas pendentes por disputa. Carregar perguntas, decisões e trancas em lote e julgar por disputa. app/chamados/models.py:2099-2152; app/chamados/juizes.py:1335-1358
+- Reaproveitar o mapa de dias da partição em `toques`. app/chamados/services/fila_por_causa.py:211,315-318
+- Tempo atribuído a cada trecho e duração após a cura [nao verificado].
+
+**4. Cruzamentos.**
+
+- PIRAMIDE-DOS-JUIZES: direto. FERI-01 está registrado como leitor divergente do juiz F2. app/core/juizes.py:323,501; app/docs/BACKLOG.md:2436,3403
+- AEJ-GERADOR: cruzamento direto [nao verificado]. app/docs/CORTES.md:4950,4965
+- CENTRAL-DE-ACAO-LISTA-F5: os contratos tratam de outros leitores e recortes. Cruzamento direto [nao verificado]. app/docs/CORTES.md:4799-4821
+- GESTAO-DE-CAMPO-CELULAR: cruzamento direto [nao verificado]. app/docs/CORTES.md:3617-3625,3154-3165
+
+### Entrada de obra A
+
+(1) Sistema erra a classificação. app/chamados/services/fila_por_causa.py:228-229
+
+(2) Pelo menos 60 chamados de 33 pessoas afetadas, entre 150 chamados de 95 pessoas na gaveta. Restantes, dias distintos, minutos por competência e conferência da competência anterior [nao verificado]. anexo x_1_gaveta_medida.txt:4-5
+
+(3) Cabe na correção do leitor existente, sem nova porta. app/core/juizes.py:501
+
+(4) Depende do F2 da PIRAMIDE. A P4 está fechada e os consertos exigem palavra específica. app/docs/CORTES.md:4701,4708,4714
+
+(5) Teto proposto de 90 linhas de produto, 100 de teste, duas voltas. CLAUDE.md:277-281 [nao verificado]
+
+(6) Levar à próxima colheita da dona, conforme a regra de revisão. CLAUDE.md:284-289
+
+**SAÍDA: ESPERA PALAVRA.** Destino proposto FATIA DE PIRAMIDE-DOS-JUIZES, sujeito à definição da dona e à medida restante. app/docs/CORTES.md:4701; CLAUDE.md:265-276
+
+### Pedido condicional do construtor A
+
+CASO-DE-ORIGEM — Plantão previsto no feriado cai na gaveta errada. anexo x_1_gaveta_medida.txt:5
+
+ARQUIVOS — `app/chamados/services/fila_por_causa.py`, `app/ponto/precedencia.py`, `app/core/juizes.py` e `app/chamados/tests/test_fila_por_causa.py:178-205`.
+
+decisoes — Consumir F2 em lote, baixar o leitor divergente do registro e medir a partição inteira. app/core/juizes.py:501; app/ponto/tests/test_contract_juiz_feriado.py:38-53
+
+RED — Plantão 12x36 previsto deve escapar da gaveta de feriado. Cai hoje pela condição da linha 228. Selar também feriado que suprime trabalho, exclusividade das gavetas e ausência de consultas por chamado. app/chamados/services/fila_por_causa.py:207-229; app/chamados/tests/test_fila_por_causa.py:124-135,178-205
+
+leitores — API, comando, ferramenta do robô e bloqueios do fechamento. app/api/views_mensageria.py:1602; app/chamados/management/commands/fila_por_causa.py:12; mensageria/nucleo/ferramentas.py:1448; app/chamados/services/fila_por_causa.py:349
+
+escritores — Indiretos do placar e pauta. app/core/management/commands/lavrar_badge_navbar.py:59-85; app/folha/management/commands/pre_fechamento.py:42-60
+
+perguntas de lei — 0. L-001 e L-002 já mandam ler a autoridade existente. app/docs/LEIS.md:59-60
+
+PROIBIDO — Segundo juiz, alteração de dinheiro, abertura da P4 por iniciativa própria. app/docs/CORTES.md:4714
+
+TETO — 90 linhas de produto, 100 de teste, duas voltas. Proposta pelas regras de CLAUDE.md:277-281. [nao verificado]
+
+## B — Memória do banco de ensaio
+
+**5. Menor cura.** Proponho 256 MiB (`268435456` bytes), em `SOMBRA_DB_SHM_BYTES`, junto de `SOMBRA_DB_MEM`, cujo teto atual é 3 GiB. bin/recursos.sh:71-79
+
+O pico de 49.524 kB deixa apenas 16.012 kB dos 65.536 kB disponíveis. O erro registra pedido de 32 MiB. A proposta dá aproximadamente cinco vezes o pico medido. Suficiência após a cura [nao verificado]. anexo x_2_memoria_do_ensaio.txt:1-3
+
+- Nascimento com `--shm-size "$SOMBRA_DB_SHM_BYTES"`. bin/sombra_db.sh:86-95
+- `--conferir` compara `HostConfig.ShmSize` em bytes, sai 1 quando divergir e informa a necessidade de recriação manual. bin/sombra_db.sh:57-83
+- Sob a trava do ensaio, o operador para e remove somente `sombra_db`, preserva `sombra_db_data`, executa novamente `bin/sombra_db.sh` e confere. O nascimento já monta esse volume nomeado. bin/sombra_trava.sh:21-39; bin/sombra_db.sh:46,88-94
+
+**6. Selo.** O bloco 5 já cobra cpuset, restart e memória no nascimento e ajuste. bin/tests/test_recursos_sourced.sh:88-105
+
+Linha RED proposta:
+
+```sh
+echo "$_j" | grep 'docker run' | grep -q -- 'shm-size "\$SOMBRA_DB_SHM_BYTES"' || _f5="$_f5 docker-run/shm"
+```
+
+Cai hoje porque o nascimento não contém a flag. bin/sombra_db.sh:91-94
+
+**7. Corte.** “Instrumento novo so por bug provado travando a fila.” app/docs/PROMPTS.md:3502
+
+O caso cabe na exceção. O erro de memória está no anexo, e o deploy exige ensaio verde. As seis horas de atraso informadas no enunciado estão [nao verificado] no anexo. app/docs/BACKLOG.md:3445; bin/deploy.sh:144-148
+
+### Entrada de obra B
+
+(1) Bug do instrumento provado. bin/sombra_db.sh:91-94; anexo x_2_memoria_do_ensaio.txt:1-3
+
+(2) Ensaio afetado e dois episódios em produção. Impacto por pessoa, dia e competência [nao verificado]. anexo x_2_memoria_do_ensaio.txt:2-4
+
+(3) Cabe no nascimento e na conferência existentes. bin/sombra_db.sh:57-109
+
+(4) Dependência de juiz de negócio [nao verificado].
+
+(5) Teto proposto de 25 linhas de produto, 15 de teste, uma volta. CLAUDE.md:277-281 [nao verificado]
+
+(6) Instrumento com pouso próprio. A revisão de obras de produto não se aplica. CLAUDE.md:284-289; app/docs/LEIS.md:133
+
+**SAÍDA: OBRA.** Exceção de bug que trava pouso. app/docs/PROMPTS.md:3502
+
+### Pedido do construtor B
+
+CASO-DE-ORIGEM — Ensaio vermelho por falta de memória compartilhada. anexo x_2_memoria_do_ensaio.txt:1-3
+
+ARQUIVOS — `bin/recursos.sh:78`, `bin/sombra_db.sh:57`, `bin/tests/test_recursos_sourced.sh:88`.
+
+decisoes — 256 MiB na fonte, flag no nascimento, conferência exata e recriação manual preservando volume. bin/sombra_db.sh:57-95
+
+RED — Cobrança da flag na criação e conferência recusando os 64 MiB atuais. bin/tests/test_recursos_sourced.sh:92-101
+
+leitores — Ensaio e sonda de leitura. bin/sombra.sh:108-118; bin/sonda_leitura.sh:98-105
+
+escritores — Nascimento do contêiner. bin/sombra_db.sh:86-95
+
+perguntas de lei — 0. Ajuste técnico do instrumento. CLAUDE.md:197-207
+
+PROIBIDO — Apagar automaticamente contêiner ou volume, tocar produção, contornar ensaio. bin/sombra_db.sh:18-21,46; bin/deploy.sh:144-148
+
+TETO — 25 linhas de produto, 15 de teste, uma volta. Proposta conforme CLAUDE.md:277-281. [nao verificado]
 
 ## 02/01 05:14 · sessao 6b2482e79a72 · - · - · origem=Ronald (tmux)
 
@@ -799,13 +925,4 @@ LEI-AKITA: origem=app/ponto/livro_marcacao.py:63, testemunha=primeiro toque por 
 
 Consultas ORM e limites de mensuração encaminhados ao agente principal. Nenhuma alteração ou execução de suíte. [nao verificado]
 
-## 02/01 03:59 · sessao ae61689ad238 · - · - · origem=Ronald (tmux)
-
-- **2317 — JA FAZ**, classe do dia, ícone de quem decidiu e porta da HE. Saldos de identificação da origem da ausência e card de feriado ficam registrados, sem medida atual. `app/ponto/services/espelho.py:304`, `app/templates/ponto/espelho.html:181`, `app/docs/BACKLOG.md:2317`.
-- **2343 — FATIA DE CENTRAL-DE-ACAO-LISTA-F5/PIRAMIDE-DOS-JUIZES**. Silêncio vencido ainda diverge entre fila, verbo e consulta do colaborador. Parâmetros sem consumo são dívida L-111, sem caso demonstrado. `app/chamados/services/verbos.py:48`, `app/chamados/services/painel.py:193`, `app/chamados/services/janela_colab.py:76`.
-- **2363 — JA FAZ** para abono de ponta na data da jornada. Saldo D+1 fica na bateria da O280, já fechado pela triagem mais recente. Pouso c1d registrado, c23 sem pouso confirmado. `app/ponto/motor_calculo_v2.py:1346`, `app/docs/RELATO.md:18012`, `app/docs/BACKLOG.md:1358`.
-- **2441 — FECHAR** como entrada independente. Registro da cerca presente nas duas fontes, medição antes/depois [nao verificado]. `.claude/skills/infra-operacional/SKILL.md:14`, `app/docs/INFRA.md:14`, `bin/codex_pergunta.sh:787`.
-
-Sondas, exemplos, medidas históricas e ressalvas encaminhados ao agente principal. Nenhuma obra independente abre dentre os quatro itens.
-
-_3415 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
