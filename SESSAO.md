@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 22:24:59.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (1.6 MB). Acoes na janela: **53**.
+**Medido em 01/01/2027 22:30:27.** Transcript: `e5af34dd-7e87-4fc7-b876-eb855d5a02e1.jsonl` (1.6 MB). Acoes na janela: **56**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:30:09 | Skill |  | `codex-e-agentes` |
+| 22:30:09 | Skill |  | `fila-e-dossie` |
+| 22:30:09 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null \| cut -c1-400; echo "juiz rc=${PIPESTATUS[0]}"; B=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== sup1f2"; cat $B/r_sup1f2/r.rc $B/r_sup1f2/*.v 2>/dev/null \| cut -c1-500; ls $B/r_sup1f2/*.job \| xargs -n1 cat; echo "== sup1d"; cat $B/r_sup1d/r.rc 2>/dev/null; cat $B/r_sup1d/faltou.txt 2>/dev/null; cat $B/r_sup1d/{cura_2,g19*,g21 ...` |
 | 22:23:14 | Bash | Grava o próximo passo, o topo do RELATO e o handoff | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); python3 - "$H" <<'P' import sys h=sys.argv[1] p='logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md'; s=open(p,encoding='utf-8').read() l=(f"- {h}: supervisor escolhido: a versão que vale é refs/ensaio/sup1f (bbebb78b5c, 110 de 150 e 190 de 260). (1) colher r_sup1f2: navegador na pista3 e cura_3 na pista 2 (579 testes, 108 s na pista3). " "(2) r_sup1d: os defei ...` |
 | 22:23:00 | Bash |  | `cd /home/ronald/saas-hasner; M=/home/ronald/.claude/projects/-home-ronald-saas-hasner/memory; tail -n +8 $M/clear-auto-pelo-parei.md; echo ----; tail -n +8 $M/parei-clear-so-sem-vivo.md; echo ----; tail -n +8 $M/marco-fecha-com-linha-de-clear.md; head -c 700 app/docs/RELATO.md \| cat -A \| cut -c1-260 \| head -5; grep -n "A PISTA 2 VOLTOU PELA METADE" app/docs/RELATO.md \| cut -c1-80; head -2 logs ...` |
 | 22:22:42 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/CENTRAL-DE-ACAO-LISTA-F5; S=$(cat $B/r_sup1f/sha.txt) # navegador na pista3 (vazia), contas na pista 2: mesma arvore, para medir a pista 2 sem navegador contra os 108 s da pista3 D=$B/r_sup1f2; mkdir $D \|\| exit 9; echo $S > $D/sha.txt; { sed 's/$/pista3/' $B/r_sup1f/lista.txt; sed -n 's/^\(cura_1~.*\)~$/\1~pista3/p; s/^\(cura_3~.*\)~$/\1~pista/p' $B/r_sup1d/li ...` |

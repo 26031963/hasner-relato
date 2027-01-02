@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | espera Ronald -- (22:23 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1f2, r_sup1d e a bateria do c77
+RESPONDIDA por COLHE-AUTO (22:30 01/01, colher, despachar e seguir; o contexto não limpou): antes: PAREI: ! CLEAR | espera Ronald -- (22:23 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1f2, r_sup1d e a bateria do c77
 RESPONDIDA por REARMA B3 QUARENTENA-VENCIDA (01/01 21:17:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! QUARENTENA-VENCIDA B3 | espera Ronald (21:13 01/01) -- as pautas na ficha: a leitura final reprovou uma vez por uma linha de lista de teste, a volta foi aprovada por outra leitura às 20:55 com zero bloqueios, e a trava não solta sozinha porque nove commits de prova, da sessão, saíram sem a linha da obra. Custo de esperar: é a primeira peça do comboio c77 e segura as outras duas, a ciência de HE e a tabela do livro, a partir do pouso
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
