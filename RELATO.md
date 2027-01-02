@@ -1,6 +1,6 @@
 
 
-PAREI: censo-TEXTO-CRU-EM-COMANDO | espera Codex
+RESPONDIDA por construtor2 (00:05 02/01, o pedido ganhou arquivo e linha dos leitores e o censo fechou): antes: PAREI: censo-TEXTO-CRU-EM-COMANDO | espera Codex
 
 RESPONDIDA por clear_auto (22:56 01/01, retomada pelo HANDOFF; no mesmo ato o RETOMA-VAGA): antes: PAREI: ! CLEAR | espera Ronald -- (22:54 01/01) PRONTO PARA CLEAR: o c77 está no ar; retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc.
 RESPONDIDA pela sessao (22:34 01/01, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (22:34 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1g, r_sup1f2, foto_0101b e a bateria do c77
@@ -20312,6 +20312,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 00:16:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2cedca9c11 (2355 car., na trilha privada)
+
 **01/01 23:51:42 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8809c26f3b (46 car., na trilha privada)
 
 **01/01 23:51:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8809c26f3b (46 car., na trilha privada)
@@ -33698,3 +33700,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:08 colhido O280 r_f11b3/r.rc (00:06 rc=0): a segunda volta do mês fechado: 2.572 testes verdes nos três blocos, os doze defeitos pegos pelo teste certo; leitura largada em verif_f11b
 - 00:08 DESPACHO PIRAMIDE-FECHA-OS-LUGARES-0201-0010: conferência do aval -> Codex | o lote 1, Inteligência, conferido no código do dia -> Codex leitura
 - 00:08 DESPACHO SUPERVISOR-NO-CELULAR-0101-2315: a peça Validar -> Codex construtor, armado à espera da prova da cerca
+- 00:12 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/rodada_c/elos/r.rc (00:11 rc=0): os cinco commits do comboio passam um a um
+- 00:12 colhido CENTRAL-DE-ACAO-LISTA-F5 r_uniformes2/r.rc (00:05 rc=0): Uniformes, quatro blocos verdes e os onze defeitos pegos; commit em refs/rescaldo/uniformes4, leitura largada
+- 00:12 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO verif_clique/r.rc (00:03 rc=0): leitura do clique, nada segura, dois itens para a fila
+- 00:12 colhido TEXTO-CRU-EM-COMANDO construtor2/r.rc (00:05 rc=0): árvore igual à troca em prova, 36/45 e 80/90
+- 00:12 colhido PILULA-UMA-MEDIDA leva2/caca_calendario/r.rc (00:03 rc=0): 22 defeitos só de tela, 9 cabem na peça e 13 estão em arquivo que o aval não deixa mexer; 8 de direito ou gravação, só fila
+- 00:12 colhido PILULA-UMA-MEDIDA leva2/caca_editar/r.rc (00:03 rc=0): 5 defeitos só de tela, entram na peça; 8 de direito ou gravação, só fila
+- 00:12 colhido PILULA-UMA-MEDIDA construtor_trava/r.rc (00:10 rc=0): as dez telas na L13, 1/10 e 40/40; commit em refs/rescaldo/trava1, prova em seguida
+- 00:13 colhido PIRAMIDE-FECHA-OS-LUGARES-0201-0010 r.rc (00:13 rc=0): conferência verde, 0 divergências, 5 observações; mão única nos lotes 3, 5 e 6, e no 2 se tocar ferias/models.py; o aviso do lote 3 diz que o lembrete da manhã segue para quem não assinou
+- 00:13 colhido ENTRADA-LOTE72-0101 r.rc (23:54 rc=0): destinos escritos nas 16 linhas do BACKLOG, seis delas fechadas
+- 00:13 registrado no BACKLOG: as portas que recusam quem a tela convida, das três caças, em POSTO-GAVETA-CACA-FILA, CALENDARIO-CACA-FILA e EDITAR-COLABORADOR-CACA-FILA; HX-INPUT-SEM-REGRA; o segundo bloco das telas; item 19 da ferramenta do navegador
+- 00:15 colhido O280 verif_f11b/r.rc (00:14 rc=0): a leitura da última volta do mês fechado segura quatro pontos; 9 das 11 decisões cumpridas; o teto do aval acabou
+- 00:15 DESPACHO O280: o LAÇO da última volta, mesma classe, conserto mínimo e os quatro casos em teste -> Codex leitura; depois a sessão roda os casos e leva ao Ronald
+- 00:15 DESPACHO SUPERVISOR-NO-CELULAR-0101-2315: a leitura da cerca -> Codex verificador; Validar solto na vaga de construtor, sobre o commit da cerca
+- 00:16 PUXADA GESTAO-DE-CAMPO-CELULAR -> vaga 2: a peça 3, Uniformes no celular, junto da peça 2, porque a vaga sobrou; o que é comum às duas fica na linha indispensável
