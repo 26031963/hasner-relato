@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:06** · publicado em **02/01/2027 15:05** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:06** · publicado em **02/01/2027 15:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:06 · sessao 7ded822d431a · - · - · origem=Ronald (tmux)
+
+**Quatro casos da 12, pela regra e pela leitura.** Referências B = `app/ponto/tests/test_o280_bateria_da_lei.py`, C = `app/ponto/calculador/`.
+
+- **F2b:** 6x1, 21h–03h, CLT, autorizado, 360 min de presença. Com cadastro 60 e flag marcada, trabalho 360, gozo 0, intra 60. Desmarcada com pausa declarada confirmada, trabalho 300, gozo 60, intra 0. Cadastro zero marcado, trabalho 360, intra 15. Nas três variantes, HE zero, noturno 300 relógio/342,86 legais. B:1210,3764; C/intrajornada.py:25-60; C/noturno.py:48-61. Regra `app/docs/PROMPTS.md:1221-1222,3652`, LEIS.md:79-82. Testes parciais `app/ponto/tests/test_v3_intrajornada_julgada.py:76-88` e `test_v3_noturno_dos_julgados.py:268-273`.
+- **F7e:** 5x2 08–17, pausa 12–13, previsto 480, E08 S15:30 E16 S19. Trabalho 450+180=630; gozo 30, intra 60−30=30, HE50 autorizada 630−480−30=120. Sem decisão, 120 à espera. Novo agrega o descanso pela identidade da jornada, em `app/ponto/turnos.py:393-404`, C/intrajornada.py:26-29 e C/he_diaria.py:212-223. B:3936-3987. Teste parcial `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:133-139`, com outro previsto.
+- **I28:** 12x36 19–07, janela HE ativa piso 0/teto 60, previsto 720, E18:51 S07:04 E07:32 S07:43. Trabalho 733+11=744, base 720, 24 fora do marco. Sem decisão, HE50 conhecida zero e 24 à espera quando a devolução estiver definida. Na CLT 12x36, noturno 420 relógio/480 legais, conforme LEIS.md:85,117. Se confirmado como mesma jornada, gozo 28, intra 32, devolução zero. B:5315-5351,5457-5478. Novo recorta a base pelo dia da jornada C/pausa_janela.py:109-120, C/he_diaria.py:210-244. Geometria e base testadas B:6754. Prova integral da rubrica mensal [nao verificado].
+- **B27:** 5x2 08–17, pausa 12–13, previsto 480. E08 S12 E13 S18: 240+300=540, gozo 60, intra 0, HE50 autorizada 60. Sem decisão, 60 à espera. Todas 24 permutações devem ter mesma resposta. B:5482-5504,5558-5585. Novo ordena por instante/PK em C/dia_e_pares.py:22-27. Existe inversão/deduplicação B:6659-6660 e teste mensal `app/ponto/tests/test_o280_fechamento.py:217-222`. Prova das 24 ordens pela porta mensal [nao verificado].
+
+Os quatro pinos originais usam releitura do v2 e cadastro sem regime explícito. A porta independente acusa cadastro indeterminado nessas condições. B:1182-1183,3704-3719,4924-4946; `app/colaboradores/models.py:152-160`; `app/core/regua_cct.py:424-436`; C/cadastro.py:65-66. Os resultados numéricos acima pressupõem cadastro válido e as decisões especificadas.
+
+**Nove pinos do velho:** F2b B:1420, F10h intervalo B:1748, F10h prorrogação B:1762, F7g B:1997, F7c B:2169, A6 B:2373, C6c B:3422, FN2 B:6432, FD6 B:6461. Chamam `rodar`, que usa o v2 B:1307-1314,145-176. A6 deve atualizar o gabarito para 1.020 min fechados com aviso, já escrito na porta independente B:6576 e `app/docs/CORTES.md:1042`.
+
+**Perguntas de lei novas, zero.** F2b já respondido pelo aval x_1 e PROMPTS.md:1221-1222,3652; F7e pelo vão de seis horas CORTES.md:3640 e LEIS.md:79-82; I28 pela L-097, LEIS.md:117; B27 pela propriedade fixa CLAUDE.md:39-45 e B:5559-5585. A prorrogação do F7g/F10h está respondida em PROMPTS.md:1937. Nenhum teste executado. Nenhum arquivo alterado. [nao verificado]
 
 ## 02/01 15:06 · sessao 49acd12f8d52 · AEJ-GERADOR · verificador · origem=Code
 
@@ -1019,51 +1034,4 @@ Contagem pelo `git diff --numstat` contra a BASE informada.
 
 A homologação da cura permanece com o Code e o opus verificador.
 
-## 02/01 12:27 · sessao f5640ec8112e · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: decidido A | proximo: registrar na lista e seguir para leitura final | onde: app/templates/chamados/painel_gestao.html:634
-
-**1. MESMA CLASSE? NÃO.**
-- x_1: «O envio conserva o recorte de Todos e pode cobrar B». Confirmação com destinatários divergentes da lista. `painel_gestao.html:69-90` (versão anterior, x_5).
-- x_2: «Ao clicar Resolver, abre A pela sessão». Divergência de filtro entre duas telas, cada uma com seu próprio recorte. `app/core/filtro.py:79-81`, `painel_gestao.html:325,634`.
-- O LACO é devido pelo mesmo arquivo e pela contagem de bloqueios. `CLAUDE.md:216-226`.
-
-**2. IMPACTO**
-- Pelo gesto descrito, 0 colaboradores com dados alterados, 0 minutos, nenhuma competência. Muda a sessão e a navegação de um operador. `app/core/filtro.py:79-81`, `painel_gestao.html:634`.
-- Exige escolher A, perder a resposta após o servidor gravar a sessão e clicar Resolver. Frequência e população em produção [nao verificado].
-- Na Central, os lotes seguem B após a falha. Prévia divergente tem confirmação impedida. `painel_gestao.html:72,89,105,312,325`.
-- Cobrança, validação e arquivamento podem alcançar outras páginas do mesmo supervisor. `views_cobrar.py:165-178,467-473`, `views_arquivar.py:135-155`.
-- Na Resolver, campo, aviso, lista e atos concordam em A. Cobrança abrange o recorte antes da paginação; validação parte das marcações da página. `views_resolver.py:451-480,355-374,405-419,523`, `resolver.html:55-56`, `_vendo_so.html:1-3`.
-
-**3. REGRESSÃO DESTA VOLTA? NÃO.**
-- Antes, pela versão reconstruída do x_5: campo A, lista e aviso B, Resolver A. A leitura direta de `a4eec18c43` falhou por ausência do repositório Git [nao verificado].
-- Agora: campo, lista e aviso B, Resolver A. A volta melhora a coerência interna da Central. A sessão continua com o comportamento anterior. `painel_gestao.html:323-325,357,624-634`, `app/core/filtro.py:79-81`.
-
-**4. PRONTO DO DONO**
-- x_6, lista lenta e outro filtro: cumprido no código e contemplado pelo teste dos três lotes em A. `painel_gestao.html:317-321`, `test_supervisor_grudado.py:166-175`. [nao verificado]
-- x_3, abertura antecipada de Cobrar e Validar: cumprido, incluindo confirmação. `painel_gestao.html:17,72,89,105,312`.
-- Lista que falha: campo restaurado, aviso e pendência encerrada, conforme S-2. `painel_gestao.html:323-326`.
-- Campo trocado com caixa aberta: confirmação divergente impedida, conforme S-3. `painel_gestao.html:89,312`.
-- O teste contempla origem, troca, atraso, rede e erro 500. `test_supervisor_grudado.py:194-206`. Execução verde e RED na base [nao verificado]. [nao verificado]
-- A passagem à Resolver pertence à família de navegação já remetida à lista. x_4 S-4 preserva expressamente a sessão. `painel_gestao.html:624-634`. Ordem efetiva do comboio [nao verificado].
-
-**5. PRINCÍPIO — CLAUDE.md:166-174**
-- Dinheiro errado, competência exportada, corrupção ou mistura silenciosa: nenhum desses efeitos no gesto.
-- Irreversibilidade: ausente. É possível escolher novamente o supervisor. `app/core/filtro.py:79-81`.
-- Regressão: a divergência entre sessão e lista já existia.
-- Bug no caminho da fatia ou PRONTO descumprido: o escopo lavrado cobre os lotes e a falha da lista na Central. `painel_gestao.html:89,312,325`.
-- Dúvida sobre o efeito do achado: resolvida pelo caminho do código. Os resultados de execução ainda dependem dos portões. `CLAUDE.md:169-178`.
-
-**6. DECIDIDO PELA LEI PRINCÍPIO + LACO-MEDE-IMPACTO: A | contestavel**. `CLAUDE.md:166-174,250-253`.
-
-**Frase para a lista:** Após perda da resposta de troca do supervisor já gravado na sessão, a Central restaura B, mas a Resolver abre A com seu próprio recorte coerente. Unificar a passagem entre telas. `app/templates/chamados/painel_gestao.html:325,634`.
-
-**7. Fila nova 1:** sim, substituir somente `app/chamados/tests/test_central_rapida.py:263` por:
-
-```python
-        lidos = set(re.findall(r"(?:filtros\.|supervisor_id:\s*new URLSearchParams\(supervisorDaCentral\(\)\)\.get\(')([\w_]+)", r.content.decode().split('function cobrarMassa(){')[1].split('var m = ')[0]))
-```
-
-Aperta a prova dentro do corpo da cobrança, antes de `var m`, sem aumentar o teto. `painel_gestao.html:71-73`, `test_central_rapida.py:263-266`.
-
-_3635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3636 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
