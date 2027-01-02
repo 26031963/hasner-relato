@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:37** · publicado em **01/01/2027 23:37** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:42** · publicado em **01/01/2027 23:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:42 · sessao c4ff6fdc318f · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte; opus verificador | onde: app/ponto/calculador/fechamento.py:123
+
+**O280 — construção entregue na cópia**, com nove arquivos alterados. HEAD permanece em `5e3a3fe854565e6737b54435e6698fd0509310b4`.
+
+### Decisões e RED-CERTO
+
+Os motivos dos vermelhos abaixo foram conferidos por leitura. A execução dos REDs e dos mutantes permanece [nao verificado].
+
+| Decisão | Cura e motivo do RED na BASE |
+|---|---|
+| D-1 | Corte 1 responde fevereiro civil. A BASE devolve 02/01–01/02. `app/ponto/janelas.py:23`, `app/ponto/calculador/dia_e_pares.py:111`, `app/ponto/tests/test_o280_fechamento.py:74` |
+| D-2 | 480 + 4 × 528 − 2.520 = 72. A BASE retém indevidamente os 480 minutos do feriado recusado. `app/ponto/calculador/he_diaria.py:64`, `app/ponto/tests/test_v3_ajustes_semanais.py:120` |
+| D-3 | 540 + 2.100 − 2.520 = 120. A BASE sobrepõe pausa indenizada e espera, oferecendo novamente 60 à semana. `app/ponto/calculador/he_diaria.py:163`, `app/ponto/tests/test_v3_ajustes_semanais.py:125` |
+| D-4 | Dos 180 minutos extras, 120 são declarados a 50% e 60 esperam a 100%. A BASE atribui a espera à classe de 50%. `app/ponto/calculador/he_diaria.py:165`, `app/ponto/calculador/noturno.py:118`, `app/ponto/tests/test_o280_fechamento.py:176` |
+| D-5 | 5 × 528 − 2.520 = 120 por semana, conservados na resposta semanal. A BASE atribui subtotal à HE50 apesar da classe indefinida. `app/ponto/calculador/fechamento.py:94`, `app/ponto/tests/test_o280_fechamento.py:184` |
+| D-6 | Os 120 pendentes da semana e seu reflexo conservam a causa de consulta indisponível. A BASE publica falta de decisão. `app/ponto/calculador/noturno.py:116`, `app/ponto/calculador/ajustes_semanais.py:107`, `app/ponto/tests/test_o280_fechamento.py:186` |
+| D-7 | Saída órfã ou marca sem par produz trabalho indeterminado. A BASE responde zero. `app/ponto/calculador/fechamento.py:54`, `app/ponto/tests/test_o280_fechamento.py:128` |
+| D-8 | Isento conserva 10.080 + 240 = 10.320 trabalhados, com eventos de ponto zerados. A BASE perde os 240. `app/ponto/calculador/fechamento.py:68`, `app/ponto/tests/test_o280_fechamento.py:156` |
+| D-9 | Três descansos conhecidos somam 1.260 minutos, com a quarta semana em dúvida. A BASE omite a semana indeterminada. `app/ponto/calculador/ajustes_semanais.py:149`, `app/ponto/tests/test_o280_fechamento.py:192` |
+| D-10 | Plantão cíclico aberto produz reflexo não respondido. A BASE responde zero. `app/ponto/calculador/fechamento.py:84`, `app/ponto/tests/test_o280_fechamento.py:162` |
+| D-11 | O selo reconhece o apelido anotado. Na BASE, `a: object = fechar_mes_v3` escapa da coleta. `app/ponto/tests/test_s5b_porta_unica.py:104`, `app/ponto/tests/test_s5b_porta_unica.py:708` |
+| D-12 | Pontos 2, 8 e 14 reservados conforme x_5. A comparação de D-2 utiliza `sobra`. `app/ponto/calculador/he_diaria.py:64`, `app/ponto/calculador/pontualidade.py:73` |
+
+### Defeitos a plantar
+
+Cada troca é independente.
+
+| Decisão | Trecho literal e mutante |
+|---|---|
+| D-1 | `fechamento.py:123` — `janela_fechamento(mes, ano, empresa, corte_minimo=1)` → `janela_fechamento(mes, ano, empresa)` |
+| D-2 | `he_diaria.py:64` — `sobra(minutos) <= 0` → `not sobra(minutos)` |
+| D-3 | `he_diaria.py:163` — apagar `livres = _fora(livres,_pausa(livres,intra.indenizado,janela)) if intra.indenizado is not None else livres` |
+| D-4 | `he_diaria.py:165` — `pendente_100=max(0,pendencia-degrau) if pendencia is not None else 0` → `pendente_100=0` |
+| D-5 | `fechamento.py:94` — `if s.trechos and s.classe is None:` → `if False:` |
+| D-6 | `noturno.py:116` — `'decisão indisponível' if 'decisão indisponível' in pendencias_he else rs[0].decisao` → `rs[0].decisao` |
+| D-7 | `fechamento.py:54` — retirar `or causas & {'saida orfa', 'marca sem par'}` |
+| D-8 | `fechamento.py:68` — retirar `not isento_ponto(pessoa) and` |
+| D-9 | `ajustes_semanais.py:149` — apagar `causas.append('descanso do horista indeterminado')` e sua condição |
+| D-10 | `fechamento.py:84` — retirar `or d.causa == 'ciclo: média mensal' and None in (n.he50_min,n.he100_min)` |
+| D-11 | `test_s5b_porta_unica.py:708` — `isinstance(no, (ast.Assign, ast.AnnAssign))` → `isinstance(no, ast.Assign)` |
+
+D-12 delimita o escopo, sem mutante próprio.
+
+### Teto medido
+
+Por `git diff --numstat d09027da47538303ecdc66eda5240754ef754a16`.
+
+| Grupo | BASE | Final | Teto |
+|---|---:|---:|---:|
+| Produto | 192 | **220** | 220 |
+| Testes sem selo | 186 | **228** | 228 | [nao verificado]
+| Selo excluído | 13 | 17 | — |
+
+A contagem inicial de 199 testes incluía as 13 linhas do selo. [nao verificado]
+
+- `except` novos: **0**.
+- `fallback` novos: **0**.
+- Sintaxe AST e `git diff --check`: aprovados.
+- Funções de teste alteradas: todas dentro de 40 linhas. [nao verificado]
+- RED executado, mutantes, suíte, propriedades e impacto em produção: [nao verificado]. [nao verificado]
+
+**CASO-DE-ORIGEM:** fevereiro de 2027, 10.440 trabalhados, 120 pagos, 120 à espera e 20 de reflexo confirmado. Caso escrito pela janela oficial em `app/ponto/tests/test_o280_fechamento.py:71`. Resultado executado [nao verificado].
+
+LEI-AKITA: origem=app/ponto/calculador/fechamento.py:120, testemunha=respostas julgadas do dia e da semana, RED=test_o280_fechamento.py, quem-mais-le=app/ponto/management/commands/diff_calculador.py:74, juizes novos=0, padrao=Single Source of Truth
+
+**PERGUNTAS DE LEI: 0.** Nenhuma divergência com as decisões do brief.
 
 ## 01/01 23:37 · sessao 768cbc9019a7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1018,38 +1087,4 @@ Numeração da primeira coluna conforme o anexo; última coluna conforme a cópi
 
 **Nenhuma obra independente abre.** As três pendências da rescisão ficam agrupadas na UI-RESCISAO-V2, aguardando palavra. Não há pedido de construtor liberado. app/docs/CORTES.md:3804; CLAUDE.md:255-283.
 
-## 01/01 23:08 · sessao 5445dfb968a7 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 7 | proximo: leitura final | onde: app/colaboradores/services/detalhe.py:52
-
-**Conferências**
-
-- (a) A janela original foi preservada. Ambos os extremos, 01/01/2000 e 01/01/2100 à meia-noite UTC, são inclusivos. `app/colaboradores/services/detalhe.py:10,52` `app/ponto/turnos.py:3152-3155`
-- O `DateTimeField` do Django interpreta o texto com `+00:00` como o mesmo instante UTC anterior. Execução específica nos limites contra o banco [nao verificado]. `app/ponto/models.py:28`
-- (b) As duas telas consultam exatamente o mesmo universo de batidas apuráveis. `app/colaboradores/views.py:1175` `app/colaboradores/services/detalhe.py:52`
-- (c) Um módulo antigo em memória pode não conter `DE_SEMPRE`. Porém, a porta antiga que carregava esse módulo já tinha carregado `views.py`. O HUP renova os workers. `app/colaboradores/views.py:3,569` `bin/deploy.sh:302-307`
-- (d) Nenhuma asserção antiga retirada ou afrouxada. A preparação do HTML positivo ganhou `tem_app=True`, conferido pela nova prova ORM. `app/colaboradores/tests/test_gaveta_da_ficha.py:82-83,94-113,137`
-
-**Último acesso**
-
-- O bloco já existia no molde e usa a mesma conta enviada para mostrar o login. Sua presença anterior no ar [nao verificado]. `app/templates/colaboradores/partials/painel_colaborador.html:130,159-164`
-- O teste anterior exige texto e cor. O Vincular mostra o mesmo dado sob a mesma permissão `ver_cadastro`. `app/colaboradores/tests/test_gaveta_da_ficha.py:83` `app/templates/colaboradores/partials/painel_vinculo.html:115-119` `app/colaboradores/views.py:328,1163`
-
-**Placar e teto**
-
-- 651 testes, um skip, oito defeitos plantados derrubados. `x_5_placar.txt:1-12` [nao verificado]
-- Pelo patch fornecido, 15/15 linhas de produto e 25/35 de teste. Nenhuma gravação alterada. `x_1_peca.patch:1` `x_7_construtor.md:29` [nao verificado]
-
-**Fila**
-
-1. Username vazio, sem ocorrência na sonda fornecida. `x_4_triagem.md:5`
-2. Divergência histórica do censo, preservado o delta correto de uma leitura. `x_4_triagem.md:22`
-3. Prova específica dos limites UTC e do fuso. `app/colaboradores/tests/test_gaveta_da_ficha.py:102-113`
-4. Prova visual do aplicativo nativo e dos canais simultâneos. `app/colaboradores/tests/test_gaveta_da_ficha.py:94-113,137`
-5. Vincular ainda usa somente PWA. Dado fornecido de 566 ativos e 448 somente nativos. Registro no BACKLOG [nao verificado]. `app/colaboradores/views.py:75,121-123`
-6. Numstat independente contra o pai [nao verificado].
-7. Ordem da troca dos arquivos durante a publicação [nao verificado]. A cópia antecede o HUP. `bin/molde_fatia/cadeia.sh:35-48`
-
-Aviso da subida deve mencionar o reaparecimento de Último acesso. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`
-
-_3251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3252 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
