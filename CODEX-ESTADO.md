@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:02** · publicado em **02/01/2027 02:02** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:07** · publicado em **02/01/2027 02:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:07 · sessao d30c42b81be3 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e opus conferir | onde: app/templates/core/_drawer_generico.html:114
+
+### Decisões
+
+- **F-1.** O foco acompanha o posto pela marca `data-posto`, inclusive após redesenhos posteriores ao fechamento. Ficha e ausência conservam sua regra. `app/templates/core/_drawer_generico.html:18,114-137`.
+- **F-2.** Os avisos têm rolagem própria e altura limitada a 40% da janela no computador. O teste cobra metade da gaveta disponível para o painel. A rolagem externa do celular permanece. `app/static/css/hasner-ponto.css:482-493`, `app/core/tests/test_smoke_gaveta_do_posto.py:64-65`.
+- **F-3.** Contratos, textos e gravações preservados. `app/colaboradores/views.py:737-741,853`.
+
+### Tetos
+
+| Categoria | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 109 | 110 |
+| Testes | 140 | 140 | [nao verificado]
+
+Contagem pelo `git diff --numstat` contra `4c8034c50d54daa982c3244e82ba6e58350415f7`.
+
+Os testes anteriores foram consolidados preservando suas conferências. A cena compartilhada passou a usar 02/01/2027, e o teste geométrico usa 30 avisos produzidos pelo POST com o texto da escala controlado por mock. `app/core/tests/test_smoke_gaveta_do_posto.py:92,121-135`.
+
+### Quatro mutantes a plantar
+
+| Local | Trecho literal | Troca | Teste que deve falhar | [nao verificado]
+|---|---|---|---|
+| `_drawer_generico.html:117` | `var botao = document.querySelector(seletor);` | `var botao = origem;` | `test_moldura_nas_duas_portas_e_cascas`, Gestão de campo, linha 69 |
+| `_drawer_generico.html:134` | `vigia.observe(document.body, {childList:true, subtree:true});` | `vigia.disconnect();` | Mesmo teste, Postos, linha 69 | [nao verificado]
+| `hasner-ponto.css:483` | `max-height: 40vh;` | `max-height: none;` | `test_trinta_avisos_deixam_metade_da_gaveta_para_o_posto`, linha 64 |
+| `hasner-ponto.css:483` | `overflow-y: auto;` | `overflow-y: hidden;` | Mesmo teste, linha 65 | [nao verificado]
+
+Diff entregue sem commit. Sintaxe Python e JavaScript conferida, e `git diff --check` sem ocorrências. [nao verificado]
+
+Execução do RED, mutantes, navegador e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
+
+**LEI-AKITA:** origem=`_drawer_generico.html:114` e `hasner-ponto.css:482`, testemunha=`data-posto`, RED=`test_smoke_gaveta_do_posto.py:64,69`, quem-mais-le=Postos e Gestão de campo, juízes novos=0, padrão=Single Source of Truth.
 
 ## 02/01 02:02 · sessao 077273a711d7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1815,65 +1851,4 @@ RESUMO: bloqueia 1 | fila 4 | proximo: impedir elo dobrado entre raízes | onde:
 
 Nenhuma suíte rodada. Uma janela de leitura excedeu o limite solicitado sem justificativa prévia (`app/config/crons.py:1970-2117`). Guarda, prova plantada em `r_lote7` e produção real [nao verificado].
 
-## 02/01 01:36 · sessao ba7140754e80 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes, suíte e opus final | onde: app/holerite/matriz.py:496
-
-Diff entregue na cópia, sobre a BASE `2c78f38b0f36a17784d940f1885f9a79bc93f87d`.
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| H-1 | Escolha comum do primeiro recibo sem ciência. `app/holerite/matriz.py:496` |
-| H-2 | Canal associado à instância escolhida. `app/holerite/matriz.py:259`, `app/holerite/views.py:305` |
-| H-3 | Envio, reenvio, maço e relatório consomem a escolha da origem. `app/holerite/views.py:299,583,739,931,996` |
-| H-4 | Escritor único da entrega, com sessão opcional. `app/holerite/views.py:1253`, `app/api/views.py:1283` |
-| H-5 | Carimbo após abertura do arquivo nos dois downloads. `app/holerite/views.py:1452`, `app/api/views.py:1280` |
-| H-6 | Titularidade e preservação do primeiro visto. `app/holerite/views.py:1268-1272` |
-| H-7 | Ciência centralizada, preservando recusas, trilha e formatos das respostas. `app/holerite/views.py:1496-1522`, `app/api/views.py:1313` |
-| H-8 | Concorrência protegida pela unicidade da assinatura, com teste em duas conexões. `app/holerite/models.py:192`, `app/holerite/tests/test_selo_api_ciencia.py:102` |
-| H-9 | O diff contém exclusivamente os oito arquivos autorizados. A emenda da L3 cabe à sessão. |
-
-### Teto medido
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `holerite/matriz.py` | 8 | |
-| `holerite/views.py` | 29 | |
-| `api/views.py` | 8 | |
-| `test_selo_badge_viaja.py` | | 31 |
-| `test_selo_hb_ciencia_e_ato.py` | | 13 |
-| `test_selo_api_ciencia.py` | | 40 |
-| `test_selo_matriz_dp.py` | | 1 |
-| `test_selo_verbos.py` | | 5 |
-| **Total** | **45/45** | **90/90** |
-
-Contagem pelo `git diff --numstat HEAD`.
-
-### Oito defeitos a plantar
-
-| Mutante | Teste que deve reprová-lo | [nao verificado]
-|---|---|
-| 1. Gaveta escolhe sempre o primeiro recibo. | `test_selo_badge_viaja.py:282` |
-| 2. Barra escolhe sempre o primeiro recibo. | `test_selo_badge_viaja.py:282` |
-| 3. Dois sem ciência passam a escolher o último. | `test_selo_badge_viaja.py:130` |
-| 4. Web Push é associado ao recibo errado. | `test_selo_badge_viaja.py:289` | [nao verificado]
-| 5. Envio volta a selecionar o primeiro recibo. | `test_selo_badge_viaja.py:282` |
-| 6. Download web grava somente a sessão. | `test_selo_hb_ciencia_e_ato.py:77`, `test_selo_verbos.py:125` |
-| 7. Download da API volta a gravar sessão. | `test_selo_api_ciencia.py:87` |
-| 8. API recupera seu próprio `get_or_create` de ciência. | `test_selo_hb_ciencia_e_ato.py:151` |
-
-O RED adicional de H-5 deve reprovar o mutante que antecipa o carimbo da API à abertura do arquivo. `app/holerite/tests/test_selo_api_ciencia.py:95`.
-
-### Conferência
-
-A contagem estática pela AST passou de **2 para 1 escritor** em cada operação, visto, sessão de entrega e ciência. `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:151`.
-
-A classe `ApiCienciaTest` passou a usar `TransactionTestCase` para comportar a prova concorrente dentro do teto. `app/holerite/tests/test_selo_api_ciencia.py:43,102`.
-
-RED executados, mutantes, suíte e comportamento em produção permanecem **[nao verificado]**, conforme o rito reservado à sessão. [nao verificado]
-
-**AVISO AO RONALD:** quem baixou pelo site passa a ser dispensado do reenvio de holerites não lidos. `app/holerite/servicos.py:103-105`. O lembrete automático de ciência conserva sua elegibilidade. `app/holerite/management/commands/lembrar_holerites.py:77-84`. Quantidade de pessoas afetadas **[nao verificado]**.
-
-_3348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3349 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
