@@ -1,7 +1,115 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 14:00** · publicado em **02/01/2027 14:00** (UTC-3)
+> Ultima resposta processada: **02/01/2027 14:05** · publicado em **02/01/2027 14:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 14:05 · sessao 427225cb504e · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes, suíte e opus verificador | onde: app/ponto/services/livro_fiscal.py:121
+
+Construção entregue na cópia, sobre a base `07ceac51b86ed12bb82209870a8dab6ceba49466`, sem commit.
+
+Conferência estática realizada. Execução dos RED, concorrência PostgreSQL, latência e suíte inteira [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação | Onde |
+|---|---|---|
+| N-1 | Numeração antes da apuração, incluindo recusas, férias e confirmações. | `app/ponto/livro_marcacao.py:25` |
+| N-2 | Tabela fiscal, unicidades, limite do NSR e gatilhos de imutabilidade. | `app/ponto/models.py:141`, `app/ponto/migrations/0085_registro_fiscal.py:11` |
+| N-3 | Escritor único declarado e cálculo puro do código. | `app/core/portas.py:117`, `app/ponto/services/hash_afd.py:16` |
+| N-4 | Trava por schema e CNPJ, sequência e gravação na mesma transação. | `app/ponto/services/livro_fiscal.py:79`, `:121` |
+| N-5 | Prazo de 20 ms incluindo o livro, aquisição sem bloqueio e registro sanitizado das falhas. | `app/ponto/services/livro_fiscal.py:22`, `:147` |
+| N-6 | Validação dos dígitos verificadores e recusa do CPF reservado. | `app/ponto/services/livro_fiscal.py:40` |
+| N-7 | Marco nulo, não editável, recusado pelas portas de empresa. | `app/colaboradores/models.py:48`, `app/colaboradores/services/estrutura.py:82`, `:91` |
+| N-8 | Hora original até a chegada, coletor pelo canal persistido, fuso e conexão provisórios. | `app/ponto/services/livro_fiscal.py:132`, `:113` |
+| N-9 | Uma consulta adicional e inserção original preservada quando o marco está vazio. | `app/ponto/livro_marcacao.py:41`, `app/ponto/tests/test_livro_fiscal_portas.py:20` |
+| N-10 | Recuperação do toque persistido e do NSR existente. Chegadas sem hora recebem identidade própria. | `app/ponto/services/livro_fiscal.py:59`, `:100`, `app/ponto/livro_marcacao.py:43` |
+| N-11 | Duração devolvida depois da operação fiscal. | `app/ponto/livro_marcacao.py:56` |
+| N-12 | Máscara fiscal na transação da sombra, com inventário e conferência do CPF mascarado. | `bin/sombra_mascara.py:51`, `bin/sombra_regras_pessoais.py:223`, `bin/sombra_selo_pessoal.py:25` |
+| N-13 | Mapas e documentação reservados à sessão. | `app/core/portas.py:117` |
+
+**LEI-AKITA:** origem=`app/ponto/livro_marcacao.py:25`; testemunha=ToqueMarcacao; RED=`app/ponto/tests/test_livro_fiscal.py:75` e `app/ponto/tests/test_livro_concorrencia.py:42`; padrão=Single Writer Principle; juízes novos=0.
+
+O censo estático encontrou um único escritor fiscal em `app/ponto/services/livro_fiscal.py:115`.
+
+## Teto
+
+Linhas de entrada, contabilizando os arquivos novos por `git diff --no-index --numstat`.
+
+| Produto | Linhas |
+|---|---:|
+| `app/ponto/models.py:141` | 22 |
+| `app/ponto/migrations/0085_registro_fiscal.py:1` | 56 |
+| `app/colaboradores/models.py:48` | 1 |
+| `app/colaboradores/migrations/0068_marco_zero_fiscal.py:1` | 12 |
+| `app/colaboradores/services/estrutura.py:82` | 4 |
+| `app/ponto/livro_marcacao.py:25` | 20 |
+| `app/ponto/services/livro_fiscal.py:1` | 159 |
+| `app/ponto/services/hash_afd.py:1` | 21 |
+| `app/core/portas.py:43` | 2 |
+| **Total** | **297/350** |
+
+| Testes | Linhas | [nao verificado]
+|---|---:|
+| `app/ponto/tests/test_livro_fiscal.py:1` | 187 |
+| `app/ponto/tests/test_hash_afd.py:1` | 24 |
+| `app/ponto/tests/test_livro_concorrencia.py:1` | 95 |
+| `app/ponto/tests/test_livro_fiscal_portas.py:1` | 119 |
+| `app/colaboradores/tests/test_marco_fiscal.py:1` | 30 |
+| `app/ponto/tests/test_livro_da_marcacao.py:289` | 2 |
+| `app/colaboradores/tests/test_uniformes_pessoa.py:283` | 1 |
+| **Total** | **458/460** |
+
+Fora do teto, 36 linhas de máscara e inventário, distribuídas entre `bin/sombra_mascara.py:51` (23), `bin/sombra_regras_pessoais.py:223` (1) e `bin/sombra_selo_pessoal.py:25` (12).
+
+## Listas e testes existentes [nao verificado]
+
+- O teto de consultas passa de três para quatro em `app/ponto/tests/test_livro_da_marcacao.py:289`.
+- O teste de migration de uniformes passa a restaurar a última migration disponível, pois o alvo fixo anterior deixaria o campo fiscal ausente. `app/colaboradores/tests/test_uniformes_pessoa.py:283`.
+- O censo estático de usos de data manteve a classificação existente. `app/core/tests/test_medida_turno_do_par.py:648`.
+- A coluna CPF fiscal passa a integrar o inventário pessoal. `bin/sombra_regras_pessoais.py:223`.
+- A inscrição da nova porta fiscal foi conferida pelo leitor do mapa. `app/core/mapa/contrato.py:153`.
+
+## Doze defeitos principais a plantar
+
+A execução e o resultado dos mutantes estão [nao verificado].
+
+| Nº | Trecho literal e troca | RED que deve pegar |
+|---:|---|---|
+| 1 | Substituir a aquisição `pg_try_advisory_xact_lock` por `return True`. `livro_fiscal.py:79` | `test_livro_concorrencia.py:42` |
+| 2 | Trocar `f'{schema}:registro_fiscal:{cnpj}'` por `f'{schema}:registro_fiscal'`. `livro_fiscal.py:84` | `test_livro_concorrencia.py:79` |
+| 3 | Apagar `if existente is not None: return existente`. `livro_fiscal.py:100` | `test_livro_fiscal.py:163` |
+| 4 | Trocar `filter(toque_id=toque.pk)` por `filter(cnpj=cnpj, cpf=cpf_bruto, marcacao__minute=marcacao.minute)`. `livro_fiscal.py:100` | `test_livro_fiscal.py:75`, `:171` |
+| 5 | Trocar `if ligado:` por `if ligado and tipo == 'E':`. `livro_marcacao.py:55` | `test_livro_fiscal.py:75` |
+| 6 | Trocar `if ligado:` por `if ligado and colab.situacao != 'ferias':`. `livro_marcacao.py:55` | `test_livro_fiscal.py:75` |
+| 7 | Trocar `with transaction.atomic():` por `with nullcontext():`, importando `nullcontext`. `livro_fiscal.py:125` | `test_livro_fiscal.py:98` |
+| 8 | Trocar `if marcacao >= datetime.combine(...)` por `if toque.chegada >= datetime.combine(...)`. `livro_fiscal.py:134` | `test_livro_fiscal.py:114` |
+| 9 | Substituir a obtenção de `anterior = ultimo[2] if ...` por `anterior = ''`. `livro_fiscal.py:109` | `test_livro_concorrencia.py:42` |
+| 10 | Retirar `CREATE TRIGGER registro_fiscal_fixo BEFORE UPDATE OR DELETE` e sua reversão correspondente. `0085_registro_fiscal.py:46` | `test_livro_fiscal.py:132` |
+| 11 | Substituir o corpo de `_cpf_fiscal` por `return _so_digitos(valor)`. `livro_fiscal.py:40` | `test_livro_fiscal_portas.py:50` |
+| 12 | Trocar `ligado = configuracao[0] is not None` por `ligado = True`. `livro_marcacao.py:42` | `test_livro_fiscal_portas.py:20` |
+
+**Mutantes complementares para os demais RED:**
+
+- Retirar `{anterior}` da concatenação do hash. `hash_afd.py:19` → `test_hash_afd.py:9`.
+- Trocar `return normalizar_cnpj(digitos)` por `return valor`. `livro_fiscal.py:56` → `test_livro_fiscal.py:154`, `test_livro_fiscal_portas.py:81`.
+- Trocar `restante = prazo - clock_gettime(CLOCK_MONOTONIC)` por `restante = 1`. `livro_fiscal.py:93` → `test_livro_fiscal_portas.py:103`.
+- Relançar a exceção original no `except Exception`. `livro_fiscal.py:156` → `test_livro_fiscal_portas.py:67`.
+- Retirar a recuperação da escrita do livro após falha da consulta da empresa. `livro_marcacao.py:48` → `test_livro_fiscal_portas.py:90`.
+- Capturar a duração antes de `registra_fiscal` e devolvê-la depois. `livro_marcacao.py:56` → `test_livro_fiscal_portas.py:67`.
+- Retirar individualmente as unicidades e a proteção de TRUNCATE. `0085_registro_fiscal.py:18`, `:33`, `:8` → `test_livro_fiscal.py:181`, `:132`.
+- Trocar `editable=False` por `editable=True` e retirar individualmente as recusas do marco. `colaboradores/models.py:48`, `estrutura.py:82`, `:91` → `test_marco_fiscal.py:13`, `:20`.
+- Retirar a declaração da família ou do escritor fiscal. `core/portas.py:43`, `:117` → `test_livro_fiscal_portas.py:113`.
+
+## Divisão em duas subidas
+
+1. **Fundação:** modelos, migrations 0068 e 0085, guardas do marco, conta pura, máscara, inventário, respectivos testes de marco e hash e ajuste da restauração de migration de uniformes. [nao verificado]
+2. **Encaixe:** escritor fiscal, chamada pelo livro, registro em `core/portas.py`, RED de gravação, concorrência, portas e teto de consultas.
+
+A ordem preserva a existência da tabela, do campo e da conta pura antes da entrada de seus consumidores. `app/ponto/services/livro_fiscal.py:19`.
+
+**Pergunta pronta ao Ministério:** o SHA-256 deve usar ISO-8859-1, hexadecimal minúsculo, segundos `00`, campos concatenados e o código da última marcação tipo 7, mesmo quando existirem registros intermediários de outros tipos? A representação permanece provisória em `app/ponto/services/hash_afd.py:1`.
 
 ## 02/01 14:00 · sessao cae9788ba47f · O280 · verificador · origem=Code
 
@@ -904,34 +1012,4 @@ A execução da bateria permanece [nao verificado]. O histórico Git está indis
 - O DIFF normal permanece no caminho anterior (`diff_calculador.py:80–102`), enquanto a porta nova está separada (`diff_calculador.py:25,76–82`). A fatia 12 deve provar as rubricas e os leitores pela nova autoridade.
 - A aprovação dos testes e o histórico Git estão [nao verificado]. A cópia não contém metadados Git. Nenhum arquivo alterado. [nao verificado]
 
-## 02/01 12:20 · sessao 7f7400b780d7 · O-PROJECOES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: estudo das cinco rotinas | onde: app/config/crons.py:418
-
-**a) Conferência item por item**
-
-- **1. Registro:** compatível com os anexos. Registro de 02/01 na cópia e linha diária do RELATO [nao verificado].
-- **2. Estudo:** leitura preparatória autorizada, separada do estudo das sete (x_1_aval.txt:9).
-- **3. Construção:** teto de 320 linhas, duas voltas e zero código de programa expressamente autorizados (x_1_aval.txt:10–12).
-- **4. Medição:** intervalos de 300 e 600 segundos conferidos. As três empresas da vigia largam juntas (app/config/crons.py:418–451).
-- **5. Aviso:** ordenação pelas faixas de quebra e adiamento das quatro outras rotinas conferem (x_1_aval.txt:9–13).
-- L-117, L-121 e as leis de UI respeitadas pela natureza exclusivamente experimental da etapa (app/docs/LEIS.md:140,144; app/docs/LEIS-UI.md:203).
-- Rito de construção, volta intermediária, verificador independente e suite compatível (CLAUDE.md:150–178; .claude/skills/cura-e-selos/SKILL.md:37–55).
-
-**b) Observações**
-
-1. Os avais de 02/01 e o C81 no ar [nao verificado]. BACKLOG e PLANO-PADROES ainda mostram o registro anterior na cópia (app/docs/BACKLOG.md:830; app/docs/PLANO-PADROES.md:11).
-2. Passo 2 acrescenta o roteiro detalhado do estudo, decisão técnica permitida (.claude/skills/paradas-e-avais/SKILL.md:45).
-3. Passo 3 acrescenta a exigência de arquivo único. O ensaio explícito e o relógio monotônico seguem o precedente (app/chamados/tests/test_resolver_lavrado.py:873–894).
-4. Passo 4 remete corretamente ao aval anterior. Permanecem consultas sem limite, memória do banco e programa, processo próprio, teto de 60 minutos e marcação de concorrência externa (x_2_aval_que_ele_completa.txt:14–16).
-5. As proporções de chamados, perguntas, eventos e tamanho das turmas não constam dos anexos [nao verificado]. O cenário de ausências exige empresa em rollout e vínculo vigente, e o de alertas exige onboarding completo e turno aberto (app/colaboradores/queries.py:37–69; app/ponto/management/commands/processar_alertas_turno.py:81–134).
-6. A pesquisa por pessoa pode crescer com a frota, pois ainda carrega a HE geral (app/chamados/services/lista_resolver_lavrada.py:138–145; app/docs/CORTES.md:3486–3487).
-7. As durações fornecidas em x_4 são posteriores às guardadas na cópia. Os intervalos de quebra conferem (app/config/crons_duracao.json:18,46,62,108; app/config/crons.py:418–451).
-
-**c) Efeitos externos**
-
-8. O dublê de envio precisa abranger supervisão, colaborador, Web Push e FCM. O `--sem-push` da vigia sozinho não cobre o FCM da disputa (app/ponto/services/vigia_de_hora.py:153–157; app/chamados/services/disputa_emissao.py:2076–2093; app/ponto/management/commands/processar_alertas_turno.py:247–298,360).
-
-As cinco têm `depende=()` e dispensam arquivo de sinal. Chamar diretamente os comandos com os argumentos da grade evita as escritas do envelope de produção em arquivos de marcação e placar (app/config/crons.py:418–451; bin/cron_run.sh:6–25). Outros efeitos externos indiretos [nao verificado].
-
-_3628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
