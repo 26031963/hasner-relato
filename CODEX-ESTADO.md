@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 07:30** · publicado em **02/01/2027 07:30** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:32** · publicado em **02/01/2027 07:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:32 · sessao 975c22b99ede · VINCULAR-UI · sonda · origem=Code
+
+RESUMO: achado | proximo: construir uma fatia com RED no navegador | onde: agenda_edit_dia.html:217
+
+## A. ENTRADA-DE-OBRA
+
+1. **Já faz?** Parcialmente. Os quatro defeitos têm fundamento no código, com uma ressalva no quarto pedido de leitura do defeito (2). `agenda_edit_dia.html:217-227`, `agenda_modal.html:220-279`, `vincular.html:253-282`, `painel_vinculo.html:264`.
+2. **Quanto se usa?** Sonda fornecida: 89 dias, 12 pessoas, 130 blocos, 46 dias com dois ou mais blocos. Criações em 30/90/180 dias: 0/2/6 dias, de 0/2/5 pessoas. Dois registros de `aceitar_agenda`. Pessoas efetivamente atingidas pelos defeitos, minutos e dinheiro [nao verificado].
+3. **Saída existente?** Sim, a releitura do editor, o aviso da casa e o carregador da gaveta comportam a cura. `agenda_edit_dia.html:217`, `vincular.html:103`, `_drawer_generico.html:13-68`.
+4. **Juiz em obra?** Nenhum juiz novo necessário. A cura está na apresentação e no transporte das respostas. Dependências externas vivas [nao verificado]. `CLAUDE.md:273-276`.
+5. **Teto proposto:** 70 linhas de produto, 145 de teste, duas voltas. Estimativa de construção [nao verificado]. `CLAUDE.md:277-283`. [nao verificado]
+
+## B/C. Defeitos e mapa da cura
+
+**(1) Horas digitadas — REAL.**
+
+- O botão × chama `removerBlocoAgenda`, que faz DELETE e chama `recarregarModalEditDia`. Esta substitui integralmente o editor. Os dois campos novos nascem vazios. `agenda_edit_dia.html:52-57,88-91,196-227`.
+- Contraexemplo: digitar 14:00–18:00, remover o bloco 08:00–12:00. O bloco desaparece junto com as horas digitadas. `agenda_edit_dia.html:210-227`.
+- Cura: imediatamente antes de `old.replaceWith`, transferir os dois valores do editor antigo aos campos correspondentes do novo, quando existirem. Cerca de seis linhas. `agenda_edit_dia.html:224-227`.
+- Outros leitores: Adicionar, Remover e Colar. Adicionar já limpa os campos após sucesso e antes da releitura, portanto a transferência preservará o vazio. `agenda_edit_dia.html:187-189,211,281`.
+
+**(2) Sessão vencida — REAL em três inserções, parcial na quarta.**
+
+- Ambas as portas GET têm `@login_required`. Um redirecionamento seguido de HTTP 200 passa pela guarda atual. `app/colaboradores/views.py:2545-2546,2765-2766`.
+- Abrir agenda: Ver agenda completa → `abrirModalAgenda` → `r.ok` → insere os elementos recebidos no body. Pode inserir login. `painel_vinculo.html:264`, `vincular.html:253-278`.
+- Navegar semana: setas → `navegarSemana` → `r.text()` sem conferir status → fecha agenda anterior → insere resposta. Pode substituir a agenda pelo login. `agenda_modal.html:60-66,257-279`.
+- Abrir editor: botão do dia → `abrirModalEditDia` → verifica apenas `r.ok` → insere resposta. Pode inserir login. `agenda_modal.html:138,220-244`.
+- Reler editor: o login passa por `r.ok`, mas a ausência de `#agenda-edit-modal` provoca erro antes da substituição. **Neste caminho o login já é barrado.** `agenda_edit_dia.html:218-227`.
+- Cura: conferir `redirected` nas quatro leituras, antes da inserção ou retirada do modal; em navegar, conferir também `ok` e tratar a rejeição. Reusar “Sem permissão ou sessão vencida”. `vincular.html:103,174,256`, `agenda_modal.html:223,261-264`, `agenda_edit_dia.html:218-225`.
+- Outros leitores: `recarregarModalAgenda` chama `navegarSemana` ao concluir a edição do dia. `agenda_edit_dia.html:154-160`, `agenda_modal.html:249-254`. Molde da casa: `_drawer_generico.html:36-38`.
+
+**(3) Erro da pessoa anterior — REAL.**
+
+- Abre A, pede agenda, fecha a gaveta, abre B e chega a falha do GET de A. O sucesso verifica `vinculo !== dono`, mas o `catch` mostra o toast incondicionalmente. `vincular.html:110,138-147,254,261,279-281`.
+- Cura: aplicar a mesma verificação de dono antes de mostrar o erro. Se o carregador mudar de lugar pelo item seguinte, usar o número da abertura da gaveta para ambos os caminhos. `_drawer_generico.html:12-24,104-108`.
+
+**(4) Agenda completa fora do Vincular — REAL.**
+
+- Retrato da Folha e Raio-X: pessoa → ficha → O que fazer → Vínculo da escala → Ver agenda completa. O último clique encontra função indefinida. `_retrato_lista.html:61`, `_retrato_raiox.html:68-70`, `_retrato_o_que_fazer.html:66-85`.
+- Gestão da Folha: mesmo caminho pela ficha, nas duas cascas quando autorizado. `_gestao_lista.html:36`, `_gestao_colunas.html:18`, `test_ui_vinculo_mostra_calendario.py:433-441`.
+- Lista de Colaboradores e ficha aberta por Postos: também alcançam O que fazer quando existe retrato com essa porta. Mesmo erro. `_lista_tabela.html:17`, `painel_posto.html:70`, `painel_colaborador.html:47`.
+- Existe ainda o endereço do painel no push de desligamento. A URL direta entrega um fragmento sem casca. O service worker desta cópia abre `/` ou focaliza janela existente. `app/colaboradores/services/desligamento.py:292-294`, `app/colaboradores/views.py:393`, `sw.js:102-108`. Outros consumidores do push [nao verificado].
+- **Cura preferida:** mover a única implementação de `abrirModalAgenda` para `_drawer_generico.html`, carregado pelas duas cascas, usando `numeroAberturaDrawer` para aposentar respostas antigas. `vincular.html:253-282`, `base.html:406`, `base_app.html:154`.
+- Colocá-la no script do painel exigiria ativação explícita nas gavetas comuns. Vincular já ativa scripts na abertura e nos blocos relidos. O script atual do painel fica depois da raiz, fora da releitura por filhos. `painel_vinculo.html:271-299`, `vincular.html:106,127,174-184`, `_drawer_generico.html:40-55`.
+- Conferir também Esc nas novas hospedeiras: a gaveta genérica fecha antes dos listeners dos modais. Vincular possui tratamento próprio em captura. `_drawer_generico.html:139-146`, `vincular.html:242-250`.
+
+## D. Testes [nao verificado]
+
+- `test_vincular_gaveta.py:42-52,148-170,247-254` já cobre adicionar, falhar releitura, remover, colar, Esc, aceite e editor direto na Folha.
+- `test_vincular_linha.py:50-97` cobre medidas, ordenação, mouse e teclado, com resposta de painel simulada no teste de clique. [nao verificado]
+- Molde principal: `NavegadorComDelete`, `navegar`, `esperar`, `confere`, portas reais e entrega controlada. `test_vincular_gaveta.py:172-201`, `navegador_com_portas.py:139-174`.
+
+| RED novo | Antes → depois | Estimativa |
+|---|---|---:|
+| (1) Estender CAMADAS | Digitar, remover, aguardar editor novo, conferir horas, clicar Adicionar, conferir bloco e campos vazios. `test_vincular_gaveta.py:153-156` | 15 linhas |
+| (2) Quatro leituras | Expirar sessão antes de cada GET; conferir aviso, ausência de login inserido e conservação do modal anterior. Molde de logout em `test_vincular_gaveta.py:229-241`; para releitura, expirar após escrita bem-sucedida. | 50 linhas |
+| (3) Erro atrasado | Reter GET de A com erro, fechar A, abrir B, liberar A; toast indevido → ausência do toast. Controle positivo com erro de B. `test_vincular_gaveta.py:216-220` | 25 linhas |
+| (4) Gaveta comum | Abrir painel pela Folha, clicar Ver agenda completa, navegar semana, abrir dia e fechar por camadas; antes erro JS, depois agenda correta. `test_vincular_gaveta.py:166-170`, `test_ui_vinculo_mostra_calendario.py:388-441` | 35 linhas |
+
+## E. Sobreposição e selos
+
+- Se adotada a cura compartilhada, `_drawer_generico.html` cruza a PILULA-UMA-MEDIDA, peça da ficha e gaveta da ausência. `app/docs/CORTES.md:4854-4855,5030-5032`. Diferenças ainda em construção [nao verificado].
+- Censo fechado dos carregadores em `test_ui_vinculo_mostra_calendario.py:464-481`. Acusa mudança na lista de arquivos que chamam a rota do painel.
+- Guardas de texto em `test_agenda_modal.py:50-60`, `test_agenda_edit_dia.py:36-64`, `test_retrato_porta_pelo_motivo.py:269-282` e `test_ui_painel_mostra_o_app.py:127-133`. Preservar seus contratos.
+- Selos de sítio de `_agdToMin` e da condição do posto em `app/core/juizes.py:934-937`. Falha inevitável desses selos com a cura proposta [nao verificado].
+
+## F. Perguntas de lei
+
+**0.** Cura de comportamento da interface pelas portas existentes. `CLAUDE.md:197-204,273-280`.
 
 ## 02/01 07:30 · sessao 41d194204124 · TEXTO-CRU-EM-COMANDO · sonda · origem=Code
 
@@ -770,95 +840,4 @@ O anexo textual foi usado porque `x_1_linhas.md` não existe na cópia. O hash G
 
 **Nenhuma obra independente abre.** Não cabe pedido de construtor neste lote. `CLAUDE.md:267-283`
 
-## 02/01 07:13 · sessao a061a4755df0 · ENTRADA-LOTE95-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/chamados/juizes.py:813
-
-O BACKLOG da cópia está seis linhas antes da numeração do anexo. Usei o anexo incorporado à mensagem. O hash por Git ficou [nao verificado].
-
-Nas consultas abaixo, considere `(m,a)` em `[(12,2026),(1,2027)]`, `H=date(2027,1,2)` e, para cada empresa `e`, `i,f=janela_fechamento(m,a,e)`. A contagem de um conjunto `S` de pares pessoa-dia é `len({c for c,d in S}),len(S)`. A competência respeita o corte da empresa (app/ponto/janelas.py:22-69). Nenhuma consulta foi executada.
-
-### 3421 — Par de 1490 minutos
-
-- Marco esclarecido em 20/10. A batida de 13/10 às 09:50 foi plantada pelo lote, pergunta 43631. A lei posterior transformou previsto +4h em aviso e fixou o teto em 1560 minutos. Os 1490 minutos cabem nesse teto. O realizado correto daquele dia é [nao verificado], pois faltam as demais batidas (app/docs/BACKLOG.md:3415, app/docs/CORTES.md:1042).
-- O motor antigo conserva o corte pelo previsto. O novo usa o envelope de 26h. A lista de divergências já existe. Uma eventual divergência remediria a entrada da DIA-DA-BATIDA-JUIZ-UNICO e da O280, com `!` para alterar o motor antigo. Zero voltas próprias (app/ponto/turnos.py:1492-1516, app/ponto/calculador/dia_e_pares.py:38-51, app/ponto/services/teto_na_lista.py:38-94, app/docs/CORTES.md:1136-1137).
-- **Sonda** [nao medido] para dezembro e janeiro. `ids=list(Colaborador.objects.filter(empresa=e).values_list('pk',flat=True)); R=carga_dia_e_pares(ids,i,min(f,H),empresa=e); S={(c,d) for c,r in R.items() for d,rotulo,*_ in r.pendencias if rotulo=='previsto mais 4h excedido'}`. Para pares acima do teto atual, `S={(c,d) for c,r in R.items() for en,sa,d in r.pares if sa and (sa-en).total_seconds()>93600}` (app/colaboradores/models.py:323, app/ponto/models.py:27-28, app/ponto/calculador/dia_e_pares.py:15-108).
-
-### 3422 — Três órfãos L-111
-
-- Dos três identificados às 03:4x de 20/10, dois têm chamador atualmente. `montar_semanas` e `resumo_escala` alimentam o espelho. O terceiro, `marco_da_competencia`, permanece candidato a órfão (app/docs/BACKLOG.md:3416, app/ponto/views.py:205-223, app/ponto/services/fechamento.py:1951-1953).
-- L-111 manda apagar o terceiro quando confirmado pelo censo de chamadas e templates. Cabe na próxima fatia da PIRAMIDE-DOS-JUIZES que tocar `fechamento.py`. Teto proposto de uma volta, sem `!` para retirar função comprovadamente morta (app/docs/LEIS.md:139, CLAUDE.md:172).
-- Erro pessoal, dia, horário e dano [nao verificado]. A sonda mínima é AST e referências em templates. Consulta de banco não se aplica a funções sem chamador (app/docs/BACKLOG.md:3416).
-
-### 3426 — O261-b, absolvição por idade
-
-- **Ainda vivo.** A O261 principal fechou em 24/10, mas o juiz continua devolvendo `via_fora_da_janela` antes de ouvir a falta. A pergunta mais antiga medida foi de 21/05, com 153 dias. Em 21/10 às 21:3x foram 3.923 perguntas de 413 pessoas. Pela regra do lote, deveriam ser reavaliadas pela lei. Quantas voltariam efetivamente a cobrar e horário individual [nao verificado] (app/docs/BACKLOG.md:1713,3420, app/chamados/juizes.py:799-824).
-- Cruza PIRAMIDE e CENTRAL-DE-ACAO pelo juiz `chamados/juizes.py`. A porta deve reavaliar o passivo. Exige `!` se mover gravado exportado. Teto de construção [nao verificado] (CLAUDE.md:197-199, app/docs/BACKLOG.md:3420).
-- O portão literal de 21/10 exige export da 10. A 10 foi declarada paga externamente em 16/11. Export vigente [nao verificado]. **Ronald, o pagamento externo da 10 libera o lote O261-b?** (app/docs/PROMPTS.md:1313,2789, app/docs/CORTES.md:938,1046).
-- **Sonda** `q=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,min(f,H)),conversa=False,via_resolucao='chamado_encerrado',materializada_em__isnull=False).select_related('disputa__colaborador','celula'); S={(p.colaborador_id,p.data_evento) for p in q if _decisao_materializacao_de_fato(p,hoje=H)[1]=='via_fora_da_janela'}`. Mede a classe, não o dano financeiro. Contagens atuais [nao medido] (app/chamados/models.py:3051-3063,3196,4345, app/chamados/juizes.py:778-824).
-
-### 3441 — Status encerrado
-
-- Superado em 16/11 pela COMPETENCIA-PAGA. Os três status continuam existentes, mas o K10 já lê o cadastro da paga e a exportação vigente. Não cabe criar outro status, migration ou alterar as 624 linhas da 10. Zero voltas. A ampliação da guarda foi destinada à ORDEM-CADASTRO-CELULA (app/docs/BACKLOG.md:3435,2582, app/ponto/models.py:424-436, app/folha/services/competencia_paga.py:23-64, app/ponto/services/fechamento.py:1911-1941).
-- Caso atual de aprovação indevida, dia, horário e dano [nao verificado]. **Sonda** `P=FechamentoMensal.objects.filter(mes=m,ano=a,colaborador__empresa=e); S=set(CelulaDia.objects.filter(colaborador_id__in=P.values('colaborador_id'),data__range=(i,f)).values_list('colaborador_id','data'))` quando `competencia_ja_paga(e.pk,m,a,fonte=True)=='paga_fora_do_sistema'`. Mede o universo da paga externa, sem afirmar erro ([nao medido], app/folha/models.py:78-99, app/escala/models.py:1978-1982).
-
-### 3470 — Pauta 09, terceiro lado
-
-- **B7 pousou** em 18/12 às 02:34, `21805b1a9`. O comando calcula o devido em memória. Na fixture, 05/09 tem 123h de DSR gravadas e devido de 0h, conservando o gravado. Horário da batida e impacto em produção [nao verificado] (app/docs/RELATO.md:16525, app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125-142, app/pautas/tests/test_pauta_pago_x_devido_exportada.py:110-135).
-- HE por jornada segue o corte de 17/12. Com diferença medida na 11, decide-se um apurador isolado. Sem diferença, bateria v3 e lista DP. Cruza O280 e PIRAMIDE em `fechamento.py`. Zero voltas agora. **Ronald, medida a diferença, autoriza o apurador isolado por jornada?** (app/docs/CORTES.md:1034,1037).
-- **Sonda** `ids=sorted(set(FechamentoMensal.objects.filter(mes=m,ano=a).values_list('colaborador_id',flat=True))); p=Command()._medir(m,a,ids); len(p['baldes']['com_diferenca'])`. Dias do universo divergente: `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor',colaborador_id__in=p['baldes']['com_diferenca']).values('colaborador_id','data').distinct().count()`. Dias efetivamente responsáveis pela diferença [nao medido], pois existem ajustes mensais sem data (app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142, app/ponto/models.py:321-350,424-436).
-
-### 3474 — Órfãos dos censos de host
-
-- Partes 1 e 2 pousadas, a segunda em 17/12 às 12:55. As quatro funções identificadas têm lápides. `_vivas_entre` possui definição e chamadores reais atualmente (app/docs/RELATO.md:15679,15691, app/ponto/turnos.py:2016,2205, app/chamados/services/validacao.py:215, app/chamados/juizes.py:3041, app/chamados/models.py:402-436).
-- Saldo do detector de homônimos e definições condicionais cabe no instrumento ESMERIL-DA-FABRICA, uma volta proposta, sem `!`. O corte nominal que vedava cura em `app/` não foi localizado no CORTES.md [nao verificado]. A L-111 continua valendo (bin/esmeril_comum.py:49-72, bin/esmeril_chamado_censo.py:97-126, app/docs/LEIS.md:139).
-- Pessoas e dias [nao medido]. Consulta de produção inaplicável. Sonda mínima é uma fixture AST por classe do detector (app/docs/BACKLOG.md:3468).
-
-### 3475 — Teste retratada intermitente [nao verificado]
-
-- Pousado em 17/12 às 02:48. O teste de fuso carrega módulo isolado. A fixture de 08/09 às 22h e 09/09 às 02h verifica a saída retratada no dia anterior, inclusive PDF (app/docs/RELATO.md:15080, app/core/tests/test_contract_fuso_uma_fonte.py:77-87, app/ponto/tests/test_retratada_um_jeito.py:218-249).
-- Docstring e importação temporária continuam presentes, sem falha atual demonstrada. Zero voltas, nenhum `!`. Pessoas, dias e dano de produto [nao verificado]. Consulta ao banco não se aplica ao isolamento entre testes (app/core/tests/test_contract_fuso_uma_fonte.py:21-24, app/ponto/tests/test_juiz_unico_eventos.py:151-167).
-
-### 3501 — Endereço de volta
-
-- Absorvido em 03/12 às 22h pelo TELA-JUIZ-DESTINO. O juiz `destino_volta` atende a tag, as pontes WebView e as portas de navegação, com testes dos três caminhos citados. Zero voltas próprias, nenhum `!`. Uma reabertura cruzaria PIRAMIDE em `core/juizes.py` (app/docs/CORTES.md:1021, app/core/juizes.py:770-771, app/core/templatetags/nav_extras.py:44, app/folha/tests/test_volta_do_fechamento.py:149-152,224,232, app/core/tests/test_setas_voltar_origem.py:262-277).
-- Caso de uso indevido, dia, horário, pessoas e dias [nao medido]. Os modelos disponíveis não guardam destino de navegação, logo não permitem uma consulta exata desse impacto (app/core/models.py:349-417).
-
-### 3502 — Seta Offline
-
-- Ainda mostra uma seta para Dashboard. O grupo Ponto tem Justificativas, Ausências, Turnos Abertos e Offline, sem pai único. Isso foi confirmado no censo de 17/12 às 04:15. Em qualquer dia, um clique continua levando ao Dashboard. A quantidade de cliques afetados é [nao medido] (app/templates/ponto/batidas_offline_pendentes.html:12, app/templates/base.html:237-241, app/docs/RELATO.md:15146).
-- O aval de 21/11 às 15:20 manda parar quando falta pai único. Literal no BACKLOG e PROMPTS, registro correspondente no CORTES.md [nao verificado]. **Ronald, o Painel de Gestão é o pai de Ponto para a seta Up de Offline?** Teto proposto de uma volta, sem `!`, sujeito à ordem da F5 (app/docs/BACKLOG.md:3496, app/docs/PROMPTS.md:2743).
-- **Sonda** mensal do universo pendente: `q=Batida.objects.filter(origem='offline_pendente',aprovada=False,timestamp__year=a,timestamp__month=m); S=set(q.annotate(d=TruncDate('timestamp')).values_list('colaborador_id','d'))`. Mede pessoas-dia pendentes. Cliques errados não são registrados nesse modelo (app/ponto/models.py:27-28,50,68, app/ponto/views.py:454-459).
-
-### 3534 — Cadastro que não alcança o futuro
-
-- **Já pousado**, `ea99f0236`. Salvar vínculo, fechar vigência, reabrir e mudar feriado chamam o suplemento futuro dentro da porta. D1 limpa julgamento antigo, D3 atualiza DNA e geradora. Editada e exportada têm guardas. O cron mede antes de gerar (app/docs/RELATO-ARQUIVO.md:46398, app/colaboradores/services/vinculo.py:375-383,765-773,855-860,1028-1032, app/ponto/portas/celula.py:329-386, app/ponto/management/commands/gerar_celulas.py:340-352).
-- Resíduo confirmado como pousado em 18/11 às 10:35. O vigia já contém os quatro contadores, com esperado zero. Caso atual com dia, horário e número [nao verificado]. Zero voltas próprias. Uma alteração nos dados de vínculo exigiria `!`. O juiz de vinculação cruza PIRAMIDE e alimenta turnos da O280 (app/docs/BACKLOG.md:3529, app/ponto/services/vigia_cadastro_futuro.py:6-20, app/core/juizes.py:1344-1345,2173, CLAUDE.md:197-199).
-- **Sonda** `q=CelulaDia.objects.filter(origem='gerada',data__range=(i,f),colaborador__empresa=e,escala_geradora__isnull=False).select_related('escala_geradora'); S={(c.colaborador_id,c.data) for c in q if vinculo_do_dia(c.colaborador_id,c.data,[c.escala_geradora],celulas={(c.colaborador_id,c.data):c}) is None}`. A condição `c.data>H` limita ao defeito futuro hoje. Dezembro retrospectivo exige a fotografia da época, [nao verificado] (app/escala/models.py:1130-1135,1978-1994, app/ponto/services/vigia_cadastro_futuro.py:51-89).
-
-### Fecho
-
-| Linha do anexo | Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|
-| 3421 | Marco 09:50 | FECHAR | Identificada a origem | app/docs/BACKLOG.md:3415 |
-| 3421 | Par 1490 | LISTA AO DP | Lei mudou; lista já existente | app/ponto/services/teto_na_lista.py:38 |
-| 3422 | montar_semanas | JA FAZ | Chamador vivo | app/ponto/views.py:205 |
-| 3422 | resumo_escala | JA FAZ | Chamador vivo | app/ponto/views.py:210 |
-| 3422 | marco_da_competencia | FATIA DE PIRAMIDE | Confirmar órfão antes da lápide | app/ponto/services/fechamento.py:1951 |
-| 3426 | Passivo por idade | ESPERA PALAVRA | Portão do export ainda sem confirmação | app/docs/BACKLOG.md:3420 |
-| 3441 | Status encerrado | FECHAR | Superado pelo cadastro da paga | app/docs/BACKLOG.md:3435 |
-| 3470 | B7 | JA FAZ | Devido calculado em memória | app/docs/RELATO.md:16525 |
-| 3470 | HE por jornada | ESPERA PALAVRA | Condicionado à medida e decisão | app/docs/CORTES.md:1034 |
-| 3474 | Parte 1 | FECHAR | Lápides presentes | app/chamados/juizes.py:3041 |
-| 3474 | Parte 2 | FECHAR | Funções removidas | app/ponto/turnos.py:2016 |
-| 3474 | Detector | FATIA DE ESMERIL-DA-FABRICA | Saldo exclusivo do instrumento | bin/esmeril_comum.py:49 |
-| 3475 | Intermitência | JA FAZ | Isolamento implantado | app/core/tests/test_contract_fuso_uma_fonte.py:77 |
-| 3475 | Docstring | FECHAR | Sem falha atual provada | app/core/tests/test_contract_fuso_uma_fonte.py:21 |
-| 3475 | Import | FECHAR | Sem falha atual provada | app/ponto/tests/test_juiz_unico_eventos.py:151 |
-| 3501 | UI-09/10/11 | JA FAZ | Juiz de destino unificado | app/docs/CORTES.md:1021 |
-| 3502 | Seta Offline | ESPERA PALAVRA | Pai não definido | app/templates/base.html:237 |
-| 3534 | Cadastro, D1/D3 e vigia | JA FAZ | Cura na porta de origem | app/ponto/portas/celula.py:375 |
-
-**Nenhuma obra independente abre para construtor.** As três esperas dependem de decisão ou medida prevista nos cortes. As demais têm saída existente, pouso comprovado ou dona definida pela ENTRADA-DE-OBRA (CLAUDE.md:258-283). [nao verificado]
-
-_3529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
