@@ -33639,3 +33639,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:20 DESPACHO GESTAO-DE-CAMPO-CELULAR: conferência do aval e dossiê das três peças -> Codex leitura | construtores -> Codex, atrás do supervisor escolhido | leitura final -> opus
 - 23:20 colhido PILULA-UMA-MEDIDA leitura final do nome com apóstrofo (final/laudo_nome.md): aprovada, 0 seguram, 6 na fila; c78 com as quatro leituras finais aprovadas, subida armada
 - 23:20 DESPACHO PILULA-UMA-MEDIDA: texto cru dentro de comando em quatro telas, entrada de obra -> Codex leitura
+- 23:22 colhido PILULA-UMA-MEDIDA r_ficha_j/r.rc (23:19 rc=0): prova da gaveta na árvore do comboio, 12 de 12, 8 defeitos pegos
+- 23:22 superado PILULA-UMA-MEDIDA entrada_html/r.rc (23:21 rc=2): pedido sem anexo, relançado
+- 23:22 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup3/r.rc (23:21 rc=0): a cura dos cinco pontos do supervisor escolhido, 150 de 150 e 260 de 260; vai à prova

@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:24** · publicado em **01/01/2027 23:24** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:26** · publicado em **01/01/2027 23:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:26 · sessao 97448b218e20 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: iniciar peca 1 e esclarecer a dependencia das pecas 2 e 3 | onde: app/docs/CORTES.md:3150
+
+**a) Conferência por peça**
+
+- **Peça 1 — verde. Segue.** Corrige os dois defeitos herdados, preservando o juiz e a porta de encerramento. app/ponto/services/geofence.py:258,420-462.
+- **Peças 2 e 3 — divergência comum de VEZ.** O COBERTURA-BASE exige a cobertura antes de qualquer tela do supervisor no celular. A dispensa posterior alcança somente as telas de leitura. Os itens (4), (5), (8) e (9) introduzem gravação sem emendar expressamente essa dependência. app/docs/CORTES.md:3150,3624.
+- A cobertura ainda consta como registrada na cópia. Basta Ronald esclarecer a dispensa para essas ações. A peça 1 segue independentemente. app/docs/BACKLOG.md:3088.
+
+**b) LEIS-UI**
+
+- Contadores, listas e ações devem compartilhar a mesma fonte. Botões aparecem somente quando podem agir. Ações acima de um segundo exigem feedback. app/docs/LEIS-UI.md:12-29,39-65.
+- Validar pode usar a confirmação da casa, disponível nas duas cascas. Diálogo nativo é proibido. app/docs/LEIS-UI.md:87-93, app/templates/core/_dialogo.html:16-19.
+- Preservar a volta ao Meu dia ou aos Postos, usando a autoridade existente de destino. app/templates/core/gestao_campo.html:15-16, app/docs/CORTES.md:1021.
+- O mapa e os três botões pedidos são compatíveis com as leis de aparência. app/docs/LEIS-UI.md:203-228.
+
+**c) Proibido**
+
+- Peça 1 cabe sem migration, juiz novo ou versão do aplicativo. Os campos da batida e o juiz já existem. app/ponto/models.py:63-105, app/core/juizes.py:1230.
+- Peça 2 cabe usando coordenadas existentes e `atualizar_posto`, que grava somente os campos recebidos. A trilha deve ser estrita, na mesma transação. app/colaboradores/models.py:265-271, app/colaboradores/services/estrutura.py:157-176, app/core/observ.py:94-110.
+- Peça 3 cabe com os modelos existentes, modo próprio e recorte do supervisor. As portas da central permanecem fechadas à conta de campo. app/colaboradores/models.py:1181-1204, app/colaboradores/services/uniformes.py:38-43,60-105.
+- Ambas as cascas já carregam o código de mapas. Leaflet também existe localmente. app/templates/base.html:88-89, app/templates/base_app.html:80-81, app/templates/ponto/bater_ponto_v2.html:6,138,237.
+- Política de conteúdo efetivamente servida em produção e funcionamento no aparelho [nao verificado].
+
+**d) Ordem das travas**
+
+- Correta. O código já declara expressamente que Posto precede Colaborador. A ordem interna Colaborador → Disputa → Chamado → Pergunta continua válida. app/chamados/services/acoes_chamado.py:55-72, app/chamados/models.py:3264-3273.
+
+**e) Encerramento GPS**
+
+- Já coberto. A edição do posto dispara a reavaliação após o commit, pela porta existente de retratação, com trilha e recusas preservadas. A cura da peça 1 é suficiente em desenho. app/ponto/signals.py:331-346, app/ponto/services/geofence.py:420-462, app/chamados/reconciliador.py:562-602.
+
+**f) VEZ, TETO e rito**
+
+- Tetos e duas voltas conforme o aval fornecido. Merge e deploy no mesmo ato e comboio montado preservado. CLAUDE.md:269-281, .claude/skills/raias-e-pouso/SKILL.md:43-47.
+- Observação: se houver alteração em `static/js` ou template base, o smoke de Ronald nas duas cascas antecede o pouso. .claude/skills/front-ui/SKILL.md:14-16.
+- Posição real das vagas, SUPERVISOR-GRUDADO, c78, medidas de produção e registro local do aval novo [nao verificado].
 
 ## 01/01 23:24 · sessao 26d89968ef8f · ENTRADA-LOTE71-0101 · leitura · origem=Code
 
@@ -672,30 +711,4 @@ Todos cobertos pelo caso em `app/colaboradores/tests/test_gaveta_da_ficha.py:94-
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 01/01 23:04 · sessao ab30d62ef604 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: preservar a quebra de linha inicial | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
-
-**(a) Observação**
-
-- As seis recusas devolvem o texto original do POST, inclusive vazio ou composto apenas de espaços. `app/colaboradores/views.py:3331-3341`.
-- **Bloqueio:** se a observação começar com uma quebra de linha, o navegador descarta essa primeira quebra ao interpretar o `<textarea>`. O teste atual confere o HTML, sem conferir o valor efetivo do campo. `app/templates/colaboradores/partials/_form_regularizar.html:12`, `app/chamados/tests/test_regularizacao_criar_view.py:102`. Reprodução no navegador [nao verificado].
-- Sinais de menor, aspas e fechamento de tags recebem o escape automático do Django. `app/config/settings/base.py:72-87`, `app/templates/colaboradores/partials/_form_regularizar.html:12`.
-
-**(b) Gravado:** permanece igual. O escritor recebe o motivo aparado, a mesma categoria e os mesmos itens, na mesma ordem. `app/colaboradores/views.py:3322-3337`, `app/chamados/services/regularizacao_ext.py:234-260`.
-
-**(c) Conferências antigas:** nenhuma retirada ou afrouxada. Permissão, criação, chamado, quantidade de itens e selo preservados. `app/colaboradores/views.py:3316-3318`, `app/chamados/tests/test_regularizacao_criar_view.py:38-55`, `app/core/tests/test_selo_volta_ao_contexto.py:639-663`.
-
-**Prova:** 415 testes, um pulado. Os quatro defeitos do placar atual foram detectados. Os quinze anteriores permanecem cobertos. `x_5_placar.txt:1-6`, `x_3_leitura_anterior.md:23`. [nao verificado]
-**Teto:** produto 39/40, testes 61/70, conforme anexos. `x_7_construtor.md:20-27`. [nao verificado]
-
-**Fila**
-
-1. Quem pode regularizar quem depende de decisão do dono. `app/colaboradores/views.py:3316-3318`.
-2. Abertura pelo consumidor do diagnóstico [nao verificado].
-3. Prova visual das entradas, teclado e duas resoluções [nao verificado].
-4. Hora inválida sem dia continua ignorada, preservando a regra antiga. `app/colaboradores/views.py:3327-3329`.
-5. Retorno a parcial interno merece conferência. `app/core/respostas.py:80-118`.
-6. Numstat Git real e mensagem do commit [nao verificado]. [nao verificado]
-
-_3244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
