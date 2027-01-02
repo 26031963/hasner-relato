@@ -34237,3 +34237,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:45 colhido PILULA-UMA-MEDIDA verif_vincular1/r.rc (08:44 rc=0): 0 seguram, 3 na fila; as duas telas concordam nos sete casos de login e aplicativo, sem consulta nova ao banco
 - 08:49 colhido PILULA-UMA-MEDIDA r_vincular1/r.rc (08:48 rc=0): 128 testes verdes e cinco de cinco defeitos pegos; a peça do Vincular está pronta e entra no comboio depois do c81
 - 08:53 CENTRAL-DE-ACAO-LISTA-F5: c82 em ensaio sobre o topo do c81, duas peças (Vincular 5abe16cac7 e ensaio reduzido bbd1715e78, por último); o recibo do ensaio reduzido vale na montagem nova; selo da mensagem largado
+- 08:56 PUXADA EVENTO-ADIADO-SEM-FIM -> vaga 1 do Codex, leitura de entrada: cinco pessoas com eventos da célula sem baixa, a mais antiga desde 07/12; em três, há resposta do colaborador sem decisão do DP
+- 08:56 CONHECIDO: o placar das 08:40 cai desde 17/12 porque o ensaio não cabe na madrugada; a cura é o ensaio reduzido, no c82
+- 08:57 colhido CENTRAL-DE-ACAO-LISTA-F5 c82/akita/r.rc (08:57 rc=0): o selo da mensagem passa nas duas peças do c82; suíte e bateria só depois do c81 no ar
