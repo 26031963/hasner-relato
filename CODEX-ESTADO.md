@@ -1,7 +1,163 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:04** · publicado em **01/01/2027 23:03** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:05** · publicado em **01/01/2027 23:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:05 · sessao 8a0a12fa72f2 · - · - · origem=Ronald (tmux)
+
+- **3012 AVAL-DO-CHAT — JA FAZ.** Pousado em 11/12 às 08:18, merge `0844e7bab`. Ordem e escopo passam pela lei viva, preservados corte Ronald e `!`. CLAUDE.md:208-216,232-245; app/docs/RELATO.md:8551; app/docs/LEIS.md:140.
+- **3013 LAÇO — JA FAZ.** Mesma entrega. Em 11/12 às 07:51, ORÁCULO teve dois bloqueios em cada laudo e disparou leitura, suspendendo novo construtor. Agora contempla também repetição da classe e testes da suíte. CLAUDE.md:217-245; app/docs/RELATO.md:8519; app/docs/CORTES.md:1148-1153.
+- **3014 TUDO-ANDA — FECHAR.** Em 11/12 às 07:57, havia duas vagas ocupadas de quatro. Às 08:05, as vagas livres receberam SAÍDA e ORÁCULO. Hoje são dois construtores por corte posterior. app/docs/RELATO.md:8529,8538; .claude/skills/fila-e-dossie/SKILL.md:16-24; app/docs/CORTES.md:1092,1475,2672; bin/codex_vagas.conf:1.
+- **3016 JUIZ-VE-AVAIS — JA FAZ.** Em 11/12, recibo das 20:10 ficou sem colher até 22:43. O código atual lista o recibo com rc 3, inclusive em subdiretório de versão. Pousou em 12/12 às 07:33; efeito registrado às 08:28. app/docs/RELATO.md:9106,9236,9261; bin/rc_sem_colher.py:504-532,904,926; bin/tests/test_rc_sem_colher.sh:1173-1177.
+- **3017 VOLTA-DO-MEIO — JA FAZ.** Em 12/12 às 00:50, a primeira volta da FOLHA levou 1.004 segundos e encontrou nove B023 e um selo vermelho. Pousada às 07:39, merge `6d4b3f393`. Regra vigente contempla impacto e import tardio. app/docs/RELATO.md:9185,9237; CLAUDE.md:150-154; bin/volta_intermediaria.sh:54-108; app/docs/CORTES.md:1027,2501-2512.
+
+Para os cinco, teto de abertura zero, nenhum arquivo das obras de produto indicadas em comum nos caminhos examinados. Instrumentos da fábrica não têm consulta de colabs/dias. Impacto atual [nao medido], sondas mínimas por despachos, pares de laudos, minutos de vaga ociosa, recibos não colhidos e recortes sem volta. Execução atual [nao verificado].
+
+## 01/01 23:05 · sessao c5e9fcb3202b · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir os REDs, mutantes e divergências do contrato | onde: app/ponto/janelas.py:27
+
+## Entrega
+
+Reproduzi integralmente o x_4_troca.patch na cópia. Os **11 hashes de destino coincidem com os do anexo**. A verificação sintática por AST passou nos 11 arquivos. [nao verificado]
+
+A troca está sem commit. Suite, execução dos REDs e morte dos 33 mutantes [nao verificado]. [nao verificado]
+
+| Categoria | Linhas acrescentadas | Teto | Folga |
+|---|---:|---:|---:|
+| Produto | 184 | 205 | 21 |
+| Testes | 181 | 200 | 19 | [nao verificado]
+| Selo | 13 | Fora do teto | — |
+
+A contagem inclui os dois arquivos novos, com 146 e 163 linhas, respectivamente. [fechamento.py:1](/home/ronald/wt-codex-o280-225624/app/ponto/calculador/fechamento.py:1) e [test_o280_fechamento.py:1](/home/ronald/wt-codex-o280-225624/app/ponto/tests/test_o280_fechamento.py:1).
+
+## Conferência D-1 a D-13
+
+Nas referências abaixo, `C/` significa `app/ponto/calculador/` e `T/` significa `app/ponto/tests/`.
+
+| Decisão | Leitura | Onde |
+|---|---|---|
+| D-1 | Porta única e cargas em lote. Ressalva no corte 1. | C/fechamento.py:116-146 |
+| D-2 | Estados distintos e rubricas sem resposta explícita. Ressalva sobre subtotais de classe indeterminada. | C/fechamento.py:23-46,87-92,111-113 |
+| D-3 | Ajustes pelo domingo e parcelas diárias pela jornada. | C/ajustes_semanais.py:43-55, C/fechamento.py:98-100 |
+| D-4 | Retidos transportados e deduzidos do excedente. Achado abaixo para feriado recusado abaixo do previsto. | C/he_diaria.py:62-67,99-103,146-164, C/noturno.py:107, C/ajustes_semanais.py:31-40,88-89 |
+| D-5 | Dobra prevista e folga autorizada tratadas no resíduo. | C/lavratura_dia.py:89-92 |
+| D-6 | Dia sem batida e sem decisão torna a extra semanal indeterminada. | C/fechamento.py:85-91 |
+| D-7 | Rubricas próprias e exclusão do reflexo. | C/fechamento.py:66-71, C/ajustes_semanais.py:116-119 |
+| D-8 | Órfão soma trabalho cru. Ressalva para mês sem dias lavrados. | C/fechamento.py:52-57,98-110 |
+| D-9 | Rubricas de ponto do isento zeradas e ajuste excluído. | C/fechamento.py:72-73,100 |
+| D-10 | Cíclica e SDF excluídas da semana. Reflexo indeterminado quando há extra diária. | C/ajustes_semanais.py:19-24, C/fechamento.py:80-83 |
+| D-11 | Reutiliza `sobra`. Há comparação direta de minutos que merece correção. | C/he_diaria.py:64, C/lavratura_dia.py:90 |
+| D-12 | Composição financeira em memória. | C/fechamento.py:23-32,110-114 |
+| D-13 | Selo transferido para a cadeia comando → mês → parcelas. | T/test_s5b_porta_unica.py:67-102, app/ponto/management/commands/diff_calculador.py:74 |
+
+## Divergências encontradas
+
+Preservei o anexo exatamente, conforme solicitado.
+
+1. **Corte 1.** O caso de origem passa `janela=(ini,fim)` explicitamente. A porta, quando chamada pelo comando, utiliza `janela_fechamento`, cujo juiz limita o corte ao mínimo 2. Portanto, uma empresa cadastrada com corte 1 não obtém fevereiro civil por essa chamada. `app/ponto/janelas.py:22-34,62-69`, C/fechamento.py:119, T/test_o280_fechamento.py:51.
+
+2. **Feriado recusado com trabalho inferior ao previsto.** Para 300 minutos trabalhados e 480 previstos, `_retidos` recebe −180. `sobra(-180)` é diferente de zero, `_he` rejeita a cota negativa e `_retidos` devolve todo o trabalho como retido. Os 300 minutos normais acabam excluídos do excedente semanal. C/he_diaria.py:36-40,62-67,99.
+
+3. **Mês inteiramente fora da vigência.** Se `do_mes` estiver vazio, `_soma([])` devolve zero respondido, inclusive para previsto e trabalhado, embora exista a pendência de vínculo. Isso contraria D-8. C/fechamento.py:43-46,98-110.
+
+4. **Classe semanal indeterminada.** Quando `s.classe` é `None`, o código preserva `s.autorizada` como conhecido de HE50, embora essa classificação ainda esteja sem resposta. C/ajustes_semanais.py:92-113, C/fechamento.py:87-90.
+
+5. **D-11.** A condição `n.he100_feriado_min` compara implicitamente um total de minutos com zero, sem passar por `sobra`. C/lavratura_dia.py:90.
+
+6. **Inventário A1.** O total financeiro de HE, correspondente à soma de HE50 e HE100, ainda não possui rubrica mensal própria. C/fechamento.py:27-31. Sua entrega na 11b [nao verificado].
+
+## REDs e mutantes
+
+A BASE não possui a porta mensal. Os testes mensais, transplantados literalmente para ela, encontram primeiro a ausência do módulo importado. T/test_o280_fechamento.py:5-7.
+
+Abaixo estão os motivos financeiros esperados do RED-CERTO e os mutantes específicos a conferir com a porta presente. Execução [nao verificado].
+
+| RED em `T/test_o280_fechamento.py` | Conta esperada e mutante |
+|---|---|
+| 01, linha 61 | 20 × 504 = 10.080. Zerar `trabalhado` em `_dia`. |
+| 02, linha 66, caso de origem | 10.080 + 360 = 10.440, 120 conhecidos, 120 pendentes, reflexos de 20 conhecidos e 20 pendentes. Restaurar `tolerados = []` em C/noturno.py:107. |
+| 03, linha 72 | 8.952 trabalhados + 504 falta + 564 abono + 60 atraso = 10.080. Trocar `abonado='abono'` por `abonado='falta'`. |
+| 04, linha 78 | 14 × 660 = 9.240, dobra de 660 quando cadastrada. Restaurar a expressão anterior de `residuo`. |
+| 05, linha 85 | 8.400 × 8/7 = 9.600. Trocar `noturno='noturno_legal'` por `noturno='noturno_relogio'`. |
+| 06, linha 88 | Março 11.712 trabalhados, abril 11.088 e reflexo de 20. Zerar `ajuste` em `_compoe`. |
+| 07, linha 94 | 10 × 504 = 5.040. Tornar exclusivo o limite de admissão em C/fechamento.py:129. |
+| 08, linha 99 | 9.660 previstos − 180 = 9.480 trabalhados. Trocar o mapeamento de antecipada pelo de atraso. |
+| 09, linha 106 | Previsto 10.080, rubricas de ponto zeradas. Retirar a atualização do isento em C/fechamento.py:72-73. |
+| 10, linha 110 | 19 × 504 + 240 = 9.816 conhecidos, 264 em dúvida. Usar `trabalho = linha['trabalho']` sem a condição de dúvida. |
+| 11, linha 115 | 10.080 + 120 órfãos = 10.200. Substituir `cru` por zero. |
+| Recusa, linha 120 | A extra recusada não reaparece na semana. Retirar `h.retidos` dos tolerados. |
+| Noturno semanal, linha 133 | 4 × (5 × 480 × 8/7 − 2.520), integralmente noturno. Zerar a soma de `t.noturnos`. |
+| Folga, linha 138 | 240 na rubrica própria, trabalho normal 10.080. Tornar `propria` sempre falso. |
+| Não respondido, linha 143 | Banco, média cíclica, reflexo cíclico e ausência de vínculo preservam seu estado. Restaurar zero na resposta cíclica ou retirar `calado`. |
+| Três estados, linha 155 | Consulta, decisão e dúvida distintas. Forçar `estado = 'duvida'` em `_rubrica`. |
+| Propriedades, linha 159 | Mesmos fatos, mesma resposta e previsto independente. Trocar `previsto='previsto'` por `previsto='trabalho'`. |
+
+### REDs dos dois achados do x_2
+
+| Caso | Motivo do vermelho sem a cura | Onde |
+|---|---|---|
+| Feriado cheio | Resíduo incorreto de 480 | T/test_v3_lavratura_dia.py:94 |
+| Feriado 5h | Resíduo incorreto de 300 | T/test_v3_lavratura_dia.py:95 |
+| Feriado 9h | Resíduo incorreto de 480 | T/test_v3_lavratura_dia.py:96 |
+| Plantão 12x36 | Resíduo incorreto de 660 | T/test_o280_fechamento.py:78-84 |
+| Folga autorizada | 540 minutos acusados como excedente da identidade | T/test_v3_lavratura_dia.py:97 |
+| Recusa semanal | Excedente residual volta a ser autorizado | T/test_v3_ajustes_semanais.py:91-98 |
+| Dia misto recusado | Perda dos 480 minutos retidos, 1.140 − 660 | T/test_v3_he_diaria_dos_julgados.py:153-154 |
+
+Mutantes correspondentes: restaurar `(extra or 0)` no cálculo do resíduo, retirar os retidos da lista dos tolerados e restaurar `()` no ramo de dobra mista recusada. C/lavratura_dia.py:92, C/noturno.py:82-83,107.
+
+## Lacunas de teste e defeitos a plantar [nao verificado]
+
+| Lacuna | Trecho literal → substituição proposta para mutante |
+|---|---|
+| Ordem e isolamento entre duas pessoas | `creditos[cid]` → `creditos[ids[0]]`. O auxiliar atual sempre passa `[self.colab]`. C/fechamento.py:130, T/test_o280_fechamento.py:51 |
+| Competência oficial sem janela explícita | `ini, fim = janela or janela_fechamento(mes, ano, empresa)` → `ini, fim = janela`. Todos os casos mensais atuais passam janela. C/fechamento.py:119, T/test_o280_fechamento.py:51 |
+| SDF mensal | `if d.base is None and d.causa != 'ciclo misto com escala semanal':` → a mesma condição acrescida de `and d.causa != 'SDF: parcela fixa'`. C/fechamento.py:80, T/test_o280_fechamento.py:143 |
+| Fração inferior a um segundo retida | `if not trechos or not sobra(minutos):` → `if not trechos or not minutos:`. O teste direto usa 30 minutos. C/he_diaria.py:64, T/test_o280_fechamento.py:132 |
+
+A morte desses mutantes [nao verificado]. Os casos de feriado recusado abaixo do previsto e de mês vazio precisam primeiro de RED para os defeitos já presentes.
+
+## Guardas finais
+
+- `except` novo: **0**.
+- Ocorrências textuais novas de `fallback`: **0**.
+- Fallback semântico encontrado: **1**, em `return he[4][0].trechos if he else trechos`. C/he_diaria.py:67.
+- Funções de teste do arquivo novo: máximo de 13 linhas. A função preexistente `test_B04_B08_B09_B20_complementos`, ampliada pelo anexo, ficou com 67 linhas. T/test_v3_lavratura_dia.py:66.
+- As duas questões jurídicas permanecem abertas conforme o aval. Quantidades de pessoas atingidas [nao verificado].
+
+**Diff entregue exatamente como ensaiado.** Os achados acima ficam para julgamento da sessão antes da aprovação.
+
+## 01/01 23:04 · sessao 1e05631cf590 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED, mutantes e suíte | onde: app/templates/colaboradores/partials/painel_colaborador.html:159
+
+Apliquei exatamente a troca do anexo. Os seis hashes resultantes do diff coincidem com os fornecidos. [nao verificado]
+
+**Decisões conferidas**
+
+- V-1. Janela UTC preservada nas duas telas. `app/colaboradores/services/detalhe.py:10,52`, `app/colaboradores/views.py:1175`.
+- V-2. Login lido na consulta da pessoa. `app/colaboradores/views.py:1170,1239`.
+- V-3. Aplicativo julgado por `canal_de_push`, preservando a data da PWA. `app/core/canal.py:19`, `app/templates/colaboradores/partials/painel_colaborador.html:150`.
+- V-4. Pendente mensal reancorado. `app/core/juizes.py:910`.
+- V-5. Censo reduzido de 142 para 141 legítimos. `bin/esmeril_batida_censo_de_hoje.txt:4`.
+
+**Ressalva:** fornecer `colab_user` também reativa o Último acesso. Isso coincide com o brief atual e mantém o efeito apontado pela triagem. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`.
+
+A quantidade de pessoas afetadas pela pílula do Vincular permanece [nao verificado].
+
+**RED e mutantes previstos**
+
+- Omitir `colab_user` deve derrubar a asserção de login.
+- Considerar somente PWA deve derrubar a asserção de aplicativo nativo.
+- Restaurar a contagem crua deve produzir 4 em vez de 2.
+- Retirar a janela deve incluir a batida de 1999.
+
+Todos cobertos pelo caso em `app/colaboradores/tests/test_gaveta_da_ficha.py:94-113`. Execução e certificação [nao verificado].
+
+**Teto medido:** produto **15/15**, teste **25/35**, conforme `git diff --numstat HEAD`, incluindo registro e censo. [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 01/01 23:04 · sessao ab30d62ef604 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -609,118 +765,4 @@ RESUMO: bloqueia 6 | fila 5 | proximo: devolver ao construtor | onde: app/chamad
 4. A prova de navegador cobre paginação, X e seta, mas não executa gravação e cobrança nas duas abas simultaneamente. app/chamados/tests/test_supervisor_grudado.py:108-144.
 5. Mensagem do commit frase a frase, hash, teto conjunto, fotos e aviso de subida [nao verificado]. A cópia não contém `.git`. [nao verificado]
 
-## 01/01 22:48 · sessao 68c3770f86ba · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: provar a subtração das extras noturnas nas horas normais do horista | onde: app/ponto/calculador/ajustes_semanais.py:158
-
-**ÚLTIMA TROCA**
-
-- A perda decidida agora dá zero ao horista com um, dois ou nenhum repouso cadastrado, inclusive no vínculo misto. Mensalista continua com nulo. As escalas excluídas seguem D-8. `ajustes_semanais.py:132-148`.
-- A troca preserva os números anteriormente corretos. Elimina negativos e restos inferiores a um segundo. `ajustes_semanais.py:158`, `pontualidade.py:73`.
-
-**BLOQUEIO NOVO**
-
-- D-9 mistura minutos legais do trabalho semanal com minutos de relógio das extras diárias. O cadastro admite horista por `tipo_base` com ciclo semanal. `regras.py:386-387`, `escala/models.py:415-440`, `test_feriado_um_juiz_porta.py:364-384`.
-- Exemplo: 5x2, cinco jornadas de 480 minutos, das 13h às 22h com uma hora de intervalo. Segunda com saída autorizada às 23h. Trabalho legal = 2.400 + 60×8/7 = 2.468,571429. Excedente semanal zero, cota diária de 60 minutos de relógio. `he_diaria.py:120-129,147-152`, `noturno.py:76-77`, `ajustes_semanais.py:86-95`.
-- Descanso esperado = 2.400/6 = **400**. A expressão publica (2.468,571429−60)/6 = **401,428571**. Diferença de aproximadamente 86 segundos, independente da fila das decisões pendentes. `ajustes_semanais.py:118,158`, `app/docs/CORTES.md:4989`. Execução do contracaso [nao verificado].
-
-**CONTRATO**
-
-- D-1. Nove campos, ordem e competência herdadas. Uma resposta por semana. Mapas invertidos dão a mesma resposta no teste. `ajustes_semanais.py:16,129,160-161`, `test_v3_ajustes_semanais.py:53-54`. [nao verificado]
-- D-2. Domingo escolhe a fórmula. Cadastro ausente produz dúvida com causa, salvo perda decidida. `ajustes_semanais.py:137-146`, `test_v3_ajustes_semanais.py:213,231`.
-- D-3. Origem, 04–10/01/2027: 120/6 = **20**. `ajustes_semanais.py:150-156`, `test_v3_ajustes_semanais.py:201-202`.
-- D-4. Fórmula antiga: 120×2/5 = **48**. Feriado parado: 120×1/5 = 24. Feriado editado ambíguo: nulo. `ajustes_semanais.py:151-156`, `test_v3_ajustes_semanais.py:203`.
-- D-5. 60 diários + (2.700−2.520−60) semanais = 180; reflexo 30. Ressalvas da composição já encaminhadas. `ajustes_semanais.py:94-105,118-144`, `test_v3_ajustes_semanais.py:219`.
-- D-6. Falta, suspensão e duas faltas produzem uma perda, reflexo zero. Atraso de seis minutos conserva. `ajustes_semanais.py:135-148`, `test_v3_ajustes_semanais.py:204-207`.
-- D-7. Turno aberto ou sumiço deixam 120 conhecidos e reflexo nulo. Falta decidida prevalece. `ajustes_semanais.py:145-148`, `test_v3_ajustes_semanais.py:207-211`.
-- D-8. SDF e 12x36 saem com campos nulos. Causa do SDF misto já anotada. `ajustes_semanais.py:19-24,132-134`, `test_v3_ajustes_semanais.py:226-227`.
-- D-9. Gabaritos diurnos corretos: 2.400/6 = 400; (2.700−180)/6 = 420. Perda agora correta nos seis arranjos. Resta o bloqueio noturno acima. `test_v3_ajustes_semanais.py:228-232`.
-- D-10. Semana vazia conserva, 0/6 = 0. Férias e desligamento continuam na fila anterior de provas. `ajustes_semanais.py:145-156`, `test_v3_ajustes_semanais.py:210`.
-- D-11. Uma linha adicional por semana, identificada pelo ID. `diff_calculador.py:116-117`, `test_s5b_porta_unica.py:68-100`.
-- D-12. Semana noturna do teste: 5×(420+1/60+(360+1/60)/7) = 2.357,238095. Horas normais zero. `ajustes_semanais.py:158`, `test_v3_ajustes_semanais.py:231`. [nao verificado]
-
-**ORIGEM, ESPERA E BASE**
-
-- Falta na quinta dá perdido e zero em ambas as fórmulas. A conta antiga confirma 48 quando conservado. `ajustes_semanais.py:146-156`, `motor_calculo_v2.py:3964-3989`.
-- Pendência comum isolada de 120 dá 20 quando os últimos minutos também estão pendentes. Extra exclusivamente semanal de 120 pendentes também dá 20. `ajustes_semanais.py:94-108,144-156`.
-- Na segunda ou quarta, 120 diários pendentes podem reaparecer como autorizados pelos últimos minutos da sexta. Na sexta pendente, permanecem à espera. Mesma raiz já destinada à 11a. `ajustes_semanais.py:98-105,141-144`.
-- Cinco jornadas de 528, mais 60 comuns e 240 de folga/feriado pendentes: (420−240)/6 = 30, igual a (60+120)/6 quando tudo é autorizado. Execução das permutações [nao verificado]. `ajustes_semanais.py:118-144`.
-- Dobra e folga autorizadas ficam fora da base. F12: 150×2/5 = 60, dobra de 300 excluída. Intervalo indenizado: 2.580−2.520−60 = 0 semanal. `test_v3_ajustes_semanais.py:133,215-218`, `ajustes_semanais.py:35-40,118`.
-
-**CADASTRO, VIRADA E SELO**
-
-- Folga fixa ou mensal é repouso, inclusive no feriado. Feriado que suprimiu trabalho fica fora; célula editada ambígua fica nula. `escala/models.py:1094-1120,1598-1609,1655-1660`, `cadastro.py:69`, `test_v3_cadastro_por_dia.py:120-122`.
-- Dia trabalhado e folga trabalhada dividem. Feriado parado em dia previsto fica fora. Domingo de folga conta. Abono integral em dia previsto: 120×2/4 = 60. Intermitente sem trabalho recebe a classificação do cadastro. `ajustes_semanais.py:151-156`, `escala/models.py:1079-1082`, `test_v3_ajustes_semanais.py:208-209`.
-- Admissão e desligamento limitam os dias lavrados. Admissão no caso testado: 120/4 = 30. `lavratura_dia.py:45-47`, `test_v3_ajustes_semanais.py:212`.
-- Campo novo usa folgas e feriados carregados, sem consulta adicional. `cadastro.py:34-45,69`, `escala/models.py:1569-1577,1687-1692`.
-- Virada preserva seleção, ordem e cálculo dos dias publicados. Faltas e abonos são carregados desde `lo`. `diff_calculador.py:85-105`, `pontualidade.py:22-68`, `lavratura_dia.py:45-47`. [nao verificado]
-- `_fora_da_semana` mantém condições e precedência da primeira parte. `ajustes_semanais.py:19-24,59-62`, anexo `x_1_peca.patch`.
-- Selo captura chamadas diretas, importação por apelido e apelidos encadeados. Atribuição anotada escapa, conforme fila anterior. `test_s5b_porta_unica.py:68-100,685-707`.
-- Teto informado **74/75 produto e 66/66 teste**. Os seis hashes dos arquivos conferem com x_7. Numstat independente [nao verificado], pois falta `.git`. [nao verificado]
-- Placar fornecido registra as quatro curas verdes e os 33 defeitos capturados. Execução independente e igualdade dos pagamentos reais [nao verificado].
-
-**FAMILIA**
-
-- Permanecem as comparações diretas de restos inferiores a um segundo já encaminhadas à 11a. `ajustes_semanais.py:119,141,144`. Fila nova zero, além da fila anterior fornecida em x_6.
-
-## 01/01 22:48 · sessao 50f86ad3d221 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir login vazio e preservar a janela original da ficha | onde: app/colaboradores/services/detalhe.py:50
-
-**Bloqueios**
-
-1. Conta com username vazio recebe selo verde de Login existente, sem mostrar login. A existência desse dado em produção é [nao verificado]. `app/templates/colaboradores/partials/painel_colaborador.html:130-135`
-2. Uma batida válida gravada fora de 2000–2100 passa a aumentar o total anterior da ficha, inclusive o total GPS se tiver coordenadas. O modelo admite essas datas. Existência em produção [nao verificado]. `app/ponto/models.py:28,111`, `app/colaboradores/services/detalhe.py:50-52`, `app/ponto/turnos.py:3151-3157`
-
-**Conferências**
-
-- Sem conta aparece Sem login. Conta inativa conserva o nome registrado. `app/templates/colaboradores/partials/painel_colaborador.html:130-135`
-- O login já era visível no Vincular, protegido pelo mesmo `ver_cadastro`. Gestão de Usuários exige outra permissão, mas o dado já era acessível pelo Vincular. `app/colaboradores/views.py:327,338,1162,1753`, `app/templates/colaboradores/partials/painel_vinculo.html:93-95`
-- Aplicativo certo nas quatro combinações, inclusive assinatura inativa e token só de espaços. Havendo assinatura ativa, mostra a data da mais recente. `app/core/canal.py:19-30`, `app/colaboradores/views.py:1173,1239`
-- Gaveta e ficha consultam o mesmo universo de batidas. Retratadas ficam fora e o mapa continua cru. `app/colaboradores/views.py:1174`, `app/colaboradores/services/detalhe.py:40-52`
-- Uma consulta adicional por abertura da gaveta. O login vem no JOIN, e o juiz do aplicativo reutiliza a assinatura consultada. Nenhuma consulta nova por linha. `app/colaboradores/views.py:1169-1174,1239`
-- Registro dos juízes preserva um pendente mensal, com impressão única e motivo compatível com o mês civil. `app/core/juizes.py:910-911`, `app/colaboradores/views.py:1177-1181`
-- As portas convergem na mesma view. Nenhum outro renderizador de produção do partial encontrado. `app/colaboradores/urls.py:58`, `app/colaboradores/views.py:1236-1239`
-- Os testes que executam pedaços da view preservam o contexto original ou executam somente o bloco do Retrato. `app/colaboradores/tests/ui_painel_fontes.py:75-79`, `app/folha/tests/test_os6_botao_do_dia_c5.py:25-34`
-- Placar verde nas quatro suítes, 651 testes e um skip. Os nove defeitos plantados morreram por asserção. `x_5_placar.txt:1-13` [nao verificado]
-- Teto pelo patch fornecido, 15 linhas de produto e 24 de teste. Nenhuma gravação nova ou alteração proibida no diff. `x_1_peca.patch`, `x_7_construtor.md:15-16` [nao verificado]
-
-**Fila**
-
-1. Último acesso reaparece junto com o login. Já existia no molde, mas é um efeito adicional da cura. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`
-2. Censo registrado contém 141 legítimos. A execução somente de leitura na cópia encontrou 128 e situou a leitura mensal na linha 1177, enquanto a base cita 950. Vermelhos continuam zero. Origem da divergência [nao verificado]. `bin/esmeril_batida_censo_de_hoje.txt:4,66`
-3. Falta prova visual específica do texto Instalado nativo e prova ORM dos dois canais simultâneos. O navegador usa HTML positivo preparado com assinatura. `app/colaboradores/tests/test_gaveta_da_ficha.py:94-114,136-149`
-4. Vincular permanece contando exclusivamente PWA. Quantidade de pessoas afetadas [nao verificado]. `app/colaboradores/views.py:120-122`
-5. A cópia não contém metadados Git. Numstat independente e mensagem do commit, frase a frase, [nao verificado]. [nao verificado]
-
-## 01/01 22:47 · sessao 1d869bb3818d · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a condição da cor | onde: app/templates/ponto/espelho.html:206
-
-**Bloqueios**
-
-1. Falta aguardando decisão fica amarela no Espelho. O juiz devolve `#ca8a04` e a tela aceita essa cor, contrariando o laranja exigido sem decisão. `app/ponto/services/dia_decidido.py:58,475-481`; `app/templates/ponto/espelho.html:206`.
-2. Outras ausências mudam de cor no calendário. Um atraso aprovado em setembro de 2026 também entra em `dia.ausencia.falta` e passa de laranja para vermelho. `app/colaboradores/services/calendario.py:939`; `app/folha/export.py:130-146`; `app/ponto/catalogo/ausencias.py:90`.
-
-**Conferências**
-
-- Cor chega ao calendário mensal, à ficha, à gaveta de diagnóstico e aos Furos. `app/colaboradores/services/calendario.py:997`; `app/templates/colaboradores/calendario_partial.html:74`; `app/colaboradores/services/drawer.py:142`; `app/relatorios/furos.py:184`.
-- Chega também ao Espelho. `app/ponto/services/espelho.py:336-337,1422`.
-- Todas as cores não vazias do juiz têm seis algarismos hexadecimais. Acrescentar `66` ou `1a` gera CSS válido. `app/ponto/services/dia_decidido.py:46-59`.
-- O teste cria `aguardando`, estado fora das opções válidas, e não confere a cor desse registro. `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:223-230`; `app/ponto/models.py:700-715`.
-- Os dez escapes estão presentes. `app/templates/colaboradores/editar.html:234,256,263,288`; `app/templates/colaboradores/gestao_usuarios.html:65,73`; `app/templates/colaboradores/partials/painel_colaborador.html:25`; `app/templates/ponto/_fech_linha.html:3,63`; `app/templates/ponto/flip_fila.html:17`.
-- Nenhum outro comando com nome, razão social ou título cru encontrado na varredura. Exaustividade [nao verificado].
-- O apóstrofo é interpretado pelo JavaScript e a confirmação usa `textContent`. `app/templates/core/_dialogo.html:190,237-253`.
-- As conferências antigas permanecem no recorte fornecido, inclusive o retorno do foco ao posto aberto pelo nome. `app/colaboradores/tests/test_gaveta_da_ficha.py:87-91`.
-- Os sete defeitos plantados foram capturados e os oito grupos da cura passaram, com um teste pulado. `x_5_placar.txt:1-15`. [nao verificado]
-- Nenhuma alteração de gravação ou consulta está presente no patch de produto fornecido. Medição no banco [nao verificado].
-- Teto dentro do limite, **12/25 produto e 29/100 teste**, pela contagem das adições do anexo. `x_7_construtor.md:22`. Numstat independente [nao verificado]. [nao verificado]
-
-**Fila (4)**
-
-1. Foco dos Postos. As três alterações foram retiradas e a conferência antiga continua. Mensagem do commit [nao verificado]. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32,265,277-280`.
-2. Contraste. Vermelho sobre branco dá 4,83:1 e sobre o fundo tingido do Espelho dá 4,12:1. Legibilidade no navegador [nao verificado]. `app/templates/ponto/espelho.html:206`.
-3. Ampliar a prova de apóstrofo para razão social, título e texto efetivamente mostrado no diálogo. Os mutantes fornecidos já caíram. `app/colaboradores/tests/test_gaveta_da_ficha.py:96-107`.
-4. Linha longa do onboarding, com 247 colunas. Cabe no teto de adições solicitado. `app/templates/colaboradores/editar.html:263`.
-
-_3225 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3228 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
