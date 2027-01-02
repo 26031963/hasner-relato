@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:58** · publicado em **02/01/2027 00:58** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:00** · publicado em **02/01/2027 01:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:00 · sessao 800a78c6ca7f · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir ultima volta da 11a e reservar item (2) ao lote 5 | onde: CLAUDE.md:195 [nao verificado]
+
+**a) Conferência por item**
+
+- (1) VERDE. A volta expressamente autorizada respeita o escopo literal do aval. Esgotado o teto, guarda com AVISO. CLAUDE.md:28,277–281. [nao verificado]
+- (2) VERDE. Perguntas distintas justificam autoridades distintas. app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24,38.
+- Os dois avisos devem baixar como RESPONDIDA. .claude/skills/paradas-e-avais/SKILL.md:53.
+
+**b) Teto e alcance**
+
+- Correto: uma volta, 35 linhas de produto e 45 de teste entrando, sem folga adicional. Totais máximos de 255 e 290. Anexos x_1:1 e x_2:2. [nao verificado]
+- O horista do c78 cabe expressamente na autorização do primeiro defeito. Anexo x_2:1.
+- A 11b e a 12 seguem conforme x_4, depois da leitura verde da 11a. A 13 permanece fechada. Anexo x_4:15–18. [nao verificado]
+
+**c) Registro dos juízes**
+
+- Cumpre o aval: `data_do_chamado` responde pela data declarada e `dia_do_fato` pelo dia a que o chamado se refere. app/chamados/catalogo/modulos.py:241–247; app/chamados/juizes.py:92–103.
+- São duas funções existentes. Documentar suas perguntas não cria predicado novo. app/core/juizes.py:301,1460.
+
+**d) Leis das quatro curas**
+
+1. Entrada recusada e horista: L-097, F9-6 e Portaria 2.041, art. 11, §4. app/docs/LEIS.md:117; app/docs/CORTES.md:4989,4997–5002.
+2. Feriado sem duplicar pausa indenizada: L-031 e L-095. app/docs/LEIS.md:79–80,115; app/ponto/tests/test_v3_he_diaria_dos_julgados.py:76–83.
+3. Espera noturna: L-035, L-097 e F7-N. app/docs/LEIS.md:85,117; app/docs/CORTES.md:4991.
+4. Consulta indisponível: L-097 distingue consulta ausente de consulta vazia. O próprio carregador preserva essa distinção. app/docs/LEIS.md:117; app/ponto/calculador/dia_e_pares.py:93–100; anexo x_4:7.
+
+Nenhuma das quatro curas exige lei nova. CLAUDE.md:200–207.
+
+**Observações**
+
+1. Na cópia, somente `data_do_chamado` consta formalmente em `JUIZES`. Uma eventual inclusão formal de `dia_do_fato` deve observar a PARADA 5 e a L-011. A documentação textual cabe no aval. app/core/juizes.py:301,1460; app/docs/LEIS.md:69; .claude/skills/paradas-e-avais/SKILL.md:41–45.
+2. Os anexos foram lidos no texto fornecido. Seus arquivos e os avais posteriores não foram encontrados na cópia. [nao verificado]
+3. O cabimento efetivo do conserto, seus testes e o impacto na árvore guardada ainda dependem da prova da volta. [nao verificado] [nao verificado]
 
 ## 02/01 00:58 · sessao 53a0c79bdb84 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -755,32 +791,4 @@ Corretos. (1) e (6) já nas brechas, depois dos sete lotes a ordem 3, 2, 5, 4, c
 **Observação 6.** Data final anterior à inicial pode diferenciar a consulta antiga da Folha. O modelo recusa esse caso; contar o legado na sombra. app/ponto/models.py:936; app/folha/export.py:91; app/ponto/turnos.py:3027.
 **Observação 7.** Os arquivos x_1 a x_4 não estão na cópia. Conferi os três literais fornecidos. O registro de 06/12 existe em app/docs/PROMPTS.md:3602. Literal integral do x_4, hash Git e números das sondas [nao verificado].
 
-## 02/01 00:35 · sessao caf6461b9811 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/colaboradores/views_uniformes.py:117
-
-Cura entregue na cópia, sem commit. [nao verificado]
-
-### Decisões
-
-- **V-1:** lista e abertura automática compartilham a regra de supervisor. `views_uniformes.py:55`, `:117`.
-- **V-2:** pedidos encerrados continuam elegíveis à abertura. `views_uniformes.py:117`.
-- **V-3:** endereço sem supervisor conserva a abertura automática. `views_uniformes.py:117`.
-- **V-4:** permissões, gravação e abertura por clique preservadas. `views_uniformes.py:132`, `:154`, `:167`.
-- **V-5:** um mapa de donos e até uma consulta adicional por inspeção do código. `views_uniformes.py:50`, `:117`. Medição em execução [nao verificado].
-
-### Três mutantes a plantar
-
-| Defeito | Teste que pega | [nao verificado]
-|---|---|
-| Remover a condição de supervisor da abertura | `test_uniformes.py:91` |
-| Restringir a abertura aos pedidos abertos | `test_uniformes.py:91`, após Entregar |
-| Exigir supervisor para abrir pelo endereço do aviso | `test_smoke_uniformes.py:159` |
-
-**Teto medido pelo diff acumulado:** produto **40/40**, testes **70/70**. [nao verificado]
-
-Sintaxe Python e `git diff --check` conferidos. RED, mutantes e suíte aguardam certificação pelo Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/views_uniformes.py:117, testemunha=estrutura.donos_dos_postos:242, RED=app/colaboradores/tests/test_uniformes.py:56, quem-mais-le=volta dos atos e endereço do aviso, juizes novos=0, padrao=Single Source of Truth.
-
-_3308 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
