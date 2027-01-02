@@ -20320,6 +20320,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 01:43:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67b46b8ceb (1040 car., na trilha privada)
+
 **02/01 01:36:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:de689558ba (514 car., na trilha privada)
 
 **02/01 01:06:51 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:659bc92065 (45 car., na trilha privada)
@@ -33863,3 +33865,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:39 colhido PILULA-UMA-MEDIDA verif_posto1/r.rc (01:34 rc=0): bloqueia 2 na gaveta do posto, o foco que se perde quando a lista se redesenha e os avisos compridos que escondem a gaveta; segunda volta.
 - 01:40 PUXADA PILULA-UMA-MEDIDA -> próxima vaga: segunda volta da gaveta do posto (construtor_posto2), foco e avisos. PUXADA PIRAMIDE-DOS-JUIZES -> vaga seguinte: segunda volta de Férias (construtor_lote2c), L-3 e L-5.
 - 01:40 Lote 7 da pirâmide curado na segunda volta: passo pendurado em dois inícios entra uma vez, 12 de 15 de produto e 25 de 25 de teste, bloco de hoje igual (82 linhas); prova r_lote7b e leitura verif_lote7b largas.
+- 01:43 Avisos das cinco peças do c80 escritos (c80/avisos_das_subidas.txt). Listas de pendências de Validar e da pirâmide em dia (GESTAO-DE-CAMPO-CELULAR e PIRAMIDE-DOS-JUIZES, LISTA-PENDENCIAS.md).
+- 01:43 Reversão da baixa do lote 1 da pirâmide: git revert do merge dele devolve as contas antigas; nenhum dado se grava por ele.
+- 01:44 DESPACHO PIRAMIDE-DOS-JUIZES: dossiês dos lotes 3, 2, 5 e 4 do CADA-JUIZ -> Codex (juiz3_dossie, juiz2_dossie, juiz5_dossie, juiz4_dossie), para os pedidos ficarem prontos quando os sete lotes acabarem.
+- 01:44 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_a/suite/r.rc (01:43 rc=1): a suíte inteira do c79 teve 11 falhas, de cinco causas, em testes vizinhos que o recorte de cada peça não cobria; curo em cada peça e remonto na rodada b.
+- 01:44 colhido CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_a/pouso/r.rc (01:43 rc=2): o pouso parou sozinho, sem subir nada, porque a suíte não está verde. superado CENTRAL-DE-ACAO-LISTA-F5 c79/rodada_a/host/r.rc (01:43 rc=2): idem.
+- 01:44 colhido PIRAMIDE-DOS-JUIZES verif_lote7b/r.rc (01:43 rc=0): bloqueia 0, fila 5; falta a prova e a leitura final no opus.
