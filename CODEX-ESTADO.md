@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:56** · publicado em **02/01/2027 09:57** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:58** · publicado em **02/01/2027 09:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:58 · sessao 3522f79d1da3 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liberar o robô separadamente | onde: x_3_troca.txt:126
+
+**a) Conferência do aval**
+
+- (1) O aval autoriza expressamente a intervenção de infraestrutura. Compatível com `.claude/skills/infra-operacional/SKILL.md:14`.
+- (1)(f) A correção sobre o schema public é compatível com `scripts/backup_all.sh:7,22` e `scripts/backup_tenant.sh:10`. A cópia efetiva das 12 tabelas consta do dado fornecido.
+- (2) A emenda da Pirâmide é suficiente para este conserto. `app/docs/CORTES.md:4702,4715`.
+- O corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 está [nao verificado].
+
+**b) Divergências do roteiro do banco**
+
+1. A reserva pode começar depois das 20:30. A busca de impedimentos também não garante ausência de comboio em curso. `x_6_lancador.txt:5-11`, `x_3_troca.txt:64-92`.
+2. A conferência da configuração ocorre antes da espera e da cópia, sem repetição imediatamente antes da troca. Uma alteração intermediária pode passar despercebida. `x_3_troca.txt:154-203`.
+3. O dia é conferido somente na entrada do lançador. O roteiro recalcula a janela pela data corrente, permitindo execução em outro dia após espera prolongada. `x_6_lancador.txt:5-7`, `x_3_troca.txt:149-151`.
+4. O comando de recriação pode esperar 170 segundos antes de iniciar a recuperação. Contraria os dois minutos do aval. `x_3_troca.txt:126,217-227`.
+5. Falhas nos serviços ou diferenças na contagem de tabelas são apenas registradas. O roteiro ainda pode terminar verde. `x_3_troca.txt:141-146,237-258`. [nao verificado]
+6. A batida usada como prova pode ter sido gravada entre a leitura do maior ID e a interrupção do banco. `x_3_troca.txt:197,246`.
+7. A identificação de rotinas caídas inclui as iniciadas até 60 segundos depois do retorno do banco. Pode atribuir quedas alheias à troca. `x_3_troca.txt:255`.
+
+**c) Demais conferências**
+
+- As duas cópias completas são exigidas e conferidas. Hora e tamanho ficam em passos.txt. Registro no RELATO e emissão imediata do AVISO pela sessão [nao verificado]. `x_3_troca.txt:22-24,95-110`.
+- Nenhum comando explícito apaga volume, baixa imagem ou para outro serviço. A repetição é barrada pelo arquivo exclusivo ato_feito. `x_3_troca.txt:124-129,199-201`.
+- O vigia entra pela porta correta, inclusive com o tratamento do RC 2. `x_3_troca.txt:250,258`, `bin/cron_run.sh:19-25`.
+- A cura real da sombra com 256 MB e o vigia completo ainda são condição pendente no dado fornecido. `x_5_ensaio.txt:3`.
+
+**d) Robô — verde** [nao verificado]
+
+- O pedido cobre o predicado, o vínculo do dia, o carregamento em lote, os controles, o teto, o passivo e o Proibido. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`, `app/escala/alimentacao.py:354-379`.
+- O AVISO com a quantidade de causas alteradas fica a cargo da sessão, conforme o plano informado. Sua execução está [nao verificado].
+- Os anexos foram conferidos pelo texto raspado, pois os respectivos arquivos não existem na cópia. O topo efetivo do c81 está [nao verificado].
+
+## 02/01 09:58 · sessao 03afe002547c · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 2 | proximo: executar o roteiro | onde: x_4_roteiro_curto.txt:12 [nao verificado]
+
+**a)** Nenhuma divergência encontrada. A emenda resolve D1, mantendo a trava da casa (x_1:2-4, bin/sombra_trava.sh:21-38).
+
+**b)** Conferência do roteiro:
+
+- Preserva o volume, inclusive se o login falhar (x_4:13-26).
+- Produção recebe somente as leituras previstas pelo ensaio (bin/sombra.sh:335-348).
+- Larga o ensaio somente após o vigia verde. RC 2 é alarme de negócio aceito pela casa (x_4:30-36, bin/sombra.sh:514-519).
+- Executa as duas etapas do ensaio pelo comando oficial (x_4:36).
+
+**Observações:** lançamento destacado e registro do AVISO/RELATO pela sessão ainda [nao verificado].
+
+Anexos físicos, documentos posteriores e estado vivo [nao verificado]. Conferência feita pelos anexos colados e código da cópia.
 
 ## 02/01 09:56 · sessao c012c8f489c5 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -538,121 +589,4 @@ O juiz existente é reutilizado com a inscrição já consultada (`app/colaborad
 
 Suíte, RED e morte dos mutantes [não verificado]. Nenhum teste executado, acesso ao banco ou commit realizado. [nao verificado]
 
-## 02/01 07:37 · sessao b45ee05edf0e · IMPORT-TARDIO-PREMISSA-DO-TOPO · leitura · origem=Code
-
-RESUMO: achado | proximo: encerrar pela saída do item (3) | onde: CLAUDE.md:280-281
-
-**1. Teto e volta**
-
-- A frase decisiva é “toda obra nasce com o teto escrito no contrato (quantas fatias ou voltas ela vale)”. CLAUDE.md:277-281.
-- As três curas cabem nas linhas, 90/90 e 38/45, mas constituem uma nova volta. A única autorizada já foi consumida. x_2_contrato.md:43, x_5_ensaio.txt:11.
-- Há precedente expresso de autorização de volta exclusivamente de teste. O corte é específico para outras obras. app/docs/CORTES.md:4973-4978, app/docs/LEIS.md:911.
-- A pergunta de impacto permanece sem medida de colabs e minutos [nao verificado]. O caso de origem é instrumental, sem competência indicada. CLAUDE.md:250-253, x_2_contrato.md:9.
-
-**2. Gatilho por classe**
-
-- Leitura 1, “o corpo velho do módulo já lido”, tecnicamente ACHADO. Laudo original e classificação formal [nao verificado].
-- Leitura 2, “0 bloqueio”. A sequência foi interrompida por aprovação. x_5_ensaio.txt:11.
-- Final, “CLASSE-REPROVACAO: ACHADO”, com três bloqueios. x_1_laudo_final.md:5-8.
-- **Gatilho não disparou.** A lei exige que o verificador imediatamente anterior também tenha bloqueado. CLAUDE.md:222-225, app/docs/CORTES.md:1150.
-
-**3. Bloqueio 2**
-
-- É um limite operacional a declarar, com falso verde demonstrado fora da premissa de rotas carregadas. O código inclui as rotas no fecho inicial. bin/import_tardio_contra_o_ar.py:206-216.
-- A declaração basta para delimitar o uso sob essa premissa. O verde isolado continua insuficiente, inclusive pelo dono carregado anteriormente por outra porta. bin/import_tardio_contra_o_ar.py:215-218.
-- A trava está no molde do pouso, identificada como `c2/pouso/base.sh::aquece`. O registro posterior confirma a condição de não abrir merge com processo frio. app/docs/RELATO.md:27351,30843. Implementação da trava [nao verificado].
-- O registro dos 500 está na linha 27351 da cópia. O nome que provocou o ImportError [nao verificado].
-
-**4. Redação proposta para bin/import_tardio_contra_o_ar.py:15-17**
-
-```text
-POR QUE SO O IMPORT TARDIO: o TOPO do modulo lido tarde pode pedir nome a memoria velha. --lidos-tarde supoe as
-rotas ja lidas (so no primeiro pedido). Nao ve processo frio, dono ja lido tarde por outra porta, chamada com
-argumento novo, metodo novo em objeto velho nem import montado por texto.
-```
-
-Número correto da mensagem: **8**. x_1_laudo_final.md:8.
-
-**5. Prova da cura**
-
-- Nenhum defeito funcional novo identificado nas curas propostas. bin/import_tardio_contra_o_ar.py:15-17, x_5_ensaio.txt:2-5.
-- O caso novo prova especificamente a conservação do corpo velho. Eliminado o import do arquivo novo, somente a aresta antiga alcança `telas.tarde`. bin/import_tardio_contra_o_ar.py:208, bin/tests/test_import_tardio_contra_o_ar.sh:53.
-- O ensaio fornecido confirma que o código certo passa e o mutante cai. x_5_ensaio.txt:2-5.
-
-**6. DECIDIDO PELA LEI ENTRADA-DE-OBRA (5) — ENCERRA PELA SAÍDA DO ITEM (3).**
-
-A volta está esgotada e existe a conferência manual por elo. CLAUDE.md:231-233,270-281, app/docs/BACKLOG.md:3034.
-
-Ficam na fila as três curas, os nove itens do laudo e a integração futura na montagem. Mantém-se o medidor manual. x_1_laudo_final.md:6-19, x_5_ensaio.txt:12-13. Os quatro itens de `fila.txt` [nao verificado].
-
-## 02/01 07:32 · sessao 975c22b99ede · VINCULAR-UI · sonda · origem=Code
-
-RESUMO: achado | proximo: construir uma fatia com RED no navegador | onde: agenda_edit_dia.html:217
-
-## A. ENTRADA-DE-OBRA
-
-1. **Já faz?** Parcialmente. Os quatro defeitos têm fundamento no código, com uma ressalva no quarto pedido de leitura do defeito (2). `agenda_edit_dia.html:217-227`, `agenda_modal.html:220-279`, `vincular.html:253-282`, `painel_vinculo.html:264`.
-2. **Quanto se usa?** Sonda fornecida: 89 dias, 12 pessoas, 130 blocos, 46 dias com dois ou mais blocos. Criações em 30/90/180 dias: 0/2/6 dias, de 0/2/5 pessoas. Dois registros de `aceitar_agenda`. Pessoas efetivamente atingidas pelos defeitos, minutos e dinheiro [nao verificado].
-3. **Saída existente?** Sim, a releitura do editor, o aviso da casa e o carregador da gaveta comportam a cura. `agenda_edit_dia.html:217`, `vincular.html:103`, `_drawer_generico.html:13-68`.
-4. **Juiz em obra?** Nenhum juiz novo necessário. A cura está na apresentação e no transporte das respostas. Dependências externas vivas [nao verificado]. `CLAUDE.md:273-276`.
-5. **Teto proposto:** 70 linhas de produto, 145 de teste, duas voltas. Estimativa de construção [nao verificado]. `CLAUDE.md:277-283`. [nao verificado]
-
-## B/C. Defeitos e mapa da cura
-
-**(1) Horas digitadas — REAL.**
-
-- O botão × chama `removerBlocoAgenda`, que faz DELETE e chama `recarregarModalEditDia`. Esta substitui integralmente o editor. Os dois campos novos nascem vazios. `agenda_edit_dia.html:52-57,88-91,196-227`.
-- Contraexemplo: digitar 14:00–18:00, remover o bloco 08:00–12:00. O bloco desaparece junto com as horas digitadas. `agenda_edit_dia.html:210-227`.
-- Cura: imediatamente antes de `old.replaceWith`, transferir os dois valores do editor antigo aos campos correspondentes do novo, quando existirem. Cerca de seis linhas. `agenda_edit_dia.html:224-227`.
-- Outros leitores: Adicionar, Remover e Colar. Adicionar já limpa os campos após sucesso e antes da releitura, portanto a transferência preservará o vazio. `agenda_edit_dia.html:187-189,211,281`.
-
-**(2) Sessão vencida — REAL em três inserções, parcial na quarta.**
-
-- Ambas as portas GET têm `@login_required`. Um redirecionamento seguido de HTTP 200 passa pela guarda atual. `app/colaboradores/views.py:2545-2546,2765-2766`.
-- Abrir agenda: Ver agenda completa → `abrirModalAgenda` → `r.ok` → insere os elementos recebidos no body. Pode inserir login. `painel_vinculo.html:264`, `vincular.html:253-278`.
-- Navegar semana: setas → `navegarSemana` → `r.text()` sem conferir status → fecha agenda anterior → insere resposta. Pode substituir a agenda pelo login. `agenda_modal.html:60-66,257-279`.
-- Abrir editor: botão do dia → `abrirModalEditDia` → verifica apenas `r.ok` → insere resposta. Pode inserir login. `agenda_modal.html:138,220-244`.
-- Reler editor: o login passa por `r.ok`, mas a ausência de `#agenda-edit-modal` provoca erro antes da substituição. **Neste caminho o login já é barrado.** `agenda_edit_dia.html:218-227`.
-- Cura: conferir `redirected` nas quatro leituras, antes da inserção ou retirada do modal; em navegar, conferir também `ok` e tratar a rejeição. Reusar “Sem permissão ou sessão vencida”. `vincular.html:103,174,256`, `agenda_modal.html:223,261-264`, `agenda_edit_dia.html:218-225`.
-- Outros leitores: `recarregarModalAgenda` chama `navegarSemana` ao concluir a edição do dia. `agenda_edit_dia.html:154-160`, `agenda_modal.html:249-254`. Molde da casa: `_drawer_generico.html:36-38`.
-
-**(3) Erro da pessoa anterior — REAL.**
-
-- Abre A, pede agenda, fecha a gaveta, abre B e chega a falha do GET de A. O sucesso verifica `vinculo !== dono`, mas o `catch` mostra o toast incondicionalmente. `vincular.html:110,138-147,254,261,279-281`.
-- Cura: aplicar a mesma verificação de dono antes de mostrar o erro. Se o carregador mudar de lugar pelo item seguinte, usar o número da abertura da gaveta para ambos os caminhos. `_drawer_generico.html:12-24,104-108`.
-
-**(4) Agenda completa fora do Vincular — REAL.**
-
-- Retrato da Folha e Raio-X: pessoa → ficha → O que fazer → Vínculo da escala → Ver agenda completa. O último clique encontra função indefinida. `_retrato_lista.html:61`, `_retrato_raiox.html:68-70`, `_retrato_o_que_fazer.html:66-85`.
-- Gestão da Folha: mesmo caminho pela ficha, nas duas cascas quando autorizado. `_gestao_lista.html:36`, `_gestao_colunas.html:18`, `test_ui_vinculo_mostra_calendario.py:433-441`.
-- Lista de Colaboradores e ficha aberta por Postos: também alcançam O que fazer quando existe retrato com essa porta. Mesmo erro. `_lista_tabela.html:17`, `painel_posto.html:70`, `painel_colaborador.html:47`.
-- Existe ainda o endereço do painel no push de desligamento. A URL direta entrega um fragmento sem casca. O service worker desta cópia abre `/` ou focaliza janela existente. `app/colaboradores/services/desligamento.py:292-294`, `app/colaboradores/views.py:393`, `sw.js:102-108`. Outros consumidores do push [nao verificado].
-- **Cura preferida:** mover a única implementação de `abrirModalAgenda` para `_drawer_generico.html`, carregado pelas duas cascas, usando `numeroAberturaDrawer` para aposentar respostas antigas. `vincular.html:253-282`, `base.html:406`, `base_app.html:154`.
-- Colocá-la no script do painel exigiria ativação explícita nas gavetas comuns. Vincular já ativa scripts na abertura e nos blocos relidos. O script atual do painel fica depois da raiz, fora da releitura por filhos. `painel_vinculo.html:271-299`, `vincular.html:106,127,174-184`, `_drawer_generico.html:40-55`.
-- Conferir também Esc nas novas hospedeiras: a gaveta genérica fecha antes dos listeners dos modais. Vincular possui tratamento próprio em captura. `_drawer_generico.html:139-146`, `vincular.html:242-250`.
-
-## D. Testes [nao verificado]
-
-- `test_vincular_gaveta.py:42-52,148-170,247-254` já cobre adicionar, falhar releitura, remover, colar, Esc, aceite e editor direto na Folha.
-- `test_vincular_linha.py:50-97` cobre medidas, ordenação, mouse e teclado, com resposta de painel simulada no teste de clique. [nao verificado]
-- Molde principal: `NavegadorComDelete`, `navegar`, `esperar`, `confere`, portas reais e entrega controlada. `test_vincular_gaveta.py:172-201`, `navegador_com_portas.py:139-174`.
-
-| RED novo | Antes → depois | Estimativa |
-|---|---|---:|
-| (1) Estender CAMADAS | Digitar, remover, aguardar editor novo, conferir horas, clicar Adicionar, conferir bloco e campos vazios. `test_vincular_gaveta.py:153-156` | 15 linhas |
-| (2) Quatro leituras | Expirar sessão antes de cada GET; conferir aviso, ausência de login inserido e conservação do modal anterior. Molde de logout em `test_vincular_gaveta.py:229-241`; para releitura, expirar após escrita bem-sucedida. | 50 linhas |
-| (3) Erro atrasado | Reter GET de A com erro, fechar A, abrir B, liberar A; toast indevido → ausência do toast. Controle positivo com erro de B. `test_vincular_gaveta.py:216-220` | 25 linhas |
-| (4) Gaveta comum | Abrir painel pela Folha, clicar Ver agenda completa, navegar semana, abrir dia e fechar por camadas; antes erro JS, depois agenda correta. `test_vincular_gaveta.py:166-170`, `test_ui_vinculo_mostra_calendario.py:388-441` | 35 linhas |
-
-## E. Sobreposição e selos
-
-- Se adotada a cura compartilhada, `_drawer_generico.html` cruza a PILULA-UMA-MEDIDA, peça da ficha e gaveta da ausência. `app/docs/CORTES.md:4854-4855,5030-5032`. Diferenças ainda em construção [nao verificado].
-- Censo fechado dos carregadores em `test_ui_vinculo_mostra_calendario.py:464-481`. Acusa mudança na lista de arquivos que chamam a rota do painel.
-- Guardas de texto em `test_agenda_modal.py:50-60`, `test_agenda_edit_dia.py:36-64`, `test_retrato_porta_pelo_motivo.py:269-282` e `test_ui_painel_mostra_o_app.py:127-133`. Preservar seus contratos.
-- Selos de sítio de `_agdToMin` e da condição do posto em `app/core/juizes.py:934-937`. Falha inevitável desses selos com a cura proposta [nao verificado].
-
-## F. Perguntas de lei
-
-**0.** Cura de comportamento da interface pelas portas existentes. `CLAUDE.md:197-204,273-280`.
-
-_3549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
