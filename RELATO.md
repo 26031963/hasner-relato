@@ -20342,6 +20342,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 09:33:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6230902999 (2460 car., na trilha privada)
+
 **02/01 07:15:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1818839984 (685 car., na trilha privada)
 
 **02/01 06:14:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8ba5ebbaf (423 car., na trilha privada)
@@ -34249,3 +34251,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:26 colhido ESMERIL-V2 r14_causa/r.rc (09:25 rc=0): o selo das pautas no menu vence em 30 s e a renovação custa duas consultas (pautas/context_processors.py:13-33); cura de uma linha no teste, a provar com pausa de 31 s nas duas imagens
 - 09:26 PUXADA ESMERIL-V2 -> vaga 1 do Codex: a hora fixa na conta de consultas da Gestão da folha, teto 1 linha de teste, uma volta; prova com pausa de 31 s nas duas imagens -> VM
 - 09:29 colhido ESMERIL-V2 construtor_r14/r.rc (09:27 rc=0): 1 de 1 linha, só teste; commit c7d5f0de94 em refs/rescaldo/r14-hora-fixa1; com a pausa a base cai também na imagem de hoje (19 contra 17), e as bibliotecas ficam sem culpa
+- 09:33 colhido ESMERIL-V2 r14_pausa/r.rc (09:33 rc=0): com 31 s de pausa o teste cai sem a cura nas duas imagens (2 de 2) e passa com ela (4 de 4)
+- 09:33 DESPACHO ESMERIL-V2: leitura da hora fixa (c7d5f0de94) -> Codex verificador
+- 09:34 DESPACHO ESMERIL-V2: a parte 2 da suíte com as bibliotecas novas e a hora fixa, a única que tinha caído -> VM, fim perto das 10:25
