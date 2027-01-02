@@ -1,7 +1,331 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:13** · publicado em **02/01/2027 01:14** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:16** · publicado em **02/01/2027 01:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:16 · sessao 8d8f445f3ee1 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: construtor Codex, lote 4 | onde: mensageria/nucleo/ferramentas.py:176
+
+## 1. Mapa dos quatro lugares
+
+Os quatro lugares continuam abertos.
+
+| Lugar | Conta atual | Juiz que deve consultar |
+|---|---|---|
+| NC4 2/3 — seleção do lote | `mensageria/nucleo/ferramentas.py:195-218` | `app/chamados/services/validacao.py:1586-1611` |
+| NC4 3/3 — número do lote | `mensageria/nucleo/ferramentas.py:1533-1543` | `app/chamados/services/validacao.py:1604-1611` |
+| AP20 — opções do aplicativo | `app/api/views.py:2520-2527` | `app/chamados/services/disputa_emissao.py:1616-1645` |
+| AP28 — código do Domínio vazio | `app/api/views_mensageria.py:1297-1299` | `app/colaboradores/services/cadastro.py:84-97` |
+
+**Já curados:**
+
+- A Central consulta diretamente o juiz do lote em `app/chamados/views_cobrar.py:401-414,470-478`.
+- A confirmação pelo copiloto recompõe o lote canônico antes de pedir o sim, respeitando as pessoas visíveis. `app/core/views_ia.py:143-162`.
+- A porta separada de cadastro pendente também consulta o juiz de cadastro. `app/api/views_mensageria.py:1717-1735`.
+
+O comando manual NC4 1/3 está fora deste lote pelo aval fornecido. Seu arquivo, `app/chamados/management/commands/validar_classe_a.py`, está ausente da cópia. O destino desse comando está [nao verificado].
+
+Os anexos locais solicitados também estão ausentes. As referências a eles abaixo correspondem ao texto fornecido na pergunta. A confirmação independente do hash está [nao verificado], pois a cópia não contém o repositório Git.
+
+## 2. NC4 — o lote e o número
+
+### O erro
+
+Há duas ordens distintas:
+
+- Seleção do lote por chegada da resposta, usando `respondida_em, pk`. `app/chamados/juizes.py:1998-2003`.
+- Apresentação das perguntas por dia do evento e ID. `app/chamados/services/ordem_perguntas.py:1-3`.
+
+O juiz seleciona as primeiras 200 perguntas da classe A na ordem de chegada. A Central ordena visualmente as perguntas depois dessa seleção. `app/chamados/services/validacao.py:1583-1611`, `app/chamados/views_cobrar.py:470-478`.
+
+A API entrega os itens na ordem de apresentação. O robô usa essa ordem para escolher seu lote e, em outra função, conta todas as perguntas A sem aplicar o limite. `app/api/views_mensageria.py:558-566`, `mensageria/nucleo/ferramentas.py:195-218,1533-1543`.
+
+Exemplo com 201 perguntas A:
+
+| Resposta | Hoje | Depois |
+|---|---|---|
+| Referências propostas pelo robô | Primeiras 200 por dia | Primeiras 200 por chegada |
+| Número na proposta | 200 | 200 |
+| Número quando perguntam quantas pode validar | 201 | 200 |
+
+O caso de ordem invertida já existe em `app/chamados/tests/test_fila_validar_lote.py:465-520`.
+
+### Contrato da API
+
+Proposta de extensão aditiva do JSON de `app/api/views_mensageria.py:564-590`:
+
+| Campo | Hoje | Depois |
+|---|---|---|
+| `total` | Número dos itens | Total do juiz |
+| `resumo.por_classe` | `Counter` local | Contagem do juiz, omitindo classes vazias |
+| `itens` | Lista por dia do evento | Mesma lista, mesma ordem |
+| `lote.refs` | Ausente | `refs_lote` |
+| `lote.elegiveis` | Ausente | Número de referências selecionadas |
+| `lote.chamados` | Ausente | `chamados_lote` |
+| `lote.rotulo` | Ausente | `rotulo_lote` |
+| `lote.lote_parcial` | Ausente | Verdadeiro quando há mais perguntas A que as selecionadas |
+| `lote.na_fila` | Ausente | Rótulo do total de perguntas e chamados |
+| `lote.rotulos_fora` | Ausente | Rótulos por classe fora de A, pela contagem do juiz |
+| `lote.sem_classificacao` | Ausente | Número de perguntas sem classificação, quando houver |
+
+Fontes dos novos campos e rótulos: `app/chamados/services/validacao.py:1551-1554,1604-1611`.
+
+Os campos atuais de cada item permanecem disponíveis com os mesmos significados:
+
+`pergunta_id`, `disputa_id`, `colab_id`, `colaborador`, `motivo`, `pergunta`, `tipo_resposta`, `opcoes`, `resposta`, `data_evento`, `respondida_em`, `dias_esperando`, `classe`, `diferenca_min`, `hora_prevista` e `chamado_id`. `app/api/views_mensageria.py:561,574-590`.
+
+Há um cuidado necessário com `hora_prevista`. Hoje uma escolha respondida pode devolver `null`. As respostas de hora legadas também podem trazer detalhe mesmo quando estão fora do lote. Preserve ambos os casos. `app/chamados/juizes.py:2165-2211,2271-2288`.
+
+### Onde mora o robô
+
+Está neste repositório, em serviço separado.
+
+- Cliente HTTP — `mensageria/nucleo/core_client.py:42-53`.
+- Proposta — `mensageria/nucleo/ferramentas.py:176-221`.
+- Contagem — `mensageria/nucleo/ferramentas.py:1526-1545`.
+- Serviço separado — `docker-compose.mensageria.yml:2-14`.
+
+**Ordem de implantação.** API primeiro, robô depois. O robô antigo continua lendo `total` e `itens` e ignora as chaves novas. A confirmação continua pela porta canônica. `mensageria/nucleo/ferramentas.py:194-221,1532-1543`, `app/core/views_ia.py:153-162`.
+
+No robô novo, se faltar o bloco canônico do lote, devolver erro, sem número inventado e sem referências de proposta. A resposta deve dizer que não sabe quantas entram agora. O ponto compartilhado das duas conversas está em `mensageria/nucleo/copiloto.py:640-660`.
+
+Sem referências, o serviço não encaminha proposta de validação ao core. `mensageria/nucleo/views.py:154-158`.
+
+## 3. Consultas com 200 perguntas
+
+Hoje a API chama o classificador geral e o classificador do lote para cada pergunta. `app/api/views_mensageria.py:559-560`.
+
+Para 200 perguntas de hora legível que precisam calcular a distância ao marco:
+
+| Operação | Hoje | Depois |
+|---|---:|---:|
+| Leituras de `delta_da_resposta` | 400 | 200 |
+| SQL desse trecho, quando depende de escala e tipo de escala | 800 | 400 |
+| SQL desse trecho, quando procura escala e não encontra | 400 | 200 |
+| SQL adicional da grade, quando o marco já está disponível no chamado | 0 | 0 |
+
+Cálculo derivado de `app/chamados/juizes.py:2117-2141,2165-2185` e `app/chamados/services/validacao.py:1527`.
+
+O total SQL do endpoint com 200 perguntas reais está [nao verificado]. Depende também da refundamentação de perguntas vivas, dos marcos e da consulta de batidas próximas. `app/chamados/juizes.py:1998-2003`, `app/chamados/services/validacao.py:1534-1548`.
+
+O construtor deve registrar o antes e depois com uma fixture fixa de 200 perguntas.
+
+## 4. AP20 — opções do aplicativo
+
+A porta de resposta já consulta o juiz antes da trava e sobre a linha relida depois da trava. `app/chamados/services/disputa_emissao.py:1659,1686`.
+
+| Tipo | Regra atual da porta de resposta | O aplicativo recebe hoje |
+|---|---|---|
+| `escolha` | String igual à opção, ou igual ao `valor` do dicionário | Todas as opções gravadas |
+| `hora` | Escape admitido pelo catálogo ou formato `HH:MM`. Recusa `OUTRO_MOTIVO` | Tudo, exceto dicionário com `valor=OUTRO_MOTIVO` |
+| `posto_dropdown` | ID convertido em inteiro e presente nas opções | Todas as opções gravadas |
+| `escala_dropdown` | ID convertido em inteiro e presente nas opções | Todas as opções gravadas |
+| `data_hora` | Prefixo de data e hora conforme a expressão regular atual | Todas as opções gravadas. O catálogo normalmente não oferece opções |
+
+Fontes: `app/chamados/services/disputa_emissao.py:1621-1645`, `app/api/views.py:2520-2527`, `app/chamados/catalogo/respostas.py:21-25`, `app/chamados/catalogo/perguntas.py:118-121`.
+
+Os quatro tipos com opções no catálogo são escolha, hora, posto e escala. `app/chamados/catalogo/perguntas.py:42-62,123-139`, `app/chamados/services/disputa_emissao.py:352-365`.
+
+A cura cabe dentro de `_opcoes_servidas`. Extrair `id`, `valor` ou a string, normalizar como faz o POST e perguntar a `_resposta_invalida_para`. Devolver o objeto original de cada opção aceita, na ordem original. `app/api/views.py:2520-2527,2629-2639`.
+
+A existência de listas legadas misturando dicionários e strings na produção está [nao verificado]. O juiz atual de escolha pressupõe a forma determinada pela primeira opção. `app/chamados/services/disputa_emissao.py:1621-1625`.
+
+## 5. AP28 — código do Domínio
+
+A API usa:
+
+```python
+base.filter(Q(codigo_dominio__isnull=True) | Q(codigo_dominio=''))
+```
+
+`app/api/views_mensageria.py:1297`.
+
+O juiz usa ausência literal ou texto vazio depois de `strip()`. `app/colaboradores/services/cadastro.py:84-97`.
+
+A solução enxuta é consultar `pendencias_do_colaborador(c)` para encontrar a pendência `codigo_folha`. Contar a lista resultante e exibir os primeiros 20 pela ordem atual de empresa e nome. O recorte continua sendo empregados ativos, não isentos de ponto, das empresas consultadas. `app/api/views_mensageria.py:1292-1310`.
+
+| Código | Resultado esperado |
+|---|---|
+| `""` | Pendente |
+| `"   "` | Pendente |
+| Tabulação e quebra de linha | Pendente |
+| `" 9001 "` | Preenchido |
+| `"ABC"` | Preenchido |
+
+A verificação de conteúdo numérico é outra pergunta já existente no cadastro. `app/colaboradores/services/cadastro.py:53-60,84-97`.
+
+## 6. Compatibilidade e impacto
+
+O contrato do aplicativo mantém as chaves JSON, tipos, IDs, rótulos e objetos das opções aceitas. A alteração está no conteúdo de `opcoes`. `app/api/views.py:2540`.
+
+A versão antiga do aplicativo pode continuar usando esse contrato. O funcionamento no APK instalado está [nao verificado]. O código Android está em outro repositório, conforme `app/docs/CORTES.md:1959`.
+
+**Medida do anexo fornecido:**
+
+| Lugar | Comp. 12/2026 | Comp. 01/2027 |
+|---|---:|---:|
+| NC4 2/3 | 24 pessoas, 48 dias | 33 pessoas, 45 dias |
+| NC4 3/3 | 16 pessoas, 47 dias | 47 pessoas, 71 dias |
+| AP20 | 0 diferenças, 267 iguais | 0 diferenças, 279 iguais |
+
+`x_2_lista_3112.md:20-21,35`.
+
+AP28 teve zero diferenças em dois casos comparados. `x_2_lista_3112.md:38`.
+
+A união das pessoas afetadas pelos dois lugares NC4 está [nao verificado].
+
+Não é necessário editar `models.py`, `app/ponto` ou `app/folha`. As correções entram nos leitores da API e do robô, usando as autoridades já existentes. O aval limita este lote a essas mudanças. `x_1_aval.txt:9,19`.
+
+## 7. Outros leitores e testes existentes [nao verificado]
+
+| Teste ou selo | Resultado esperado na construção | [nao verificado]
+|---|---|
+| `mensageria/nucleo/tests/test_proposta_lote.py:30-88` | Atualizar fixtures que ainda entregam somente itens e retiram o teto do robô |
+| `mensageria/nucleo/tests/test_contagem_do_lote.py:9-22` | Atualizar fixture para o contrato canônico |
+| `app/chamados/tests/test_fila_validar_lote.py:465-520` | Retirar o mock do classificador geral removido da API e conferir as referências devolvidas pela porta |
+| `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:767-775` | Preservar a ordem de apresentação |
+| `app/api/tests/test_api_mensageria_validar.py:47-98` | Preservar token, campos, classificação, privacidade e GET |
+| `app/api/tests/test_hx_api_chamado_vivo.py:59-72` | Preservar FALTA_DIA e a retirada de OUTRO_MOTIVO |
+| `app/chamados/tests/test_e3_app_orm.py:88-104` | Preservar a opção válida e as âncoras |
+| `app/api/tests/test_responder_valor.py:37-55` | Preservar respostas de escolha em dicionário e string |
+| `app/api/tests/test_f2_teto_consultas_app.py:48-60` | Preservar a igualdade do número de consultas com uma e cinco perguntas |
+| `app/api/tests/test_api_mensageria_pend_cadastro.py:21-40,76-91` | Preservar o contrato de cadastro e o selo de adesão |
+
+Os três primeiros grupos necessitam de atualização. Os resultados efetivos da execução estão [nao verificado].
+
+Há testes AST isolados da função da API. Conservar o retorno imediato para opções vazias, antes do import local do juiz. Isso permite manter esses testes sem editar `app/ponto`. `app/chamados/tests/test_ordem_historico_resolver.py:20,29-45`, `app/ponto/tests/test_resolver_passa_na_frente.py:225-240,292`.
+
+A guarda da pirâmide desta cópia tem apenas FE05 registrado no passivo de recálculo. Sua baixa pertence ao lote de férias. `app/core/juizes.py:2127-2131`, `app/core/tests/test_piramide_dos_juizes.py:166-172`.
+
+---
+
+# 8. BRIEF PARA O CONSTRUTOR
+
+**OBRA:** PIRAMIDE-DOS-JUIZES  
+**LOTE:** 4  
+**PAPEL:** construir  
+**PADRÃO:** juiz único  
+**TETO:** 40 linhas de produto, 90 de teste, duas voltas. `x_1_aval.txt:18`. [nao verificado]
+
+### Construção
+
+1. Fazer `api_mensageria_validar` consultar `fila_validar_classificada` uma vez. Serializar os detalhes já classificados pelo juiz e acrescentar o bloco `lote`. Preservar a ordenação dos itens para apresentação. `app/api/views_mensageria.py:537-590`.
+2. Para preservar os detalhes legados, permitir que o juiz complete o delta para a API nos retornos antecipados C e D, onde ele ainda não foi calculado. A Central mantém o cálculo sob demanda. Preservar também o `null` da hora prevista da escolha respondida. `app/chamados/services/validacao.py:1513-1548,1586-1599`.
+3. Fazer as duas ferramentas do robô lerem os números, referências e rótulos recebidos, traduzindo apenas os nomes das classes. Sem contrato completo, devolver erro e responder que não sabe. Retirar o teto local. `mensageria/nucleo/ferramentas.py:53,176-221,1526-1545`.
+4. Fazer `_opcoes_servidas` perguntar ao juiz da resposta pelo valor normalizado de cada opção. `app/api/views.py:2520-2527`.
+5. Fazer `_cadastro_incompleto` consultar a pendência `codigo_folha` pelo juiz, preservando recorte, ordenação e limite. `app/api/views_mensageria.py:1289-1310`.
+
+### leitores:
+
+```text
+app/api/views_mensageria.py:537 — fila de validação do robô
+app/chamados/views_cobrar.py:387 — proposta da Central
+app/chamados/views_cobrar.py:458 — prévia do lote
+app/core/views_ia.py:131 — confirmação canônica da proposta
+mensageria/nucleo/core_client.py:42 — cliente HTTP da fila
+mensageria/nucleo/ferramentas.py:98 — consulta individual
+mensageria/nucleo/ferramentas.py:176 — proposta de lote
+mensageria/nucleo/ferramentas.py:1526 — contagem do lote
+mensageria/nucleo/copiloto.py:216 — instrução da conversa
+mensageria/nucleo/views.py:154 — encaminhamento da proposta
+app/api/views.py:2492 — perguntas do aplicativo
+app/api/views.py:2540 — opções de cada pergunta
+app/chamados/views.py:1474 — resposta pela web
+app/api/views_mensageria.py:1289 — pendências de cadastro
+app/api/views_mensageria.py:1717 — cadastro pendente pelo juiz
+app/colaboradores/views.py:1646 — pendências na tela de cadastro
+mensageria/nucleo/core_client.py:419 — cliente das pendências
+mensageria/nucleo/ferramentas.py:1361 — apresentação das pendências
+app/folha/export.py:1066 — leitura do código do Domínio
+app/folha/services/rescisao_txt.py:116 — leitura do código do Domínio
+app/core/juizes.py:1014 — inventário histórico
+app/core/tests/test_piramide_dos_juizes.py:166 — guarda de recálculo
+app/api/tests/test_contract_mensageria_le_o_juiz.py:141 — selo de leitores
+```
+
+Documentos relacionados: `mensageria/nucleo/PROMPT_GERADO.md:23`, `app/docs/LEIS-UI.md:12-29`, `app/docs/BACKLOG.md:1979,2436,2744`.
+
+### escritores:
+
+```text
+app/core/views_ia.py:245 — guarda da proposta na sessão
+app/core/views_ia.py:186 — aplicação da proposta confirmada
+app/chamados/views_cobrar.py:345 — validação em lote
+app/chamados/views_cobrar.py:497 — validação pela tela
+app/chamados/services/validacao.py:1269 — executor canônico
+app/api/views.py:2591 — resposta pelo aplicativo
+app/chamados/services/disputa_emissao.py:1648 — escritor da resposta
+app/colaboradores/services/colaborador.py:140 — gravação de campos
+app/colaboradores/services/colaborador.py:156 — gravação cadastral
+```
+
+### decisoes:
+
+- R-1. Com 201 respostas A em ordem invertida de dia e chegada, o lote contém as primeiras 200 por chegada. `app/chamados/juizes.py:2003`, `app/chamados/services/validacao.py:1606`.
+- R-2. O número informado é 200 e o rótulo conta os chamados distintos dessas mesmas 200 perguntas. `app/chamados/services/validacao.py:1606-1611`.
+- R-3. Cada pergunta é classificada pelo juiz do lote uma única vez, preservando seus detalhes de apresentação. `app/chamados/services/validacao.py:1597-1599`.
+- R-4. Sem resposta canônica do lote, o robô informa indisponibilidade e não apresenta proposta. `mensageria/nucleo/copiloto.py:133-136`, `mensageria/nucleo/views.py:154-158`.
+- R-5. A pergunta de escolha oferece todas as opções aceitas pela guarda de escolha. `app/chamados/services/disputa_emissao.py:1621-1625`.
+- R-6. A pergunta de hora retira OUTRO_MOTIVO inclusive legado e conserva horários e escapes admitidos. `app/chamados/services/disputa_emissao.py:1627-1634`.
+- R-7. Posto e escala oferecem as opções cujos IDs são aceitos pela guarda. `app/chamados/services/disputa_emissao.py:1638-1645`.
+- R-8. Opções legadas de data e hora seguem exatamente a expressão regular da porta. `app/chamados/services/disputa_emissao.py:1635-1637`.
+- R-9. Código do Domínio composto somente de espaços aparece na quantidade e lista de pendências. `app/colaboradores/services/cadastro.py:84-97`.
+
+### Testes vermelhos [nao verificado]
+
+- **T1:** 201 perguntas A com ordem de chegada inversa à apresentação devem produzir as mesmas 200 referências e o mesmo rótulo da Central. `app/chamados/tests/test_fila_validar_lote.py:465-520`.
+- **T2:** A classificação e o delta de uma hora legível são calculados uma vez, preservando os detalhes de escolha e hora legada. `app/api/tests/test_api_mensageria_validar.py:83-98`.
+- **T3:** O robô recebe itens e um lote canônico propositalmente diferentes e repete apenas o lote recebido. `mensageria/nucleo/tests/test_proposta_lote.py:40-54`.
+- **T4:** API antiga sem o bloco `lote` produz indisponibilidade nas duas ferramentas, sem pedido de sim. `mensageria/nucleo/tests/test_contagem_do_lote.py:9-22`.
+- **T5:** Escolha preserva opções textuais e dicionários válidos e retira opções cuja resposta normalizada é recusada. `app/api/tests/test_responder_valor.py:37-55`.
+- **T6:** Hora retira OUTRO_MOTIVO em string e dicionário, conservando FALTA_DIA e horários legais pela guarda. `app/api/tests/test_hx_api_chamado_vivo.py:59-72`.
+- **T7:** Posto preserva ID válido e retira opção sem ID ou ID recusado. `app/chamados/services/disputa_emissao.py:1638-1645`.
+- **T8:** Escala preserva ID válido mesmo quando o nome ou rótulo é diferente. `app/chamados/services/disputa_emissao.py:1638-1645`.
+- **T9:** Data e hora legada conserva opção aceita pelo formato atual e retira a recusada. `app/chamados/services/disputa_emissao.py:1635-1637`.
+- **T10:** Código vazio, espaços e tabulação entram na pendência, enquanto códigos preenchidos ficam fora. `app/api/tests/test_api_mensageria_pend_cadastro.py:43-74`.
+
+### Oito defeitos a plantar
+
+| Defeito | Teste que deve pegar | [nao verificado]
+|---|---|
+| Escolher as referências pela ordem dos itens apresentados | T1 |
+| Retornar 201 elegíveis quando o lote contém 200 | T1 e T3 |
+| Reintroduzir o segundo classificador | T2 |
+| Recalcular o lote quando faltar a resposta canônica | T4 |
+| Voltar a filtrar somente OUTRO_MOTIVO em dicionário | T6 |
+| Julgar dropdown pelo nome ou `valor` | T7 e T8 |
+| Retirar também opções boas para simplificar o filtro | T5, T6 e T9 |
+| Voltar a considerar vazio apenas `null` e `""` | T10 |
+
+### Estimativa de linhas
+
+Estimativa de planejamento, ainda [nao verificado] por diff real.
+
+| Produto | Linhas que entram |
+|---|---:|
+| `app/chamados/services/validacao.py` | 4 |
+| `app/api/views_mensageria.py` — NC4 e AP28 | 16 |
+| `mensageria/nucleo/ferramentas.py` | 10 |
+| `mensageria/nucleo/copiloto.py` | 2 |
+| `app/api/views.py` | 8 |
+| **Total** | **40/40** |
+
+| Testes | Linhas que entram | [nao verificado]
+|---|---:|
+| `app/chamados/tests/test_fila_validar_lote.py` | 7 |
+| `app/api/tests/test_api_mensageria_validar.py` | 12 |
+| `mensageria/nucleo/tests/test_proposta_lote.py` | 15 |
+| `mensageria/nucleo/tests/test_contagem_do_lote.py` | 13 |
+| `app/api/tests/test_hx_api_chamado_vivo.py` | 28 |
+| `app/api/tests/test_api_mensageria_pend_cadastro.py` | 15 |
+| **Total** | **90/90** |
+
+O orçamento está justo. Se estourar nas duas voltas, aplicar a saída prevista no aval para o lugar que não fechou. `x_1_aval.txt:18`.
+
+RED primeiro, oito defeitos plantados, testes do `mensageria/`, guarda da pirâmide e suíte do comboio. Atualizar o mapa dos quatro destinos e emitir o AVISO AO RONALD. `x_1_aval.txt:17-20`, 
+
+[truncado em 20000 de 20397 caracteres]
 
 ## 02/01 01:13 · sessao 6ffe09018fb9 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -970,43 +1294,4 @@ Composição do teste novo em `app/colaboradores/tests/test_smoke_calendario_per
 
 Perguntas de lei: 0.
 
-## 02/01 00:50 · sessao b8eb8f2bab98 · PIRAMIDE-DOS-JUIZES · sonda · origem=Code
-
-RESUMO: achado | fila 1 | proximo: ajustar a exibição dos botões ao direito de editar férias | onde: app/templates/ferias/saldo.html:46 e :70
-
-**1. Contas ativas — dado raspado fornecido**
-
-| Grupo | Contas |
-|---|---:|
-| Vê e edita | 26 |
-| Só o próprio saldo | 719 |
-| Não abre | 6 |
-| **Total** | **751** |
-
-Conferência: 26 + 719 + 6 = 751. Soma exata. Banco [nao verificado].
-
-**2. Contas que veriam botões sem direito**
-- Vê qualquer pessoa: **0**. Só o próprio saldo: **263**, sendo 260 com Agendar e 3 com Cancelar. Dado raspado, `app/templates/ferias/saldo.html:46` e `:70`.
-- Dessas 263, **223 já entraram** e 40 nunca entraram. Das 719, 556 já entraram e 163 nunca entraram. Dado raspado, histórico independente [nao verificado].
-
-**3. Caminhos para a tela**
-- Links nos formulários de criação de período e agendamento (`app/templates/ferias/criar_periodo.html:28`, `app/templates/ferias/agendar.html:31`).
-- Link e endereço nas mensagens de ausência derivada de férias (`app/templates/ponto/partials/painel_ausencia.html:175`, `app/ponto/services/ausencia.py:157` e `:163`). O painel exige `ver_ausencias` (`app/ponto/views.py:2108`).
-- Endereço enviado na notificação ao DP quando o colaborador recusa férias (`app/ferias/views.py:1012`). O clique na notificação web abre a aplicação (`app/static/sw.js:102`).
-- Redirecionamentos de criação, agendamento e cancelamento (`app/ferias/views.py:148`, `:242`, `:305`, `:331`, `:365`, `:368`).
-- Correções administrativas e edição de agendamento (`app/ferias/views.py:387`, `:435`, `:498`, `:722`).
-- Edição, exclusão de período, envio para confirmação e venda de dias (`app/ferias/views.py:910`, `:911`, `:933`, `:934`, `:951`, `:960`, `:979`, `:1030`, `:1045`).
-- A lista de férias abre uma gaveta (`app/templates/ferias/lista.html:81`).
-- Colaborador comum, no celular ou computador, não tem link no painel web. Resta o endereço direto, sujeito ao acesso da plataforma (`app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37` e `:48`, `app/templates/base.html:195`, `app/core/middleware.py:309`). App nativo [nao verificado].
-
-**4. Clique sem direito**
-- **Agendar:** retorna ao painel inicial, sem mensagem de recusa (`app/ferias/views.py:290`).
-- **Cancelar:** pergunta “Cancelar este agendamento?”. Confirmado, retorna à lista de férias, que também recusa e manda ao painel inicial (`app/templates/ferias/saldo.html:72`, `app/ferias/views.py:350` e `:25`).
-- Ambas as portas exigem `editar_ferias` antes de alterar férias. Nenhuma exceção encontrada nessas duas portas (`app/colaboradores/mixins.py:348`, `app/ferias/views.py:290` e `:350`).
-- A própria abertura do saldo pode gravar atualização automática de status e dias de direito (`app/ferias/views.py:124`, `app/ferias/services.py:399`).
-
-**5. Limites da medida**
-- Visitas efetivas ao saldo, cliques, recusas ocorridas, aparelhos utilizados e gravações reais [nao verificado].
-- A medida não contou o botão Novo período, também exibido sem verificar o direito de edição (`app/templates/ferias/saldo.html:10`, `app/ferias/views.py:134`).
-
-_3316 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

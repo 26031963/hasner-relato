@@ -33819,3 +33819,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:07 Aval SALDO-DE-FERIAS-ESCONDE-0201-0105 registrado: os quatro lugares do saldo entram na decisão L-9 do lote 2, Férias; conferência no Codex, e o construtor (construtor_lote2b) só abre com ela verde.
 - 01:07 superado PIRAMIDE-DOS-JUIZES construtor_lote2/r.rc (01:06 rc=8): o pedido velho, sem os quatro lugares do saldo; nada foi construído.
 - 01:07 Lote 1 da pirâmide: a parte certa da prova caiu em test_MORDE_consultas, porque a primeira volta paga consultas que só acontecem uma vez; o teste passou a comparar da segunda em diante. Os defeitos 12 e 13 não valiam como pegos e se refazem em r_lote1b, com a parte certa.
+- 01:13 colhido SALDO-DE-FERIAS-ESCONDE-0201-0105 r.rc (01:10 rc=0): conferência verde, 5 observações; o pedido do lote 2, Férias, foi solto com os quatro lugares do saldo.
+- 01:13 colhido GESTAO-DE-CAMPO-CELULAR verif_validar2/r.rc (01:09 rc=0): bloqueia 0, fila 4; a mensagem do commit ganhou as três correções que ele pediu.
+- 01:13 Medida de Validar em produção, só leitura, às 01:11: 216 postos ativos, 14 ganhariam o botão, 17 o quadro sem botão, 9 sem pino; 244 chamados de GPS vivos, 12 se encerrariam. Nenhuma conta de campo ligada hoje, e 5 postos com dono.
+- 01:13 O defeito v16 de Validar escapou: o teste só usava troca feita hoje. Passou a cobrar troca de hoje, de 15 e de 30 dias, no mesmo teto; refeito em r_validar2c.
+- 01:15 colhido O280 construtor_f11c/r.rc (01:11 rc=0): a volta dos quatro defeitos do mês fechado, 35 de 35 linhas de produto e 43 de 45 de teste; conferida e junta num commit só (602cac7b5e).
+- 01:15 Motor 11a: prova em r_f11c (21 defeitos e a parte certa em quatro grupos), leitura em verif_f11c; depois o dinheiro na sombra e a leitura final no opus. Sobrando defeito, guarda com AVISO, sem outra volta.
