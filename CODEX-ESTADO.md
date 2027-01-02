@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:41** · publicado em **02/01/2027 09:41** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:43** · publicado em **02/01/2027 09:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:43 · sessao a2085b967e0e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: acertar x_4; demais itens seguem pela fila | onde: x_4_pedido_do_supervisor.md:31
+
+**a) Conferência item por item**
+
+- Supervisor: teto e volta autorizados, com 8 linhas de produto e 22 de teste restantes. Duas divergências no pedido, abaixo. CLAUDE.md:28-29,277-281; x_1_aval.txt:2. [nao verificado]
+- Motor novo: nenhuma divergência encontrada. A volta respeita a L-097 e a zona inviolável do motor que paga. app/docs/LEIS.md:117; CLAUDE.md:123.
+- Import: nenhuma divergência encontrada. As três curas têm autorização expressa. Instrumento exige pouso próprio. x_1_aval.txt:4; app/docs/LEIS.md:133.
+- Rito compatível com a regra vigente. CLAUDE.md:150-176,344-358.
+
+**b) Pedido do supervisor**
+
+- **Divergência 1:** V-2 manda marcar outro pedido pela simples diferença entre campo e lista. Limitar à retransmissão de uma escolha explícita ainda pendente. O aval anterior conserva somente dois gestos que gravam a escolha. x_4_pedido_do_supervisor.md:31; x_9_avais_emendados.txt:8.
+- **Divergência 2:** V-3 e RED exigem prova somente da prévia de Cobrar todos. Faltam Validar em lote, Arquivar em lote e o alcance efetivo dos três atos. x_4_pedido_do_supervisor.md:32,35; x_1_aval.txt:8.
+- O Proibido cabe nos dois arquivos indicados. A exceção autorizada para o teste de folha deve ser preservada, caso necessária. x_4_pedido_do_supervisor.md:15-16,37; x_1_aval.txt:2,5. [nao verificado]
+
+**c) Motor novo**
+
+- Primeiro caso confirmado: 460 + 4×528 − 2.520 − 20 = **32 minutos**. app/docs/LEIS.md:117; x_5_leitura_do_motor.md:7-9.
+- Os demais fecham aritmeticamente em 72−10=62 e 72−40=32. As batidas originais desses dois casos estão [nao verificado].
+- No feriado com recusa expressa, a mesma retenção se aplica aos mesmos trechos. A dobra automática permanece para o feriado elegível. app/ponto/calculador/pausa_janela.py:72-74; app/ponto/calculador/he_diaria.py:86-90.
+- Atenção: os exemplos adicionais do estudo dão 27 e 2. É preciso provar também os casos literais do AVISO. x_6_estudo_do_motor.md:9-11.
+
+**d) Quem constrói o import**
+
+- A ferramenta está fora da lista fechada. O selo pertence ao residual porque nomeia exclusivamente `bin/deploy.sh`. bin/codex_pergunta.sh:344-356; bin/tests/test_import_tardio_contra_o_ar.sh:14,28.
+- **Opus constrói a peça**, pela presença do selo residual, com leitura final e APROVA-DIFF. CLAUDE.md:296-298,348-353.
+
+Os anexos foram conferidos pelo dado fornecido. Hash da cópia, árvores posteriores, execução dos testes e registros ausentes de 31/12 a 02/01 [nao verificado]. [nao verificado]
 
 ## 02/01 09:41 · sessao 877bd1fc0500 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -715,11 +746,4 @@ Nenhuma sonda executada. Medidas históricas acima são registros escritos. Resu
 
 Sondas somente leitura e respectivas limitações entregues ao agente principal. Nenhum erro atual em produção foi demonstrado pelo material dado [nao verificado].
 
-## 02/01 07:21 · sessao ca75ca369ec9 · - · - · origem=Ronald (tmux)
-
-- **3094 — JA FAZ.** A pílula única, os recortes e os travessões estão em `app/templates/chamados/painel_gestao.html:126-137` e `app/templates/chamados/partials/_he_da_central.html:3-23`. A conta é única (`app/ponto/services/gestao_he.py:490-565`). Em 25/12, 17:59, 581 pessoas e zero minutos alterados na competência 12/2026 (`app/docs/CORTES.md:2103`). A retirada futura aguarda palavra do Ronald (`app/docs/CORTES.md:4055,4884`).
-- **3122 — JA FAZ.** Um processamento por inserção da gaveta (`app/templates/core/_drawer_generico.html:32-57`), com provas escritas de uma requisição por abertura e releitura (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:156-180,203-214`). Impacto em pessoas e dias [nao medido]. A corrida não é mensurável pelo modelo de auditoria (`app/core/models.py:349-375`). O símbolo de espera permanece registrado sem construir (`app/docs/CORTES.md:2721`). A moldura cruza PILULA-UMA-MEDIDA (`app/docs/CORTES.md:5069`) e CENTRAL-DE-ACAO-LISTA-F5 (`app/templates/chamados/partials/_js_resolver.html:318`).
-
-Sonda HE e detalhes dos cortes enviados ao agente principal. Nenhuma escrita ou execução de testes. Uma janela de leitura excedeu acidentalmente o limite em 29 linhas, fato comunicado ao principal. [nao verificado]
-
-_3541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
