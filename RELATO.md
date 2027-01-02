@@ -33963,3 +33963,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:41 DESPACHO PIRAMIDE-DOS-JUIZES lote 3 do CADA-JUIZ (dia útil): construtor -> Codex | leitura -> Codex | leitura final -> opus
 - 02:41 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 1: dia útil, um juiz (construtor_juiz3)
 - 02:42 PUXADA PORTA-SEM-LOGIN -> vaga 2: login nas portas de Férias e recusa sem dado da pessoa (construtor1)
+- 02:43 colhido PORTA-SEM-LOGIN construtor1/r.rc (02:42 rc=0): o Codex respondeu três vezes sem abrir arquivo, sem diff. Pedido reescrito como padronização das views, construtor1b.
+- 02:43 colhido REGISTRO-DE-RECUSA-SEM-CPF verif3/r.rc (02:41 rc=0): bloqueia 0, fila 8. A frase da mensagem do commit foi acertada, mesma árvore.
+- 02:44 PUXADA PORTA-SEM-LOGIN -> vaga 2: construtor1c, pedido reescrito (o 1b saiu rc 8, faltava o anexo)
+- 02:45 colhido PIRAMIDE-DOS-JUIZES r_lote2d/r.rc (02:44 rc=0): Férias, 15 de 15 linhas, todo defeito plantado pego.
+- 02:45 colhido PILULA-UMA-MEDIDA r_casa9/r.rc (02:40 rc=0): regularização, 2 de 2; com a triagem de verif_casa9 a peça está pronta para o c80.
+- 02:45 colhido PILULA-UMA-MEDIDA r_editar1_certo/r.rc (02:41 rc=0): 3 de 3.
+- 02:45 superado REGISTRO-DE-RECUSA-SEM-CPF r_registro2/r.rc (02:39 rc=9): parada por mim, vale r_registro3.
+- 02:45 superado PORTA-SEM-LOGIN construtor1b/r.rc (02:44 rc=8): faltava o anexo; vale construtor1c.
+- 02:45 colhido PORTA-SEM-LOGIN ensaio_selo/r.rc (02:44 rc=0): o teste das rotas, repetindo com POST, acusa as duas views de Férias.
