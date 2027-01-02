@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:42** · publicado em **02/01/2027 11:42** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:44** · publicado em **02/01/2027 11:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:44 · sessao 7dff4df9385a · O-PROJECOES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: estudo somente leitura | onde: CLAUDE.md:255 [nao verificado]
+
+**a) Conferência das regras**
+
+- Registro, reabertura e prioridade conferem com o corte literal do Ronald. CORTES.md:795, CLAUDE.md:212, x_1_aval.txt:16.
+- Etapa 1 respeita o teto, o isolamento da pista e a construção em cópia própria. CLAUDE.md:147, x_1_aval.txt:20.
+- Etapas 2 a 5 preservam o escritor único, a L-121 e a proibição de juiz novo. app/docs/LEIS.md:140, app/docs/LEIS.md:144.
+
+**b) Pontos da volta anterior**
+
+- Os cinco estão fechados no texto apresentado: absorção da CHECK-DESEMPENHO, condição de entrada atualizada, construção após c81, quebra expressa e contador sem limite. x_2_registros.txt:2-5, x_1_aval.txt:14-20.
+
+**c) Observações para a execução**
+
+1. Os registros fornecidos estão corrigidos. Sua publicação e a linha diária no RELATO estão [nao verificado].
+2. O estudo preparatório pode seguir agora. Construção e medição aguardam c81 no ar. Estado atual do c81 [nao verificado].
+3. O `test_` pequeno satisfaz a exigência do selo. Os métodos `ensaio_*` seguem o molde existente. bin/tests/test_selo_nao_nasce_vazio.sh:40, app/chamados/tests/test_resolver_lavrado.py:873.
+4. O local do arquivo determina o rito final. Mão dupla exige verificação final pelo Codex após a inteira. CLAUDE.md:163, .claude/skills/cura-e-selos/SKILL.md:55.
+5. O cartório exige `--empresa`. A medição precisa contabilizar todas as empresas do cenário. app/ponto/management/commands/processar_cartorio.py:26.
+6. O consumidor verifica o minuto **depois** de consumir os eventos. Registrar se efetivamente chamou o retrato. app/chamados/management/commands/consumir_eventos_celula.py:40.
+7. Os tempos de x_3 incluem folga de 1,5. A quebra efetiva e as proporções por pessoa ainda estão [nao verificado].
+8. O AVISO da etapa 2 deve incluir todas as rotinas, custo diário, teto e prova das curadas. O retrato completo ainda consta na grade. x_1_aval.txt:7-9, app/config/crons.py:1796.
+
+**d) Efeitos externos**
+
+- `vigiar_fio_morto` grava JSON em disco antes da saída 2. O caminho temporário previsto está correto e já existe nas configurações de teste. app/chamados/management/commands/vigiar_fio_morto.py:123, app/config/settings/ci.py:33.
+- O cartório pode disparar push. app/ponto/management/commands/detectar_ausencias.py:790.
+- Outros efeitos externos indiretos das sete rotinas [nao verificado].
 
 ## 02/01 11:42 · sessao efe09b687d3f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -668,37 +699,4 @@ RESUMO: vermelho | divergencias 1 | proximo: corrigir a medição do banco e lib
 
 Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:33 · sessao ceb9ae8ddd04 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: fechar a espera do banco e liberar o robô | onde: x_3_troca.txt:234-265
-
-**a) Regras vivas**
-
-- Banco expressamente autorizado. `.claude/skills/infra-operacional/SKILL.md:14`.
-- ESMERIL-V2: registro do public coerente com o dado fornecido. `scripts/backup_all.sh:7,22`.
-- Pirâmide: a emenda autoriza o conserto específico. `x_1_aval.txt:10`, `app/docs/CORTES.md:4702,4715`.
-
-**b) Banco**
-
-- Os três pontos da sexta conferência foram corrigidos.
-- A espera interna termina com a janela. `x_3_troca.txt:234-245`.
-- Troca e volta percorrem a mesma conferência posterior. `x_3_troca.txt:266-323`.
-- `foto()` faz uma leitura e registra contêiner ausente. O terceiro ensaio confirma o tratamento. `x_3_troca.txt:59-69`, `x_5_ensaio.txt:21-31`.
-- **Divergência:** entre o fim da espera e o ato ainda há conferência de configuração e checkpoint com teto de 60 segundos. Outra `lavrar_badge_navbar` pode começar nesse intervalo, pois roda a cada cinco minutos. Falta conferir sua ausência imediatamente antes do ato, conforme o item (a). `x_3_troca.txt:234-265`, `app/config/crons.py:436`, `x_1_aval.txt:3`.
-- (b) As duas cópias são integrais e conferidas. `x_3_troca.txt:109-124`.
-- (c) Arquivo guardado, configuração comparada e recriação isolada. `x_3_troca.txt:138-141,187-209,255-256`.
-- (d)-(e) Reversão, serviços, batida, vigia e rotinas caídas contemplados. `x_3_troca.txt:266-323`.
-
-**c) Proibidos**
-
-- Nenhum caminho explícito apaga volume, baixa versão, recria outro serviço ou autoriza segunda troca. O início tem guarda de horário. `x_3_troca.txt:138-141,260-265`.
-
-**d) Robô — verde** [nao verificado]
-
-- Predicado, vínculo do dia em lote, teto, passivo, Pronto e Proibido contemplados. `x_7_pedido_do_robo.md:9-45`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
-- Rito e contagem pela função real compatíveis. `CLAUDE.md:29,150-177`.
-- A linha do passivo está em `app/core/juizes.py:501` nesta cópia.
-
-Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
-
-_3580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
