@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:26** · publicado em **01/01/2027 23:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:27** · publicado em **01/01/2027 23:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:27 · sessao 7a2dc281b261 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: a porta de Uniformes comporta o modo supervisor | proximo: RED do recorte pelo posto do pedido | onde: app/colaboradores/services/uniformes.py:75
+
+## 1. Modo próprio do supervisor
+
+- Hoje `proprio=True` identifica o colaborador pelo login em `pedir`, limita seus pedidos em `recorte` e permite confirmar recebimento em `_passar`. `ler_pedidos` atende à central. `app/colaboradores/services/uniformes.py:47,60,75,143,231`
+- Proposta: acrescentar `campo=True`, exclusivo em relação a `proprio`, em `pedir`, `_passar` e `ler_pedidos`. Usar `recorte_gestao_campo` para obter os postos efetivamente pertencentes ao supervisor. `app/colaboradores/services/estrutura.py:454`
+- Preservar integralmente `pode_ver`, `exigir` e `recorte`. As chamadas sem o modo novo continuam sujeitas aos direitos da central. `app/colaboradores/services/uniformes.py:38,42,60`
+- `test_campo_recusado` já protege lista, PDF, gaveta e gravações da central. `test_pilula_sem_direito_e_barra_igual` protege a pílula. Falta repetir ambos com o login pessoal de supervisor habilitado. `app/colaboradores/tests/test_uniformes.py:168,327`
+
+## 2. Lista e número
+
+- Usar `PedidoUniforme.posto_id` dentro dos postos retornados pelo recorte, inclusive quando a pessoa já foi transferida. A ficha atual serve para escolher quem pode receber pedido novo. `app/colaboradores/models.py:1185-1187`
+- Reutilizar `ler_pedidos`, seus dias úteis e seus relacionamentos carregados em lote. No modo campo, ordenar Separado primeiro e depois por antiguidade. Preservar a ordem da central. `app/colaboradores/services/uniformes.py:215,231-254`
+- Mostrar pessoa, posto, peça, tamanho, motivo, dias úteis, foto e Entreguei quando Separado. `app/colaboradores/models.py:1181-1193`
+- Na leitura proposta, estimam-se cinco consultas de dados para 100 pessoas com pedidos: duas do recorte, pedidos, passos com autores e feriados. Consultas da sessão e permissões são adicionais. `app/colaboradores/services/estrutura.py:242,454`; `app/core/feriados.py:96` [nao verificado]
+- Meu dia reutiliza os IDs de postos que já possui e conta Separados pelo mesmo queryset em uma consulta `COUNT`. `app/core/views_gestao_campo.py:56`; `app/docs/LEIS-UI.md:12`
+- O seletor de pessoas usa `vinculos_do_dia_carregado` em lote, com duas a três consultas previstas pelo carregador. `app/escala/alimentacao.py:340`
+
+## 3. Entreguei e Pedir
+
+- Entreguei chama `_passar` no modo campo, exclusivamente para `entregue`, partindo de Separado. Grava o usuário pessoal em `autor` e dispara o aviso após o commit. `app/colaboradores/services/uniformes.py:143-171`
+- Preservar `recebido_em` para a confirmação posterior da própria pessoa. O comando de aviso já atende app e PWA. `app/colaboradores/services/uniformes.py:151,168`; `app/colaboradores/management/commands/avisar_uniforme.py:23-31`
+- A ordem proposta de travas é posto, colaboradores envolvidos e pedido. Relê o recorte sob a trava do posto, compartilhada com a troca de supervisor. Conferir também ligação viva e alterações da equipe durante a espera. `app/colaboradores/services/estrutura.py:317,328,487`; `app/chamados/models.py:3264`
+- Pedir exige pessoa ativa com posto da ficha pertencente ao supervisor. Havendo vínculo do dia, o posto desse vínculo também precisa pertencer a ele. A gravação usa a regra existente de `posto_do_pedido`. `app/colaboradores/services/estrutura.py:462`; `app/colaboradores/services/uniformes.py:71,85`
+- Aplicar essa conferência no seletor e novamente na gravação, após a trava. `app/colaboradores/views_uniformes.py:167-175`; `app/colaboradores/services/uniformes.py:83`
+- Continua existindo um único pedido aberto por pessoa e peça. Se estiver no posto do pedido pretendido, devolver o existente. Se estiver em outro posto, informar **Há um pedido aberto na central.** sem devolver seu identificador. `app/colaboradores/models.py:1197`; `app/colaboradores/services/uniformes.py:90-95`; anexo `x_1_aval.txt:17`
+- Separar, Recusar e cadastro de peças conservam suas portas atuais. `app/colaboradores/services/uniformes.py:179,191,197`
+
+## 4. Foto
+
+- `/media/uniformes/` é bloqueado inclusive para staff. `app/core/media_protegida.py:11-18`
+- A URL própria serve a foto ao titular ou à central autorizada, responde 404 fora do recorte e usa `FileResponse` sem cache. `app/colaboradores/views_uniformes.py:237-255`
+- Acrescentar endereço de foto da Gestão de campo que reutilize essa entrega de arquivo, aplicando exclusivamente o recorte pelo posto do pedido. A porta pessoal existente continua atendendo Meus pedidos. `app/colaboradores/views_uniformes.py:239`; `app/core/views_gestao_campo.py:44`
+- Endereço direto de foto ou Entreguei de outro supervisor deve responder 404, inclusive depois de troca de dono. `app/colaboradores/services/estrutura.py:454`; anexo `x_1_aval.txt:17`
+
+## 5. Nome
+
+- Hoje `nome_autor` reconhece o titular do pedido. Para qualquer outro autor, devolve nome completo ou username, que pode ser CPF no login pessoal. `app/colaboradores/services/uniformes.py:221-228`; `app/colaboradores/views.py:1438-1441`
+- Buscar o colaborador ligado ao usuário autor por `autor__colaborador` no carregamento existente. Havendo vínculo, mostrar seu nome cadastrado. Para conta da central sem colaborador, manter o retorno atual. `app/colaboradores/models.py:353`; `app/colaboradores/services/uniformes.py:233`
+- A apresentação de autores alimenta lista, histórico, PDF, gaveta e mensagem de confirmação. A expressão “A própria pessoa” na lista de abertos tem corte próprio. `app/colaboradores/views_uniformes.py:64-68,135`; `app/templates/colaboradores/uniformes/lista.html:27`; `app/templates/colaboradores/uniformes/_gaveta.html:10`; `app/docs/CORTES.md:4780`
+
+## 6. Só registrar
+
+- **Histórico da Gestão de campo não reconhece esses atos.** Ele lê `LogAuditoria` e `HistoricoVinculo`, enquanto Pedir e Entreguei gravam `PassoPedidoUniforme`. A atribuição histórica também segue as contas ligadas, pelo usuário da conta de gestão. `app/core/atos_de_gestao.py:577-596,640,710-724`; `app/colaboradores/services/uniformes.py:105,166`
+- **Meu dia com aviso pendente:** qualquer aviso pendente ou falho impede a leitura lavrada quando há universo restrito. Meu dia então refaz a fila viva. O tempo efetivo não foi medido. `app/chamados/services/resolver_lavrado.py:137-140`; `app/core/views_gestao_campo.py:81-84` [nao verificado]
+
+## 7. Cruzamento com a outra peça
+
+- O supervisor escolhido na central pode cruzar `recorte`, `ler_pedidos`, `pilula` e a conferência de posto em `pedir`. Manter a seleção da central dentro de seu modo e o recorte móvel em ramo próprio. `app/colaboradores/services/uniformes.py:60,88,231,257`
+- Já existe `recorte_supervisor` em estrutura, cujo resultado inclui postos e colaboradores pela ficha atual. O recorte móvel de Uniformes precisa dos postos do pedido. `app/colaboradores/services/estrutura.py:260-270`
+- Aval integral e andamento da outra peça em espera [nao verificado].
+
+## 8. CENSO
+
+**LEITORES**
+
+- Central: lista, histórico, PDF, gaveta, peças, seletor de pessoas e mensagens dos atos. `app/colaboradores/views_uniformes.py:45,119,133,154,184`
+- Pessoa: Meus pedidos, foto e contador individual. `app/colaboradores/views_uniformes.py:214,239`; `app/colaboradores/services/uniformes.py:266,287`
+- Pílula central, painel do aplicativo nos dois servidores e tela principal da PWA. `app/colaboradores/views.py:3063`; `app/api/painel_do_app.py:90`; `app/api/views.py:398`; `app/api/views_core.py:376`; `app/core/views.py:261`
+- Aviso de mudança de estado e trilha de autores. `app/colaboradores/management/commands/avisar_uniforme.py:19`; `app/colaboradores/services/uniformes.py:249`
+- Gestão de campo partilha a casca e o recorte entre Meu dia, Postos e Pessoa. `app/templates/core/gestao_campo.html:6-14`; `app/core/views_gestao_campo.py:56,132,148,219`
+
+**ESCRITORES**
+
+- Pedido e primeiro passo em `pedir`, foto em `_gravar_foto`, estados e passos em `_passar`, catálogo em `salvar_peca`. `app/colaboradores/services/uniformes.py:103,109,164,197`
+- A restrição de uma porta escritora para os três modelos está registrada. `app/core/portas.py:488-490`
+- Atribuição de postos pela porta `_executar_supervisao`, com trava antes da alteração. `app/colaboradores/services/estrutura.py:295,317,347`
+
+**PROVAS**
+
+- Estados, repetição, recusa, permissões, recorte por posto, ordem, consultas e concorrência. `app/colaboradores/tests/test_uniformes.py:56,77,139,168,185,254,433,440,449`
+- Nome, foto, confirmação pessoal, aviso após commit e concorrência. `app/colaboradores/tests/test_uniformes_pessoa.py:52,75,123,161,202,256`
+- Navegador nas cascas. `app/colaboradores/tests/test_smoke_uniformes.py:111`; `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:117`; `app/core/tests/test_gestao_campo.py:673`
+- Selos da porta escritora, juiz dos dias úteis e ordem de travas. `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:92`; `app/core/juizes.py:772`; `app/core/tests/test_medida_turno_do_par.py:375`; `app/chamados/tests/test_e1_v7_catracas.py:387`
+
+**TESTES QUE CAEM com a mudança** [nao verificado]
+
+- Se alargar a central, caem as provas de direito e recorte. Se alterar a ordem comum, cai a prova dos 500 pedidos. `app/colaboradores/tests/test_uniformes.py:168,201,270`
+- Se trocar a confirmação pessoal pela entrega administrativa, cai a prova de preservação do autor e de `recebido_em`. `app/colaboradores/tests/test_uniformes_pessoa.py:161-178`
+- Atenção ao orçamento existente do Meu dia, 48 consultas com fonte lavrada e 95 com leitura viva. A consulta adicional precisa caber. `app/core/tests/test_gestao_campo.py:632`
+- Os testes antigos de GET/HEAD e recusa de POST continuam válidos. A proposta preserva seus contratos. Nenhum teste executado nesta leitura. `app/core/tests/test_gestao_campo.py:597-611` [nao verificado]
+
+**Contrato de entrada**
+
+- Novos endereços de lista e foto por GET, Pedir e Entreguei por POST com CSRF. Sessão pessoal, direito `gestao_campo`, carimbo do aplicativo e recorte relido no servidor. `app/core/views_gestao_campo.py:44,111-124`; `app/config/settings/base.py:59`
+- Pedir recebe pessoa, peça, tamanho e motivo. Entreguei recebe o ID do pedido. Usuário, posto autorizado e estado vêm do servidor. `app/colaboradores/services/uniformes.py:75,143`
+
+**Matriz de transições — cada linha é um RED proposto**
+
+| Entrada | Resultado esperado |
+|---|---|
+| Pedir sem aberto | Pedido e um passo, autor supervisor. `uniformes.py:103` |
+| Pedir com aberto no mesmo posto | Mesmo pedido e passo. `uniformes.py:90` |
+| Pedir com aberto em outro posto | Mensagem da central, zero gravações. Anexo `x_1_aval.txt:17` |
+| Pedido → Entreguei | Recusa do ato. `uniformes.py:159` |
+| Separado → Entreguei | Entregue, um passo e um aviso. `uniformes.py:164-170` |
+| Entregue → Entreguei | Já registrado, autor original preservado. `uniformes.py:156` |
+| Recusado → Entreguei | Estado preservado, zero aviso. `uniformes.py:157` |
+| Entregue → Recebi pelo titular | Confirmação pessoal, passo preservado. `uniformes.py:151-158` |
+| Perdeu o posto antes do ato | 404, zero gravações. `estrutura.py:454` |
+
+Padrões realizados: **Single Writer Principle**, **Policy Enforcement Point** e contador igual ao universo. `app/docs/GLOSSARIO.md:12,33`; `app/docs/LEIS-UI.md:12,23`
+
+**Teto estimado, linhas acrescentadas**
+
+- Produto: `services/uniformes.py` 80, `views_gestao_campo.py` 52, `views_uniformes.py` 8, `core/urls.py` 4, `gestao_campo.html` 6, `_gestao_campo_meu_dia.html` 3, novo parcial Uniformes 40. **193/200**. [nao verificado]
+- Teste: novo `test_gestao_campo_uniformes.py` 160, `test_gestao_campo.py` 50, `test_uniformes_pessoa.py` 10. **220/220**. [nao verificado] [nao verificado]
+
+## 9. Oito defeitos para plantar
+
+1. Recortar pela ficha atual, vazando pedido de outro posto na lista e no número. `app/colaboradores/services/uniformes.py:67`
+2. Abrir foto fora do recorte. `app/colaboradores/views_uniformes.py:243`
+3. Entregar pedido alheio ou de posto perdido durante a espera. `app/colaboradores/services/estrutura.py:317,454`
+4. Permitir Separar ou Recusar pelo modo campo. `app/colaboradores/services/uniformes.py:179,191`
+5. Permitir Pedir para pessoa com ficha em posto alheio. `app/colaboradores/services/estrutura.py:462`
+6. Ignorar vínculo do dia em posto alheio. `app/colaboradores/services/uniformes.py:86`
+7. Dois toques produzirem dois passos ou dois avisos. `app/colaboradores/services/uniformes.py:146,156,168`
+8. Retornar o username pessoal como autor na central. `app/colaboradores/services/uniformes.py:225-228`
+
+## 10. PERGUNTAS
+
+Zero. As decisões de produto estão no aval fornecido, itens (8) a (11). `x_1_aval.txt:16-19`
+
+**Produção:** a sonda informa 79 colaboradores e 24 postos. Quantidade de pedidos, fotos, tempos de abertura e hash da cópia [nao verificado]. Nenhum arquivo alterado.
 
 ## 01/01 23:26 · sessao 97448b218e20 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -680,35 +807,4 @@ A morte desses mutantes [nao verificado]. Os casos de feriado recusado abaixo do
 
 **Diff entregue exatamente como ensaiado.** Os achados acima ficam para julgamento da sessão antes da aprovação.
 
-## 01/01 23:04 · sessao 1e05631cf590 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir RED, mutantes e suíte | onde: app/templates/colaboradores/partials/painel_colaborador.html:159
-
-Apliquei exatamente a troca do anexo. Os seis hashes resultantes do diff coincidem com os fornecidos. [nao verificado]
-
-**Decisões conferidas**
-
-- V-1. Janela UTC preservada nas duas telas. `app/colaboradores/services/detalhe.py:10,52`, `app/colaboradores/views.py:1175`.
-- V-2. Login lido na consulta da pessoa. `app/colaboradores/views.py:1170,1239`.
-- V-3. Aplicativo julgado por `canal_de_push`, preservando a data da PWA. `app/core/canal.py:19`, `app/templates/colaboradores/partials/painel_colaborador.html:150`.
-- V-4. Pendente mensal reancorado. `app/core/juizes.py:910`.
-- V-5. Censo reduzido de 142 para 141 legítimos. `bin/esmeril_batida_censo_de_hoje.txt:4`.
-
-**Ressalva:** fornecer `colab_user` também reativa o Último acesso. Isso coincide com o brief atual e mantém o efeito apontado pela triagem. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`.
-
-A quantidade de pessoas afetadas pela pílula do Vincular permanece [nao verificado].
-
-**RED e mutantes previstos**
-
-- Omitir `colab_user` deve derrubar a asserção de login.
-- Considerar somente PWA deve derrubar a asserção de aplicativo nativo.
-- Restaurar a contagem crua deve produzir 4 em vez de 2.
-- Retirar a janela deve incluir a batida de 1999.
-
-Todos cobertos pelo caso em `app/colaboradores/tests/test_gaveta_da_ficha.py:94-113`. Execução e certificação [nao verificado].
-
-**Teto medido:** produto **15/15**, teste **25/35**, conforme `git diff --numstat HEAD`, incluindo registro e censo. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_3245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3246 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
