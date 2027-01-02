@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:48** · publicado em **02/01/2027 02:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:49** · publicado em **02/01/2027 02:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:49 · sessao 0f92679616b1 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED, mutantes e suíte | onde: app/chamados/tests/test_porta_chamado_ciclo.py:488
+
+**Construção entregue na cópia, dentro do teto.** `git diff --numstat HEAD` registrou 24/35 linhas de produto e 70/70 linhas de teste. Os dez arquivos passaram pela análise sintática e pelo `git diff --check`. [nao verificado]
+
+### Decisões atendidas
+
+| Decisão | Entrega |
+|---|---|
+| U-1 | `dia_util` respeita o alcance do feriado e aceita conjunto vazio. `app/core/feriados.py:108` |
+| U-2 | Mês e Uniformes delegam ao juiz, preservando intervalos e carregamento. `app/colaboradores/models.py:1152`, `app/colaboradores/services/uniformes.py:214` |
+| U-3 | Janela das 08h às 18h de Brasília, calculada uma vez por execução. `app/ponto/management/commands/escalonar_chamados_supervisao.py:25,53,172` |
+| U-4 | Feriados municipais e estaduais não impedem N4. `app/core/feriados.py:57,101,108` |
+| U-5 | N1, N2, N3 e N5 preservam condições e carimbos. `app/ponto/management/commands/escalonar_chamados_supervisao.py:100,114,149,188` |
+| U-6 | Novo juiz registrado em camada 1, com composição declarada e retirada das inscrições antigas. `app/core/juizes.py:329,376,517,768,1606,1657` |
+| U-7 | Literal do corte registrado no código. Atualização documental reservada à sessão. `app/core/juizes.py:329` |
+
+### RED preparado
+
+- Horários, feriados, fim de semana, envio N4 e preservação dos demais níveis. `app/chamados/tests/test_porta_chamado_ciclo.py:488`
+- Duas disputas com uma consulta SQL de feriados. `app/chamados/tests/test_porta_chamado_ciclo.py:514`
+- Delegação efetiva e reaproveitamento do calendário mensal e do uniforme. `app/colaboradores/tests/test_dia_util_pelo_feriado.py:43`, `app/colaboradores/tests/test_uniformes.py:140`
+- Delegação dos três leitores, registro e camada. `app/ponto/tests/test_contract_juiz_feriado.py:84,93`, `app/core/tests/test_piramide_dos_juizes.py:127`
+
+Na BASE, 08h, 18h e a independência do N5 já obedecem à regra. Permanecem como controles de regressão. `app/ponto/management/commands/escalonar_chamados_supervisao.py:25,188` (comparação esperada [nao verificado] por execução).
+
+### Oito defeitos a plantar
+
+Mutantes propostos para certificação pela sessão, com os respectivos testes de captura esperada. [nao verificado]
+
+| Nº | Trecho literal → troca | Teste | [nao verificado]
+|---:|---|---|
+| 1 | `dt = timezone.localtime(dt, timezone.get_default_timezone())` → remover a linha. | `app/chamados/tests/test_porta_chamado_ciclo.py:488` |
+| 2 | `8 <= dt.hour < 18` → `8 <= dt.hour <= 18`. | Mesmo teste, subcaso 18h. | [nao verificado]
+| 3 | `and dia_util(dt.date())` → `and dt.weekday() < 5`. | Mesmo teste, feriado nacional às 12h. `app/ponto/tests/test_contract_juiz_feriado.py:84` |
+| 4 | `not eh_feriado(data, municipio)` → `not bool(_qs(data, data))`. | `app/chamados/tests/test_porta_chamado_ciclo.py:488`, subcasos municipal e estadual. |
+| 5 | `janela_comercial = _em_janela_comercial(agora)` → mover para dentro do laço de chamados. | `app/chamados/tests/test_porta_chamado_ciclo.py:514` |
+| 6 | `if idade_min >= ESCALONAMENTO_MIN_N5:` → acrescentar `and janela_comercial`. | `app/chamados/tests/test_porta_chamado_ciclo.py:488`, N5 em feriado e fim de semana. |
+| 7 | `if feriados is None` → `if not feriados`. | `app/colaboradores/tests/test_dia_util_pelo_feriado.py:43`, `app/colaboradores/tests/test_uniformes.py:140` |
+| 8 | `_F9: 'core/feriados.py::dia_util'` → devolver `_F9` a `SEM_JUIZ` e retirar `('feriado/prazo', 'o que e dia util?', 1)`. | `app/ponto/tests/test_contract_juiz_feriado.py:32,93`, `app/core/tests/test_piramide_dos_juizes.py:127` |
+
+### Saldo para a sessão
+
+- Registrar o corte em `CORTES.md`, fechar FERI-11 e o pendente Ronald, gerando os documentos derivados. `bin/tests/test_juiz_novo_tem_corte.sh:52`, `bin/tests/test_mapa_juizes.sh:53`, `app/docs/BACKLOG.md:3413`, `app/docs/PENDENTES_RONALD.json:622`.
+- O leitor indicado em `app/core/views_campo_uniformes.py:23` não consta da BASE. [nao verificado]
+- RED, GREEN, morte dos mutantes, suíte e APROVA-DIFF aguardam certificação. [nao verificado]
+
+**Aviso ao Ronald:** o aviso comercial ao DP passa a seguir o horário de Brasília e o calendário nacional. Os resultados esperados de VT, VA e Uniformes permanecem iguais. `app/ponto/management/commands/escalonar_chamados_supervisao.py:25`, `app/inteligencia/views.py:83`, `app/colaboradores/tests/test_uniformes.py:118`. Impacto efetivo em produção [nao verificado].
 
 ## 02/01 02:48 · sessao b3f50e3c79f3 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -691,49 +741,4 @@ Prova: autoria filtrada antes da montagem da resposta, canceladas excluídas de 
 - Teto pelo patch fornecido: produto **30/30**, testes **50/50**. Numstat independente e HEAD [nao verificado]. A cópia não contém `.git`. [nao verificado]
 - Fila 1 — encerramento documental de EMPATES-SEM-VIGENCIA ainda pendente, conforme encaminhamento de x_4. `app/docs/BACKLOG.md:1830`
 
-## 02/01 02:16 · sessao 5707b1af99ba · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a devolução do foco e o GPS com longitude zero | onde: app/templates/core/_drawer_generico.html:113
-
-**Bloqueios**
-
-1. **F-1 ainda falha.** Abra e feche um posto sem alterar a equipe, vá à busca e pressione Esc. A gaveta já fechada devolve novamente o foco ao botão original, porque `gaveta.origemFoco` continua guardado. Isso interrompe quem estava na busca. `app/templates/core/_drawer_generico.html:103-145`.
-2. **T3 retira informação antes visível.** Um posto com latitude diferente de zero e longitude igual a zero perde a indicação de GPS na lista. O modelo aceita zero e o cálculo de distância distingue zero de `None`. O trecho anterior consta no x_5. `app/templates/colaboradores/partials/_postos_tabela.html:24-25`, `app/colaboradores/models.py:265-266`, `app/ponto/services/geofence.py:49-59`. Ocorrência em produção [nao verificado].
-
-**Foco e rolagem**
-
-- F-1: a busca pelo mesmo posto após redesenho está implementada nas duas telas. O observador recupera o foco após uma substituição do botão. `app/templates/core/_drawer_generico.html:114-134`.
-- O observador desliga após essa substituição ou quando alguém muda o foco ou clica enquanto o botão está conectado. Uma segunda substituição posterior fica sem essa proteção. `app/templates/core/_drawer_generico.html:121-134`.
-- Duas aberturas normais consecutivas têm desligamento pela entrada do foco no painel seguinte. Outros caminhos simultâneos [nao verificado]. `app/templates/core/_drawer_generico.html:45-48,126-134`.
-- F-2: o CSS limita os avisos a 40% da altura da janela e permite rolagem própria. O painel ocupa o espaço restante. O teste cobra os 30 avisos e metade da gaveta. `app/static/css/hasner-ponto.css:455-456,482-484`, `app/core/tests/test_smoke_gaveta_do_posto.py:63-65`. Medida efetiva no navegador [nao verificado].
-- Celular: a rolagem externa foi preservada e há teste do acesso ao fim de Dados. `app/static/css/hasner-ponto.css:490-494`, `app/core/tests/test_smoke_gaveta_do_posto.py:73-75`. Resultado visual [nao verificado].
-
-**Contratos e outras gavetas**
-
-- Ficha e ausência conservam `painel.origemFoco`. Histórico conserva seu tratamento próprio. `app/templates/core/_drawer_generico.html:113,136-137`, `app/templates/core/partials/_supervisores_script.html:721-726`.
-- Pôr mantém `colab_id` e `posto_de_<id>`; Tirar mantém `colab_id`; Trocar mantém `supervisor` e `visto`. `app/templates/colaboradores/partials/_gaveta_posto_script.html:113-115,161-162,197-230,319`.
-- Desativar e Reativar mantêm o POST e a confirmação. Editar ganha o contexto de retorno autorizado em T4. `app/templates/colaboradores/partials/painel_posto.html:32,135-144`, `app/templates/colaboradores/posto_form.html:17`.
-- Os direitos e escritores conferem com os patches fornecidos. `app/colaboradores/views.py:730-733,799-884,1063-1095`.
-
-**Mensagens dos commits** [nao verificado]
-
-- Forma: moldura, título, foco inicial, Editar no alto e tabelas da casa conferem. A afirmação sobre devolução do foco fica ressalvada pelo bloqueio 1. `app/templates/core/_drawer_generico.html:16-48`, `app/templates/colaboradores/partials/painel_posto.html:14-35,57,108-144`.
-- Defeitos: T1 confere quando o vínculo é aplicável; T2 remove as setas nos extremos; T3 tem o bloqueio 2; T4 preserva o endereço de retorno; T5 mostra a recusa antes da releitura. `app/colaboradores/services/vinculo.py:1243-1284`, `app/colaboradores/services/gaveta_posto.py:63-79`, `app/colaboradores/views.py:927,1071,1083`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:184-192`.
-- Contagem manual dos patches x_4 e x_5 — forma **90/90 produto, 110/110 testes**; defeitos **20/20 produto, 30/30 testes**. Acumulado **109/110 produto, 140/140 testes**. Conferência por `git diff --numstat` [nao verificado]. [nao verificado]
-
-**Testes** [nao verificado]
-
-- Pelos patches fornecidos, as conferências anteriores foram preservadas, com as adaptações autorizadas de Editar, moldura e setas. `app/colaboradores/tests/test_gaveta_da_ficha.py:82-84`, `app/colaboradores/tests/test_gaveta_do_posto.py:183-196,517-522`.
-- A cópia não contém metadados Git. Os comandos `git show HEAD~2` e `git diff --numstat` falharam. Comparação integral com o histórico [nao verificado].
-
-**Fila**
-
-1. T6 — resposta velha da semana. `app/templates/colaboradores/partials/_gaveta_posto_script.html:39-49`.
-2. B1 — abertura oferecida sem ambas as permissões. `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/colaboradores/views.py:720-723`.
-3. B2 — Pôr admite destino inativo. `app/colaboradores/views.py:809-845`.
-4. Observador permanece vivo indefinidamente se o usuário ficar parado e a lista não mudar. Observa todas as alterações de filhos do `body`. `app/templates/core/_drawer_generico.html:121-134`.
-5. Separar as provas da moldura. A matriz usa `subTest`, mas uma falha em Modelo impede Celular e Leitor; uma falha geométrica também impede a prova de foco na mesma cena. `app/core/tests/test_smoke_gaveta_do_posto.py:51-71,124-135`.
-
-Execução do navegador, RED, mutantes, suíte e dados de produção [nao verificado]. [nao verificado]
-
-_3373 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
