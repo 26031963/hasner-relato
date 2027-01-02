@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:10** · publicado em **02/01/2027 15:10** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:13** · publicado em **02/01/2027 15:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:13 · sessao f8598e2d6cfb · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO e mutantes | onde: app/ponto/calculador/dia_e_pares.py:81
+
+Diff entregue na cópia. Sintaxe e `git diff --check` passaram. Suíte, REDs e mutantes [nao verificado]. [nao verificado]
+
+### R-1 a R-6
+
+- **R-1:** competência oficial carregada em lote, preservando o recorte pedido na resposta. `app/ponto/calculador/dia_e_pares.py:81`
+- **R-2:** caminho `agora=None` preservado. `app/ponto/calculador/dia_e_pares.py:82`
+- **R-3:** mês fora do emprego zerado quando não há marcas. Havendo marcas, pendência de vínculo com minutos conhecidos. `app/ponto/calculador/fechamento.py:104`
+- **R-4:** `extra_total` calculada em um único lugar pela `_soma`. `app/ponto/calculador/fechamento.py:127`
+- **R-5:** propriedade da soma exigida em `confere`. `app/ponto/tests/test_o280_fechamento.py:60`
+- **R-6:** asserções existentes preservadas. Regressões [nao verificado].
+
+O teste de caracterização dos 240 minutos de folga e reflexos de 0 e 20 já existe na base. `app/ponto/tests/test_v3_ajustes_semanais.py:321`
+
+### Consultas
+
+Zero novas consultas introduzidas, pela conta estática do carregador.
+
+- 1 de batidas, 1 de células, 1 de vínculos, 1 de últimas batidas e 1 de decisões.
+- 2 comandos transacionais.
+- Total ordinário de 7, com eventual consulta complementar de vínculos já prevista na autoridade existente.
+
+`app/ponto/calculador/dia_e_pares.py:93`, `app/escala/alimentacao.py:167`. Contagem em execução [nao verificado].
+
+### Teto
+
+| Arquivo | Linhas que entram |
+|---|---:|
+| `app/ponto/calculador/dia_e_pares.py` | 29 |
+| `app/ponto/calculador/fechamento.py` | 16 |
+| **Produto** | **45/45** |
+| `app/ponto/tests/test_o280_fechamento.py` | 45 |
+| `app/ponto/tests/test_v3_ajustes_semanais.py` | 35 |
+| **Testes** | **80/90** | [nao verificado]
+
+Contagem pelo `git diff --numstat` contra a base indicada.
+
+### RED-CERTO — seis mutantes propostos
+
+| Local | Troca literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `dia_e_pares.py:128` | `a_carga <= a <= z <= z_carga` → `ini <= a <= z <= fim` | `test_RED_folga_na_borda_da_competencia` |
+| `dia_e_pares.py:132` | Substituir a atribuição condicional de `fonte` por `fonte = r` | Mesmo teste, escala errada fora do período | [nao verificado]
+| `dia_e_pares.py:93` | `timestamp__lt=limite_carga` → `timestamp__lt=limite` | Mesmo teste, borda direita | [nao verificado]
+| `fechamento.py:108` | `com_vinculo or fora` → `com_vinculo` | `test_RED_fora_do_emprego_nao_deve_nada` |
+| `fechamento.py:115` | `_rubrica(None, conhecido=cru)` → `_rubrica(None)` | Mesmo teste, perda dos 120 minutos conhecidos | [nao verificado]
+| `fechamento.py:127` | `('extra_50', 'extra_100')` → `('extra_50',)` | `test_RED_extra_total_do_mes` |
+
+Motivos esperados do RED na base:
+
+- Borda da competência: classificação indisponível. `app/ponto/tests/test_v3_ajustes_semanais.py:354`
+- Fora do emprego: pendência indevida. `app/ponto/tests/test_o280_fechamento.py:312`
+- Extra total: rubrica ausente. `app/ponto/tests/test_o280_fechamento.py:326`
+
+Morte efetiva dos mutantes [nao verificado].
+
+**Balanço do diff:** 0 `except` novos, 0 fallbacks novos, 0 juízes novos. `_rubrica` preservada em `app/ponto/calculador/fechamento.py:35`.
+
+Perguntas de lei: **0**.
 
 ## 02/01 15:10 · sessao 35e5ea4775cf · O280 · construtor · origem=Code
 
@@ -1099,75 +1162,4 @@ Sintaxe dos três arquivos e `git diff --check` conferidos. RED na BASE, morte d
 
 Perguntas de lei = 0.
 
-## 02/01 12:59 · sessao 5a5ec817547e · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/pausa_janela.py:122
-
-O diff da O280 está na cópia, nos nove arquivos autorizados, sem commit. A conferência de sintaxe e o `git diff --check` passaram. [nao verificado]
-
-Execução dos REDs, controles na BASE, suíte e mutantes [nao verificado]. [nao verificado]
-
-## R-1 a R-9
-
-| Regra | Construção | Arquivo |
-|---|---|---|
-| R-1 | Entrada excluída publicada pelo juiz da pausa, com desconto por duração aplicado uma vez | `pausa_janela.py:122`, `noturno.py:59` | [nao verificado]
-| R-2 | Destino `indeterminado`, com HE zero e dúvida preservada | `he_diaria.py:116`, `:150` |
-| R-3 | Decisão lida por jornada, inclusive consulta indisponível | `he_diaria.py:121`, `noturno.py:102`, `:121` |
-| R-4 | Mês soma espera conhecida, aplicando o filtro ao total diário | `fechamento.py:64` |
-| R-5 | Excedente do partido exige autorização | `he_diaria.py:211` |
-| R-6 | Classe semanal 50 nos dois regimes | `ajustes_semanais.py:98`, `fechamento.py:91` |
-| R-7 | Dois controles acrescentados sem alteração das regras | `test_v3_noturno_dos_julgados.py:268`, `test_v3_ajustes_semanais.py:320` |
-| R-8 | Conservação física, valor, decisão, destinação e leitura dos trechos | `test_v3_noturno_dos_julgados.py:70` |
-| R-9 | Alterações restritas aos sítios autorizados. Preservação das demais respostas [nao verificado]. | `he_diaria.py:211`, `ajustes_semanais.py:98` |
-
-## Compatibilidade de `PausaJanela`
-
-- O construtor de produção publica o campo novo ao final. `pausa_janela.py:131`.
-- O construtor posicional dos testes continua válido porque os defaults são `((0, 0), ())`. `test_v3_intrajornada_julgada.py:29`, `pausa_janela.py:19`. [nao verificado]
-- A comparação integral existente confronta duas publicações do mesmo construtor. `test_o280_bateria_da_lei.py:6642`.
-
-## Sete REDs
-
-| Caso | Resposta exigida | Teste | [nao verificado]
-|---|---|---|
-| 1 | 480 trabalhados, 60 excluídos à espera. Variante por duração com 420 trabalhados e 70 à espera. | `test_v3_noturno_dos_julgados.py:231` |
-| 2 | 720 trabalhados, 60 excluídos indeterminados | `test_v3_noturno_dos_julgados.py:253` |
-| 3 | 720 e 420 minutos com as decisões das respectivas jornadas, inclusive consulta indisponível | `test_v3_he_diaria_dos_julgados.py:169` |
-| 4 | FT mensal `(None,0,240,'decisao')` | `test_o280_fechamento.py:249` |
-| 5 | B09 espera ou paga 120 + 17,142857 conforme decisão. Recusa zera. | `test_v3_he_diaria_dos_julgados.py:64` |
-| 6 | 2.700 − 2.520 = 180 a 50%, pagos ou à espera | `test_o280_fechamento.py:276` |
-| 7 | Conservação nas quatro decisões, com comparação exata da extensão da união física | `test_v3_noturno_dos_julgados.py:70`, `:275` |
-
-**Controles R-7:** folga trabalhada de 240 minutos, reflexo zero ou 20 com HE adicional de 120 minutos. Pausa de fábrica de 60 minutos, com ou sem indenização conforme cadastro. `test_v3_ajustes_semanais.py:320`, `test_v3_noturno_dos_julgados.py:268`. Execução na BASE [nao verificado].
-
-## Sete defeitos a plantar
-
-| Regra | Local | Trecho literal → troca |
-|---|---|---|
-| R-1 | `noturno.py:59` | `entrada = tuple((a,z) for a,z,_ in r.trechos_entrada_excluida)` → `entrada = _fora(tuple((a,z) for a,z,_ in r.trechos_entrada_excluida),r.abaixo_piso)` |
-| R-2 | `he_diaria.py:116` | Remover `('indeterminado',excluidos),` |
-| R-3 | `noturno.py:121` | `decisao=d` → `decisao=decisoes[0]` |
-| R-3, consulta | `he_diaria.py:122` | `return 'decisão indisponível' if any('decisão indisponível' in r.pendencias for r in rs) else rs[0].decisao` → `return rs[0].decisao` |
-| R-4 | `fechamento.py:68` | `elif sobra(total):` → `elif sobra(n.pendente_min or 0):` |
-| R-5 | `he_diaria.py:211` | `and autorizada else conhecido` → `and (autorizada or legais and not negada) else conhecido` |
-| R-6 | `ajustes_semanais.py:98` | `classe = 50` → `classe = 50 if regime == 'clt' else None` |
-
-Morte dos sete mutantes [nao verificado].
-
-## Teto
-
-Contagem por `git diff --numstat 5577f99d274f5f4fa40f3016b117cd41ce840514`.
-
-| Categoria | Entraram | Teto |
-|---|---:|---:|
-| Produto | **32** | 100 |
-| Testes | **209** | 210 | [nao verificado]
-
-- `except` novos no diff = **0**.
-- `fallback` novos no diff = **0**.
-- Perguntas de lei = **0**.
-
-A certificação da cura permanece com o Code e o opus verificador.
-
-_3640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
