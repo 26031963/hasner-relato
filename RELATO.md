@@ -34230,3 +34230,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:23 superado CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_d/elos/r.rc (08:20 rc=0): 120 de 120 verdes; a rodada_e aproveita as 108 dos dezoito primeiros elos, que são os mesmos commits
 - 08:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c81/rodada_e/elos/r.rc (08:23 rc=0): 114 de 114 verdes nas 19 peças; falta a suíte e a bateria, depois do c80 no ar
 - 08:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/ensaio_de_novo/r.rc (08:24 rc=1): 82 comandos, um erro, o vigia das pautas pela memória de 64 MB; dados sem divergência; o próximo ensaio espera a letra das 06:52
+- 08:38 PUXADA PILULA-UMA-MEDIDA -> vaga 1 do Codex: o Vincular diz "Não instalado" para 447 das 566 pessoas ativas que têm o aplicativo, e a conta bloqueada aparece em verde nas duas telas (311 pessoas); teto 12 de produto e 30 de teste, uma volta, base no topo do c81
+- 08:38 ENTRADA-DE-OBRA PILULA-UMA-MEDIDA: dois itens do lote 99 não abrem: botões de editar a quem só lê ausência (0 de 751 contas) e a cor da falta, que fica na fila porque a volta dela acabou ontem (laco_tela3)
+- 08:42 colhido PILULA-UMA-MEDIDA construtor_vincular/r.rc (08:40 rc=0): 9 de 12 de produto e 15 de 30 de teste; commit 5abe16cac7 em refs/rescaldo/vincular-app1; seis checagens verdes e a do import vermelha só pelo módulo do livro, que sobe com o c78
+- 08:42 DESPACHO PILULA-UMA-MEDIDA: prova com cinco defeitos plantados -> pistas; leitura do diff -> Codex verificador
