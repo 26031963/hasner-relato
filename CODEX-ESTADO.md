@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:22** · publicado em **01/01/2027 23:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:24** · publicado em **01/01/2027 23:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:24 · sessao 26d89968ef8f · ENTRADA-LOTE71-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: IMPORT-TARDIO-PREMISSA-DO-TOPO, RED do import de topo em memória velha | onde: bin/import_tardio_contra_o_ar.py:64
+
+A numeração do BACKLOG na tabela segue o anexo. Na cópia, as linhas estão uma posição antes, em `app/docs/BACKLOG.md:3018-3043`. Hash conferido pelo Git [nao verificado].
+
+## Leitura dos instrumentos
+
+- **3019 — DIETA.** Substituída e incorporada. As duas regras estão no wrapper e têm selo próprio. Medida anterior: 12/12, 20,5 mil caracteres por sed, pico de 142 mil, 173 sessões consumindo 695 MB. Pouso registrado em 13/12, 14:06. `bin/codex_pergunta.sh:970-971`, `bin/tests/test_codex_pergunta.sh:1456-1465`, `app/docs/RELATO.md:10271`.
+- **3020 — MENOS-E-MAIS.** Item 1 pousado na validação do intervalo. Item 2 incorporado literalmente ao PRINCIPIO. Pouso conjunto registrado em 11/12, 18:56. `CLAUDE.md:179-184`, `app/docs/BACKLOG.md:3024`, `app/docs/RELATO.md:8945`.
+- **3021 — ENTRADA.** Já contém caso de origem, estratificação, laço por classe, impacto, teto e revisão das obras vivas. Aplicação efetiva a todas elas [nao verificado]. `CLAUDE.md:46-49,222-233,255-291`.
+- **3022 — CODEX-EFFORT.** Divergência ainda presente. Em 11/12, 18:35, foi pedido medium para sonda/censo. Hoje o wrapper envia high. Custo dessa diferença [nao medido]. Sonda mínima: comparar tempo e tokens da mesma pergunta nos dois esforços. Sem dano demonstrado, fecha a entrada independente. `bin/codex_pergunta.sh:1149,1159`, `app/docs/BACKLOG.md:3021`.
+- **3023 — CANÁRIO.** Itens 1 e 3 tiveram medições em 12/12, às 01:21 e 09:38, com 39 e 195 chamadas, respectivamente, sem inválidas. Item 2, comparativo de até três voltas, resultado [nao verificado]. `app/docs/RELATO.md:9202,9287-9299`, `app/docs/BACKLOG.md:3022`.
+- **3024 — UPDATE.** Rito permanente escrito. Registro de 26/12 informa 0.177.3 em uso e três selos restantes. Fumaça e reversão [nao verificado]. `app/docs/CORTES.md:1025`, `app/docs/RELATO.md:653`.
+- **3028 — SELO-PERFORMANCE.** Pousado 13/12, 09:47. Erro anterior: 94 consultas contra 53. A fixture agora antecede o relógio congelado, com teste específico dessa propriedade. `app/core/tests/test_selo_performance.py:339-342,375-380`, `app/docs/BACKLOG.md:3027`.
+- **3029 — SMOKE.** Pousado 13/12, 09:48. Antes, prazo de 30 ms e uma queda em 20.075 testes. Hoje o teste admite 5 segundos e verifica recolhimento da pane abaixo de 1 segundo. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66-78,100-108`.
+- **3035 — IMPORT.** Defeito vivo. Em 30/12, 10:40, 48/48 conferências verdes no c56u, embora a troca de arquivos quebrasse três memórias. O checador ignora imports de topo. Deve acusar essa classe. Um trem reprovado, exceção à moratória de ferramenta. `bin/import_tardio_contra_o_ar.py:15-18,64-81`, `app/docs/RELATO.md:30833-30836`, `app/docs/BACKLOG.md:3034,3445`.
+- **3036 — MAPA.** A linha perdida em 30/12, 09:35, foi reposta. O selo continua ignorando `JUIZES['tela']`. Medida: uma linha perdida. Até autorização, regenerar e comparar byte a byte. Cruza PIRAMIDE pelo leitor `app/core/juizes.py`. ESMERIL reaberta exclusivamente para a receita de prova. Autoriza corrigir o selo de todas as famílias? `bin/tests/test_mapa_juizes.sh:26-43`, `app/core/juizes.py:756-773`, `app/docs/MAPA-JUIZES.md:174`, `app/docs/CORTES.md:5147-5162`.
+
+Para esses instrumentos, pessoas/dias de 12/2026 e 01/2027 [nao medido]. Os caminhos citados operam sobre chamadas, arquivos e provas. A sonda correspondente é contar chamadas, falhas ou selos, conforme cada caso. Teto de zero voltas novas para entradas encerradas. `CLAUDE.md:259-283`.
+
+## Produto
+
+**3025 — INTERVALO.** Já faz. O mesmo juiz recusa o cadastro e alimenta a lista ao DP. Pouso em 13/12, 09:53. Saldo fechado em 01/01, 07:40, incluindo a fila de nove itens. Novo caso errado [nao verificado]. `app/escala/models.py:653-667,889-895`, `app/relatorios/pendencias.py:138-165`, `app/docs/BACKLOG.md:3024-3026`.
+
+**3034 — SALDOS C60.** Complementos registrados, sem dano monetário próprio medido. `app/docs/BACKLOG.md:3033`.
+- (1) O prazo vencido deixa de dar dono pelo juiz. A foto ainda imprime o prazo gravado. Exemplo de teste: 06/01/2027, 00:00, prazo 05/01; foto ainda diz "até 05/01". O corte manda a vencida ao DP pela manhã. PDF ainda tem coluna de 26 mm. Fechar entrada independente. `app/chamados/services/tarefa_do_dia.py:814-819`, `app/folha/portas_retencao.py:484-492`, `app/folha/views_retrato.py:502`, `app/docs/CORTES.md:4235-4239`.
+- (2) Filtro de lado ainda seleciona a gaveta. Abrir nome em outra aba contorna o acionamento JavaScript. Caso em produção [nao medido]. Complemento da próxima intervenção na Folha/Resolver. `app/chamados/views_resolver.py:568`, `app/chamados/services/resolver.py:335`, `app/templates/folha/_gestao_lista.html:35`.
+- (3) Parcial aprovada já deixa de virar falta. Consulta adicional e textos antigos permanecem. Medida da cura original em 30/12, 16:22: cinco pessoas, 887 minutos nas competências 10–12, nenhuma em 01. Medida das sobras [nao medido]. O texto de `app/ponto/views.py` cruza livro dos toques. `app/folha/export.py:132-146`, `app/relatorios/cartao_pela_celula.py:441-446`, `app/ponto/models.py:599`, `app/ponto/views.py:2873-2877`, `app/docs/CORTES.md:4210-4226`.
+
+**3039 — GPS.** Continua registrado. Em 30/12, 08:46, 237 chamados vivos, quatro com todas as batidas dentro do posto atual. Chamado 40590: 29 de 29 dentro, deveria encerrar com trilha. A troca da pessoa ainda carece do evento. Cadastro antigo pode sobrescrever empresa, e o recálculo lê posto atual mesmo com posto efetivo na batida. Corrida de edição concorrente [nao verificado]. O estoque cabe em `reconciliar_geofence`. Cruza os leitores do juiz em `app/core/juizes.py:1230`, `app/api/views.py:2367` e `app/api/views_core.py:936`. `app/colaboradores/services/colaborador.py:169-178`, `app/ponto/services/geofence.py:433-451`, `app/ponto/signals.py:326-346`, `app/docs/CORTES.md:4074-4082,4156`. Teto próprio ainda por autorizar. Autoriza abrir GPS-REVE-NA-TROCA-DE-POSTO com a revisão e o estoque?
+
+**3040 — QUADRO.** Corte de 30/12, 15:06, exige palavra individual. Registro sem prazo final. `app/docs/CORTES.md:4180-4182`.
+- (1) Calendário móvel ainda corta: 30/12, tela 375 px, grade de 418 px. Cruza a gaveta da Resolver. Autoriza ajustar antes da abertura aos supervisores? `app/templates/chamados/partials/_resolver_pessoa.html:33-44`, `app/docs/BACKLOG.md:3593`.
+- (2) Plano etapas 3 e 4 já no ar em 31/12, 10:15 e 10:18. 426 escalas, 204 com gente, 577 pessoas. Falta clique final. Teto original de uma volta cada cumprido conforme registro. `app/docs/BACKLOG.md:3040`, `app/escala/views.py:388-487`, `app/docs/CORTES.md:4201-4203`.
+- (3) Cartões em lote conserva sua tela e job. Autoriza adequar a tela ao padrão? `app/templates/relatorios/espelho_lote.html:1-38`, `app/relatorios/models.py:81-145`.
+- (4) Ausências ainda separadas. Cruza aparência nos templates de ausência. Autoriza unificar Absenteísmo, Atestados e Afastados? `app/templates/relatorios/index.html:170-200`, `app/docs/CORTES.md:4590`.
+- (5) Relatórios ainda tem telas separadas. Espera validações da Resolver, Folha e Supervisores. Autoriza o desenho residual depois dessas validações? `app/templates/relatorios/index.html:150-210`, `app/docs/BACKLOG.md:3141`.
+- (6) Regularização ainda expõe identificador de batida e lote. Espera POS-20 e CADEIA-DO-CONTRATO-20. Autoriza a adequação depois da cadeia? `app/templates/chamados/regularizacao_editar.html:46-75`, `app/docs/BACKLOG.md:1326`.
+- (7) Tela do colaborador: quatro defeitos no smoke de 22/12, 23:34. Uma volta, depois da TELA-DO-COLAB-NAVEGADOR-V2 nos arquivos comuns. Autoriza a volta visual? `app/docs/BACKLOG.md:2747`. Cruzamento de leitura com PILULA em `app/static/css/hasner-ponto.css`, pelas duas cascas.
+- (8) Lista de emojis pronta em 31/12, 10:57: 57 telas, 285 pontos, 71 arquivos. A troca acontece por tela, quando autorizada. Postos e ficha já têm destino na PILULA. `app/docs/BACKLOG.md:3047`, `app/docs/CORTES.md:4180,5122,5129`.
+
+**3043 — ATESTADO.** Backend já oferece anexo pelo chamado visível e possui porta de upload. Botão do aplicativo nativo [nao verificado]. Medida específica [nao medido]. Registro sem construir até novo aval. Cruza livro dos toques e ESMERIL-V2 se mudar `app/api/views.py`. Autoriza oferecer diretamente o anexo quando se espera documento? `app/api/views.py:1045-1065,1155,3076-3133`, `app/docs/CORTES.md:4241`.
+
+**3044 — ESCALA REPETIDA.** Wizard ainda salva sem aviso de duplicidade. Em 30/12, 15:07, 19 grupos, 41 escalas, 213 pessoas. Igualdade integral [nao verificado]. Cabe em aviso simples. Autoriza esse aviso após medir igualdade integral? `app/escala/views_wizard.py:124-160`, `app/escala/services/cadastro_tipo.py:392-423`, `app/docs/CORTES.md:4197`.
+
+## Sondas mínimas, somente leitura
+
+Para cada empresa `e` e competência `(m,a)=(12,2026),(1,2027)`, obter `i,f=janela_competencia(e,m,a)`. Contar no conjunto `P` de pares distintos pessoa/data `len({p[0] for p in P}),len(P)`. `app/folha/export.py:51-55`. Todas as contagens abaixo [nao medido].
+
+- **3025:** `CelulaDia.objects.filter(colaborador__empresa=e,data__range=(i,f),trabalha=True,escala_geradora__isnull=False)`. Para cada célula, consultar `escala_geradora.tipo_escala.violacoes_intervalo_piso_legal()` e selecionar o piso violado no dia da semana. Exposição à validação. `app/escala/models.py:889-895,1978-1996`.
+- **3034(1):** `RetratoFolha.objects.filter(empresa=e,mes=m,ano=a).values_list('linhas',flat=True)`. Selecionar `(l['colab'],r['data'])` em `l['tarefas_retencao']` quando `r['acao']['prazo_documento']` antecede hoje e `tarefa_do_dia(colab,data,agora)` já não publica esse prazo. `app/folha/models.py:451-464`, `app/chamados/services/tarefa_do_dia.py:1317-1328`.
+- **3034(2):** `PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,f))`. Selecionar pares com `pergunta_viva(p,agora=agora)` e `chamados_por_lado(agora).get(chamado_que_lista(p))=='cobrar'`. Provar omissão na gaveta pelo navegador. `app/chamados/models.py:3051-3077`, `app/chamados/juizes.py:963`, `app/chamados/services/resolver.py:42-56`.
+- **3034(3):** `Ausencia.objects.filter(colaborador__empresa=e,status='aprovada',tipo__in=('atraso','saida_antecipada'),data__lte=f)`. Expandir `datas_no_periodo(aus,i,f)`, selecionar `parcial_sem_falta(aus,d,e)`. A frequência da consulta adicional requer medição da tela. `app/ponto/models.py:775-790,840`, `app/folha/export.py:67-73,144-146`.
+- **3039:** `ChamadoColaborador.objects.filter(colaborador__empresa=e,subcategoria='gps_fora_geofence',status_local__in=VIVOS)`. Usar `reavaliar_chamados_geofence(qs,aplicar=False)` e recuperar os `batida_id` por `ocorrencias_do_chamado`. Contar pares de `Batida.colaborador_id` e data local de `timestamp` dentro da janela. Separadamente, `HistoricoVinculo.objects.filter(colaborador__empresa=e,tipo='posto',data__range=(i,f)).values_list('colaborador_id','data').distinct()`. A corrida de edição exige reprodução concorrente. `app/chamados/models.py:52-81`, `app/ponto/models.py:28-29,94-105`, `app/colaboradores/models.py:550-589`.
+- **3043:** `Ausencia.objects.filter(colaborador__empresa=e,data__lte=f,status='aguardando_documento').filter(Q(documento='')|Q(documento__isnull=True))`. Excluir as ausências cujos IDs aparecem em `chamados_visiveis_colab(c).filter(modulo_origem='ausencia_colab')`, pelo `contexto_json['ausencia_id']`. Expandir `dias_da_ausencia(tipo,data,data_fim,i,f)`. Mede falta de oferta no servidor. `app/ponto/models.py:771-815,835-838`, `app/ponto/turnos.py:3056-3070`, `app/chamados/services/janela_colab.py:56-76`.
+- **3044:** Agrupar `TipoEscala` por todos os campos concretos, excluindo `id,codigo,descricao,template_nome,apelido`, mais `blocos_ciclo.values_list('dia_ciclo','hora_inicio','hora_fim').order_by('dia_ciclo','hora_inicio','hora_fim')`. Selecionar IDs de grupos com mais de uma escala. Para todos os pares pessoa/data da janela, contar os de `vinculos_dos_dias(pares)` cujo `tipo_escala_id` integra esses grupos. `app/escala/models.py:103-268,1130-1136,1801-1823`, `app/escala/alimentacao.py:352-360`.
+- **3040:** A contagem de usuários afetados por aparência ou quebra de layout [nao verificado]. Sonda mínima de navegador a 375, 1366 e 1920 px, pelos casos e portas citados. Teto novo [nao verificado]. Nenhum dos ajustes de tela autoriza gravação de escala, vínculo, competência exportada ou migration. `CLAUDE.md:193-196`.
+
+## Fecho
+
+| BACKLOG do anexo | Item | Saída | Motivo | Onde |
+|---|---|---|---|---|
+| 3019 | DIETA a/b | JA FAZ | Wrapper e selo vigentes | `bin/codex_pergunta.sh:970` |
+| 3020 | 1 | JA FAZ | Validação e lista ao DP | `app/docs/BACKLOG.md:3024` |
+| 3020 | 2 | JA FAZ | Princípio incorporado | `CLAUDE.md:179` |
+| 3021 | ENTRADA, inclusive 6 | JA FAZ | Perguntas e revisão escritas | `CLAUDE.md:255-291` |
+| 3022 | Effort | FECHAR | Divergência sem dano medido | `bin/codex_pergunta.sh:1159` |
+| 3023 | 1 | JA FAZ | Sonda medida | `app/docs/RELATO.md:9202` |
+| 3023 | 2 | FECHAR | Comparativo sem resultado comprovado | `app/docs/BACKLOG.md:3022` |
+| 3023 | 3 | JA FAZ | Conferente medido | `app/docs/RELATO.md:9299` |
+| 3024 | Update | JA FAZ | Versão em uso, saldo de rito | `app/docs/RELATO.md:653` |
+| 3025 | Intervalo | JA FAZ | Guarda pousada | `app/escala/models.py:653` |
+| 3028 | Performance | JA FAZ | Relógio controlado | `app/core/tests/test_selo_performance.py:375` |
+| 3029 | Smoke | JA FAZ | Prazo corrigido | `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66` |
+| 3034 | 1 | FECHAR | Vencimento já destinado ao DP pela manhã | `app/docs/CORTES.md:4237` |
+| 3034 | 2 | FECHAR | Complemento futuro, dano não medido | `app/docs/BACKLOG.md:3033` |
+| 3034 | 3 | FATIA DE livro dos toques | Texto em arquivo comum, demais sobras registradas | `app/ponto/views.py:2873` |
+| 3035 | Import | OBRA | Selo cego reprovou um trem | `bin/import_tardio_contra_o_ar.py:64` |
+| 3036 | Mapa | ESPERA PALAVRA | ESMERIL liberada somente para receita | `app/docs/CORTES.md:5147` |
+| 3039 | GPS | ESPERA PALAVRA | Revisão automática separada e registrada | `app/docs/CORTES.md:4156` |
+| 3040 | 1 Calendário | ESPERA PALAVRA | Corte exige autorização individual | `app/docs/CORTES.md:4180` |
+| 3040 | 2 Plano | JA FAZ | Dois passos no ar | `app/docs/BACKLOG.md:3040` |
+| 3040 | 3 Cartões | ESPERA PALAVRA | Tela registrada | `app/docs/BACKLOG.md:3045` |
+| 3040 | 4 Ausências | ESPERA PALAVRA | Unificação registrada | `app/docs/CORTES.md:4590` |
+| 3040 | 5 Relatórios | ESPERA PALAVRA | Espera três validações | `app/docs/BACKLOG.md:3141` |
+| 3040 | 6 Regularizar | ESPERA PALAVRA | Espera cadeia e aval | `app/docs/BACKLOG.md:1326` |
+| 3040 | 7 Colaborador | ESPERA PALAVRA | Quatro defeitos, autorização pendente | `app/docs/BACKLOG.md:2747` |
+| 3040 | 8 Emojis | JA FAZ | Lista entregue, cura por tela autorizada | `app/docs/BACKLOG.md:3047` |
+| 3043 | Anexo | ESPERA PALAVRA | Registro expresso sem construir | `app/docs/CORTES.md:4241` |
+| 3044 | Escala repetida | ESPERA PALAVRA | Medir igualdade integral primeiro | `app/docs/CORTES.md:4197` |
+
+## Pedido do construtor — IMPORT-TARDIO-PREMISSA-DO-TOPO
+
+**CASO-DE-ORIGEM** — 30/12/2026, c56u, 10:40, 48 conferências verdes apesar da incompatibilidade entre disco e memória. Detectar a classe que deixou escapar. `app/docs/RELATO.md:30833-30836`.
+**ARQUIVOS** — `bin/import_tardio_contra_o_ar.py`, `bin/tests/test_import_tardio_contra_o_ar.sh`.
+**decisoes** — Corrigir a análise e a premissa de import de topo alcançado por carregamento tardio. Preservar o caso histórico. Pouso próprio pela L-105. `app/docs/LEIS.md:133-135`.
+**RED** — Em cópia, módulo novo carregado tarde importa no topo símbolo ausente do módulo já carregado. Exigir vermelho. Hoje `_tardios()` só coleta imports internos a funções. `bin/import_tardio_contra_o_ar.py:64-81`.
+**leitores** — Selo de host e montagem de comboio. `bin/tests/test_import_tardio_contra_o_ar.sh:23-44`, `app/docs/CORTES.md:4123`.
+**escritores** — Checador emite diagnóstico e código de retorno. `bin/import_tardio_contra_o_ar.py:215-222`.
+**perguntas de lei (número)** — Zero novas. L-005, L-105, L-107, L-123. `app/docs/LEIS.md:63,133-146`.
+**PROIBIDO** — Alterar produto, deploy, regra de pouso, lista de exceções, motor, competência, escala, vínculo ou migration. [nao verificado]
+**TETO** — Uma volta proposta. RED, mutantes e verificador antes do pouso. Se exceder, aplicar ENTRADA-DE-OBRA (5). `CLAUDE.md:277-283`. [nao verificado]
 
 ## 01/01 23:22 · sessao b6fca3b61ee1 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -594,44 +698,4 @@ RESUMO: bloqueia 1 | fila 6 | proximo: preservar a quebra de linha inicial | ond
 5. Retorno a parcial interno merece conferência. `app/core/respostas.py:80-118`.
 6. Numstat Git real e mensagem do commit [nao verificado]. [nao verificado]
 
-## 01/01 23:03 · sessao 4c3d9665c59a · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: curar somente a unidade do descanso do horista | onde: app/ponto/calculador/ajustes_semanais.py:158
-
-**1. DECIDIDO PELA LEI V3-TERCEIRO-BLOCO | contestável.**
-
-- Extra diária noturna em jornada comum: “60 min de hora extra, os 60 noturnos”. É minuto de relógio, conforme o caso escrito em `CORTES.md:4638`.
-- O dia publica `legais` quando a régua é legal e o turno é partido. Nos demais casos, publica `relogio`. `he_diaria.py:120-129`.
-- Extra semanal: “opcao B, minutos legais, com o mesmo fator que o motor novo ja usa para o noturno daquele dia”. `CORTES.md:4997`.
-- Portaria, conforme o aval: “a extra habitual reflete no descanso em um sexto do total da semana”. `CORTES.md:4989`, `LEIS.md:912`. Texto integral da Portaria [nao verificado].
-- D-5 determina “extra do dia decidida, mais a extra da semana autorizada”. `x_3_contrato.md:42` (anexo).
-
-**Resposta: o reflexo soma cada extra na unidade em que é paga**, pela leitura conjunta dessas regras.
-
-**2. Motor de hoje:** paga 60 minutos de HE diária e calcula reflexo de 60 ÷ 5 × 2 = **24 minutos**. `motor_calculo_v2.py:3894-3908,3974-3988`.
-
-**3. A 9b está certa no caso do mensalista.** Trabalho legal = 2.580 + 180/7 = 2.605,71. Extra semanal = 2.605,71 − 2.520 − 68,57 = 17,14. Reflexo = (60 + 17,14)/6 = **12,86**. Converter ambas daria 14,29. `ajustes_semanais.py:86-105,118-156`.
-
-**4. A dedução semanal está certa.** `_parcelas` mede os trechos pagos convertendo-os em minutos legais, independentemente da unidade publicada. Deduz 68,57, exatamente uma vez. `ajustes_semanais.py:27-40,94-105`. [nao verificado]
-
-**5. Cura sobre x_5.** Preservar a base `decidida+(s.autorizada or 0)` da 11a. Para o horista, D-9 determina “horas normais da semana divididas por seis”. `x_3_contrato.md:46`, `CORTES.md:4989`.
-- Em `noturno.py:12-13`, acrescentar `pendentes` ao namedtuple, com default `()`. Na linha 116, acrescentar ao construtor `_unir(t for h in hes if h.pendente_min for t in h.retidos)`, mediante variável local. Quatro linhas adicionadas.
-- Inserir antes de `descanso_e_reflexo`, em `ajustes_semanais.py:124`, oito linhas contando os separadores:
-
-```python
-def _extras_legais(n):
-    fator = n.noturno_legais_min/n.noturno_relogio_min if n.noturno_relogio_min else 1
-    ts = [t for q in n.cotas if q.origem not in ('folga','feriado') for t in q.trechos]
-    if not n.nao_decide.keys() & set(RUBRICAS[4:]):
-        ts.extend(n.pendentes)
-    return _minutos(_unir(ts),n.semana.janela,fator)
-```
-
-- Na linha 158, substituir `base+espera` por `sum(_extras_legais(diarios[d]) for d in dias if d in diarios)+(s.autorizada or 0)+(s.pendente or 0)`. Uma linha adicionada.
-- **RED horista:** 5×480 normais, segunda com 60 extras noturnos. Descanso = (2.468,57 − 68,57)/6 = **400**, hoje 401,43. `ajustes_semanais.py:158`.
-- **Teste mensalista:** caso da triagem, exigir base 77,142857 e reflexo 12,857143. `ajustes_semanais.py:142,156`. [nao verificado]
-- Produto proposto: 184 + 13 = **197/205**. Testes estimados: 181 + 18 = **199/200**, reutilizando `test_v3_ajustes_semanais.py:22-40,195-198`. Contagem em diff e execução [nao verificado]. [nao verificado]
-
-**6. Perguntas ao dono: zero.** A leitura conjunta resolve a unidade. Incidência histórica [nao verificado]. Nenhum arquivo alterado.
-
-_3243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
