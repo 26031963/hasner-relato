@@ -20358,6 +20358,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 11:43:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c784d1b1cd (697 car., na trilha privada)
+
 **02/01 11:36:08 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7513843eb4 (6911 car., na trilha privada)
 
 **02/01 11:32:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:40d220e55c (1347 car., na trilha privada)
@@ -34395,3 +34397,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:41 colhido O280 ensaio_f11g/r.rc (11:39 rc=0): a espera noturna ficou certa, 20 testes verdes; confirmado o ponto novo: descanso do horista 393,33 onde a regra dá 400. Pelo DUAS-LETRAS-0201-1131 a peça fica guardada em refs/rescaldo/f11g, a tabela de cada minuto por cada decisão foi pedida ao Codex e as duas partes seguintes esperam
 - 11:41 colhido PIRAMIDE-DOS-JUIZES r_feriado1/r.rc (11:39 rc=1): três testes do próprio pedido vermelhos, um por cadastro de teste sem descrição, dois a medir; sem defeito na conta
 - 11:41 colhido AGUENTA-3-MIL-0201-1130 volta1/r.rc (11:38 rc=1): dois pontos, registro e a hora de construir; acertados e relargada 11:41
+- 11:46 LACO SOMBRA-MEMORIA-COMPARTILHADA: terceira revisão do roteiro com o mesmo arquivo e contagem que não caiu (5, 5, 7); despachado ao Codex decidir pela lei viva, com o roteiro já reduzido e o que segura escrito
+- 11:46 superado SOMBRA-MEMORIA-COMPARTILHADA verif_troca/volta3/r.rc (11:38 rc=0): sete pontos, todos fechados no roteiro reduzido; quarta revisão largada 11:47
+- 11:46 colhido PIRAMIDE-DOS-JUIZES ensaio_feriado1/r.rc (11:42 rc=0): a classe-mãe do teste congela o relógio e ignora o preparo da filha; preparo mudou de lugar, commit refeito, prova r_feriado2 largada
