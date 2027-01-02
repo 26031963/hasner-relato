@@ -1,7 +1,143 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:43** · publicado em **02/01/2027 01:43** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:45** · publicado em **02/01/2027 01:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:45 · sessao bfe86245da3d · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED, mutantes e suíte | onde: app/colaboradores/tests/test_editar_no_modelo.py:77
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+### Decisões implementadas
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| E-1 | Nome em `h1`, situação ao lado e Voltar | `editar.html:5-14` |
+| E-2 | Campos com `hx-campo-filtro` e largura integral | `editar.html:43-174` |
+| E-3 | Quadros brancos com a moldura da casa | `hasner-ponto.css:502` |
+| E-4 | Quatro cores dos botões e confirmações preservadas | `editar.html:259,266,291`, `hasner-ponto.css:504` |
+| E-5 | `badge-info` em azul claro | `hasner-ponto.css:599` |
+| E-6 | T1 a T5 implementados | Trechos abaixo |
+| E-7 | Separação dos trechos para os commits da sessão | Trechos abaixo | [nao verificado]
+| E-8 | Escopo de gravação e direitos preservado | `views.py:1585-1626` |
+| E-9 | Grade, campos, atributos e ações conferidos contra a BASE | `editar.html:21-295`. Resultado visual no celular [nao verificado] |
+
+### Tetos
+
+Linhas entrantes, incluindo o arquivo de teste novo medido por `git diff --no-index`. [nao verificado]
+
+| Recorte | Produto | Testes | [nao verificado]
+|---|---:|---:|
+| Aparência | 74/110 | 110/110 |
+| T1–T5 | 20/20 | 30/30 |
+| **Total** | **94/130** | **140/140** |
+
+### Trechos dos defeitos T1–T5
+
+| Defeito | Produto | RED e mutante a plantar |
+|---|---|---|
+| T1 | `editar.html:41,80,97` | `test_bug109_form_nao_descarta.py:84`, `test_editar_no_modelo.py:59`. Retirar a recuperação das datas ou o aviso da foto. |
+| T2 | `editar.html:27`, `views.py:6,1641-1647` | `test_bug109_form_nao_descarta.py:90`. Retirar o campo oculto ou o envelope do redirecionamento. |
+| T3 | `editar.html:219,226` | `test_editar_no_modelo.py:35-37`. Recolocar a confirmação no `onclick`. |
+| T4 | `editar.html:255` | `test_editar_no_modelo.py:38-39`. Restaurar o `span` com `title`. |
+| T5 | `editar.html:25,221,225,244,300-302` | `test_editar_no_modelo.py:40-42`. Retirar a associação dos rótulos ou os nomes acessíveis. |
+
+A seleção dos casos T3–T5 está em `test_editar_no_modelo.py:96`. Nas linhas compartilhadas com a aparência, separar apenas as alterações identificadas acima.
+
+### Dez defeitos a plantar
+
+| Mutante | Teste que deve acusar | [nao verificado]
+|---|---|
+| 1. Restaurar o `span` do título | `test_editar_no_modelo.py:44` |
+| 2. Tirar `hx-campo-filtro` de um campo | `test_editar_no_modelo.py:51` |
+| 3. Aplicar essa classe à foto | `test_editar_no_modelo.py:50` |
+| 4. Retirar Voltar | `test_editar_no_modelo.py:45` |
+| 5. Colorir novamente um quadro | `test_editar_no_modelo.py:47` |
+| 6. Deixar Desligar azul | `test_editar_no_modelo.py:53` |
+| 7. Alterar um nome de envio | `test_editar_no_modelo.py:61,110` |
+| 8. Perder uma data ou a volta | `test_bug109_form_nao_descarta.py:84,90` |
+| 9. Permitir edição do CPF protegido | `test_editar_no_modelo.py:120` |
+| 10. Retirar a regra de `badge-info` | `test_editar_no_modelo.py:28-34` |
+
+### Conferência e saldo
+
+- Sintaxe Python e JavaScript conferida. Campos, atributos, ações, confirmações e grades comparados com a BASE.
+- O selo prevê as duas cascas, 1920×950 e 1366×650, mouse e teclado. Execução do navegador, RED, mutantes e suíte [nao verificado]. `test_editar_no_modelo.py:77-111`. [nao verificado]
+- T1–T5 couberam no teto. O saldo do T2 na Conta bancária e ações laterais continua para a fila, conforme E-7. `editar.html:209-291`.
+- B1–B8, registros do BACKLOG e fotografias ficam com a sessão, conforme o recorte autorizado.
+
+**Perguntas de lei: 0.**
+
+## 02/01 01:45 · sessao d1b35de151cb · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir o teste da trilha e esclarecer o lembrete no aval | onde: app/holerite/tests/test_selo_api_ciencia.py:143
+
+### Bloqueios
+
+1. **Teste que funcionava agora quebra.** `depois__via='api'` consulta um campo inexistente. O campo correto é `valor_depois`. O teste falhará mesmo com a ciência correta. `app/holerite/tests/test_selo_api_ciencia.py:143`, `app/core/models.py:365`.
+
+2. **Divergência do aval.** O item (3) manda avisar que o lembrete deixa de sair para quem baixou. O lembrete automático continua elegível, exatamente como H-9 exige. Somente o reenvio de não lidos deixa de sair. É preciso resolver essa divergência antes do pouso. `app/holerite/management/commands/lembrar_holerites.py:77`, `app/holerite/servicos.py:103`.
+
+### Decisões H-1 a H-9
+
+- **H-1 cumprida.** Primeiro sem ciência, primeiro quando todos assinaram, `None` para lista vazia. Barra e gaveta chamam a função. `app/holerite/matriz.py:258,496`, `app/holerite/views.py:299`.
+- **H-2 cumprida.** Web Push associado à instância escolhida, com carregamento em lote e sem consulta adicional por pessoa. `app/holerite/matriz.py:255-259`, `app/holerite/views.py:277-305`.
+- **H-3 cumprida na seleção da célula.** Envio, reenvio, maço e relatório recebem o recibo escolhido na origem. `app/holerite/views.py:583,614,740,931,996`.
+- **H-4 cumprida.** Escritor comum, sessão opcional, aplicativo desliga a sessão. `app/holerite/views.py:1253-1272`, `app/api/views.py:1283`.
+- **H-5 cumprida quanto à abertura.** Ambos chamam o escritor depois de `_entregar_pdf`. Arquivo ausente na abertura conserva o 404. `app/holerite/views.py:1366-1382,1452`, `app/api/views.py:1280`.
+- **H-6 cumprida.** Titularidade conferida e atualização condicionada a `visto_em` nulo. Gestor somente carimba a sessão. `app/holerite/views.py:1262-1272`.
+- **H-7 cumprida.** Recusas, ordem, IP, aparelho, frases da trilha e respostas preservados. `app/holerite/views.py:1490-1522`, `app/api/views.py:1310-1314`.
+- **H-8 cumprida pela leitura estática.** Unicidade por holerite, `get_or_create` e trilha somente quando criada. `app/holerite/models.py:193`, `app/holerite/views.py:1508-1522`.
+- **H-9 cumprida.** Nenhuma alteração nos arquivos proibidos pelo diff entre BASE e HEAD. Emenda presente em `app/docs/LEIS-UI.md:35-39`.
+
+### Números e pessoas
+
+Considerando uma pessoa e dois recibos, na ordem de `seq`:
+
+| Ciências | Matriz sem ciência | Barra/gaveta sem ciência | Recibo antes → depois |
+|---|---:|---:|---|
+| Sim, não | 1 → 1 | 0 → 1 | 1 → 2 |
+| Não, sim | 1 → 1 | 1 → 1 | 1 → 1 |
+| Não, não | 1 → 1 | 1 → 1 | 1 → 1 |
+| Sim, sim | 0 → 0 | 0 → 0 | 1 → 1 |
+
+Fonte da tabela e do caso de origem: `app/holerite/matriz.py:154-160,258-266,471-498`, `app/holerite/views.py:299-310,583`.
+
+- No primeiro caso, assinados cai de 1 para 0. Não enviados sobe de 0 para 1 quando o segundo está novo e tem canal. Sem canal, entra no estado correspondente. `app/holerite/matriz.py:369-382,471-493`.
+- Transferido continua transferido na empresa sem documento próprio. `app/holerite/matriz.py:192-199,468`.
+- Dois sem ciência, primeiro avisado e segundo visto, continuam aparecendo como enviados. Na ordem inversa, aparecem como lidos. `app/holerite/matriz.py:475-498`.
+- O filtro por data também passa a usar aviso/publicação do segundo recibo quando ele é escolhido. `app/holerite/views.py:408`.
+- Essas mudanças correspondem ao aval, item (3), que manda escolher o primeiro sem ciência e preservar a escolha quando nenhum assinou. `app/docs/LEIS-UI.md:35-39`.
+
+### Envio e demais leitores
+
+- Uma pessoa por seleção da empresa. O aviso anterior do primeiro recibo não trava o segundo. Pode haver novo push à mesma pessoa quando o segundo passa a ser escolhido. Também pode deixar de haver push quando o segundo já foi avisado. `app/holerite/views.py:295-311,583`, `app/holerite/servicos.py:92-111`.
+- O job recebe os IDs escolhidos e mantém sua ordem. `app/holerite/views.py:635-641`, `app/holerite/management/commands/enviar_holerites_em_lote.py:54-70`.
+- Quem baixa pelo site passa a escapar do reenvio de não lidos. Seu estado pode passar de novo, enviado ou falhou para lido. Continua sem ciência até assinar. `app/holerite/servicos.py:103`, `app/holerite/matriz.py:375-382,473-493`.
+- O aplicativo lista recibos individualmente e informa a assinatura de cada um. Seu painel mantém o atalho para Holerites. `app/api/views.py:1222-1242`, `app/api/painel_do_app.py:56`. Efeito no robô [nao verificado].
+
+### Entrega e ciência
+
+- Visualizador mantém o carimbo antecipado. Prévia do lote, link temporário e comprovante conservam seus comportamentos. `app/holerite/views.py:1314,1571-1597,1403-1407,849-869`.
+- Site conserva JSON 403 e 409 com ou sem XMLHttpRequest. Sucesso conserva JSON com AJAX e redirecionamento sem AJAX. API conserva 404 para recibo inexistente e aceita prova por sessão ou banco. `app/holerite/views.py:1474,1489-1504`, `app/api/views.py:1310-1314`.
+- Duas ciências concorrentes, em funcionamento normal, produzem uma assinatura, uma trilha e a mesma hora nas respostas. Execução [nao verificado]. `app/holerite/models.py:193-196`, `app/holerite/views.py:1508-1522`.
+
+### Fila
+
+1. Barra e gaveta ordenam por `seq`, mas versões podem compartilhar o mesmo `seq`. O desempate não está definido. A matriz agrega pessoas sem escolher recibo. Divergência concreta [nao verificado]. `app/holerite/matriz.py:154,252`, `app/holerite/views.py:267`, `app/holerite/models.py:181`.
+2. `FileResponse` abre o arquivo antes do carimbo, mas transmite posteriormente. Uma falha durante a transmissão pode deixar o visto gravado. H-5 exige abertura, que está cumprida. `app/holerite/views.py:1375-1382,1452`.
+3. O relatório antigo de confirmação conta documentos. Avisar lote carimba todos os recibos da pessoa naquela competência. O lembrete também trabalha por recibo. São caminhos anteriores ao lote. `app/holerite/views.py:1535-1545,1743-1745`, `app/holerite/management/commands/lembrar_holerites.py:77-97`.
+4. A conversão para `TransactionTestCase` limpa dados entre testes, inclusive cadastros postos por migration. A classe cria seus próprios usuários e colaboradores. Não encontrei dependência direta de cadastro semeado nela. Impacto nos testes seguintes [nao verificado]. `app/holerite/tests/test_selo_api_ciencia.py:43-60`, `app/chamados/tests/test_resolver_validacao_lote.py:137`.
+5. O teste concorrente sincroniza a entrada no `get_or_create`, mas não garante colisão na inserção. `app/holerite/tests/test_selo_api_ciencia.py:104-120`.
+
+### Testes e mensagem [nao verificado]
+
+- Os RED da escolha, canal, envio, ciência após novo login, reenvio, arquivo ausente e escritor único atingem os defeitos pretendidos pela leitura. `app/holerite/tests/test_selo_badge_viaja.py:263-290`, `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:77-101,151-157`, `app/holerite/tests/test_selo_verbos.py:125-142`, `app/holerite/tests/test_selo_api_ciencia.py:94-99`.
+- As conferências antigas foram preservadas, com a exceção quebrada do bloqueio 1. `app/holerite/tests/test_selo_api_ciencia.py:69-146`.
+- Teto confirmado pelo numstat da BASE até o commit: **45/45 produto, 90/90 testes**, mais seis linhas da emenda autorizada. `app/holerite/matriz.py:496`, `app/docs/LEIS-UI.md:35`.
+- A mensagem x_4 descreve corretamente a seleção, o envio, os escritores e a emenda. Seu alcance deve considerar os dois bloqueios acima.
+- Quantidade e identidade das pessoas afetadas em produção [nao verificado]. RED executados, mutantes e suíte [nao verificado]. [nao verificado]
 
 ## 02/01 01:43 · sessao 721a03ff3a10 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2099,46 +2235,4 @@ Propriedades de repetição, ordem das batidas, soma das partes e independência
 
 **LEI-AKITA:** origem=app/ponto/calculador/he_diaria.py:169, testemunha=trechos do trabalho e causa julgada, RED=app/ponto/tests/test_v3_ajustes_semanais.py:126 e app/ponto/tests/test_o280_fechamento.py:193, quem-mais-le=semana, mês, lavratura e diff_calculador, juizes novos=0, padrao=Single Source of Truth.
 
-## 02/01 01:10 · sessao 2fb4e496fb20 · - · - · origem=Ronald (tmux)
-
-AP20 segue aberto. A API serve as opções gravadas, filtrando somente `OUTRO_MOTIVO` em dicionários do tipo hora. O juiz já valida todos os tipos e é consultado antes e depois da trava. `app/api/views.py:2520-2540`; `app/chamados/services/disputa_emissao.py:1616-1659,1686`.
-
-| Tipo | Regra da porta |
-|---|---|
-| Escolha | Resposta igual à opção textual ou ao `valor` do dicionário. `disputa_emissao.py:1621-1625` |
-| Hora | Aceita escapes do catálogo e formato HH:MM. Recusa `OUTRO_MOTIVO`. `disputa_emissao.py:1627-1634` |
-| Posto e escala | Converte resposta em inteiro e compara aos IDs das opções. `disputa_emissao.py:1638-1645` |
-| Data e hora | Valida o prefixo AAAA-MM-DD HH:MM. O catálogo não oferece opções nessa pergunta. `disputa_emissao.py:1635-1637`; `app/chamados/catalogo/perguntas.py:118-121` |
-
-Construção estimada em 10–12 linhas de produto e 25–30 de teste [nao verificado]. Criar o filtro junto ao juiz, conservar objetos e ordem, extrair o ID dos dropdowns ou valor das demais opções, normalizar como o POST e consultar a guarda. Manter a casca local da API com retorno imediato para opções vazias, preservando os testes AST isolados. `app/api/views.py:2629-2639`; `app/chamados/tests/test_ordem_historico_resolver.py:20,29-45`; `app/ponto/tests/test_resolver_passa_na_frente.py:225-240,292`.
-
-O APK está em outro repositório. `app/docs/CORTES.md:1959`. Formato JSON e URL permanecem compatíveis pela proposta. O funcionamento no APK instalado está [nao verificado].
-
-## 02/01 01:10 · sessao 4356a55db884 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: RED do lote 2 | onde: app/docs/LEIS-UI.md:39
-
-**a) Regras vivas**
-
-- O aval atende à L2 e à L4 da UI. A decisão fica na view e o template consome a resposta. app/docs/LEIS-UI.md:23-49.
-- A reabertura parcial da P4 está expressamente emendada no x_3. app/docs/CORTES.md:647.
-- O rito proposto respeita as regras de construção, verificação e pouso. CLAUDE.md:150-178. [nao verificado]
-
-**b) Os quatro lugares cobram `editar_ferias`**
-
-- Novo período — app/ferias/views.py:134.
-- Agendar — app/ferias/views.py:290.
-- Cancelar — app/ferias/views.py:350.
-- Criar primeiro período — mesma porta do Novo período, app/ferias/views.py:134.
-
-**c)** A L-9 corresponde ao aval, inclusive o Pronto e os cenários com e sem período. x_1_aval.txt:2-6 e x_4_pedido_ao_construtor.md:57-59, conforme anexos fornecidos.
-
-**d) Observações**
-
-1. O link Voltar para Férias também leva a uma porta que exige `ver_ferias`. app/templates/ferias/saldo.html:92, app/ferias/views.py:25.
-2. O teste citado no x_4 verifica a ausência do atalho, sem abrir o próprio saldo. app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:39.
-3. O selo de front deve cobrir as duas cascas ou provar pelo grafo de includes. .claude/skills/front-ui/SKILL.md:16.
-4. O aviso informa 751 contas, mas 26 + 719 somam 745. As seis restantes estão [nao verificado].
-5. Os anexos foram lidos pelo texto fornecido. Seu registro na cópia e o hash Git estão [nao verificado].
-
-_3331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
