@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:38** · publicado em **02/01/2027 11:38** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:42** · publicado em **02/01/2027 11:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:42 · sessao efe09b687d3f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: conferir RED e resolver expectativa anterior | onde: app/chamados/tests/test_central_supervisor.py:73
+
+Cura construída na cópia, sem commit. [nao verificado]
+
+**S-1 a S-4**
+
+- **S-1:** `supervisorDaCentral()` consulta o campo durante a pendência. Cobrar e Validar usam essa função. `app/templates/chamados/painel_gestao.html:72,105,17`
+- **S-2:** erro HTTP ou de conexão restaura o campo, encerra a pendência e avisa. `app/templates/chamados/painel_gestao.html:323-326`
+- **S-3:** confirmação divergente é bloqueada em Cobrar e Validar. `app/templates/chamados/painel_gestao.html:89,312`
+- **S-4:** envelope preservado e alterações restritas à Central. `app/templates/chamados/painel_gestao.html:91`
+
+**Mutantes para o Code**
+
+| Regra | Trecho literal e mutação |
+|---|---|
+| S-1, linha 105 | Trocar `(escolhaSupervisorPendente ? document.getElementById('f-supervisor')?.value : null)` por `null`. |
+| S-2, linha 325 | Suprimir a linha iniciada por `escolhaSupervisorPendente = false;`, dentro do tratamento de erro. |
+| S-3 Cobrar, linha 89 | Suprimir o `if` que contém `hxToast('O supervisor mudou. Abra de novo.', true); return;`. |
+| S-3 Validar, linha 312 | Suprimir o `if` que contém `e.preventDefault(); hxToast('O supervisor mudou. Abra de novo.', true); return;`. |
+
+**Achado:** o teste anterior exige cobrança de A durante a escolha pendente de B, contrariando S-1. Mantive sua expectativa intacta, conforme a restrição do brief. `app/chamados/tests/test_central_supervisor.py:63-73`
+
+**Teto medido**
+
+| | Adicionadas | Total da peça |
+|---|---:|---:|
+| Produto | 10/10 | 168/168 |
+| Teste | 20/20 | 305/305 | [nao verificado]
+
+RED com sete subcasos em `app/chamados/tests/test_supervisor_grudado.py:191-208`. Sintaxe Python conferida. Execução do RED, mutantes e suíte [nao verificado].
 
 ## 02/01 11:38 · sessao 214b0a05c104 · O-PROJECOES · verificador · origem=Code
 
@@ -668,44 +701,4 @@ RESUMO: vermelho | divergencias 1 | proximo: fechar a espera do banco e liberar 
 
 Originais dos anexos, topo do c81, cortes posteriores ausentes, reserva efetiva da VM e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:32 · sessao 238f3bf8783f · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: B — guardar com AVISO e registrar os casos antes da fatia 13 | onde: app/ponto/calculador/he_diaria.py:173
-
-**1. Os fatos**
-
-- Caso 1: base 440, ponta 60, saldo −40, espera calculada 20, retenção 60. Conta confirmada. `app/ponto/calculador/he_diaria.py:143–174`.
-- x_1 erra ao afirmar que a espera noturna devolve 60. `sobra(20−60)` devolve −40, verdadeiro na condição. A resposta é `None`, exatamente como x_7 informa. O mês recebe dúvida na parcela noturna. `app/ponto/calculador/pontualidade.py:73`, `app/ponto/calculador/he_diaria.py:177`, `app/ponto/calculador/fechamento.py:64–65`.
-- A L-097 manda manter os 60 minutos da ponta pendentes. Os 20 representam o excedente líquido. A legitimidade dos 20 como quantidade da rubrica à espera precisa de prova própria. [nao verificado]. `app/docs/LEIS.md:117`.
-- Caso 2: excedente semanal = 330+270/7+2.280−2.520 = 128,571429. A regra dos trechos físicos dá 128,571429−60 = **68,571429**. `app/docs/CORTES.md:4997–5003`.
-- Hoje saem 15 indenizados, 45 da ponta livre e outros 15×8/7 retidos. Restam **51,428571**, como em x_7. O defeito precede esta volta. `app/ponto/calculador/he_diaria.py:169–174`, `app/ponto/calculador/ajustes_semanais.py:31–39`.
-
-**2. Mesma classe? Sim.**
-
-- x_2: «minutos recusados voltem pela semana». x_1: «ponta já descontada pela indenização provoca retenção de outros minutos». Ambos erram a destinação dos trechos físicos entre dia e semana, em sentidos opostos. `app/ponto/calculador/he_diaria.py:171–174`. Laudos fornecidos no enunciado [nao verificado na árvore].
-- O defeito da espera noturna é adicional. `app/ponto/calculador/he_diaria.py:176–178`.
-
-**3. A cura candidata reprova**
-
-- Caso 1 permanece em `None`, pois a troca conserva a condição de `sobra` que produz a dúvida. `app/ponto/calculador/he_diaria.py:177`.
-- Caso 2 passa a 68,571429, mas a troca libera minutos no teste existente de pausa indenizada e espera distintas. `app/ponto/tests/test_v3_ajustes_semanais.py:121–125`.
-- Nesse teste, excedente 120, indenização 60 e espera 60. A cura deixa retenção zero e libera 60 na semana, contra o zero exigido pelo teste. É a regressão apontada em x_7. [nao verificado]
-- Pausa maior que a ponta: nesse mesmo teste, saída às 05:30. Indenização 60, ponta 30. A cura zera a retenção e libera 25,714286 minutos semanais, por conta manual. `app/ponto/calculador/he_diaria.py:26–34,171–174`, `app/ponto/tests/test_v3_ajustes_semanais.py:121–125`.
-- Cota declarada: seus trechos pertencem à base. A retirada da cota protege a autorização, mas a regressão da indenização continua possível. `app/ponto/calculador/he_diaria.py:136–170`.
-- Hora reduzida: a subtração candidata usa a unidade legal correta. No partido do laudo, 60×8/7 = 68,571429 retidos. `app/ponto/calculador/he_diaria.py:137–141,173`.
-- Feriado recusado pode reproduzir o caso 2: ponta 60 e saldo adicional 15. A cura sequer alcança esse retorno. Folga recusada retém todo o trabalho. `app/ponto/calculador/he_diaria.py:101–119`.
-- Duas jornadas: cálculo separado por jornada e soma posterior. A regressão pode nascer em qualquer uma delas. `app/ponto/calculador/noturno.py:93–120`.
-- Entrada excluída: a subtração dos minutos já retirados permanece correta. `app/ponto/calculador/pausa_janela.py:121–126`, `app/ponto/calculador/he_diaria.py:173`.
-
-**4. Custo**
-
-- Troca ensaiada: 2 linhas de produto substituídas, 0 de teste, insuficientes. Ainda exige acertar a condição de espera noturna e resolver a divergência entre o caso 2 e o teste existente. Custo exato da cura completa [nao verificado]. [nao verificado]
-- Testes necessários: espera noturna com atraso no dia e no mês, indenização menor, igual e maior que a ponta, cota declarada, hora reduzida, feriado, folga, duas jornadas e entrada excluída. Preservar a asserção de `app/ponto/tests/test_v3_ajustes_semanais.py:125`.
-
-**5. DECIDIDO PELA LEI — B | contestável**
-
-- Impacto pago informado: zero colaboradores, zero minutos, nenhuma competência. Ocorrência desses casos na produção [nao verificado]. `app/docs/CORTES.md:4985–4987`.
-- O aval fornecido determina guardar com AVISO. O teto de voltas acabou. A ENTRADA-DE-OBRA manda usar a saída existente, e a MENOS-E-MAIS impede ampliar o mecanismo por casuísmo. `CLAUDE.md:179–184,250–281`.
-- Guardar a peça sem pouso e acrescentar os casos à O280-FILA, para resolução antes da troca do motor. `app/docs/BACKLOG.md:3616`.
-
-_3579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
