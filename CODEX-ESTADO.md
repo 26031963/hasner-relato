@@ -1,7 +1,207 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 15:06** · publicado em **02/01/2027 15:07** (UTC-3)
+> Ultima resposta processada: **02/01/2027 15:07** · publicado em **02/01/2027 15:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 15:07 · sessao 3a7c936d7ec7 · O280 · leitura · origem=Code
+
+RESUMO: nada em contrario | ressalvas 8 | proximo: fechar | onde: leitura/parecer_04.md:47
+
+**1. Extra exclusivamente semanal a 50%**
+
+- Não trata — parecer_03.md:32, Q10/P8 — “percentual pela norma ou maior aplicável se omissa”.
+- Não trata — parecer_04.md:168, C7 — “usar o maior percentual entre os efetivamente incidentes na mesma hora”.
+- Não trata — dossie_v3.md:39, PA4 — “A cláusula concreta e a rubrica de 75% no Domínio estão [nao verificado]”.
+- Não trata — PR000251_2026.txt:526-527, cláusula 25, p. 12. Nenhuma previsão de 100% exclusivamente semanal encontrada — “não acarretando, portanto, pagamento das horas em dobro ou horas extras a 100%”.
+- Diz o mesmo — PR000573_2026.txt:384, cláusula 9, p. 10 — “Os adicionais de horas extras serão pagos nos termos da legislação em vigor.”
+- Diz o mesmo — PR000687_2026_ocr.txt:442, cláusula 7 — “Os adicionais de horas extras serão pagos nos termos da legislação em vigor.”
+
+**2. Folga trabalhada em dobro fora da base do reflexo**
+
+- Não trata — parecer_03.md:33, Q11 — “Sem resposta específica sobre reflexos.”
+- Não trata — parecer_04.md:131, C5 — “excluir sobreposição remuneratória com extras”.
+- Não trata — dossie_v3.md:41, PA4 — “480 min em dobro e 0 min de HE repetida”.
+- Não trata — PR000251_2026.txt:502-503, cláusula 25, p. 11 — “reflexos de horas extras no DSR”. Trata do regime SDF.
+- Não trata — PR000573_2026.txt:427, cláusula 13, p. 11 — “sobre que valor as comissões e o repouso semanal remunerado foram calculados”.
+- Não trata — PR000687_2026_ocr.txt:473, cláusula 10 — “sobre que valor as comissões e o repouso semanal remunerado foram calculados”.
+
+**3. Perda do DSR somente por falta injustificada**
+
+- Diz o mesmo quanto à falta — parecer_03.md:25, Q3/P3 — “Falta injustificada mantém limite e sinaliza DSR”. Atraso [nao verificado].
+- Diz o mesmo quanto à falta — parecer_04.md:153, C6 — “registrar falta e consequência remuneratória no DSR”. Atraso [nao verificado].
+- Não trata da perda por atraso — dossie_v3.md:85, PA11 — “Com falta decidida”, registra “uma semana com efeito remuneratório de DSR”.
+- Não trata — PR000251_2026.txt:327-328, cláusula 15, p. 7 — “sua falta abonada pelo empregador”.
+- Não trata — PR000573_2026.txt:1140, cláusula 37, p. 26 — “Serão abonadas as faltas dos empregados vestibulandos”.
+- Não trata — PR000687_2026_ocr.txt:1554, cláusula 36 — “Serão abonadas as faltas dos empregados vestibulandos”.
+
+**4. Média mensal da 12x36**
+
+- Diz o mesmo quanto à construção — parecer_03.md:92, §6 — “não uma ordem de implementação”.
+- Diz o mesmo quanto à exclusão semanal — parecer_04.md:47, C1 — “Referência/alerta, não gatilho autônomo de extra”.
+- Diz o mesmo quanto à exclusão semanal — dossie_v3.md:51, PA6 — “usar a semana como alerta”.
+- Diz o mesmo — PR000251_2026.txt:763-764, cláusula 38, p. 17 — “inclusive na semana em que for ultrapassado o limite de 44 horas semanais, à face da compensação”.
+- Diz o mesmo — PR000573_2026.txt:1588-1589, cláusula 64, p. 36 — “não ensejará adicional de hora extra, inclusive para aquelas semanas que ultrapassarem as 44 (quarenta e quatro) horas semanais”.
+- Diz o mesmo — PR000687_2026_ocr.txt:1573, cláusula 38 — “não ensejará adicional de hora extra, inclusive para aquelas semanas que ultrapassarem as 44 (quarenta e quatro) horas semanais”.
+
+**Ressalvas**
+
+- (1) PR000251_2026.txt:1049-1052, cláusula 54, p. 23 — “Havendo dúvidas, a decisão a ser adotada será a que for mais benéfica ao trabalhador.” Sem percentual específico.
+- (1) PR000573_2026.txt:1076-1080, p. 25, e PR000687_2026_ocr.txt:1457-1460, cláusulas 30 — “uma hora de trabalho por duas horas de descanso”. Compensação em banco de horas.
+- (1) dossie_v3.md:39, PA4 — “Resultado 60 min de HE a 75%”. Exemplo sintético com instrumento específico [nao verificado].
+- (4) parecer_03.md:90, §6 — “15h de excedente mensal na fase de 42h”. Exemplo posteriormente corrigido pelo parecer_04.md:95, C3.
+- (4) parecer_04.md:48, C1 — “Critério remuneratório, deduzindo extras já classificadas”. Orientação geral para regime especial, com implementação sob decisão da equipe (parecer_04.md:225-227).
+- (4) parecer_04.md:77, C2 — “divergência que requer confirmação pontual do advogado”. Trata do piso condicionado em vínculo parcial.
+- (4) dossie_v3.md:5,7,15,61, PA1/PA7 — “A construção fica condicionada ao pouso de PAR+INTERVALO”. Aplicabilidade aos vínculos reais [nao verificado]. [nao verificado]
+- (4) dossie_v3.md:77-79, PA10 — “Aberto — liquidação após o corte”. Homologação [nao verificado].
+
+## 02/01 15:07 · sessao 368bf407b2f0 · O280 · leitura · origem=Code
+
+RESUMO: achado 10 casos para a bateria da 12 | proximo: fechar o contrato da 11b e escrever os casos | onde: app/ponto/calculador/fechamento.py:101
+
+**O280 — Dossiê da fatia 12**
+
+Referências abreviadas: C = `app/ponto/calculador/`, S = `app/ponto/services/`, T = `app/ponto/tests/`, B = `app/ponto/tests/test_o280_bateria_da_lei.py`, D = `app/ponto/management/commands/diff_calculador.py`, L = `app/docs/LEIS.md`.
+
+## 1. 12a — A medida
+
+**O que falta**
+
+- A porta `fechar_mes_v3` já entrega mensal, dias, ajustes, pendências, dias lavrados, semanas e descansos. A rota nova do comparador ainda imprime dias lavrados e semanas, sem comparar o mensal. C/fechamento.py:22-33,101-150; D:65-78.
+- A rota antiga exclui rubricas indeterminadas, pessoas sem mensal gravado e diferenças de até 0,02 h, equivalentes a 1,2 minuto. D:99-112,123-136,574-644.
+- Acrescentar modo de impacto à rota independente. Usar `universo_da_competencia`, incluir ausência de mensal gravado e consultar a situação de cada competência pelo juiz existente. S/fechamento.py:511-573,1909-1968.
+- Medir 11/2026, 12/2026 e 01/2027 no mesmo instante, pelas janelas das empresas. A situação efetiva dessas competências está [nao verificado]. C/fechamento.py:120-128; app/ponto/janelas.py:23-75; anexo x_1, V3-FECHA-O-MES (6).
+
+**Campos da medida proposta**
+
+| Grupo | Rubricas e unidade | Fonte |
+|---|---|---|
+| Trabalho | Trabalhado, noturno, folga trabalhada | C/fechamento.py:27-33 |
+| Extras | HE50, HE100, respectivas noturnas, HE100 feriado, total HE50+HE100 | C/fechamento.py:29-33; S/fechamento.py:1247-1257 |
+| Descontos | Atraso, saída antecipada, falta | C/fechamento.py:27-28 |
+| Outros pagamentos | Intra indenizada, reflexo, descanso do horista | C/fechamento.py:27-33,97-99 |
+| Grade | Previsto, realizado, abono | C/fechamento.py:27 |
+| Sem resposta | Banco de horas e média mensal quando aplicável | C/fechamento.py:115-116 |
+
+- Uma linha por competência, empresa, colNN, rubrica, valor gravado, valor candidato, diferença, conhecido, espera, estado e motivo. Mostrar minutos e HH:MM, mantendo precisão integral na soma. D:598,711-715; C/fechamento.py:35-47.
+- Contar pessoas distintas, aumentos, reduções, total líquido, valores ausentes, dúvidas e consultas indisponíveis. Publicar também dias de falta e ajustes. C/fechamento.py:104-117; D:613-661.
+- Aproveitar `InsumosDoDono.dono` e `dono_da_divergencia`. Cadastro e batida seguem para o DP. Estrutura exige conferência pela regra para identificar qual motor erra. app/ponto/management/commands/e6_oraculo.py:54-116,195-213; L:124,138.
+- O mensal gravado tem campos limitados a duas casas decimais em horas. A medida precisa distinguir essa precisão da diferença real nas parcelas. app/ponto/models.py:439-454; S/dia_pago.py:33-46.
+
+### Família do menos de um segundo
+
+- A conta única está em `sobra`. Ela elimina diferenças inferiores a um segundo. A lavratura já conserva partes pequenas quando, somadas, alcançam um segundo. C/pontualidade.py:73; C/lavratura_dia.py:98-101.
+- Reconhecer a família pela origem demonstrada da diferença em aplicação dessa conta, com as mesmas batidas, cadastro e decisões. A magnitude isolada é insuficiente. O texto integral do aval original V3-MENOS-DE-UM-SEGUNDO, item (2), está [nao verificado].
+- A medida precisa conservar a parcela antes da supressão e a resposta correspondente após a aplicação da regra. Os totais mensais sozinhos não conservam todas essas informações. C/fechamento.py:35-47,114-117.
+- Somar `abs(diferença em minutos)` por ocorrência identificada, na chave empresa, colNN, competência e rubrica. Evitar dupla contagem da mesma parcela em `valor` e `conhecido`. Marcar total ≥ 1 minuto e qualquer alteração do estado do dia. Anexo x_1, MOTOR-NOVO-NAO-PARA (2).
+- Exemplo fornecido, col218: 1,1 s de extra pendente gera 1,1/6 = 0,1833 s de reflexo pendente. Nesta árvore, `_rubrica` pode publicar o reflexo como respondido por seu tamanho. A correção pertence à 11a. C/ajustes_semanais.py:157; C/fechamento.py:35-40,96.
+- Provar o acumulador com sinais opostos, 59,9 segundos, 60 segundos, pessoas e rubricas distintas e alteração de estado com diferença inferior a um segundo. Proposta de teste [nao verificado]. [nao verificado]
+
+## 2. 12b — Os seis papéis
+
+Todos recebem a mesma fotografia mensal, com parâmetro opcional preenchido em teste. A 11b precisa fornecer os estados, a procedência e o recorte exigido pelos leitores. C/fechamento.py:22-33,101-117.
+
+| Papel | Onde recebe o dinheiro hoje | Menor entrada proposta |
+|---|---|---|
+| Espelho | S/espelho.py:477-483,826-880,1398-1406 | Passar mês candidato a `montar_dias` e `folha_manda`. |
+| TXT | app/folha/export.py:860-929 | Já aceita `fechamentos`, `faltas_por_colaborador` e `itens`. |
+| Rescisão | app/folha/services/rescisao_txt.py:145-209 | Receber dias, faltas, ajuste e decisão de HE do candidato. |
+| Calendário | app/colaboradores/services/calendario.py:552,834-865,919-960 | Receber linhas diárias, estado e abertos candidatos. |
+| Cartão | app/relatorios/cartao_pela_celula.py:59-152,330-412 | Receber mensal e soma do recorte no mesmo mapeamento. |
+| PDF | app/relatorios/pdf_espelho.py:235-248,289-295,538-562,615-631 | Propagar parâmetro ao espelho e aos totais do cartão. |
+
+**Cuidados obrigatórios**
+
+- TXT: a entrada existente resolve a montagem, mas a retenção ainda consulta célula e HE pendente do caminho atual. Alimentar o juiz existente com as pendências candidatas antes das operações numéricas. app/folha/export.py:955-1000,1171-1261,1422-1459.
+- Rescisão: preservar recorte até ontem ou desligamento, e excluir ajuste mensal na soma parcial. A função `_he_de_fora` também precisa receber o candidato. app/folha/services/rescisao_txt.py:47-100,145-189; S/dia_pago.py:836-915.
+- Os leitores têm conversões que absorvem valores desconhecidos como zero. A adaptação precisa preservar o rótulo de dúvida e a parcela conhecida. S/dia_pago.py:988-1010; app/relatorios/cartao_pela_celula.py:89-119; app/relatorios/pdf_espelho.py:629-631.
+- Comparar TXT mensal e rescisão byte a byte, os outros quatro campo a campo, com mesmo instante e recorte. Repetir os casos da 11, inclusive 8069, falta datada, HE noturna, dobra, isento e retenção individual. app/folha/export.py:475-538,866-929; T/test_o280_fechamento.py:69-125; anexo x_1(5).
+
+## 3. Os dez casos pela regra, antes do código
+
+Valores em minutos. T = trabalho; P = previsto; I = intra indenizada; N = noturno; FT = folga trabalhada. As decisões, convenções e rubricas sem lastro suficiente ficam [nao verificado].
+
+**1. Col37 — 14/11/2026, comp 11**
+
+- Regra: início previsto 19h, entrada ausente, S 02h, E 03h, S 07h01. T confirmado = 241. N confirmado de relógio = 120 até 05h, ou 241 com prorrogação. Dia em dúvida, sem falta automática, retido no TXT. Cadastro completo e demais parcelas [nao verificado]. Anexo x_3; L:83,85,122.
+- Novo: pode emitir `saida orfa`, `aberto` ou `marca sem par`. Esta última exige AVISO conforme o pedido. Preserva o par fechado se atribuído à jornada correta. C/dia_e_pares.py:45-73; app/ponto/turnos.py:1431-1437,1556-1559.
+- Teste literal [nao verificado]. Há prova genérica de par confirmado e dia aberto. T/test_o280_fechamento.py:121-133.
+
+**2. Col109 — 05/10/2026, comp 10**
+
+- Regra: início previsto 10h, E 22h, S 22h10. T confirmado = 10; N de relógio = 10. Entrada faltante exige dúvida e retenção. Final de escala, outras rubricas e decisão [nao verificado]. Anexo x_3; L:83,122.
+- Novo: pode fechar o único par e escapar das duas dúvidas exigidas. A pontualidade depende do cadastro e da ata. C/dia_e_pares.py:45-73; C/pontualidade.py:133-149. Teste literal [nao verificado].
+
+**3. Col349 — 07/10/2026, comp 10**
+
+- Regra: 6x1, 07h–15h20, pausa 13h–14h, P=440. E 07h02, S 12h59, E 13h53, sem saída. Veredito justificado. T=357 rotulados; falta, atraso e antecipada=0; saldo=83. Abono integral e demais parcelas [nao verificado]. T/test_bob_dia_pago_se_contradiz.py:19-21,61-65,131-141; L:122.
+- Novo: T conhecido=357, valor integral indeterminado, saldo=83 se não houver abono. C/fechamento.py:71-75,108-114. Teste semelhante T/test_o280_fechamento.py:121-125.
+
+**4. Col577 — 15/10/2026, comp 10**
+
+- Regra: mesmo cadastro, E 12h34, S 17h01, E 18h, E 20h51 (saída pela posição). T=267+171=438; P=440; atraso, antecipada, falta, N, HE e I=0. Pausa gozada=59, supressão de 1 tolerada. Cadastro x realidade. T/test_bob_dia_pago_se_contradiz.py:22-23,157-165; L:80,118,158.
+- Novo: se julgar ambos os pares no mesmo dia, conserva 438 sem corte. Descontos, intra e HE podem ficar indeterminados pela divergência de cadastro. C/pausa_janela.py:60-73,109-120; C/noturno.py:108-121; C/pontualidade.py:133-149.
+
+**5. Variante noturna do corte**
+
+- Regra: 12x36, 19h–07h, pausa 01h–02h, P=660. E 22h30, S 04h30, E 05h30, E 10h30. T=360+300=660, I, HE e descontos=0. N relógio=360 sem prorrogação ou 660 com prorrogação. Se reduzida, multiplicar por 8/7. T/test_bob_dia_pago_se_contradiz.py:24-26,169-187; L:85-86,118,158.
+- Novo: saída posicional depende da pausa reconhecida e da ligação à jornada. O teste antigo registra a divisão indevida do dia. Reprodução integral pela porta nova [nao verificado]. app/ponto/turnos.py:1003-1027,1563-1594.
+
+**6. Col627 — 18/12/2026, comp 12**
+
+- Regra: folga após plantão 12x36 de 18h56–06h56. E 07h06, S 13h03, E 14h03, S 19h, autorizada. FT=357+297=654; P, HE comuns, descontos e reflexo=0. app/docs/RELATO.md:7; anexo x_3; T/test_o280_fechamento.py:153-159.
+- Novo: paga FT=654 se o juiz separar a nova jornada. Sem prova da nova entrada, o vão de 10 minutos pode manter a jornada da véspera. app/ponto/turnos.py:393-405,1331-1349; C/he_diaria.py:160-193. Teste literal [nao verificado].
+
+**7. F2b — Jornada de 4h a 6h**
+
+- Caso proposto: CLT, 6x1, E 21h, S 03h, jornada bruta 360, decisão autorizada. Cadastro 60 marcado: T=360, gozo=0, I=60. Cadastro zero marcado: I=15. Cadastro 60 desmarcado e pausa declarada confirmada: T=300, I=0. N=300×8/7=342,857; HE e descontos=0. L:79-82; app/docs/PROMPTS.md:1221,3652.
+- Novo: já lê o cadastro e calcula o maior entre cadastro e piso. Testes das parcelas existem. C/intrajornada.py:30-60; T/test_v3_intrajornada_julgada.py:76-88. Pino antigo da releitura B:3764-3789.
+
+**8. F7e — Descanso gozado**
+
+- Regra: 5x2, 08h–17h, pausa 12h–13h, P=480. E 08h, S 15h30, E 16h, S 19h. Autorizado. T=450+180=630; gozo=30; I=60−30=30; HE50=630−480−30=120. Demais HE, N, FT e descontos=0. B:3936-3987; L:79-82.
+- Novo: reconhece gozo e suprime apenas o restante. Sem decisão, 120 ficam à espera. Prova parcial existente, em outra grade. C/intrajornada.py:26-29; C/he_diaria.py:212-244; T/test_v3_he_diaria_dos_julgados.py:133-139.
+
+**9. I28 — Minuto fora do marco**
+
+- Regra: 12x36, 19h–07h, P=720, E 18h51, S 07h04, E 07h32, S 07h43, sem decisão. Pares=733+11=744; base=720, pontas=24; HE50 paga=0. Com pausa e cadastro confirmados, espera=24. B:5457-5478,6754; L:117.
+- Novo: há recorte pela jornada; publicação da espera depende da devolução da pausa. Outras rubricas integrais [nao verificado]. C/pausa_janela.py:109-120; C/he_diaria.py:210-244.
+
+**10. B27 — Ordem das batidas**
+
+- Regra: 5x2, 08h–17h, pausa 12h–13h, P=480. Marcas 08h, 12h, 13h, 18h. Nas 24 permutações: T=240+300=540, gozo=60, I=0. Autorizada, HE50=60; sem decisão, espera=60. Demais HE e descontos=0. B:5558-5585; CLAUDE.md:39-45.
+- Novo ordena e deduplica as batidas. Existem teste de inversão e propriedade mensal; falta prova das 24 ordens na porta independente. C/dia_e_pares.py:22-27; B:6659-6660; T/test_o280_fechamento.py:217-222.
+
+Os outros nove pinos exercitam o motor velho: F2b, F10h (dois), F7g, F7c, A6, C6c, FN2 e FD6. Destino 13. B:1420,1748,1762,1997,2169,2373,3422,6432,6461.
+
+## 4. Leitores e escritores dos arquivos previstos
+
+| Arquivo | Chamadores e escritores relevantes |
+|---|---|
+| D | `handle`:80; testes T/test_v3_lavratura_dia.py:38 e T/test_s5b_porta_unica.py:59-72; escrita opcional de CSV D:711-715. |
+| S/espelho.py | app/ponto/views.py:166, app/api/views.py:1325; monta resposta em memória S/espelho.py:1399-1429. |
+| app/folha/export.py | app/folha/views.py:314; escritor da entrega app/folha/views.py:343-367. |
+| app/folha/services/rescisao_txt.py | app/folha/services/rescisao_veredito.py:213; escritor app/folha/services/rescisao_emissao.py:98-110. |
+| app/colaboradores/services/calendario.py | app/colaboradores/views.py:2269; contexto em memória no calendário:1130-1147. |
+| app/relatorios/cartao_pela_celula.py | S/espelho.py:1398-1406; modifica resumo em memória no cartão:396-412. |
+| app/relatorios/pdf_espelho.py | app/relatorios/services.py:72,110; registro auditável em app/relatorios/pdf_base.py:92-100,164. |
+
+Os escritores do dinheiro atual continuam em S/fechamento.py:1211-1217,1404-1424 e S/dia_pago.py:380-383. A 12 deve exercitar os leitores com objetos em memória.
+
+## 5. Perguntas de lei — zero
+
+L-033 e L-088 distinguem pausa faltante de entrada/saída faltante. L-084 e L-115 resolvem o corte e a saída posicional. L-031 responde a supressão. L-097 responde os minutos sem autorização. L:79-83,117-122,158.
+
+Os 60 de fábrica estão respondidos em app/docs/PROMPTS.md:1221,3652 e no aval QUATRO-LETRAS. As cinco respostas posteriores do aval JURIDICO-JA-RESPONDIDO dispensam novas perguntas. Pareceres externos [nao verificado].
+
+## 6. Cabe nos tetos?
+
+- **12a, 85/55:** orçamento proposto de 25 linhas para universo e mapeamento, 35 para comparação e donos, 25 para acumulador; 55 de testes. Cabe condicionado à disponibilidade das parcelas anteriores à supressão. Estimativa [nao verificado]. [nao verificado]
+- **12b, 75:** espelho 16, cartão 12, calendário 8, PDF 6, export 12, rescisão 21. Cabe condicionado à fotografia completa da 11b. Estimativa [nao verificado].
+- **Testes 150+20:** 105 para papéis, casos e propriedades, 45 para rescisão, 20 para as duas entradas escondidas. A suficiência ainda está [nao verificado]. [nao verificado]
+- Se estourar, retirar primeiro apresentação redundante da medida e testes duplicados. A procedência necessária aos papéis pertence à 11b. As curas pequenas seguem o aval MOTOR-NOVO-NAO-PARA (3). Provas obrigatórias permanecem. [nao verificado]
+- Depois da candidata pronta, a medida única, a prova de conservação nas quatro competências e o AVISO consolidado. O ensaio de volta segue pendente conforme x_2 [nao verificado].
+
+Nenhum arquivo alterado, teste executado ou banco consultado. O diretório é uma cópia sem metadados Git, portanto a identidade do hash indicado está [nao verificado]. [nao verificado]
 
 ## 02/01 15:06 · sessao 7ded822d431a · - · - · origem=Ronald (tmux)
 
@@ -916,122 +1116,4 @@ RESUMO: verde | divergencias 0 | observacoes 7 | proximo: seguir conforme decis�
 - **Degrau diário:** confirmado, 120 minutos. `app/ponto/calculador/periodo.py:170`; `app/ponto/calculador/he_diaria.py:140-151`.
 - **Reflexo do motor de hoje:** confirmado. A folga trabalhada fica em `periodos_ft`; as duas contas do reflexo somam `periodos`. `app/ponto/motor_calculo_v2.py:2948-2950,3101-3105,3974-3978`.
 
-## 02/01 12:42 · sessao c1a81f6ef565 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 7 | proximo: corrigir D1, entrada excluída, dia misto e espera parcial | onde: app/ponto/calculador/he_diaria.py:208
-
-**Cinco bloqueadores**
-
-1. **Minuto sem dono.** A pausa abaixo do piso integra o trabalho em `pausa_janela.py:104`, mas `_entrada_excluida` reconstrói o trecho pelos pares crus. Com entrada às 07h, pausa 07:20–07:30 e marco às 08h, perde 10 dos 60 minutos excluídos. Python puro confirmou 60 minutos à espera distribuídos sobre 50 minutos físicos. `noturno.py:65`, `he_diaria.py:69,94,142`.
-
-2. **Entrada excluída vira normal.** O ramo de classificação indisponível chama `_classifica` sem retenções. Python puro confirmou `normal`, `trabalhado=False`, das 07h às 08h. `noturno.py:127-128`, `he_diaria.py:105-117`.
-
-3. **Decisão errada por jornada.** O caso misto atribui `rs[0].decisao` a todas as jornadas. O próprio teste fornece primeira jornada recusada e segunda sem decisão. Ambas recebem recusa. `noturno.py:128`, `test_v3_he_diaria_dos_julgados.py:148-154`. [nao verificado]
-
-4. **O mês perde espera conhecida.** Uma jornada com quantidade indeterminada torna `pendente_min=None` para o dia inteiro. O fechamento descarta também a espera conhecida da outra jornada. Python puro confirmou FT de 240 minutos na lista e zero publicado à espera. `noturno.py:31,140`, `fechamento.py:63-68`. [nao verificado]
-
-5. **D1 — extra que nasceu sozinha.** A L-097 determina “nenhuma HE nasce sozinha”. A autorização pela escala exige extra declarada. O B09 tem zero minutos declarados. A conta é `540 × 8/7 − 480 = 137,142857`. São 120 a 50% e 17,142857 a 100% que deveriam esperar decisão. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:1103`, `test_v3_noturno_dos_julgados.py:29`, `test_v3_he_diaria_dos_julgados.py:64-72`.
-   - Alterar a condição de autorização em `he_diaria.py:208` e a expectativa do B09 em `test_v3_he_diaria_dos_julgados.py:67`. O parecer estabelece a unidade legal e o teto de 480. `app/core/regua_cct.py:447-449`.
-
-**Conferência dos demais pontos**
-
-- **Partição:** com cotas disjuntas, a pausa pronta do feriado conserva todos os minutos. Python puro confirmou 300 à espera + 60 indenizados = 360 trabalhados. `he_diaria.py:105-118,173-177`.
-- **Proporção:** o denominador de `_partes` conserva a cota ponderada. Meio segundo diurno mais meio noturno dá `0,5/60 + 0,5/60 × 8/7 = 0,017857142857`. Conferido em Python puro. Valor noturno `None` permanece `None`. `he_diaria.py:86-99`.
-- **Semana:** as peças diurnas e noturnas ficam separadas. Duas cotas físicas noturnas de 60 minutos retiram `120 × 8/7 = 137,142857` da semana, independentemente da unidade de pagamento diário. `ajustes_semanais.py:26-40`.
-- **Descanso, E1:** com consulta indisponível e quantidade conhecida, antes a exclusão legal abrangia os 60 minutos retidos. Agora abrange os 20 à espera. `(2420−20)/6 = 400`, contra `(2420−60)/6 = 393,333333`. `ajustes_semanais.py:120-124,161`. Com quantidade indisponível, permanece zero conhecido à espera e a semana em dúvida, conforme `ajustes_semanais.py:81-94`.
-- **E2:** a pausa ocupa parte da ponta recusada. `330+270/7+2280−2520−60 = 68,571429`. `he_diaria.py:114-117,235-237`.
-- **E3:** espera de 60 das 05h às 06h, zero noturnos, indenização dentro da grade. `he_diaria.py:111-114,139-147`. O caso original de 45 minutos [nao verificado].
-- **E4:** os casos simples conservam 480 trabalhados e 60 excluídos noturnos à espera. A mudança do teste às 07h está correta: 60 à espera, zero noturnos. `noturno.py:60-67`, `test_o280_fechamento.py:209,240-244`. Ressalva do bloqueador 1. [nao verificado]
-- **E5:** `120+0,5/60 = 120,008333333`. O filtro mensal considera o total diário e mantém a fração. `fechamento.py:67-68`. Ressalva do bloqueador 4.
-- **Feriado:** a soma das rubricas principais usa HE50 + HE100 + FT. HE100-feriado é subtotal de HE100. O teste existente exige 480 em ambas. `he_diaria.py:74-81`, `test_o280_fechamento.py:196-197`. [nao verificado]
-
-**Leitores da lista**
-
-- Semana, descanso e mês deixaram de remontar intervalos. `ajustes_semanais.py:26,118`, `fechamento.py:63`.
-- `_dentro`, `_fora` e `_unir` continuam em `noturno.py:44-67,105-136` para fabricar e distribuir os trechos. `_unir` também serve à composição dos pares em `pausa_janela.py:104,108` e à pontualidade em `pontualidade.py:108,116`. Os testes usam a união em `test_v3_ajustes_semanais.py:133,140,198-200`. [nao verificado]
-
-**Fila 7**
-
-- D2, D3, D4 e D5, para decisão do Ronald, conforme x_5. `ajustes_semanais.py:110,120,161`.
-- Limiar `1e-7`: vale em segundos. Preserva meio segundo e até um microssegundo, mas aceita resíduo de 0,2 microssegundo, que `timedelta` arredonda a zero. `pontualidade.py:73`, `he_diaria.py:31-33,48-50`.
-- Reforçar a prova de propriedade. `_classifica` aceita cota paga e espera sobrepostas, duplicando os trechos em Python puro. Alcance pelos chamadores normais [nao verificado]. `he_diaria.py:107-112`.
-- Cota vazia com valor positivo perde o valor em `_partes`. Alcance pelo fluxo normal [nao verificado]. `he_diaria.py:86-99`.
-
-**Teto:** 170/280 de produto e 121/340 de teste, conforme x_3. Independência da contagem e origem Git do B09 [nao verificado], pois a cópia não contém `.git`. Zero `except` e `fallback` novos no patch fornecido. O retorno silencioso de `_retidos` ganhou um novo uso problemático, conforme bloqueador 1. `he_diaria.py:69,137`. [nao verificado]
-
-Suíte, mutantes e incidência em produção [nao verificado]. [nao verificado]
-
-## 02/01 12:28 · sessao 6808d6fdc9ed · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_v3_he_diaria_dos_julgados.py:64
-
-O diff da O280 está na cópia, nos oito arquivos autorizados, sem commit. A conferência de sintaxe passou. Suíte e mutantes [nao verificado], conforme o rito de certificação. [nao verificado]
-
-## R-1 a R-8
-
-| Regra | Construção | Testemunha |
-|---|---|---|
-| R-1 | Lista única de trechos do dia | `he_diaria.py:102` |
-| R-2 | Partição física com jornada, destino e decisão | `he_diaria.py:84` |
-| R-3 | Espera líquida separada da compensação | `he_diaria.py:134` |
-| R-4 | Extra paga e espera ocupam seus trechos antes da indenização | `he_diaria.py:102` |
-| R-5 | Semana, descanso e mês leem os trechos | `ajustes_semanais.py:26`, `:118`, `fechamento.py:63` |
-| R-6 | Respostas anteriores preservadas, inclusive a exceção D1 abaixo | `he_diaria.py:208` |
-| R-7 | Leitores dos testes migrados e controle de conservação acrescentado | `test_v3_ajustes_semanais.py:132`, `test_v3_noturno_dos_julgados.py:173` | [nao verificado]
-| R-8 | Comparações e seleção de frações por `sobra` | `he_diaria.py:62`, `fechamento.py:67` |
-
-**D1:** o teste `test_B09_regua_legal_do_partido` exige 120 + 17,142857 minutos pagos sem decisão. Conservei essa resposta conforme a exceção expressa de R-6. Acrescentei o controle da recusa. `test_v3_he_diaria_dos_julgados.py:64`. [nao verificado]
-
-**E4:** uma expectativa existente afirmava dúvida noturna para a entrada excluída das 07 às 08. Foi corrigida para zero minutos noturnos à espera, pois pertence ao mesmo defeito E4. `test_o280_fechamento.py:209`.
-
-## Estruturas retiradas
-
-- `HE.retidos`, `HE.esperas` e `TrabalhoSemana`.
-- `Noturno.pendentes` e `Noturno.esperas`.
-- A segunda seleção de minutos indenizados.
-
-Os totais diários e `cotas` são projeções dos trechos. A semana, o descanso e o mês consomem essa mesma publicação. `noturno.py:11`, `:24`, `ajustes_semanais.py:26`, `:118`, `fechamento.py:63`. O comando `diff_calculador` continua lendo o fechamento em `diff_calculador.py:74`.
-
-## Sete casos
-
-| Caso | Resposta esperada | Teste | [nao verificado]
-|---|---|---|
-| 1 | Descanso 400 e 411,428571 | `test_v3_ajustes_semanais.py:293` |
-| 2 | HE semanal 68,571429 | `test_v3_ajustes_semanais.py:309` |
-| 3 | Espera 60, noturnos à espera zero | `test_o280_fechamento.py:234` |
-| 4 | Trabalho 480, espera 60, todos noturnos | `test_o280_fechamento.py:240` |
-| 5 | 120 a 50%, 0,5 segundo a 100% | `test_o280_fechamento.py:220` |
-| 6 | Extra semanal, base e reflexo zero. Controle | `test_v3_ajustes_semanais.py:314` |
-| 7 | Conservação dos trechos nas quatro decisões | `test_v3_noturno_dos_julgados.py:193` |
-
-Resultado da execução na BASE e na cópia [nao verificado].
-
-## Seis defeitos a plantar
-
-| Regra | Local | Troca literal |
-|---|---|---|
-| R-2 | `he_diaria.py:89` | `(False,_fora(q.trechos,trabalho))` → `(False,())` |
-| R-3 | `ajustes_semanais.py:120` | `q.destino in ('paga','espera')` → `q.destino in ('paga','espera','compensa_atraso')` |
-| R-4, recusa | `he_diaria.py:235` | `pontas = _dentro(livres,ponta)` → inserir antes `livres = _fora(livres,_pausa(livres,indenizado or 0,janela))` |
-| R-4, espera | `he_diaria.py:136` | `candidatos = _unir((*retidos,*excluidos))` → `candidatos = _fora(_unir((*trabalho,*excluidos)),_pausa(trabalho,indenizado or 0,janela))` |
-| R-5 | `fechamento.py:67` | `elif sobra(n.pendente_min or 0):` → `elif sobra(minutos):` |
-| R-6 | `he_diaria.py:208` | `(autorizada or legais and not negada)` → `(autorizada or legais)` |
-
-O mutante R-2 também deve derrubar o caso 4. A morte dos mutantes está pendente de certificação [nao verificado].
-
-## Teto
-
-Contagem pelo `git diff --numstat` contra a BASE informada.
-
-| Categoria | Entraram | Teto |
-|---|---:|---:|
-| Produto | 170 | 280 |
-| Testes | 121 | 340 | [nao verificado]
-
-- `except` novos no diff = **0**.
-- `fallback` novos no diff = **0**.
-- Perguntas de lei = **0**.
-
-A homologação da cura permanece com o Code e o opus verificador.
-
-_3636 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
