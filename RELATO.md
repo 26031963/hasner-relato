@@ -33855,3 +33855,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:34 PUXADA PILULA-UMA-MEDIDA -> próxima vaga: última volta do calendário da pessoa (construtor_cal2), seis pontos, V-1 a V-6.
 - 01:34 Ordem do c80 ensaiada no topo do c79: Uniformes, Validar, Uniformes no celular, lote 1 e lote 7 da pirâmide; o conteúdo de cada uma igual ao provado; Validar antes de Uniformes no celular porque as duas mexem na mesma página.
 - 01:36 superado O280 ensaio_f11c/r.rc (01:34 rc=0): o ensaio mostrou que o defeito é mais largo: qualquer dia com atraso e saída tardia recusada devolve à semana os minutos da saída (L-097); ensaio_f11c2 tenta a cura na forma certa.
+- 01:39 colhido GESTAO-DE-CAMPO-CELULAR medida_telas/r.rc (01:37 rc=0): dez fotos de Validar a 375, antes e depois, vistas; o rótulo Lugar da equipe encosta no botão de aproximar do mapa, vai à lista da obra.
+- 01:39 colhido O280 ensaio_f11c2/r.rc (01:37 rc=0): uma linha cura a classe (atraso mais saída tardia recusada); falta o mesmo caso em feriado recusado, mais umas poucas linhas; as outras 63 conferências seguem verdes.
+- 01:39 colhido PIRAMIDE-DOS-JUIZES construtor_lote3/r.rc (01:36 rc=0): lote 3 (Holerites) construído, 45 de 45 de produto e 90 de 90 de teste; prova r_lote3 larga.
+- 01:39 colhido PIRAMIDE-DOS-JUIZES verif_lote2/r.rc (01:36 rc=0): bloqueia 0, fila 6; segunda volta com L-3, L-5 e a frase da mensagem.
+- 01:39 colhido PIRAMIDE-DOS-JUIZES verif_lote7/r.rc (01:37 rc=0): bloqueia 1, passo que sai dobrado quando pendurado em dois inícios; cura na segunda volta.
+- 01:39 colhido PILULA-UMA-MEDIDA verif_posto1/r.rc (01:34 rc=0): bloqueia 2 na gaveta do posto, o foco que se perde quando a lista se redesenha e os avisos compridos que escondem a gaveta; segunda volta.
+- 01:40 PUXADA PILULA-UMA-MEDIDA -> próxima vaga: segunda volta da gaveta do posto (construtor_posto2), foco e avisos. PUXADA PIRAMIDE-DOS-JUIZES -> vaga seguinte: segunda volta de Férias (construtor_lote2c), L-3 e L-5.
+- 01:40 Lote 7 da pirâmide curado na segunda volta: passo pendurado em dois inícios entra uma vez, 12 de 15 de produto e 25 de 25 de teste, bloco de hoje igual (82 linhas); prova r_lote7b e leitura verif_lote7b largas.
