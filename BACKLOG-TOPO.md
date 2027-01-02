@@ -40,11 +40,11 @@ lista — ela e o que esta EM PE._
 | **O29** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O30** | AUSENCIAS-DRAWER-E-LOTE | espera aval |
 | **O31** | ESTEIRA-RETA-FINAL | **recebido -- obra de ESTEIRA/FABRICANTE |
-| **O32** | ZUMBIDO | espera corte |
+| **O32** | 04:00 02/01 lote 74 | espera corte |
 | **O33** | FECHADA 01/01 15:40 | espera `!` |
-| **O34** | FATIA-ANCORA-ENVELHECE | espera corte |
+| **O34** | 04:00 02/01 lote 74 | espera corte |
 | **O35** | FECHADA 01/01 15:22 | espera `!` |
-| **O36** | PRONTA-QUE-NAO-POUSA | **NO AR** -- curado e no ar; o 1 item fi |
+| **O36** | 04:00 02/01 lote 74 | **NO AR** -- curado e no ar; o 1 item fi |
 | **O37** | UMA-FOLGA-NAO-APAGA-A-FASE-DO-12X36 | espera `!` |
 | **O38** | FECHADA 01/01 15:40 | espera corte |
 | **O39** | ESPERA PALAVRA 01/01 15:22 | **FRENTE DA FILA** |
@@ -67,7 +67,7 @@ lista — ela e o que esta EM PE._
 | **O56** | FECHADA 01/01 15:22 | nao comecado |
 | **O57** | ESPERA PALAVRA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O58** | ESPERA PALAVRA 01/01 15:22 | espera aval |
-| **O59** | ABSORVIDA pela UI-RESCISAO (COMPLEMENTO-DESLIGAR-1311 13/11) | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O59** | 04:00 02/01 lote 74 | espera aval |
 | **O60** | FATIA DA O280 01/01 15:22 | espera `!` |
 | **O61** | CANCELADA 27/09 09:4x pelo corte "competencia paga fora do sistema" | espera `!` |
 | **O62** | FECHADA 01/01 15:41 | espera corte |
@@ -99,7 +99,7 @@ lista — ela e o que esta EM PE._
 | **O87** | ESPERA ! 01/01 15:41 | espera `!` |
 | **O88** | LISTA AO DP 01/01 15:41 | espera corte |
 | **O89** | FECHADA 01/01 15:41 | espera `!` |
-| **O90** | O PLACAR DO TICKETS GUARDA O HASH DO ULTIMO PUSH, ENTAO NASCE VELHO | espera corte |
+| **O90** | 04:00 02/01 lote 74 | espera corte |
 | **O91** | FECHADA 27/09 10:3x pelo corte "nao instala" | espera `!` |
 | **O92** | PREVISTO DO DIA EM LOTE | **livre, pequena e de caminho quente** |
 | **O93** | FECHADA 01/01 15:41 | espera aval |
@@ -108,7 +108,7 @@ lista — ela e o que esta EM PE._
 | **O96** | PAUSA MAXIMA E CADASTRO DA ESCALA, nao constante de classe | espera `!` |
 | **O97** | SELO VAZIO DESDE 30/06 | **FECHADA 30/09 21:1x -- os DOIS selos v |
 | **O98** | ESPERA PALAVRA 01/01 15:22 | espera aval |
-| **O99** | VERDADE-NAO-E-INCOMODA | espera `!` |
+| **O99** | 04:00 02/01 lote 75 | espera `!` |
 | **O101** | A TRILHA DA ISENCAO E ENGOLIDA EM SILENCIO | espera aval |
 | **O102** | FECHADA 01/01 15:31 | **FECHADA 30/09 22:3x** |
 | **O103** | FECHADA 01/01 15:30 | espera `!` |
@@ -139,7 +139,7 @@ lista — ela e o que esta EM PE._
 | **O128** | FECHADA 01/01 15:31 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O129** | DECLARAR O WIZARD DE ESCALA. | fila 1, atras da O127. **Nao e fatia de  |
 | **O130** | FECHADA 01/01 15:31 | espera `!` |
-| **O131** | UM CARREGADOR DE CANDIDATOS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O131** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O132** | A MEDIDA QUE AGENDA O CRON NAO SE DEFENDE DE SI | espera `!` |
 | **O133** | CLEAR-NO-MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O134** | ESPINHA-ANTES-DA-UI | espera corte |
@@ -149,7 +149,7 @@ lista — ela e o que esta EM PE._
 | **O138** | DADO DERIVADO DO GIT NAO SE GRAVA EM ARQUIVO QUE VAI NO PUSH | fila 2, raia `wt-ui` nao serve (e `bin/` |
 | **O139** | PAPEL-PRAZO | espera corte |
 | **O140** | 01/01 15:30 | espera `!` |
-| **O141** | K4 BAIXA CONFORME, K1 GANHA O CRIVO, K6 GANHA DEFINICAO | espera corte |
+| **O141** | 04:00 02/01 lote 75 | espera corte |
 | **O142** | `turnos_do_colab` RESPONDE DIFERENTE CONFORME A JANELA, e os 33 dia-colab sao isso | espera corte |
 | **O143** | DIA COM BATIDA REAL E SEM VINCULO QUE O CUBRA E DONO CADASTRO, nao ESTRUTURA | **NO AR** 14/12 02:23 em dfbbb4289: list |
 | **O144** | O DIA QUE CONTA PARA OS 15 DA EMPRESA E O DECORRIDO, NAS DUAS TELAS | ABERTA. Falta provar o irmao `absenteism |
@@ -168,23 +168,23 @@ lista — ela e o que esta EM PE._
 | **O157** | ART.130 LE O CATALOGO, NAO UM LITERAL | fila 1, atras do item em curso. Toca DIR |
 | **O158** | ORDEM-VIVA-TOPO E AUTORIDADE | espera corte |
 | **O159** | FECHADA 01/01 15:40 | espera `!` |
-| **O160** | ARVORE-SEM-CONFLITO: O DEPLOY RECUSA ARVORE QUEBRADA | tail -3 && bin/deploy.sh` -- o pipe entr |
+| **O160** | 04:00 02/01 lote 75 | tail -3 && bin/deploy.sh` -- o pipe entr |
 | **O161** | a linha do tipo PAI nao tem Editar nem Copiar | **fila 2 (UI), raia `wt-ui`** -- registr |
 | **O162** | ESPERA PALAVRA 01/01 15:40 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O163** | ESMERIL DA FAMILIA AUSENCIA, o SEXTO BANCO | espera aval |
 | **O164** | RAIA-CHAMADO VOLTA A CONSTRUIR: os 60 pontos do escritor unico | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O165** | OS 39 .py DA RAIA-CHAMADO QUE NAO SAO AUTH PODEM POUSAR SOZINHOS? | **censo somente-leitura aberto 03/10 23: |
-| **O166** | O139 NO CODIGO: o papel `prazo` nasce em `config/crons.py::PAPEIS` | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O166** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O167** | FECHADA 01/01 15:40 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O168** | A GUARDA DE CONVERSA VALE NO EVENTO, NAO SO NA VARREDURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O169** | O CHAMADO DE CLUSTER MORRE POR IDADE, NAO POR LASTRO -- E ISSO E LEI NA MESA DELE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O170** | JUIZ-DE-CHAMADO: OS 12 GANCHOS, COM OS 4 PRE-REQUISITOS NA FRENTE | espera corte |
+| **O170** | 04:00 02/01 lote 75 | espera corte |
 | **O171** | FECHADA 01/01 08:43 | espera corte |
 | **O172** | FECHADA (lote 22, 09:14 01/01). | achado de carona do O142, **nao tocado** |
 | **O173** | O SELO DO IMPORT TARDIO TEM A DIRECAO INVERTIDA | **O RED DELE MORREU NO DEPLOY DAS 10:02* |
 | **O174** | CRON E WORKER SAO DOIS SISTEMAS ENTRE UM DEPLOY E OUTRO, e isso nao esta escrito | achado 04/10 01:5x |
 | **O175** | O BACKFILL DO NUCLEO NAO TEM GUARDA DE COMPETENCIA EXPORTADA | espera `!` |
-| **O176** | "O ROTULO ESTA NUM TITULO" NAO RESPONDE "ESTA FATIA SUBIU" | medido 04/10 02:5x, **0 dano hoje**: dos |
+| **O176** | 04:00 02/01 lote 75 | medido 04/10 02:5x, **0 dano hoje**: dos |
 | **O177** | A SEGUNDA PAUSA SOMA DINHEIRO EM DOIS SITIOS QUE A FATIA DEIXOU DE FORA | nascido 04/10 03:1x da entrega da raia.  |
 | **O178** | A ROTA DE "CADASTRO" E "BATIDA" DA L-099 E UM SILENCIO, MEDIDO | espera aval |
 | **O179** | A FORMA INVERSA DO `cadastro_zero`: PREVISTO ALTO E TRABALHADAS ZERO | ABERTA, nao medida ate a causa. Dono ain |
@@ -198,10 +198,10 @@ lista — ela e o que esta EM PE._
 | **O187** | MAPA-QUEM-LE: o MAPA lista, por campo de ata/fechamento, quem LE | espera corte |
 | **O188** | SELO-DE-PENDENTE-POR-CHAMADA: o selo de PENDENTES casa FRASE LITERAL, e renomear passa por | **REGISTRADO, NAO CONSTRUIR** -- fila 2, |
 | **O189** | MEDE-OS-73-DE-ATA-ZERO | espera corte |
-| **O190** | O VIGIA PERIODICO E CEGO AO NUCLEO. | fila 2, depois do pouso do `cert-ast` |
-| **O191** | A PALAVRA SEM NUMERO, E O ZERO DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O190** | 04:00 02/01 lote 75 | fila 2, depois do pouso do `cert-ast` |
+| **O191** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O192** | A COPIA E DOS DOIS PROJETOS, OS TRES `--tmpfs` SAO DE UM | **ABERTA, e PERTENCE AO POUSO DO `cert-a |
-| **O193** | O ALARME `vigia_sem_efeito` NAO MIGROU PARA A PAUSA COM DONO | espera corte |
+| **O193** | 04:00 02/01 lote 75 | espera corte |
 | **O194** | ESPERA PALAVRA 01/01 15:41 | espera aval |
 | **O195** | FECHADA 01/01 15:41 | espera `!` |
 | **O196** | FECHADA | **registrado, nao construido** -- a orde |
@@ -214,16 +214,16 @@ lista — ela e o que esta EM PE._
 | **O204** | HORA-DO-APARELHO-LIDA-COMO-DATA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O205** | O GATE TEMPORAL REVERTE POR ARQUIVO E NAO OLHA A ARVORE DEPOIS | **fila 2 -- e INSTRUMENTO**, e a L-105 m |
 | **O206** | PAINEL-OFERECE-COBRAR-NAO-REABRIR | espera `!` |
-| **O207** | VINCULO-INICIO-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O207** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O209** | FECHADA 01/01 15:41 | espera `!` |
 | **O210** | FECHADA 01/01 15:41 | espera corte |
 | **O211** | FECHADA 01/01 15:30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O212** | O INCREMENTAL DA SOMBRA NAO FECHA A FK DO CADASTRO | **fila 2, pouso de INSTRUMENTO proprio** |
 | **O213** | O TIPO DERIVADO DO MOTIVO DISCORDA DO TIPO DA ATA NO MESMO MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O214** | HE-DECISAO-EM-ESCALA | espera `!` |
-| **O215** | PAUTA-DP-09-RELAVRATURA: O NUMERO DO DOMINIO, TXT x TXT | espera corte |
+| **O215** | 04:00 02/01 lote 75 | espera corte |
 | **O216** | O NUMERO DA L-103 SE REPUBLICA COM O JUIZ CURADO | **sem portao** -- conta e publica, PRE-A |
-| **O217** | A LAVRATURA NAO E PONTO FIXO: relavrar de novo muda o numero | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O217** | 04:00 02/01 lote 75 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O218** | BATERIA-DA-LAVRATURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O219** | REGRA-NA-IMPRESSAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O220** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -255,7 +255,7 @@ lista — ela e o que esta EM PE._
 | **O246** | LISTA AO DP 01/01 15:51 | espera corte |
 | **O247** | FECHADA 01/01 15:51 | espera corte |
 | **O248** | JUIZ-DIA-ENCERRADO | espera corte |
-| **O249** | JUIZ-PAR-COMPLETO | espera aval |
+| **O249** | 04:00 02/01 lote 75 | espera aval |
 | **O250** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O251** | BO-PREVIA-E-CAMPO-SEM-TELA | **RED antes em cada um; nenhuma lei nova |
 | **O252** | FILA DA AEJ-GERADOR 01/01 15:51 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
@@ -269,7 +269,7 @@ lista — ela e o que esta EM PE._
 | **O260** | FECHADA 01/01 15:51 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O261** | FECHADA 01/01 15:51 | espera `!` |
 | **O262** | FECHADA 01/01 15:50 | espera `!` |
-| **O263** | NOTURNO-NO-SITIO-UNICO | espera `!` |
+| **O263** | 04:00 02/01 lote 75 | espera `!` |
 | **O264** | INTERMITENTE-EM-FERIADO | espera `!` |
 | **O265** | FOTO-PELO-DIA-ENCERRADO | espera corte |
 | **O266** | FECHADA 01/01 15:50 | espera corte |

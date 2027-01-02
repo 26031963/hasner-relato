@@ -34044,3 +34044,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:00 colhido ENTRADA-LOTE74-0201 r.rc (03:57 rc=0): dezesseis linhas lidas, nenhuma obra nova; dez fechadas, uma espera número da sonda
 - 04:00 colhido ENTRADA-LOTE75-0201 r.rc (03:57 rc=0): dezessete linhas lidas e fechadas, nenhuma obra nova
 - 04:00 colhido PIRAMIDE-DOS-JUIZES final/laudo_juiz2.md: leitura final das datas da ausência APROVADA, bloqueia 0, fila 6; a medida de folha do c81 cobre o pedido de folha igual
+- 04:02 colhido CENTRAL-DE-ACAO-LISTA-F5 c80/rodada_a/suite/r.rc (04:01 rc=0): suíte inteira verde na árvore do c79 com o c80 juntos; falta só o teste novo entrar
+- 04:02 colhido AEJ-GERADOR construtor_vigia1/r.rc (04:01 rc=0): contagem do livro no vigia da manhã entregue; conferir teto, commit e prova
+- 04:02 colhido PIRAMIDE-DOS-JUIZES construtor_juiz5/r.rc (03:58 rc=0): lista certa dos juízes, 31 de 60 de produto e 60 de 60 de teste; mapas refeitos; segue para commit e prova
+- 04:04 colhido ENTRADA-LOTE76-0201 r.rc (04:03 rc=0): dezesseis linhas lidas, nenhuma obra nova; nove fechadas, quatro na lista do DP ou da dona, o resto espera palavra
+- 04:04 DESPACHO PIRAMIDE-DOS-JUIZES: prova da lista certa, dez defeitos plantados, r_juiz5 -> pistas
+- 04:04 DESPACHO AEJ-GERADOR: prova da contagem no vigia, sete defeitos plantados, r_livrov2 -> pistas
+- 04:05 DESPACHO PIRAMIDE-DOS-JUIZES: leitura da lista certa (verif_juiz5) -> Codex, espera a prova verde e a bateria do c78
+- 04:05 DESPACHO AEJ-GERADOR: leitura da contagem no vigia (verif_livrov2) -> Codex, espera a prova verde e a bateria do c78
