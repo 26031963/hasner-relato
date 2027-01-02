@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 05:53** · publicado em **02/01/2027 05:53** (UTC-3)
+> Ultima resposta processada: **02/01/2027 05:55** · publicado em **02/01/2027 05:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 05:55 · sessao 632df7f3f643 · - · - · origem=Ronald (tmux)
+
+- **874 — FECHAR.** Docstring incorreta persiste, mas os testes verificam corretamente a marca: `app/escala/tests/test_editor_calendario_tres_grades.py:17,94-112`; `app/templates/escala/folga_calendario_editar.html:47`. Sem dano produtivo medido.
+- **876 — FECHAR como obra.** O selo omite o autor da validação vigente. A autoria existe no ato e na trilha. `app/templates/chamados/partials/modal_fio.html:217,229`; `app/chamados/models.py:4239-4257`; `app/chamados/services/validacao.py:923-927`. Sem vaga ou dano medido, conforme BACKLOG:876.
+- **879 — JA FAZ.** Projeções, padrão e link implementados em `app/colaboradores/views.py:358-394` e `app/templates/colaboradores/partials/painel_vinculo.html:207-224`.
+- **882 — FECHAR.** Falta trilha geral de criação, cópia e exclusão. Existe trilha para exceções de carga e regenerações. `app/escala/services/cadastro_tipo.py:392-421,469-489,508-535`; `app/ponto/portas/celula.py:466-484`. Medida de 12/12 abaixo do limite, BACKLOG:882.
+- **888 — JA FAZ.** Trilha normal e comentário corrigidos em `app/colaboradores/services/vinculo.py:1166-1200` e `app/escala/regua_defesa.py:578-583`. Falha de auditoria excepcional ainda pode ser absorvida em `app/core/observ.py:94-139`, sem dano produtivo comprovado.
+
+Consultas e referências complementares enviadas ao agente principal. Nenhuma obra independente recomendada nesses cinco itens.
 
 ## 02/01 05:53 · sessao db94fb582861 · - · - · origem=Ronald (tmux)
 
@@ -729,14 +739,4 @@ TETO — 25 linhas de produto, 15 de teste, uma volta. Proposta conforme CLAUDE.
 - Item (6) exige rever (1), (3) e (5) na próxima colheita de verificador de obra de produto com passo nas últimas 24 horas, ou quando ganhar vaga (`CLAUDE.md:284-289`).
 - Leis aplicáveis L-001, L-002, L-005 e L-105 (`app/docs/LEIS.md:59-60,63,133`). Nenhuma pergunta de lei nova identificada.
 
-## 02/01 05:13 · sessao 8c8feee50e38 · - · - · origem=Ronald (tmux)
-
-A leitura confirma o defeito registrado em `app/docs/BACKLOG.md:3403` e `app/core/juizes.py:501`. A autoridade é `_F2`, `fatos_do_dia`, registrada em `app/core/juizes.py:171,323`.
-
-A saída proposta é **FATIA DE PIRAMIDE-DOS-JUIZES**, com teto de 90 linhas de produto, 100 de teste e duas voltas. A estratificação da competência inteira e anterior permanece [nao verificado]. [nao verificado]
-
-A cura envolve alimentar o mesmo predicado de feriado em lote, aproveitar `vinculos_dos_dias` (`app/escala/alimentacao.py:354`), `disputas_do_chamado_em_lote` (`app/chamados/services/fio.py:167`) e julgar as perguntas carregadas via `sem_veredito_entre` (`app/chamados/models.py:2119`), com tranca em lote (`app/chamados/juizes.py:1335`).
-
-O RED deve distinguir plantão previsto no feriado de feriado que suprime trabalho, usando a lei já selada em `app/ponto/tests/test_a2_precedencia.py:278-330`, e impedir consultas por chamado na partição (`app/chamados/services/fila_por_causa.py:207-229`). A troca exige baixar o leitor pendente pelo contrato em `app/ponto/tests/test_contract_juiz_feriado.py:38-53`.
-
-_3433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
