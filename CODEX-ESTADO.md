@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:20** · publicado em **02/01/2027 00:20** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:22** · publicado em **02/01/2027 00:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:22 · sessao b672695032a4 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
+
+RESUMO: [nao verificado] | fila [nao verificado] | proximo: verificar a cópia e o resultado dos nove testes | onde: app/core/tests/test_contract_template_bem_formado.py:202
+
+A leitura independente da cópia ainda não foi realizada. O material fornecido permite identificar a intenção das correções, mas a aprovação da obra permanece [nao verificado].
 
 ## 02/01 00:20 · sessao 941e481754f9 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1225,57 +1231,4 @@ Casos propostos por leitura. Execução e ocorrência em produção [nao verific
 
 Inventário de testes, guardas, proposta de RED e dez defeitos plantados entregue ao agente principal com referências. A leitura confirmou os contratos de preservação do formulário, CPF, direitos, confirmação de desligamento e cascata CSS. Nenhuma suíte executada, nenhum arquivo gravado. [nao verificado]
 
-## 01/01 23:59 · sessao a32cda4e70c4 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir trava e tres cacas | onde: app/docs/LEIS-UI.md:222
-
-**a) Conferência por item**
-
-- **(1) Verde.** A L13 prevê preencher a lista após aprovação. A peça própria inclui teste, atendendo à L-106. app/docs/LEIS-UI.md:216-227; app/docs/LEIS.md:134.
-- **(2) Verde.** A caça e o destino dos achados respeitam o escopo literal e a triagem. CLAUDE.md:170-177. [nao verificado]
-- **(3) Verde.** Os três defeitos do calendário estão demonstrados. O período e seus destinos podem sair prontos do serviço. app/templates/colaboradores/calendario_partial.html:43-67; app/colaboradores/services/calendario.py:415-451.
-- **(4) Verde.** A moldura do posto e a correção de `badge-info` têm autorização expressa no aval fornecido. app/static/css/hasner-ponto.css:440-487,590-593.
-- **SO REGISTRAR — Verde.** A classe e os destinos dos relatórios conferem. app/static/css/hasner-ui.css:1391; app/docs/BACKLOG.md:3045-3046,3141,3604.
-
-**b) LEIS-UI**
-
-- L1–L7 continuam exigindo fonte única, ações verdadeiras, retorno de ações lentas e filtros coerentes. app/docs/LEIS-UI.md:12-85.
-- L8–L11 preservam diálogos da casa, ícones e medidas. app/docs/LEIS-UI.md:87-201.
-- L12 e L13 permitem as mudanças expressamente pedidas neste aval. app/docs/LEIS-UI.md:203-227.
-
-**c) As dez aprovações e suas provas existentes**
-
-As frases abaixo vêm dos avais fornecidos. Os caminhos indicam as provas encontradas na cópia.
-
-| Tela | Frase de aprovação | Prova |
-|---|---|---|
-| Painel Situacional | “no Painel Situacional: aprovada” — DUAS-RESPOSTAS | app/docs/CORTES.md:4896; app/core/tests/test_modelo_da_casa.py:85 |
-| Ausências com gaveta | “a gaveta da Ausencia” — SUPERVISOR, (9) | app/core/tests/test_modelo_da_casa.py:88; app/ponto/tests/test_smoke_gaveta_ausencia.py:186 |
-| Colaboradores | “a lista de Colaboradores” — SUPERVISOR, (9) | app/colaboradores/tests/test_lista_no_modelo.py:60 |
-| Gaveta da ficha | “a gaveta da ficha” — SUPERVISOR, (9) | app/colaboradores/tests/test_gaveta_da_ficha.py:93 |
-| Ficha completa | “a ficha completa” — SUPERVISOR, (9) | app/colaboradores/tests/test_ficha_no_modelo.py:50 |
-| Postos | “Postos, Configuracoes e o chamado aberto estao aprovadas” | app/colaboradores/tests/test_postos_no_modelo.py:70 |
-| Configurações | Mesma frase — TRES-TELAS-APROVADAS | app/core/tests/test_configuracoes_no_modelo.py:29 |
-| Chamado aberto | Mesma frase — TRES-TELAS-APROVADAS | app/chamados/tests/test_chamado_no_modelo.py:88 |
-| Central | “Central e Vincular Colaboradores eu aprovo agora” — x_1 | app/core/tests/test_modelo_da_casa.py:91 |
-| Vincular Colaboradores | Mesma frase — x_1 | app/core/tests/test_modelo_da_casa.py:94 |
-
-**d) VEZ, TETO e emendas**
-
-- VEZ correta conforme o corte fornecido. Preserva a vaga do motor e o comboio montado. CLAUDE.md:212-215.
-- TETO correto — 10/40, uma volta; 100/150, 90/110 e 110/110, duas voltas cada. Adicional de 20/30 por peça somente para defeitos da caça, conforme x_1. CLAUDE.md:277-281.
-- Emendas corretas e restritas ao calendário e à gaveta do posto. app/docs/CORTES.md:4854,4866,5129,5140.
-
-**e) Mão única**
-
-- Rodei o juiz sobre os caminhos expressamente previstos. As três peças e a trava são mão dupla. Qualquer inclusão de teste sob `ponto/` ou `folha/` exige nova classificação e, sendo mão única, opus final. CLAUDE.md:163-177; bin/mao_unica.py:234-292.
-
-**Observações**
-
-1. Os dois anexos foram fornecidos no pedido. Seus arquivos e os avais mais recentes estão [nao verificado] na cópia. Os números de produção também estão [nao verificado].
-2. Ausências teve a volta pedida pela gaveta. O SUPERVISOR aprova expressamente a gaveta, e o aval atual inclui a tela inteira na lista. app/docs/CORTES.md:4896.
-3. A guarda já reprova nome sem prova. O vínculo das dez provas deve evitar execução duplicada. app/core/tests/test_modelo_da_casa.py:28-32,103-108,178-180.
-4. O B3 admite também liberação por ERRO-BOBO com outro opus independente. Aguardar Ronald é a opção mais restritiva. .claude/skills/paradas-e-avais/SKILL.md:20-31.
-5. O smoke do Ronald pode ocorrer depois do pouso, respeitando a exigência anterior ao push nas duas cascas. app/docs/LEIS.md:101.
-
-_3282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
