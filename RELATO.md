@@ -20326,6 +20326,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 04:57:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a12e1ffe15 (1310 car., na trilha privada)
+
 **02/01 04:50:47 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c0829c88b1 (287 car., na trilha privada)
 
 **02/01 03:57:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3542099918 (495 car., na trilha privada)
@@ -34061,3 +34063,18 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:15 DESPACHO ENTRADA-LOTE78-0201: releitura da fila antiga, quinze linhas de desligado, justificativa, par, férias e raio-x -> Codex, larga depois das leituras da lista certa e da contagem do vigia
 - 04:16 DESPACHO PIRAMIDE-DOS-JUIZES: construtor do lote 4, aposenta porta_alcancavel_do_dia e o comparador -> Codex, parado até a base do lote 5 provado; a linha de crons.py fica com a sessão
 - 04:18 colhido PIRAMIDE-DOS-JUIZES r_juiz5/r.rc (04:17 rc=0): lista certa dos juízes, três grupos de testes verdes e dez defeitos plantados pegos; base do lote 4 escrita
+- 04:56 colhido CENTRAL-DE-ACAO-LISTA-F5 c78/rodada_c/host/r.rc (04:50 rc=0): os 150 selos verdes, na árvore certa; o pouso espera o ensaio da sombra, que caiu às 01:38 no vigiar_fio_morto por falta de memória compartilhada no banco de ensaio (64 MB), sem erro de código
+- 04:56 colhido GESTAO-DE-CAMPO-CELULAR medida_uniformes/r.rc (04:52 rc=0): Uniformes no celular com 104 pessoas, abre em 0,08 s; cheia, 0,10 s
+- 04:56 colhido PIRAMIDE-DOS-JUIZES verif_juiz5/r.rc (04:53 rc=0): a lista certa tem um acerto da sessão, o corte no CORTES antes do pouso, e uma frase falsa na mensagem; nada no código
+- 04:56 colhido ENTRADA-LOTE74-0201 sonda2/r.rc (04:53 rc=1): zero pessoas com vínculos sobrepostos; caixa de hora extra 100% usada 4 vezes, a última em 06/11; nenhuma empresa com corte 0 ou 2; a gaveta de feriado passou de 170 s e falta
+- 04:56 colhido AEJ-GERADOR verif_livrov2/r.rc (04:54 rc=0): um bloqueio que só existe no papel, triado; fila 3
+- 04:56 colhido PIRAMIDE-DOS-JUIZES medida_lote6/r.rc (04:54 rc=0): célula, rubrica e quem já bateu iguais antes e depois, na sombra
+- 04:58 colhido PIRAMIDE-DOS-JUIZES medida_juiz2/r.rc (04:57 rc=0): mesmos dias de ausência por pessoa em 10/2026, 11/2026, 12/2026 e 01/2027, antes e depois
+- 04:58 DECIDIDO (PARADA 5) CENTRAL-DE-ACAO-LISTA-F5: o ensaio da sombra se refaz pelo comando da casa, sem --sem-sombra; a consulta que caiu chega a 49,5 MB dos 64 do banco de ensaio, e estoura conforme a hora. O conserto do limite em bin/sombra_db.sh vira fatia própria; a medida de folha do c81 espera o ensaio
+- 04:58 DESPACHO PIRAMIDE-DOS-JUIZES: leitura final da lista certa (final/q_juiz5.md) -> opus
+- 04:58 DESPACHO AEJ-GERADOR: leitura final da contagem do vigia (final/q_livrov2.md) -> opus
+- 05:02 RECEBIDO RETOMA-VAGA (duas vezes) e COLHE-AUTO, repetidos: tudo colhido, vagas cheias, espera rearmada
+- 05:02 colhido ENTRADA-LOTE77-0201 r.rc (04:59 rc=0): 14 linhas marcadas no BACKLOG, nenhuma obra
+- 05:02 colhido ENTRADA-LOTE78-0201 r.rc (04:59 rc=0): 15 linhas marcadas no BACKLOG, nenhuma obra
+- 05:02 colhido GESTAO-DE-CAMPO-CELULAR construtor_trava1/r.rc (04:59 rc=0): os dois testes fora de transação prontos; a sonda nasceu no arquivo que só sobe um comboio depois, e por isso há uma volta curta de encaixe
+- 05:02 PUXADA GESTAO-DE-CAMPO-CELULAR -> vaga 2: encaixe da sonda da trava, construtor_trava2
