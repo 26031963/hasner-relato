@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:44** · publicado em **02/01/2027 09:45** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:46** · publicado em **02/01/2027 09:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:46 · sessao 3848370a84eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila autorizada | onde: CLAUDE.md:277 [nao verificado]
+
+**a) Conferência item por item**
+
+- Supervisor: volta e teto autorizados. Sobram 8 linhas de produto e 22 de teste. x_1_aval.txt:2, x_4_pedido_do_supervisor.md:39. [nao verificado]
+- Motor novo: volta compatível com a L-097, preservando o motor que paga. x_1_aval.txt:3, CLAUDE.md:123.
+- Import: três curas autorizadas, último da fila, em pouso próprio. x_1_aval.txt:4, app/docs/LEIS.md:133.
+- Rito compatível com RED, verificação, suíte inteira e pouso. CLAUDE.md:150-178,352-358. [nao verificado]
+
+**b) Pedido do supervisor**
+
+- V-2 corrigido: retransmite somente escolha explícita pendente. x_4_pedido_do_supervisor.md:31.
+- V-3 e RED corrigidos: cobrem os três atos, na prévia e no envio. x_4_pedido_do_supervisor.md:32,35.
+- Pronto e Proibido preservados, inclusive a exceção restrita ao teste da folha. x_4_pedido_do_supervisor.md:35-39, x_1_aval.txt:5-8. [nao verificado]
+- Observação 1. A expressão «a única» merece ajuste editorial, pois o X também grava a escolha. x_4_pedido_do_supervisor.md:26,31.
+- Observação 2. Incluir expressamente no RED o supervisor fora da lista, já exigido em V-3. x_4_pedido_do_supervisor.md:32,35.
+
+**c) Motor novo — contas pela L-097**
+
+- 07:00/12:00/16:40/20:20 → 460 + 2.112 − 2.520 − 20 = **32 min**. app/docs/LEIS.md:117.
+- 07:00/12:00/16:10/21:00 → 530 + 2.112 − 2.520 − 60 = **62 min**. app/docs/LEIS.md:117.
+- 08:00/12:00/16:40/21:00 → 500 + 2.112 − 2.520 − 60 = **32 min**. app/docs/LEIS.md:117.
+- Feriado com recusa expressa: mesmas contas. A dobra automática permanece para o feriado elegível. app/ponto/calculador/pausa_janela.py:72-74.
+- Observação 3. Os exemplos de 27 e 2 minutos do estudo são adicionais. O RED deve provar os casos literais e a entrada antecipada recusada, inclusive noturna. x_6_estudo_do_motor.md:9-11, x_1_aval.txt:3,8.
+
+**d) Conferente de import**
+
+- A ferramenta está fora da lista fechada. Seu selo pertence ao residual por nomear exclusivamente `bin/deploy.sh`. bin/codex_pergunta.sh:345-356, bin/tests/test_import_tardio_contra_o_ar.sh:14,28.
+- **Opus constrói a peça**, com leitura final e APROVA-DIFF. CLAUDE.md:296-298,348-353.
+
+Observação 4. Anexos conferidos pelo texto fornecido. Hash independente, árvores posteriores, registros ausentes e execução das provas [nao verificado].
 
 ## 02/01 09:44 · sessao c4c95556839c · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -669,96 +703,4 @@ A numeração mudou na cópia. A tabela mantém a referência do anexo. Não enc
 
 **Nenhuma obra independente abre.** Os achados com caminho de cura ficam nas donas indicadas, os cortes expressos aguardam palavra e as demais entradas fecham por falta de dano ou impacto demonstrado. CLAUDE.md:255-283. Não há pedido de construtor a emitir nesta entrada.
 
-## 02/01 07:23 · sessao 9309abaf046d · ENTRADA-LOTE98-0201 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:3121
-
-**Entrada de obra — 02/01/2027.** Conferi as 11 linhas na cópia. O anexo está no pedido, mas seu arquivo e os metadados Git estão ausentes. Identidade independente do HEAD [nao verificado].
-
-A Parada 3 exige dano medido, aproveitamento das portas existentes, respeito à obra dona do juiz e teto escrito. Alterações nas zonas protegidas exigem `!`. (CLAUDE.md:23–30,195–196,255–283)
-
-### Leitura das 11 linhas
-
-- **3106 — Folha 1.** Pousada em 26/12 às 02:45. Dos 52 recortes comparados, 52 concordaram com o Fechamento. O leitor continua usando o retrato gravado. Falta o clique do Ronald. Teto consumido de uma volta. Erro atual [nao verificado]. Sonda S1. (app/docs/BACKLOG.md:3101; app/docs/CORTES.md:2141–2146; app/folha/views_gestao.py:260–286)
-- **3109 — Folha 2.** Pousada em 27/12 às 17:39. Escala, dias, PDF, horas e TXT entregues. Raio-X e legenda foram retirados posteriormente por corte. Recalcular e Reavaliar tiveram zero cliques entre 19 e 26/12. A rescisão foi absorvida pela TXT-RESCISAO-DOMINIO, que teve migration autorizada. Teto original de duas voltas por fatia. Erro atual [nao verificado]. Sonda S1. (app/docs/BACKLOG.md:3104,1560; app/docs/CORTES.md:2371–2372,3092,3834; app/folha/views_retrato.py:446–476)
-- **3120 — Navegador.** Pousada em 27/12 às 14:05. Antes, 9 de 15 estouros registrados na pista 3. O código agora recolhe o grupo de processos. O caso de 120 segundos tem a saída prevista pelo teste. Horário individual e recorrência atual [nao verificado]. Instrumento, sem pessoas ou dias de folha. Saldo em linha própria. (app/docs/BACKLOG.md:3115–3116; app/docs/CORTES.md:2672–2680; app/core/tests/smoke_processo.py:20–90)
-- **3124 — Copiloto.** Pousada em 27/12 às 20:36. Exemplo sintético de 15/09 às 15h: duas mensagens na conta anterior, zero na página nova, como exige o corte. O armazenamento antigo é apagado e a confirmação exige resposta anterior. Corte registra sete perguntas de quatro contas em oito dias, zero minutos de folha. Teto de uma volta, ampliado pontualmente pelo Ronald. Sonda S2. (app/templates/core/_copiloto.html:131–207; app/core/views_ia.py:251–268; app/core/tests/test_copiloto_nao_guarda.py:62,103–143; app/docs/CORTES.md:2884–2899,2954–2967)
-- **3125 — Saldo do copiloto.** Aceito em 27/12 às 10:55. Exemplo sintético, uma mensagem permanece na aba antiga após trocar de conta. A sessão vigente julga os atos pelas guardas existentes. Isso corresponde ao aceite literal. Sem dano medido ou prazo de reabertura. Sonda S2. (app/docs/CORTES.md:2889; app/docs/LEIS.md:798; app/core/views_ia.py:934–963)
-- **3126 — Aprovação pelo painel.** Ainda falta a confirmação. Exemplo sintético, 22/12 às 09h, uma falta com documento. O painel recusa pedindo confirmação, mas deveria oferecê-la. A Resolver já oferece “Aprovar assim mesmo”. O dado registra encerramento em 27/12 às 12:23 após esgotar o teto. Pessoas/dias [nao medido]. Cruza a Resolver e o juiz de ausências. Sonda S3. (app/templates/ponto/partials/painel_ausencia.html:27–41; app/ponto/views.py:2824–2842; app/ponto/services/ausencia.py:946–963; app/chamados/services/resolver_caso.py:263–276)
-- **3131 — Confirmar diz quantas.** Pousada em 31/12 às 04:49. O teste de 22/12 às 09h mostra duas respostas adicionais, de 21/12 e 23/12. A tela e a gravação usam `perguntas_prontas_da_disputa`. Teto de 20/40 linhas, uma volta. Produção por competência [nao medido]. Sonda S4. (app/docs/BACKLOG.md:3126; app/docs/CORTES.md:4310; app/chamados/services/resolver_caso.py:124–133; app/chamados/services/materializacao.py:2539–2548; app/chamados/tests/test_resolver_confirmar_diz_quantas.py:8–23)
-- **3138 — Folha 3.** Pousada, menu único desde 29/12 às 22:19. Comparação registrada de 1.842 linhas, quatro empresas, três competências, zero diferença. Colunas e atos permanecem. O quadro Situação virou filtro na etapa 4. Teto original de três voltas nos itens 1–5 e uma no 7. Falta o clique. Sonda S1. (app/docs/BACKLOG.md:3132; app/docs/CORTES.md:3088–3094,3836; app/templates/base.html:137–142; app/templates/folha/_gestao_pessoa.html:63–75)
-- **3139 — Folha 4.** Caso histórico registrado em 29/12 às 18:17: apareciam 336 e 337 bloqueados. Pela foto, os seis motivos somavam 336. Hoje os blocos leem o mesmo derivador. A gaveta por pessoa pousou em 30/12 às 22:50. A marca “Resolvido agora” ficou fora por autorização expressa. Tetos de 220/350 e 200/300, última volta encerrada. Erro atual [nao verificado]. Sonda S1. (app/docs/CORTES.md:3828–3848,4308; app/folha/views_gestao.py:286–345; app/docs/BACKLOG.md:3133)
-- **3142 — Rubricas.** Já está em Configurações, protegida por `editar_folha`. O módulo Folha existe no catálogo das Contas. A virada geral ainda precisa do sim do Ronald. Exemplo histórico do corte de 27/12 às 18:38: 16 de 27 contas tinham os mesmos 32 direitos. Erro específico de Rubricas [nao verificado]. Sonda S5. (app/core/views_config.py:33–38; app/folha/views.py:35–39; app/colaboradores/migrations/0061_contas_e_setores.py:16; app/docs/CORTES.md:3001–3020,3848)
-- **3147 — Relatórios.** Continua registrada. Exemplo verificável na interface: três cartões, Horas, Inconsistências e Extrato, continuam em Relatórios. Benefícios já perdeu o cartão. Dia, horário de uso e dano [nao verificado]. O corte de 30/12 às 15:06 espera outra palavra. Sonda S6. (app/templates/relatorios/index.html:145–210; app/relatorios/tests/test_index_enxuto.py:63; app/docs/CORTES.md:4180)
-
-**Cruzamentos:** Folha 2–4 consome PIRAMIDE-DOS-JUIZES em `app/ponto/services/fechamento.py`, pela leitura em `app/folha/services/gestao_fechamento.py:10–13,131`. Folha 4, painel e Confirmar cruzam CENTRAL-DE-ACAO-LISTA-F5 e supervisor escolhido em `app/chamados/views_resolver.py:531–562` e `app/chamados/services/resolver_caso.py:124–133,263–276`. Confirmar também consome `app/chamados/juizes.py:373`. Copiloto e Relatórios consomem férias e chamados. (app/core/views_ia.py:144,316; app/relatorios/views.py:17,284,514)
-
-Nenhuma construção nova saiu desta entrada. Portanto, nenhuma escrita em motor, competência exportada, escala, vínculo ou migration. (CLAUDE.md:195–196,274–283)
-
-### Consultas somente leitura
-
-Nenhuma sonda executada. Medidas históricas acima são registros escritos. Resultados atuais em produção [nao verificado].
-
-**S1 — Folha 1–4.** Para `(ano,mes)` em `[(2026,12),(2027,1)]`, importar `RetratoFolha` de `folha.models` e `linhas_do_retrato`, `motivo_da_gestao`, `responsavel_da_gestao` de `folha.retrato_folha`. Usar `L=[l for r in RetratoFolha.objects.filter(ano=ano,mes=mes) for l in linhas_do_retrato(r,'bloqueado')]`. Por motivo e responsável real, contar `len({l['colab'] for l in grupo})` e `len({(l['colab'],d) for l in grupo for d in l.get('datas') or []})`. Datas ausentes ficam desconhecidas. Para os três baldes, repetir com `entram` e `modulo_proprio`. Mede alcance da foto, não falha da interface. (app/folha/models.py:404–465; app/folha/retrato_folha.py:137–150,1087–1096)
-
-**S2 — Copiloto.** Em cada mês civil, `LogAuditoria.objects.filter(acao='ia_acao_turno',criado_em__date__range=(ini,fim)).aggregate(contas=Count('usuario',distinct=True),pessoas=Count('objeto_id',filter=Q(objeto_id__gt=0),distinct=True),dias=Count(TruncDate('criado_em'),distinct=True))`. Mede uso registrado. A conversa transitória da aba não tem histórico consultável, portanto o vazamento por pessoa/dia é [nao medido]. (app/core/models.py:349–371; app/core/intake_conversa.py:80–87; app/templates/core/_copiloto.html:131–150)
-
-**S3 — Painel.** Importar `Ausencia` de `ponto.models`, `gate_aprovacao_ausencia, ABERTAS` de `ponto.services.ausencia`, `dias_da_ausencia` de `ponto.turnos`, `janela_competencia` de `folha.export` e `Q` de `django.db.models`. Por `(ano,mes)` de S1:
-`S={(b.colaborador_id,d) for a in Ausencia.objects.filter(status='aguardando_decisao') if (r:=a.documento_referencia or a).status=='aguardando_decisao' and not gate_aprovacao_ausencia(r)[0] for b in Ausencia.objects.filter(Q(pk=r.pk)|Q(documento_referencia=r),status__in=ABERTAS) for d in dias_da_ausencia(b.tipo,b.data,b.data_fim,*janela_competencia(b.colaborador.empresa,mes,ano))}`; imprimir `len({p for p,d in S}),len(S)`. Conta pessoas e pessoa-dias atualmente sujeitos à confirmação. (app/ponto/models.py:774–848; app/ponto/services/ausencia.py:946–963,1098; app/ponto/turnos.py:3056–3071; app/folha/export.py:51)
-
-**S4 — Confirmar.** Importar `fonte_lista_resolver` de `chamados.services.lista_resolver_lavrada`, `perguntas_do_caso` de `chamados.services.resolver_caso`, `RespostaParaTela` de `chamados.services.apresentacao_resposta`, `pode_validar_pergunta_no_fio,estado_aplicacao_no_fio` de `chamados.services.fio`, `_e_aceite_de_folga` de `chamados.services.validacao`, `perguntas_prontas_da_disputa` de `chamados.services.materializacao` e `_dia_de_turno_da_pergunta` de `chamados.juizes`. Por competência:
-`S={(p.colaborador_id,d) for lote in fonte_lista_resolver(agora=timezone.now()) for c in lote if c['chamado'] and not c['folha_paga'] for p in perguntas_do_caso(c['chamado']) if not (t:=RespostaParaTela(p)).validada and pode_validar_pergunta_no_fio(p,t,estado_aplicacao_no_fio(p.disputa,p)) and not _e_aceite_de_folga(p) for q in perguntas_prontas_da_disputa(p.disputa).exclude(pk=p.pk) if (d:=_dia_de_turno_da_pergunta(q)) is not None and (j:=janela_competencia(p.colaborador.empresa,mes,ano))[0]<=d<=j[1]}`; imprimir os dois comprimentos de S3. (app/chamados/services/lista_resolver_lavrada.py:138–154; app/chamados/services/resolver_caso.py:100–133; app/chamados/models.py:3061; app/chamados/services/materializacao.py:2450–2459)
-
-**S5 — Rubricas.** `ConcessaoModulo.objects.filter(modulo_id='folha').values('setor_id','nivel_fabrica','nivel_atual')`. Conferir as contas com `tem_acao(u,'editar_folha')` antes e depois da virada. `RubricaDominio` não tem pessoa nem dia. Consulta histórica de afetados inaplicável. (app/colaboradores/models.py:727–754; app/colaboradores/mixins.py:348–365; app/folha/models.py:49–69)
-
-**S6 — Relatórios.** `RegistroPDFAuditavel.objects.filter(tipo__in=['extrato_parcial','espelho_ponto','espelho_livre'],colaborador_id__isnull=False,data_inicio__lte=fim,data_fim__gte=ini).values_list('colaborador_id','data_inicio','data_fim')`. Contar pessoas distintas e pares pessoa/data na interseção com cada mês. Mede períodos de PDFs emitidos; visitas e dano visual [nao medido]. (app/relatorios/models.py:23–57)
-
-### Fecho
-
-| Linha do anexo | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| 3106 | 1. Endereço | JA FAZ | Rota entregue e depois aberta no menu | app/folha/views_gestao.py:352–355 |
-| 3106 | 2. Fonte | JA FAZ | Lê foto gravada | app/folha/views_gestao.py:260–286 |
-| 3106 | 3. Quadros | JA FAZ | Absorvidos pela etapa 4 | app/docs/CORTES.md:3835 |
-| 3106 | 4. Lista | JA FAZ | Pessoas e dias presentes | app/templates/folha/_gestao_lista.html:27–46 |
-| 3106 | 5. Atalhos | JA FAZ | TXT, rescisão e histórico entregues | app/folha/views_gestao.py:240–259 |
-| 3106 | 6. Prova | FECHAR | Pousado; resta clique | app/docs/BACKLOG.md:3101 |
-| 3109 | A1. Recolher | JA FAZ | Blocos e detalhes presentes | app/templates/folha/_gestao_lista.html:8–46 |
-| 3109 | A2. Complementos | JA FAZ | Entregues e simplificados pelo corte posterior | app/docs/CORTES.md:3833–3839 |
-| 3109 | B. Rescisão | JA FAZ | Obra própria concluída | app/docs/BACKLOG.md:1560 |
-| 3109 | Recalcular/Reavaliar | FECHAR | Zero cliques; sem botão novo | app/docs/CORTES.md:3092 |
-| 3120 | Navegador | JA FAZ | Grupo encerrado após veredito | app/core/tests/smoke_processo.py:20–90 |
-| 3124 | Conversa | JA FAZ | Página nova começa vazia | app/templates/core/_copiloto.html:131–150 |
-| 3125 | Aba antiga | FECHAR | Comportamento aceito expressamente | app/docs/CORTES.md:2889 |
-| 3126 | Confirmar no painel | ESPERA PALAVRA | Teto esgotado, Resolver já oferece aprovação | app/docs/BACKLOG.md:3121 |
-| 3131 | Confirmar adicionais | JA FAZ | Mesmo seletor da gravação | app/chamados/services/resolver_caso.py:125–133 |
-| 3138 | 1. Colunas | JA FAZ | Colunas existentes | app/templates/folha/_gestao_colunas.html:25–50 |
-| 3138 | 2. Situação | JA FAZ | Incorporada ao filtro | app/docs/CORTES.md:3836 |
-| 3138 | 3. Detalhes | JA FAZ | Pessoa aberta com causa | app/templates/folha/_gestao_pessoa.html:26–30 |
-| 3138 | 4. Aprovar/reabrir | JA FAZ | Portas existentes acionadas | app/templates/folha/_gestao_pessoa.html:63–75 |
-| 3138 | 5. Mais | FECHAR | Retirado por corte posterior | app/docs/CORTES.md:3834 |
-| 3138 | 6. Ocultos | FECHAR | Fora do escopo vigente | app/docs/CORTES.md:3093 |
-| 3138 | 7. Menu | JA FAZ | Menu único pousado | app/docs/BACKLOG.md:3132 |
-| 3139 | 1. Hora | JA FAZ | Atualização em cinza | app/templates/folha/_gestao_barra.html:6 |
-| 3139 | 2. Retiradas | JA FAZ | Foco no TXT e rescisão | app/docs/BACKLOG.md:3133 |
-| 3139 | 3. Seis blocos | JA FAZ | Derivador único com zeros | app/folha/views_gestao.py:286 |
-| 3139 | 4. Colunas/filtro | JA FAZ | Situação incorporada | app/folha/views_gestao.py:148–159 |
-| 3139 | 5. PDF da lista | JA FAZ | Recorte da foto | app/folha/views_retrato.py:446–476 |
-| 3139 | 6. Botão PDF | JA FAZ | Peça compartilhada | app/templates/core/_btn_pdf.html:32–46 |
-| 3139 | 7. Histórico | JA FAZ | TXT e tentativas na gaveta | app/templates/folha/_gestao_txts.html:15–25 |
-| 3139 | 8. Rubricas | JA FAZ | Atalho em Configurações | app/templates/core/config/hub.html:58 |
-| 3139 | 9a. Gaveta | JA FAZ | Usa a porta da Resolver | app/templates/folha/gestao.html:51–60 |
-| 3139 | 9b. Marca | FECHAR | Aceite para subir sem marca | app/docs/CORTES.md:4308 |
-| 3139 | 10. Medida | FECHAR | Medição exigida, pouso consumado | app/docs/BACKLOG.md:3133 |
-| 3142 | Rubricas na virada | ESPERA PALAVRA | Fatia da ESCOPO-POR-BASE na virada | app/docs/CORTES.md:3848,3014 |
-| 3147 | Revisão visual | ESPERA PALAVRA | Aguarda telas validadas, desenho e aval | app/docs/BACKLOG.md:3141; app/docs/CORTES.md:4180 |
-
-**Perguntas ao Ronald, quando chegar a vez:**
-
-- Painel: autoriza reabrir a confirmação, mesmo com a saída pela Resolver? (app/docs/BACKLOG.md:3121)
-- Rubricas: com dezembro entregue, autoriza a virada das Contas incluindo Rubricas no módulo Folha? (app/docs/CORTES.md:3014,3848)
-- Relatórios: após validar Resolver, Folha e Supervisores, autoriza o desenho da área Relatórios? (app/docs/BACKLOG.md:3141; app/docs/CORTES.md:4180)
-
-**Nenhum pedido de construtor abre neste lote.** (CLAUDE.md:255–283)
-
-_3543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
