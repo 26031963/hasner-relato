@@ -34058,3 +34058,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:15 DESPACHO ENTRADA-LOTE77-0201: releitura da fila antiga, quatorze linhas de dia, célula, anexo, pergunta e retrato -> Codex, larga depois das leituras da lista certa e da contagem do vigia
 - 04:15 DESPACHO ENTRADA-LOTE78-0201: releitura da fila antiga, quinze linhas de desligado, justificativa, par, férias e raio-x -> Codex, larga depois das leituras da lista certa e da contagem do vigia
 - 04:16 DESPACHO PIRAMIDE-DOS-JUIZES: construtor do lote 4, aposenta porta_alcancavel_do_dia e o comparador -> Codex, parado até a base do lote 5 provado; a linha de crons.py fica com a sessão
+- 04:18 colhido PIRAMIDE-DOS-JUIZES r_juiz5/r.rc (04:17 rc=0): lista certa dos juízes, três grupos de testes verdes e dez defeitos plantados pegos; base do lote 4 escrita
