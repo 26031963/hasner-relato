@@ -20304,6 +20304,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 21:50:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:35a78e5f4f (440 car., na trilha privada)
+
 **01/01 21:10:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2536d9540c (363 car., na trilha privada)
 
 **01/01 21:04:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53c4b1c0b2 (252 car., na trilha privada)
@@ -33522,3 +33524,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:42 colhido CENTRAL-DE-ACAO-LISTA-F5 c77/rodada_c1/suite/r.rc (21:41 rc=0): a suíte inteira do comboio c77 verde; a bateria de selos começou
 - 21:42 colhido ENTRADA-LOTE68-0101 r.rc (21:39 rc=0): 13 linhas antigas lidas, nenhuma obra nova; três esperam palavra do Ronald. Medido em produção, só leitura: 88 dias sem certidão, de 3 pessoas (col950, col955 e col969), na lista do DP
 - 21:42 colhido PILULA-UMA-MEDIDA construtor_casa/r.rc (21:36 rc=0): o construtor da página da regularização entregou; espera a prova na pista
+- 21:49 colhido O280 construtor_f9j/r.rc (21:45 rc=0): a última volta da 9b entregue, igual ao ensaio; commit d09027da47 em refs/rescaldo/o280-k7, leitura no Codex
+- 21:49 colhido O280 r_k7/r.rc (21:46 rc=0): o código certo verde na pista; os 33 defeitos plantados pegos sem banco
+- 21:49 colhido PILULA-UMA-MEDIDA r_casa/r.rc (21:46 rc=1): na página da regularização o meu teste lia a mensagem numa tela que o ambiente de teste não serve; acertado para ler na própria tela de volta, prova e construtor de novo (r_casa2, construtor_casa2)
+- 21:49 superado PILULA-UMA-MEDIDA verif_casa/r.rc (21:46 rc=9): sem leitura, porque a prova não ficou verde; segue em verif_casa2
+- 21:49 colhido PILULA-UMA-MEDIDA r_tela4/r.rc (21:42 rc=0): os dois erros de tela com os defeitos plantados pegos; leitura no Codex
+- 21:49 colhido PILULA-UMA-MEDIDA r_verdade2/r.rc (21:47 rc=0): a gaveta da ficha com os 9 defeitos plantados pegos; leitura no Codex
+- 21:49 DESPACHO PILULA-UMA-MEDIDA: construtor_casa2 -> Codex; verif_verdade e verif_tela3 -> Codex
+- 21:49 DESPACHO O280: verif_f9j -> Codex; a 11a refeita em cima da 9b nova (184 e 181 linhas, 32 defeitos pegos sem banco, prova r_m7 na pista), construtor abre com a leitura verde
+- 21:50 superado PILULA-UMA-MEDIDA r_casa2/r.rc (21:49 rc=9): parada por mim; uma conferência do teste aceitava a origem vazia, como o construtor apontou; refeita em r_casa3
+- 21:50 superado PILULA-UMA-MEDIDA construtor_casa2/r.rc (21:49 rc=9): parado por mim pelo mesmo motivo; segue em construtor_casa3
+- 21:50 DESPACHO PILULA-UMA-MEDIDA: construtor_casa3 -> Codex; prova r_casa3 com 15 defeitos plantados
+- 21:52 colhido O280 r_m7/r.rc (21:52 rc=0): a 11a em cima da 9b nova, código certo verde na pista e os 33 defeitos plantados pegos; o construtor abre com a leitura verde da 9b
+- 21:53 DESPACHO ENTRADA-LOTE69-0101: 13 linhas do BACKLOG (hora extra na janela, intervalo sem previsto, saldos de leitura) -> Codex; entra na vez depois da bateria do c77
