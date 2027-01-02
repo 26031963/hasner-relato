@@ -20338,6 +20338,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 06:14:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8ba5ebbaf (423 car., na trilha privada)
+
 **02/01 06:03:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d7735f63e7 (446 car., na trilha privada)
 
 **02/01 05:39:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d5f6329914 (1096 car., na trilha privada)
@@ -34147,3 +34149,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:03 DESPACHO ENTRADA-LOTE81-0201 e ENTRADA-LOTE82-0201: 30 linhas da fila antiga -> Codex leitura
 - 06:08 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c81 montado, rodada c, 17 peças, sobre o topo do c80; a inteira -> pista 3; o selo da mensagem -> VM
 - 06:09 colhido PIRAMIDE-DOS-JUIZES laudo_juiz4: APROVADO, bloqueia 0, fila 2; o lote 4 do cada-juiz segue no c81, já montado
+- 06:13 colhido ENTRADA-LOTE81-0201 r.rc (06:11 rc=0): 15 linhas lidas, nenhuma obra abre; oito fecham, as outras esperam palavra, `!` ou a dona
+- 06:13 colhido ENTRADA-LOTE82-0201 r.rc (06:11 rc=0): 15 linhas lidas, nenhuma obra abre; nove fecham ou vão ao DP, quatro esperam palavra, duas têm dona
+- 06:13 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO construtor1/r.rc (06:10 rc=0): modo novo pronto, e a peça 2 do comboio de 30/12 agora sai vermelha; falta separar os dois servidores, 149 módulos moram só num deles
+- 06:14 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: um fecho por servidor -> Codex construtor, última volta, teto 90 e 45; selo com seis casos escrito pela sessão
+- 06:14 DESPACHO ENTRADA-LOTE83-0201 e ENTRADA-LOTE84-0201: 29 linhas da fila antiga -> Codex leitura
