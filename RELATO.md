@@ -33659,3 +33659,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:35 colhido GESTAO-DE-CAMPO-CELULAR dossie_validar/r.rc (23:33 rc=0): dossiê do Validar lido
 - 23:35 superado SUPERVISOR-NO-CELULAR-0101-2315 v1/r.rc (23:26 rc=1): primeira conferência, vermelha só nas peças 2 e 3; refeita só com a peça 1
 - 23:35 colhido SUPERVISOR-NO-CELULAR-0101-2315 r.rc (23:35 rc=0): conferência da peça 1 verde, zero divergências; a cura da cerca entrou no construtor; peças 2 e 3 esperam a resposta do topo
+- 23:37 colhido DUAS-LETRAS-0101-2330 r.rc (23:37 rc=0): conferência verde, zero divergências; regularização (construtor_casa6) e Uniformes (construtor_uni2) soltos, na vaga; o aval não responde a pergunta da cobertura, que segue no topo
+- 23:41 DESPACHO TEXTO-CRU-EM-COMANDO: dossiê (entrada_html) -> Codex, feito | ensaio (refs/ensaio/texto-cru1, 36 de produto e 80 de teste) -> sessão | prova com 8 defeitos (r1) -> pistas | construtor -> Codex, na vaga depois de Uniformes
