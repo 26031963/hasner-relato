@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 02:19** · publicado em **02/01/2027 02:19** (UTC-3)
+> Ultima resposta processada: **02/01/2027 02:21** · publicado em **02/01/2027 02:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 02:21 · sessao f60bc6affa16 · PILULA-UMA-MEDIDA · sonda · origem=Code
+
+TRIAGEM: segue com x_4 | elimina o foco residual dentro do teto | onde: app/templates/core/_drawer_generico.html:137
+
+**Ponto 1 — Segundo Esc**
+
+1. Sim. Esc dispara o fechamento mesmo com a gaveta fechada. A origem do posto permanece guardada e recebe novamente o foco. É regressão do caminho descrito na volta, comparado com x_2. A base Git [nao verificado]. `_drawer_generico.html:103-145`.
+2. Mesma classe, sim. Em x_2 o foco não voltava quando devia. Em x_1 volta quando não deve. `_drawer_generico.html:113-137`.
+3. O x_4 cura pelo código. Limpa a origem depois da primeira devolução e o teste passa a cobrar o segundo Esc. `_drawer_generico.html:137`, `test_smoke_gaveta_do_posto.py:54-55`. [nao verificado]
+
+   - Ficha e ausência continuam devolvendo pelo `painel.origemFoco`. `_drawer_generico.html:113,136-137`.
+   - Histórico usa sua própria origem. `_supervisores_script.html:721-726`.
+   - A abertura de dentro da gaveta conserva a origem externa até fechar. `_drawer_generico.html:18-20,47`.
+   - Pôr e Tirar podem substituir o painel, mas a origem fica na gaveta externa até fechar. `_gaveta_posto_script.html:147-151,161-162,195-197`.
+   - O vigia continua refocando o botão substituído quando a gaveta está fechada e a origem foi limpa. `_drawer_generico.html:114-134`.
+   - Nenhum outro leitor de `origemFoco` encontrado. A lightbox usa uma propriedade própria. `_drawer_generico.html:97-101`.
+
+4. Pelos quatro trechos do x_4 fornecido, o conserto substitui linhas dentro do teto existente. Cabe como redução da peça, sem terceiro construtor. `CLAUDE.md:231-235,277-281`.
+
+**Ponto 2 — GPS**
+
+5. Pela medida fornecida, dos 236 postos, os 219 com latitude continuam indicando GPS. Nenhum perde informação. Exatamente zero casos com coordenada zero ou longitude faltante entre os que têm latitude. `_postos_tabela.html:24-29`, `painel_posto.html:119-131`.
+   - Latitude sozinha não sustenta indicação de geolocalização completa. A distância exige ambas. `geofence.py:49-59`.
+   - Longitude zero é admitida pelo modelo. O caso possível fica na fila, com zero ocorrência medida. `models.py:265-266`.
+
+**DECIDIDO PELA LEI** `CLAUDE.md:166-171,231-235,251-253,277-281` e pelo teto do x_3 — SEGUE com x_4, por redução ao que cabe, preservando o bloqueio de regressões | contestável.
+
+Execução no navegador, RED, suíte e conferência do teto pelo Git [nao verificado]. [nao verificado]
+
+## 02/01 02:20 · sessao 2360351150d2 · REGISTRO-DE-RECUSA-SEM-CPF · construtor · origem=Code
+
+RESUMO: verde | proximo: certificar RED e mutantes pelo Code | onde: app/core/recusa_critica.py:78
+
+Diff entregue na cópia, dentro do teto.
+
+## Decisões aplicadas [nao verificado]
+
+| Decisão | Implementação |
+|---|---|
+| C-1 | Somente PK da conta ou `-`. `app/core/recusa_critica.py:78` |
+| C-2 | Máscara única sobre a linha inteira, com proteção dos identificadores estruturados. `app/core/recusa_critica.py:85-88` |
+| C-3 | `7:x` e `7` agrupados sob `7`. `app/core/recusa_critica.py:125-127` |
+| C-4 | O `colab` cru de chamados passa pela máscara existente. `app/chamados/views.py:111` |
+| C-5 | Preservação do nome e do texto da tela conferida pelos testes adicionados. `app/core/tests/test_contrato_recusa_critica.py:258,270` |
+| C-6 | Campos, ordem e leitura histórica preservados. `app/core/recusa_critica.py:80-94` |
+
+## Teto
+
+Contagem por `git diff --numstat HEAD`.
+
+- **Produto: 7/15 linhas.** Registrador e documentação da API.
+- **Testes: 50/50 linhas.** Contrato central (39), selo do ESTADO (6) e cinco expectativas ajustadas (5). [nao verificado]
+
+## RED esperado
+
+- Login CPF e admissão repetida expõem o número na base. `app/core/tests/test_contrato_recusa_critica.py:250`
+- CPF corrido e pontuado aparecem integralmente na base, inclusive em `colab`. `app/core/tests/test_contrato_recusa_critica.py:269`
+- O agrupamento histórico separa a mesma conta na base. `app/core/tests/test_contrato_recusa_critica.py:287`
+
+## Cinco defeitos a plantar
+
+| Trecho literal | Troca | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| `usuario = u.pk if getattr(u, 'pk', None) else '-'` | Restaurar `pk:username` da base | `test_login_cpf_e_admissao_de_cpf_repetido`, linha 250 |
+| `\|(?<![^\W_])(?<![.:-])\d{11}(?![^\W_]\|[.:-])` | Remover a alternativa de CPF corrido | `test_mascara_linha_inteira_sem_conta_preservando_identificadores`, linha 269 |
+| `\d{3}\.\d{3}\.\d{3}-\d{2}\|` | Remover a alternativa de CPF pontuado | Mesmo teste, subcaso pontuado, linha 274 | [nao verificado]
+| `(?<![^\W_])(?<![.:-])\d{11}(?![^\W_]\|[.:-])` | Substituir por `\d{11}` | Mesmo teste, preservação dos identificadores, linha 270 | [nao verificado]
+| `usuario = d['usuario'].split(':', 1)[0]` | `usuario = d['usuario']` | `test_ponte_le_o_MESMO_contador_com_rotulo_de_admin`, linha 287 |
+
+Mutantes em `app/core/recusa_critica.py:78,86,125`. Testemunhas em `app/core/tests/test_contrato_recusa_critica.py`.
+
+**Verificação realizada:** sintaxe dos oito arquivos Python, sintaxe do selo shell e `git diff --check`, sem erros.
+
+Suíte, RED efetivo, morte dos mutantes e produção [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
 
 ## 02/01 02:19 · sessao 50548f0f6bf2 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1922,28 +1997,4 @@ Nenhuma alteração fora da lista foi necessária. A ordem dos atributos de Comp
 
 Inspeção estática e sintaxe Python conferidas. Execução da suíte, RED, mutantes e valores na base anterior pela sessão **[nao verificado]**. [nao verificado]
 
-## 02/01 01:48 · sessao a52ea0d8782b · - · - · origem=Ronald (tmux)
-
-**Tranca:** a duplicação está em `app/ponto/services/fechamento.py:1862-1869`. K4 pode conservar o retorno antecipado sem empresa e usar `return tranca_viva(empresa_id, mes, ano).exists()`. K7 já usa `.first()`, devolvendo objeto ou `None` (`app/ponto/services/fechamento.py:1849-1860`). Zero consultas sem empresa, uma com empresa, mesmo filtro e nenhum import novo. O campo determinante é `reaberto_em` (`app/ponto/models.py:982-1008`).
-
-**Ato humano:** a autoridade já funciona e tem leitores. Declarar em camada 2, com cinco composições efetivas: K4, K9, K10, F6 e `janela_atual`. O censo em memória confirmou ausência de ciclo e incertezas novas. A declaração faz o censo parar nesta autoridade, exigindo redistribuição das composições antigas e ajuste do limite tarefa→F6 (`app/core/management/commands/gerar_diagrama.py:957-971`; `app/core/juizes.py:2210-2235`).
-
-A tranca sem TXT no ato não barra, holerite próprio publicado sempre barra, TXT em qualquer competência tocada exige consultar todas as trancas, e F6 só é dispensada na competência com TXT. O memo conserva fontes por competência, sem agregar a resposta final (`app/ponto/services/fechamento.py:2048-2115`). Testes existentes provam virada, guarda, holerite e memo (`app/ponto/tests/test_dia_causa_e_guarda.py:82-118`; `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1460-1497`).
-
-RED proposto em `app/ponto/tests/test_marco_da_competencia.py`, junto dos casos de `:37-49,120-134`. Mock da consulta comum exige `.exists()` em K4 e `.first()` em K7. Teste real exige 1 consulta com empresa, 0 sem empresa e distingue tranca viva e reaberta pelo carimbo. Mutações correspondentes são reintroduzir filtro duplicado, consultar pela linha inteira e trocar `reaberto_em` por `ativo`.
-
-O selo O44 continua protegendo seus próprios leitores por AST (`app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:360-408,435-480`). O mapa e o diagrama deverão ser regenerados (`app/core/tests/test_selo_diagrama_do_codigo.py:43-47`). A L-011 exige o corte literal de nascimento em `CORTES.md` (`app/docs/LEIS.md:69`), cujo registro novo não foi encontrado na cópia.
-
-Arquivo concorrente a conferir antes de abrir o construtor é `app/ponto/services/fechamento.py`, com três lugares destinados à O280 (`app/docs/CORTES.md:3750`; `app/docs/BACKLOG.md:1785`). Nenhum arquivo foi alterado.
-
-## 02/01 01:47 · sessao 885a9f0919b0 · - · - · origem=Ronald (tmux)
-
-- A unificação já está autorizada pelo aval. O ADR confirma composição direta sem recalcular e sem ciclos. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:43–48`.
-- Mão única, pelo caminho dos arquivos. `bin/mao_unica.py:25–28`. Exige RED, mutantes, suíte, verificador e opus final. `CLAUDE.md:22–23`, `.claude/skills/cura-e-selos/SKILL.md:13–19,50–54`.
-- Possível conflito em `app/ponto/turnos.py`, explicitamente destinado à DIA-DA-BATIDA-JUIZ-UNICO em `app/docs/CORTES.md:3525`. A última situação documentada é congelada. `app/docs/BACKLOG.md:1951`. Reserva atual [nao verificado].
-- A obra PILHA-DA-BATIDA-RECALCULO-INLINE também estudou `app/folha/export.py::travar_entrega`, com fila guardada e medida em curso. `app/docs/RELATO.md:2967`, `app/docs/BACKLOG.md:827`. Reserva atual [nao verificado].
-- O absenteísmo conserva o mês civil, cuja divergência da L-090 já está registrada. `app/docs/LEIS.md:186`. Conserva também atrasos e saídas antecipadas no relatório por tipo. `app/docs/CORTES.md:4214–4217`.
-- Manter o conjunto dinâmico de tipos em aberto e o desempate por data e PK. `app/ponto/catalogo/ausencias.py:435–440,469`, `app/docs/CORTES.md:3383–3387`.
-- Nenhuma pergunta de lei para a unificação das nove consultas. O modelo veta intervalo invertido e a expansão atual produz zero dias para ele. `app/ponto/models.py:935–942`, `app/ponto/turnos.py:3061–3072`. Eventual alteração de folha, direito ou cobrança encontrada na sombra impede o pouso pelo aval fornecido. `CLAUDE.md:29–32,39–45,197–207`.
-
-_3355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
