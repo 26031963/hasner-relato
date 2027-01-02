@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 11:19** · publicado em **02/01/2027 11:20** (UTC-3)
+> Ultima resposta processada: **02/01/2027 11:21** · publicado em **02/01/2027 11:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 11:21 · sessao 9b5bda69c5cb · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 5 | proximo: corrigir o roteiro e repetir o ensaio | onde: x_3_troca.txt:149-152,229-237,318-366
+
+**Divergências**
+
+1. A comparação das portas presume TCP e a das redes verifica apenas nomes. A reconexão da rede `sonda_leitura` também ignora o retorno do comando. Pode mudar a configuração existente. `x_3_troca.txt:229-237,329-330`, `x_4_alvo.txt:13-15`.
+2. Se a recriação falhar e o contêiner antigo continuar respondendo, o roteiro deixa o arquivo alterado e anuncia 512 MB. Uma recriação futura poderá aplicar a troca fora da janela. `x_3_troca.txt:318-324,369-389`.
+3. Se o banco responder inicialmente e depois desaparecer, o roteiro segue conferindo sem voltar ao arquivo anterior. O próprio ensaio reproduziu o desaparecimento. `x_3_troca.txt:381-419`, `x_5_ensaio.txt:50-58`.
+4. Se o banco terminar sem resposta, `conta()` prolonga a queda pelo tempo gasto lendo o registro, até 60 segundos além do fim da medida. O AVISO pode informar segundos e rotinas errados. `x_3_troca.txt:35-39,343-366`.
+5. A gravação do compose sobrescreve o original diretamente. Uma falha durante a escrita pode deixá-lo truncado. O tratamento de exceção não restaura o arquivo. `x_3_troca.txt:42-46,149-152`.
+
+**Demais pontos do aval**
+
+- (a) Impedimentos, espera pelo contador e exigência do ensaio contemplados. `x_3_troca.txt:87-115,292-308`.
+- (b) Duas cópias integrais, conferidas por lista, tabelas, hora e tamanho. `x_3_troca.txt:118-135`.
+- (d/e) Serviços, batida gravada, vigia e recorte das religadas contemplados. `x_3_troca.txt:348-419`.
+- Nenhum comando identificado apaga volume, baixa versão ou recria outro serviço. O início está limitado às 21:35 e a marca exclusiva impede repetição. `x_3_troca.txt:149-152,312-328`.
+- Observação: o registro da volta é imediato, mas `r.rc` só sai depois da tentativa de recuperação. `x_3_troca.txt:324-328,379-380`. Publicação imediata do AVISO [nao verificado].
+
+**O que segura hoje**
+
+- A revisão vermelha impede o lançamento. Às 11:17 havia ainda `sombra.sh` e um contêiner excedente. `x_6_lancador.txt:8-10`, `x_5_ensaio.txt:59-62`.
+- Resultado efetivo do ensaio a 256 MB e reserva da VM às 20:30 [nao verificado].
+- Os anexos foram conferidos pelo texto raspado. Sua presença física na cópia [nao verificado].
 
 ## 02/01 11:19 · sessao c96767e019aa · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -651,39 +677,4 @@ RESUMO: bloqueia 1 | fila 9 | proximo: encerrar conforme aval | onde: x_5_mensag
 
 Comparação independente pelo Git e nova execução do selo [nao verificado].
 
-## 02/01 10:04 · sessao 4aa092127c72 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_6_lancador.txt:6
-
-**a) Conferência do aval**
-
-- Banco: intervenção expressamente autorizada. `.claude/skills/infra-operacional/SKILL.md:14`.
-- ESMERIL-V2: correção sobre o schema public compatível com `scripts/backup_all.sh:7,22` e `scripts/backup_tenant.sh:10`.
-- Pirâmide: a emenda autoriza este conserto específico. `app/docs/CORTES.md:4702,4715`. O corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 está [nao verificado].
-
-**b) Divergências restantes no banco**
-
-1. **Reserva:** a espera pela conferência pode ultrapassar 20:30. A tomada da reserva admite corrida entre verificar e escrever. O impedimento de comboio também ignora alterações fora de `app` e `mensageria`. `x_6_lancador.txt:6-12`, `x_3_troca.txt:74-76`.
-2. **Configuração:** houve segunda conferência, mas o comando efetivo, o entrypoint e outros parâmetros capturados em `foto()` somente são comparados depois da troca. `x_3_troca.txt:50-55,168-176,246-249`.
-3. **Janela:** o dia fixo foi corrigido. Falta conferir a hora após `confere_config` e o checkpoint, imediatamente antes da recriação. `x_3_troca.txt:153-155,207-230`.
-4. **Dois minutos:** os 110 segundos limitam somente o compose. A conexão à rede pode consumir outros 60 segundos e a última tentativa de conexão também pode ultrapassar o prazo. `x_3_troca.txt:127-141,228-240`.
-5. **Serviços:** as consultas sequenciais podem ultrapassar 60 segundos. O vermelho somente sai depois da espera pela batida e pelo vigia; um timeout pode impedir até a gravação do RC. `x_3_troca.txt:144-150,251-277`.
-6. **Contagem:** a conferência posterior conta objetos de `pg_class` somente no banco do sistema. Pode passar com número de tabelas diferente na mensageria. `x_3_troca.txt:192-194,250`.
-7. **Rotinas caídas:** a sobreposição foi corrigida, mas os horários do placar têm precisão de segundos e a indisponibilidade é medida em frações. Ainda pode atribuir uma queda fora do intervalo. `bin/cron_run.sh:7,13`, `x_3_troca.txt:242-243,271-275`.
-
-**c) Demais condições**
-
-- Cópia integral dos dois bancos conferida por `pg_restore -l`, com horário, tamanho e tabelas. `x_3_troca.txt:98-113`.
-- Nenhum comando explícito apaga volume, baixa imagem ou para outro serviço. A repetição é barrada pelo marcador exclusivo. `x_3_troca.txt:127-132,211-214`.
-- A próxima batida agora usa o maior ID lido após o retorno do banco. O vigia usa a porta correta dos crons. `x_3_troca.txt:263-269`, `bin/cron_run.sh:19-25`.
-- O resultado verde do ensaio com 256 MB, o respeito à reserva pelos demais lançadores e a emissão dos AVISOS pela sessão estão [nao verificado]. [nao verificado]
-
-**d) Robô — verde** [nao verificado]
-
-- Pedido cobre predicado, vínculo do dia, carga em lote, teto, passivo, controles do Pronto e Proibido. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`, `app/escala/alimentacao.py:158,354-379`.
-- O passivo correspondente está em `app/core/juizes.py:501` nesta cópia. Sua posição no c81 está [nao verificado].
-- O rito informado é compatível com `CLAUDE.md:150-177`. A contagem para o AVISO fica a cargo da sessão [nao verificado].
-
-Os anexos foram conferidos pelo texto raspado. Os arquivos correspondentes e o topo efetivo do c81 estão [nao verificado].
-
-_3571 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
