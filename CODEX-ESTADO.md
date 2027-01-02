@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:35** · publicado em **01/01/2027 23:35** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:37** · publicado em **01/01/2027 23:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:37 · sessao 768cbc9019a7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir a fila | onde: CLAUDE.md:214 [nao verificado]
+
+**a) Conferência por item**
+
+- **(1) Uniformes — verde.** Teto próprio de 40/70, uma volta e subida separada. Central e Resolver conservam 150/260. Emenda expressa em x_1_aval.txt:2,5. [nao verificado]
+- **(2) Regularização — verde.** Mais uma volta exclusivamente para a linha em branco, dentro de 40/70. x_1_aval.txt:3; app/docs/BACKLOG.md:3598.
+- **(3) Permissões — verde.** Manter o direito atual e registrar o caso na obra das contas respeita app/docs/CORTES.md:3018 e app/docs/BACKLOG.md:2961.
+- Os dois avisos ganham RESPONDIDA. x_1_aval.txt:1.
+
+**b) LEIS-UI**
+
+- Nenhuma divergência encontrada. O recorte de Uniformes deve ser comum à lista, aos contadores e ao PDF. app/docs/LEIS-UI.md:13,24,69,96.
+- A autorização expressa de aparência consta do aval anterior. Permanecem as medidas da casa. x_2_supervisor_grudado.txt:1; app/docs/LEIS-UI.md:204,217.
+
+**c) VEZ, TETO e RITO**
+
+- Leitura correta. As peças não seguram comboio montado nem uma à outra. As peças móveis 1 e 2 não esperam Uniformes; a 3 espera somente para subir. x_1_aval.txt:7.
+- Estouro de teto ou volta retorna ao Ronald. x_1_aval.txt:9; x_2_supervisor_grudado.txt:21.
+- O rito de construção, revisão, certificação e pouso é compatível com CLAUDE.md:150,163-178 e .claude/skills/raias-e-pouso/SKILL.md:41-49.
+
+**Quatro observações**
+
+1. Os anexos foram lidos pelo texto colado. Registro dos três avais na cópia, estado do c78, contagens de produção e números das duas fichas [nao verificado].
+2. O brief também deve fechar o censo de escritores. .claude/skills/fila-e-dossie/SKILL.md:34.
+3. A regra geral do B3 admite também liberações específicas por revisão independente. Aguardar Ronald é compatível com ela. .claude/skills/paradas-e-avais/SKILL.md:23-38.
+4. Se o diff tocar JS, service worker ou template base, vale a exigência de smoke nas duas cascas antes da subida. .claude/skills/front-ui/SKILL.md:15-16.
+
+**d) Cobertura no servidor**
+
+O aval não responde. Sua emenda ao SUPERVISOR-NO-CELULAR trata exclusivamente da VEZ relativa a Uniformes. x_1_aval.txt:5,7.
+
+O corte anterior dispensou a espera pela cobertura somente para as telas de leitura. app/docs/CORTES.md:3150,3624.
 
 ## 01/01 23:35 · sessao 4524499a29af · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1017,17 +1052,4 @@ RESUMO: achado | bloqueia 0 | fila 7 | proximo: leitura final | onde: app/colabo
 
 Aviso da subida deve mencionar o reaparecimento de Último acesso. `app/templates/colaboradores/partials/painel_colaborador.html:159-164`
 
-## 01/01 23:06 · sessao 32f010c96534 · - · - · origem=Ronald (tmux)
-
-**FERIADO-12X36-PASSADA-POR-DIA — ESPERA !.** A falha permanece declarada e reproduzível pela leitura dos testes, sem execução. [nao verificado]
-
-- FN2, 02/09/2026, feriado sintético, 19h–20h e 23h10–07h. HE100 de 110 min, noturna de 50 min em vez de 110 min. FD6, 07h–13h40 e 17h–19h. HE100 de 120 min em vez de 100 min. `app/ponto/tests/test_o280_bateria_da_lei.py:6432–6487`.
-- O motor chama o escritor por par `app/ponto/motor_calculo_v2.py:3302`; o juiz já admite todos os pares do dia `:788–828`; o vigia acusa excesso total `app/folha/porta_export.py:321–375`.
-- Impacto em produção [nao medido]. FD6 documentado em `app/docs/BACKLOG.md:1361`. Consulta de leitura encaminhada ao coordenador.
-- Lei L-085, L-086, L-031, L-095 e L-097 em `app/docs/LEIS.md:79,115,117,119,120`. C1 registrado em `app/docs/PROMPTS.md:2956`; literal em CORTES [nao verificado].
-- Arquivo comum com O280, a bateria acima. Proibição explícita de tocar o v2 em `app/docs/CORTES.md:3934`, mantida em `:5006`; exige ! `CLAUDE.md:123`. Teto aprovado [nao verificado].
-- Pergunta: autoriza ! restrito à passada por dia do 12x36, com impacto medido e coordenação com O280?
-
-
-
-_3250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3251 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
