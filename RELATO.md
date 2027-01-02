@@ -20338,6 +20338,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 07:15:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1818839984 (685 car., na trilha privada)
+
 **02/01 06:14:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8ba5ebbaf (423 car., na trilha privada)
 
 **02/01 06:03:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d7735f63e7 (446 car., na trilha privada)
@@ -34199,3 +34201,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:07 colhido ENTRADA-LOTE92-0201 r.rc (07:07 rc=0): dez linhas, nenhuma obra; quatro esperam palavra, nenhuma urgente
 - 07:07 DESPACHO ENTRADA-LOTE93-0201 a ENTRADA-LOTE96-0201: quarenta e duas linhas antigas de produto -> Codex leitura
 - 07:13 colhido ENTRADA-LOTE95-0201 r.rc (07:13 rc=0): dez linhas, nenhuma obra; três esperam palavra, nenhuma urgente
+- 07:14 colhido ENTRADA-LOTE93-0201 r.rc (07:13 rc=0): dez linhas, nenhuma obra; uma espera ! do Ronald, a RELAVRA-11-DOS-50
+- 07:15 colhido ENTRADA-LOTE94-0201 r.rc (07:15 rc=0): dez linhas, nenhuma obra; quatro esperam palavra, nenhuma urgente
+- 07:15 colhido ENTRADA-LOTE96-0201 r.rc (07:15 rc=0): doze linhas, nenhuma obra; três esperam palavra, uma vai na lista ao DP
+- 07:16 DESPACHO ENTRADA-LOTE97-0201 a ENTRADA-LOTE99-0201: trinta linhas de tela, o que ainda falta de cada uma -> Codex leitura
