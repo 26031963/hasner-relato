@@ -34205,3 +34205,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:15 colhido ENTRADA-LOTE94-0201 r.rc (07:15 rc=0): dez linhas, nenhuma obra; quatro esperam palavra, nenhuma urgente
 - 07:15 colhido ENTRADA-LOTE96-0201 r.rc (07:15 rc=0): doze linhas, nenhuma obra; três esperam palavra, uma vai na lista ao DP
 - 07:16 DESPACHO ENTRADA-LOTE97-0201 a ENTRADA-LOTE99-0201: trinta linhas de tela, o que ainda falta de cada uma -> Codex leitura
+- 07:24 colhido ENTRADA-LOTE97-0201 r.rc (07:23 rc=0): onze linhas da Gestão de campo e da Central, todas entregues ou à espera de palavra
+- 07:24 colhido ENTRADA-LOTE98-0201 r.rc (07:23 rc=0): onze linhas da Folha e do copiloto, todas entregues ou à espera de palavra
+- 07:24 colhido ENTRADA-LOTE99-0201 r.rc (07:23 rc=0): oito filas de tela; sobram defeitos reais, fatias da PILULA-UMA-MEDIDA e da VINCULAR-UI
+- 07:26 PUXADA VINCULAR-UI -> vaga 1: a agenda perde as horas digitadas ao remover outro bloco; mapa e medida antes do construtor
+- 07:26 PUXADA TEXTO-CRU-EM-COMANDO -> vaga 2: as telas que ainda montam tabela e mapa com texto cru; mapa e medida antes do construtor
+- 07:26 DESPACHO VINCULAR-UI e TEXTO-CRU-EM-COMANDO: mapa, censo e sonda de contagem -> Codex sonda
