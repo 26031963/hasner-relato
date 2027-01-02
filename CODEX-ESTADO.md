@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 07:19** · publicado em **02/01/2027 07:19** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:20** · publicado em **02/01/2027 07:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:20 · sessao 746e4b34b001 · - · - · origem=Ronald (tmux)
+
+- **3622 nome e filtro de status** — achados atuais nos templates `ponto/turnos_abertos.html:130`, `core/dashboard2.html:280`, `relatorios/espelho_lote.html:101` e `ponto/fila_justificativas.html:68`. Cabe na revisão de renderização segura. O status vem do GET, não do banco (`ponto/views.py:1720,1729-1736`). `Justificativa.status` existe, com três escolhas (`ponto/models.py:156-185`). Exposição em produção [nao verificado]. FATIA PILULA, 1 volta proposta.
+- **Login/Último acesso** — a gaveta da ficha não entrega `colab_user` nem `push_sub` pelo contexto real (`colaboradores/views.py:1235-1256`), e o teste injeta ambos (`colaboradores/tests/test_gaveta_da_ficha.py:111-114`). Vincular recebe conta e a pinta verde mesmo bloqueada (`colaboradores/views.py:336-337,399-400`, `painel_vinculo.html:93-95`). Gestao Usuários já distingue bloqueio (`gestao_usuarios.html:51,72-74`). FATIA PILULA. Borda 2100 e dois avisos [nao verificado].
+- **PWA** — 566 ativos, 32 PWA e 448 somente nativo, dado 01/01 23:10 [nao verificado na cópia]. A classificação ignora FCM (`colaboradores/views.py:67-73,121-123`), mas o juiz existente considera FCM ou PWA (`core/canal.py:14-30`). ESPERA PALAVRA, item 10 do SUPERVISOR-GRUDADO citado no dado, literal ausente desta cópia.
+- **Falta pendente** — mesmo crachá amarelo da decidida (`ponto/espelho.html:206`), contra L-039 e L-088 (`LEIS.md:89,122`). O juiz já fornece palavra e cor (`ponto/services/espelho.py:317-343`). FATIA PILULA, teto esgotado conforme dado 01/01 22:55. Alteração de template sem tocar juiz.
+- **Foco Postos** — fechamento durante carregamento perde retorno, pois o foco de origem já guardado na abertura só é restaurado se existe painel carregado (`core/_drawer_generico.html:18,107-112`, `painel_posto.html:61`). Duas leituras, 01/01 21:15, dado. FATIA PILULA, teto esgotado.
+- **TELA-50** — continua contando batidas da vida (`colaboradores/views.py:1173`, `painel_colaborador.html:8`, `BACKLOG.md:3213`). O contador atual corresponde ao rótulo genérico, competência desejada [nao verificado]. FECHAR sem caso demonstrado. Censo de linhas antigas [nao verificado].
+- **Fila antiga** — CSS carregado na abertura (`base.html:17`, `base_app.html:17`), recarga resolve. JA FAZ após recarregar. Tab já usa `drawer.inert` (`_drawer_generico.html:216-221`), mas prova real e foco pós-gravação [nao verificado]. Arquivados ainda substitui corpo sem guarda de abertura (`_meus_arquivados.html:59-62`), FATIA CENTRAL. Mapa ainda busca botões globais no retorno assíncrono (`geo-colab-map.js:52-78`), FATIA PILULA. Gestão Folha app e pontos de laudo restantes [nao verificado].
+- **Sondas** — população atual do login bloqueado `Colaborador.objects.filter(situacao='desligado',usuario__is_active=False)` (`colaboradores/models.py:322-353`). Para PWA, ativos com login/onboarding, sem assinatura ativa e com `canal_de_push(c)` verdadeiro (`models.py:353,356,371`, `ponto/models.py:568-578`, `core/canal.py:19-30`). Cada conjunto `C`, por mês, `Batida.objects.filter(colaborador__in=C,timestamp__year=ano,timestamp__month=mes).values('colaborador_id','timestamp__date').distinct()` (`ponto/models.py:27-28`) permite contar pessoas e dias com batida, somente aproximação da exposição às telas. Falta: pares `(a.colaborador_id,d)` para `a` em `Ausencia.objects.filter(tipo='falta',status__in=ABERTAS,data__lte=fim)` e `d` em `dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim)` (`ponto/models.py:774-784,840`, `ponto/services/ausencia.py:1098`, `ponto/turnos.py:3056-3072`). Cliques e estado transitório de navegador não são contáveis nesses modelos. [nao medido]
+- **Cortes** — `CORTES.md:4932-4945` até 03/01 21h para lista específica de obras, só defeito visível segura, volta adicional única 20/30; `:5090-5101` última volta da gaveta 6/20, dois casos; `:5018-5050` e `:5113-5137` fatias de ficha/Postos. Não há autorização geral de reconstrução dos itens da fila.
+
+## 02/01 07:20 · sessao eb547961cfc7 · - · - · origem=Ronald (tmux)
+
+- **3126 — ESPERA PALAVRA.** O painel permanece sem confirmação explícita. A Resolver oferece a aprovação pela mesma porta, comprovada no teste. A obra esgotou o teto e encerrou em 27/12. Pergunta: “Autoriza reabrir a confirmação no painel, mesmo com a saída pela Resolver?” `app/templates/ponto/partials/painel_ausencia.html:27`, `app/ponto/views.py:2825`, `app/chamados/services/resolver_caso.py:274`, `app/docs/BACKLOG.md:3121`, `app/docs/CORTES.md:845`.
+- **3131 — JA FAZ.** A gaveta informa quantidade e dias das respostas adicionais pelo mesmo seletor usado na gravação. O teste de 22/12 cobre duas respostas adicionais, de 21/12 e 23/12. Pouso registrado em 31/12, teto de uma volta consumido. `app/chamados/services/resolver_caso.py:125`, `app/chamados/services/materializacao.py:2539`, `app/chamados/tests/test_resolver_confirmar_diz_quantas.py:8`, `app/docs/BACKLOG.md:3126`, `app/docs/CORTES.md:4310`.
+
+Consultas de alcance somente leitura encaminhadas à consolidação. Pessoas e dias reais por competência [nao medido]. Nenhuma obra independente abre desses dois itens.
+
+## 02/01 07:20 · sessao 64bfbb72c331 · - · - · origem=Ronald (tmux)
+
+Linha 3621 do anexo, atual `app/docs/BACKLOG.md:3613`. As três peças foram ao ar em 31/12, conforme `app/docs/BACKLOG.md:3037`.
+
+- **Defeitos ainda presentes no código:** remoção de bloco perde horas digitadas (`agenda_edit_dia.html:54-59,199-227`), resposta de agenda aceita HTML de sessão vencida (`agenda_modal.html:220-282`), erro atrasado pode aparecer sobre outra pessoa (`vincular.html:253-282`), prazo inclui releitura (`vincular.html:162-174,227-239`), botão de agenda sem função fora da tela Vincular (`painel_vinculo.html:264`, `vincular.html:253`). [nao medido] em produção.
+- **Guardas existentes:** cancelamento de busca e projeção pendentes, foco ao fechar, identificação da gravação, bloqueio concorrente e preservação de formulário sujo (`vincular.html:108-148,162-239`, `_fase_12x36.html:59-99`). Foco inicial e nome acessível ainda faltam no molde compartilhado (`core/_drawer_generico.html:4-9,40-46`), cruzando PILULA-UMA-MEDIDA.
+- **Provas adicionais:** lista com 500, consultas de gravação, gravação em Parcial/Pendente, colagem repetida, V7, nomes especiais nos filtros, contraste aprovado e testes sintéticos. Sem dano individual demonstrado, FECHAR pela entrada, `CLAUDE.md:255-283`. Aparência nova exige palavra (`CORTES.md:4939`). [nao verificado]
+- **Teto:** nenhuma volta nova. Regra original de 2 voltas por peça, com tetos 90/130, 60/100 e 190/260 (`CORTES.md:4683-4690`). A gaveta recebeu uma volta limitada às cinco trocas (`CORTES.md:4752`). O corte TELA-SO-DEFEITO-SEGURA vale para a peça 2 até 03/01 às 21h, com fila de provas fracas e uma volta adicional específica (`CORTES.md:4932-4945`).
+- **Sonda:** `AgendaDia.objects.filter(data__gte=i,data__lt=f,status='rascunho').order_by()` permite contar pessoas e pares pessoa/data distintos (`escala/models.py:1723-1739`). Mede exposição, pois horas digitadas sem gravação, foco e respostas de navegador não persistem. Dano de produção [nao verificado].
 
 ## 02/01 07:19 · sessao 2f1ebf694bf1 · - · - · origem=Ronald (tmux)
 
@@ -513,26 +542,4 @@ Consultas e complementos encaminhados ao agente principal. Medidas atuais em pro
 
 Sondas e restrições entregues ao agente principal. Nenhum exemplo de erro atual com dia, hora e pessoa foi provado para esses quatro itens. [nao verificado]
 
-## 02/01 07:11 · sessao 6e95f9e46996 · - · - · origem=Ronald (tmux)
-
-- **2464 / cópia 2459 — ESPERA !**. Foto persistida antes da relavra e reversão continuam ausentes. O comando captura o antes em memória, grava após o apply e admite falha da foto. A classe de envelhecimento pertence à O48. `app/ponto/management/commands/recalcular_fechamento.py:195-245`, `app/ponto/services/dia_pago.py:377`, `app/docs/BACKLOG.md:1528`, `app/docs/CORTES.md:1522-1530`.
-- **2466 / cópia 2461 — FECHAR**. N/T já disponível, agrupamento adicional por dono sem dano demonstrado e sem teto de voltas. Contrato revisado preserva contagem por pessoa e donos por dia. `app/inteligencia/calculadores.py:239-295`, `app/docs/RELATO-ARQUIVO.md:45764-45767`.
-- **2569 / cópia 2564 — JA FAZ**. O juiz retém individualmente HE acima do limite sem decisão. Teste escrito prevê 04/11/2026, 07:52 e 17:08, 16 minutos frente ao limite 15, e emissão para os demais. Resultado de produção atual [nao verificado]. `app/folha/export.py:1186-1227`, `app/folha/tests/test_he_retem_so_o_colab.py:261-273`, `app/docs/CORTES.md:1035`.
-
-Sondas somente leitura e referências completas encaminhadas ao agente principal.
-
-## 02/01 07:10 · sessao 246d2a3fd0ef · - · - · origem=Ronald (tmux)
-
-- **2572 — JA FAZ.** Cura disponível no motor v2; conjunto vazio injetado impede dobra e retenção indevida. Caso de teste de 21/04/2026, 07h–19h: 12h trabalhadas, zero HE100. `app/ponto/motor_calculo_v2.py:4072`, `app/ponto/tests/test_s6_intermitente_feriado.py:55`, `app/core/juizes.py:507`.
-- **2587 — JA FAZ, recorte K1.** Obra original fechada em 21/12, cadastro e cobrança pousados em 23/12. Limite posterior preserva dia e HE como estavam. `app/docs/BACKLOG.md:2243`, `app/docs/LEIS.md:647`, `app/folha/services/competencia_paga.py:22`.
-- **2606 — JA FAZ.** Segunda fatia pousada e presente no código. Teste de 13/12: saída de intervalo 13h01, retorno correto 14h01. Clique humano em produção [nao verificado]. `app/docs/RELATO.md:3812`, `app/ponto/services/veredito_celula.py:456`, `app/ponto/tests/test_veredito_view.py:429`.
-
-Sondas somente leitura, referências, medidas e cruzamentos transmitidos ao agente principal. Nenhuma obra independente abre por estes três itens.
-
-## 02/01 07:10 · sessao e38c41fe7e0c · - · - · origem=Ronald (tmux)
-
-- **3501 — JA FAZ.** Absorvida pelo corte TELA-JUIZ-DESTINO-0312-2200 em `app/docs/CORTES.md:1021`. O juiz está registrado em `app/core/juizes.py:770-771` e é chamado pela tag de navegação, pelas pontes WebView e pelas portas de volta (`app/core/templatetags/nav_extras.py:44`, `app/core/views.py:1266`, `app/api/views.py:3031`). Impacto em pessoas e dias [nao medido]. Os modelos de auditoria e token não armazenam o destino de navegação (`app/core/models.py:349-417`). Teto adicional de zero voltas.
-- **3502 — ESPERA PALAVRA.** O botão permanece direcionado ao Dashboard (`app/templates/ponto/batidas_offline_pendentes.html:12`). O grupo Ponto contém quatro opções, sem endereço próprio (`app/templates/base.html:237-241`). O censo de 17/12 às 04:15 confirmou a falta de pai único (`app/docs/RELATO.md:15146`). A condição de pausa está em `app/docs/BACKLOG.md:3496`, com aval registrado em `app/docs/PROMPTS.md:2743`. Pergunta: Ronald, o Painel de Gestão é o pai de Ponto para a seta Up de Offline? Teto proposto de uma volta, sem migration nem escrita de dados.
-- **Sonda 3502.** Para cada `(y,m)` em `((2026,12),(2027,1))`, consultar `Batida.objects.filter(origem='offline_pendente',aprovada=False,timestamp__year=y,timestamp__month=m)`, contar colaboradores distintos e pares colaborador/data mediante `TruncDate('timestamp')`. Mede o universo pendente, sem provar cliques errados (`app/ponto/models.py:27-28,50,68`, `app/ponto/views.py:454-459`). Impacto real [nao medido].
-
-_3517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
