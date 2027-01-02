@@ -1,5 +1,6 @@
 
 
+RESPONDIDA pela sessao (22:34 01/01, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (22:34 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1g, r_sup1f2, foto_0101b e a bateria do c77
 RESPONDIDA por COLHE-AUTO (22:30 01/01, colher, despachar e seguir; o contexto não limpou): antes: PAREI: ! CLEAR | espera Ronald -- (22:23 01/01) PRONTO PARA CLEAR: retomada em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md, primeira linha. Nenhum agente vivo; tudo roda destacado e grava r.rc. Primeiro na retomada: religar a espera única e colher r_sup1f2, r_sup1d e a bateria do c77
 RESPONDIDA por REARMA B3 QUARENTENA-VENCIDA (01/01 21:17:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! QUARENTENA-VENCIDA B3 | espera Ronald (21:13 01/01) -- as pautas na ficha: a leitura final reprovou uma vez por uma linha de lista de teste, a volta foi aprovada por outra leitura às 20:55 com zero bloqueios, e a trava não solta sozinha porque nove commits de prova, da sessão, saíram sem a linha da obra. Custo de esperar: é a primeira peça do comboio c77 e segura as outras duas, a ciência de HE e a tabela do livro, a partir do pouso
 AVISO: CLEAR devido desde 05:16
@@ -20304,6 +20305,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 22:34:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:deabbd436b (1470 car., na trilha privada)
+
+**01/01 22:32:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ace5df36bd (730 car., na trilha privada)
+
 **01/01 22:15:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:499920a00e (885 car., na trilha privada)
 
 **01/01 22:13:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60279446e3 (574 car., na trilha privada)
@@ -33562,3 +33567,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:22 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup1e/r.rc (22:22 rc=1): a segunda prova da pista 2 andou até o fim, sem prender: 142 testes em 239 s, contra 36 s na pista3; o único vermelho é um teste de navegador que estourou o prazo dele (test_origem_no_navegador), verde duas vezes na pista3 com a mesma tela. A pista 2 voltou, mas lenta para navegador
 - 22:22 superado CENTRAL-DE-ACAO-LISTA-F5 r_sup1f/r.rc (22:22 rc=3): não chegou a pedir; refeito em r_sup1f2, navegador na pista3 e o grupo de 579 testes sem navegador na pista 2, para medir a pista 2 no que ela faz bem
 - 22:23 CENTRAL-DE-ACAO-LISTA-F5, supervisor escolhido: dos defeitos plantados do r_sup1d que já fecharam, um sobreviveu, o g8 (o pedido da Central sem o supervisor); antes da leitura, ou a linha prova para que serve ou sai; próximo passo em logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md
+- 22:31 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup1d/r.rc (22:29 rc=1): 21 de 24 defeitos plantados pegos; as duas quedas do código certo são testes antigos já acertados no sup1f; faltam pegar o g8 (pedido da Central sem supervisor), o g21 (donos lidos duas vezes na lista pronta) e o g24 (a seta perde o recorte)
+- 22:31 colhido PILULA-UMA-MEDIDA foto_0101/r.rc (22:22 rc=1): 19 de 20 fotos; a página da regularização recusada em 1366, depois, estourou o prazo do servidor de teste (605 s) com a pista3 cheia; refaz só essa com a pista vazia
+- 22:31 PISTA-PESO: a pista 2 no que não é navegador: 579 testes verdes em 199 s, contra 108 s na pista3, mesma árvore e mesma divisão; serve para conta, não para navegador
+- 22:33 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: o supervisor escolhido, parte 1, commit ccaf98ae1a em refs/rescaldo/supervisor-1 (110 de produto e 195 de teste); os três defeitos que passaram ganharam conferência e se refazem nas pistas (r_sup1g); leitura no Codex (verif_grudado1) e Uniformes (construtor_sup2, 39 e 65, para as duas partes caberem em 150 e 260) abrem sozinhas com as provas verdes e a bateria fora da máquina
+- 22:33 DESPACHO PILULA-UMA-MEDIDA: a foto que faltou, a regularização recusada em 1366, refeita na pista3 (foto_0101b)
+- 22:34 clear nao dado, seguiu
+- 22:34 CENTRAL-DE-ACAO-LISTA-F5: ensaio de junção do c78 sobre o topo do c77: gaveta da ficha, página da regularização e supervisor escolhido encaixam sem conflito; os dois erros de tela batem com a gaveta só num arquivo de teste, e os dois lados ficam; plano em c78/plano.txt, entra quem tiver leitura verde
