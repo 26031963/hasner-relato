@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:24** · publicado em **02/01/2027 12:24** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:25** · publicado em **02/01/2027 12:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:25 · sessao 4053ee4159d0 · O280 · leitura · origem=Code
+
+RESUMO: lista pronta | seguram 18 | nao seguram 34 | depois 2 | onde: app/docs/BACKLOG.md:1785
+
+# MAPA DO MOTOR NOVO
+
+**O280 — 02/01/2027 — Aval V3-PORTA-DA-TROCA-V2-0201-1210.**
+
+Segura a troca o que aparece em batida gravada desde 11/2026 e muda dinheiro, hora ou dúvida, o que quebra propriedade fixa da conta e os itens expressos em (3) e (5) do aval. Os demais casos ficam registrados com a resposta da regra, e a bateria obrigatória é a dos casos que seguram (x_1_aval.txt:6).
+
+**Placar: 18 seguram, 34 não seguram, 2 depois da troca.** A fatia 13 continua fechada até autorização de Ronald (x_1_aval.txt:1).
+
+A medida de hoje abrange 577 pessoas e 14.819 dias com batida em novembro e dezembro de 2026. Impacto pago pelo motor novo: zero (x_1_aval.txt:2-3).
+
+Referências abreviadas: C/ = `app/ponto/calculador/`, T/ = `app/ponto/tests/`, B = `app/ponto/tests/test_o280_bateria_da_lei.py`, BL = `app/docs/BACKLOG.md`, D/ = `app/docs/`. As remissões a obras com registro próprio ficam fora do placar.
+
+## SEGURA A TROCA — 18
+
+| Pendência e origem | O que falta | Quem aparece | Resposta da regra | Dono | O que fecha |
+|---|---|---|---|---|---|
+| Lista única de trechos (backlog, hoje) | Dia, semana, descanso e mês ainda usam coleções distintas | Horista semanal: zero em produção | Descanso 400; extra semanal 68,57; espera noturna zero na saída às 6h; espera 60 na entrada às 4h; conservar meio segundo na soma mensal | 11a | Uma lista única, cinco gabaritos verdes, espera de 20 min noturnos provada e D1 respeitando L-097 (C/ajustes_semanais.py:31-40, C/noturno.py:107-116). |
+| Fechamento do mês (casos, hoje) | Folga na borda, mês fora do emprego e total da extra | Não medido | 240 min na folga; zero fora do emprego; dúvida se empregado sem vínculo; HE 120+60=180, indeterminada se uma parcela faltar | 11b | Três casos verdes e mês completo (C/he_diaria.py:102-111, C/fechamento.py:101-117). |
+| Pausa fora da hora (f7h, backlog, hoje) | Pausa deslocada derruba tolerância das pontas | col28, 08/11, comp 11; 900 dias; 154 pessoas em novembro, 140 em dezembro; até 2.559 min | Pontas toleradas separadamente, inclusive no partido; conservar trabalho, noturno e HE | Fatia pequena | Caso de origem com atraso e antecipada zero; nenhum efeito indevido nas demais rubricas (C/pontualidade.py:95-108,180-205, x_7_medidas.txt:3). |
+| Segunda pausa (backlog, hoje) | Uma pausa batida esconde a outra ausente | col221, único vínculo; dias e minutos não medidos | Desmarcada: dúvida; marcada: indenizar o suprimido; pausa única conserva a conta | Fatia pequena | Provar ambas batidas, cada uma ausente e pausa curta; conservar leitor do v2 (C/pausa_janela.py:77-94, C/intrajornada.py:48-60). |
+| Justificativa aprovada com turno aberto (mapa, backlog, hoje) | Fatia 10 ainda deixa abono indeterminado | col789, 11/10, comp 10, 440 min | Completar o previsto com o abono aprovado; preservar demais dúvidas | Fatia pequena | Turno aberto aprovado abona o saldo; pendente e rejeitado continuam sem abono (T/test_v3_lavratura_dia.py:71, D/CORTES.md:922). |
+| Extra recusada no reflexo (casos, hoje) | A recusa precisa valer também no descanso | Não medido; caso de 120 min | Zero de HE diária, semanal, base e reflexo | 11a/11b | Provar reflexo zero em dia comum e feriado (T/test_o280_fechamento.py:131-143, C/ajustes_semanais.py:118-161). |
+| Instrumento de impacto (mapa, backlog, hoje) | Comparador precisa cobrir todas as rubricas, dúvidas e competências abertas | Frota atingida; condição atual não medida | Diferença por pessoa, rubrica e dono L-099 | 12a | Comparação pela porta independente, coluna em hora/minuto e medida única após candidata pronta (app/ponto/management/commands/diff_calculador.py:66-115, CLAUDE.md:39-59). |
+| Provas dos leitores e propriedades (mapa, backlog) | Provar fechamento, DiaPago, espelho, PDF, TXT, rescisão e portas de retenção | Não medido | Mesma autoridade, partes somam total, idempotência, ordem independente, previsto independente do realizado | 12b | Bateria dos bloqueios e propriedades verde, esmeril publicado pela regra da porta (CLAUDE.md:39-59, BL:1796). | [nao verificado]
+| Entrada escondida pela pausa (casos, backlog, hoje) | Entrada faltante pode parecer dia fechado | col37, 14/11, comp 11; col109, 05/10, comp 10 | Dúvida de entrada/saída; conservar pares fechados | 12 | Testar saída órfã ou turno aberto; AVISO se escapar das duas respostas (C/dia_e_pares.py:45-67). |
+| BO do dia aberto (mapa, hoje) | Preservar trabalho confirmado | col349, 07/10, comp 10, 357 min | 357 min rotulados, dia aberto, sem inventar saída | 12 | Caso real verde (D/PROMPTS.md:1358). |
+| BO do corte da jornada (mapa, hoje) | Preservar trabalho quando cadastro não descreve o dia | col577, 15/10, comp 10, 438 min | 438 min sem corte indevido, inclusive variante noturna | 12 | Dois casos verdes (D/PROMPTS.md:1358). |
+| Folga colada no plantão (casos, hoje) | Folga cai na jornada da véspera no motor de hoje | col627, 18/12, comp 12, 654 min; 1 em 48.674 dias | Folga trabalhada do próprio dia | 12 | Caso real verde (D/RELATO.md:7, BL:1975). |
+| F2b — jornada de 4 a 6h (mapa, hoje) | Pino do motor novo espera definição do cadastro | Não medido | Maior entre cadastro e piso de 15 min | 12 | Caso pela resposta de Ronald verde (B:3764, T/test_v3_intrajornada_julgada.py:76-88). |
+| F7e — descanso gozado (mapa, hoje) | Pino do motor novo | Não medido | Trabalho 630, gozo 30, intra 30, HE 120 | 12 | Caso integral verde (B:3962). | [nao verificado]
+| I28 — minuto fora do marco (mapa, hoje) | Pino do motor novo | Não medido | HE50 zero sem autorização | 12 | Reproduzir pela porta independente (B:5457, C/pausa_janela.py:109-120). |
+| B27 — ordem das batidas (mapa, hoje) | Pino de propriedade fixa | Não medido | As 24 ordens dão 540 min e um mesmo dia | 12 | Prova das 24 ordens verde (B:5558, C/dia_e_pares.py:22-27). |
+| Pergunta única de lei (hoje) | Cinco respostas ainda necessárias | Não medido | 60 automático conta como cadastro? D2: descanso 405/400 e 400/320; D3: reflexo FT 0/40 e parcela pendente 120 noturna separada ou não; D4: 180 a 50% ou 120+60 a 50%/100%; D5: 430/420 de descanso | Ronald | Uma decisão escrita para as cinco lacunas, com números; D1 já tem L-097 (app/escala/models.py:168, C/ajustes_semanais.py:96-161, C/he_diaria.py:77-79). |
+| Ensaio da volta (mapa, hoje) | Contrato em papel pronto; ensaio pendente | Não medido | Motor antigo volta a pagar no mesmo dia; competências entregues intactas | 12 / Ronald | Ensaio verde com fotografia anterior, hashes, reversão, tempo medido e conferência do dinheiro (x_7_medidas.txt:5, bin/snapshot_o263_comp10.py:92-155, bin/restore_o263_comp10.py:122-192). |
+
+**Ordem:** 11a em construção desde 12:14, depois 11b, fatia pequena e 12 (x_7_medidas.txt:4). A 11a tem teto de 280 linhas de produto e 340 de teste. A fatia pequena tem 60 e 120. Ambas têm duas voltas, RED antes, defeitos plantados, verificador, suíte inteira e APROVA-DIFF. Estouro fica guardado com AVISO (x_1_aval.txt:16-17). [nao verificado]
+
+## NÃO SEGURA — 34
+
+A resposta atual do motor novo fica registrada. Se a medição encontrar ocorrência que passe pela regra da porta, o item muda de parte (x_1_aval.txt:6).
+
+| Pendência e origem | O que falta | Quem aparece | Resposta da regra | Dono | O que fecha |
+|---|---|---|---|---|---|
+| Sobras da fatia 2 (backlog, hoje) | Cura guardada; novo responde dúvida | Novembro: 8 sobras, 7 pessoas; dezembro: 8 sobras, 5 pessoas; B5/B8 zero | Até 10 pessoas por mês, DP decide; B5/B8 seguram se reaparecerem | DP | Lista dos 16 casos e destino das dúvidas (x_7_medidas.txt:2). |
+| Feriado editado à mão (casos) | Novo responde dúvida nos dois casos | Zero em 25 dias editados | Folga posta à mão é repouso; feriado devolvido por desfazer troca não é | 12a | Medir na 12a, distinguir as duas origens (C/cadastro.py:68-69). |
+| Recorte noturno longo (mapa, casos) | Falta prova do caso exato de 24h | Zero plantões de 24h, 11/2026 a 01/2027 | 1.440 min de relógio, sem duplicação | 12a | Medir na 12a e provar o caso (BL:1142, C/noturno.py:16-27). |
+| Pausa indenizada e ponta tardia (casos, hoje) | Saldo semanal e noturno à espera | Não medido | Recusada: 51,428571 min; sem decisão: 45 à espera, zero noturno | 11a/12a | Confirmar pela lista única; se sobrar, medir na 12a (T/test_v3_ajustes_semanais.py:121-125, C/he_diaria.py:148-165). |
+| Família dos segundos e frações (f7h, backlog, hoje) | Rateio pós-crédito, frações de retorno, ordem decimal e trecho semanal sem duração | 1.028 pessoas, 194 trechos, zero casos da família medida | Conservar o excedente de 1,14 s e a regra de menos de 1 s; propriedade de soma segue na 11a | 12a | Medir na 12a, separar diferença real de representação decimal (C/pontualidade.py:73,195-205, BL:1785). |
+| Entrada às 04:55 (backlog) | Novo pode estender noturno por todo o turno 05–13 | Não medido | Aplicar a prorrogação da jornada pela L-035 e F10i | 12a | Medir na 12a e fechar o gabarito (C/noturno.py:23-27, D/CORTES.md:4991). |
+| Tolerância 3+6 (f7h, backlog) | Novo cobra 9 min | Não medido | Régua cadastrada 5/10; interpretação desse caso pendente | 12a | Medir na 12a e obter resposta escrita se necessária (C/pontualidade.py:181-185). |
+| Folga de escala incerta (f7g, f7h, backlog) | Novo pode responder dúvida ou conservar horas comuns conforme decisão | Não medido | Conservar trabalho confirmado; dúvida onde faltar classificação | 12a | Medir na 12a (C/he_diaria.py:94-116). |
+| Dia misto (mapa, backlog) | Classificação por jornada falta na carga mensal; autorização da folga pode alterar devolução da pausa normal | Zero casos da variação de até 10 min; restante não medido | Cada jornada conserva suas próprias parcelas | 11b/12a | Medir na 12a; provar alimentação por jornada (C/fechamento.py:133-139, T/test_v3_he_diaria_dos_julgados.py:129-140). |
+| Devolução incerta dentro da tolerância (backlog) | Novo deixa HE à espera mesmo quando ambas hipóteses dão zero | Não medido | Zero quando ambas respostas possíveis são zero | 12a | Medir na 12a (C/he_diaria.py:148-154). |
+| Pausa encurtada (backlog) | Espera indeterminada com saída fora da tolerância, inclusive SDF e pré-assinalada | Não medido | Reconhecer a parcela efetivamente determinável | 12a | Medir na 12a (C/he_diaria.py:148-154). |
+| Origem da pausa (f7g, f7h, backlog) | Pausa residual sem motivo, fora do turno, folga com/sem célula, ausência de `intervalo_livre` | Não medido | Cadastro e pausa julgada, com dúvida explícita quando necessário | 12a/DP | Medir na 12a; lista ao administrador para cadastro irregular (C/cadastro.py:73-89, C/pausa_janela.py:75-96). |
+| Pausa não marcada sem cadastro (backlog) | Jornada superior a 6h pode indenizar sem aviso de cadastro | Não medido | Piso legal e motivo da dúvida de cadastro | 12a | Medir na 12a (C/intrajornada.py:35-60). |
+| Devolução entre jornadas (backlog) | Pode duplicar; limite de 600 segundos escrito duas vezes | Não medido | Cada minuto devolvido uma vez; tolerância diária única | 12a | Medir na 12a e provar limite e soma (C/intrajornada.py:89-98). |
+| Pendências de dia vizinho e bloco (backlog) | H7 e repetição de pendência por bloco | Não medido | Pendência pertence ao dia e fato corretos | 12a | Medir na 12a (BL:3597). |
+| Origem das causas (backlog) | Causas iguais perdem origem; dia abonado acima do previsto+4h perdeu uma das duas | Não medido | Publicar cada causa necessária à decisão | 12a | Medir na 12a (C/lavratura_dia.py:106-116, BL:3616). |
+| Régua CCT desligada (backlog) | Fábrica e carga em lote divergem | Não medido | Respeitar o parâmetro vigente da empresa | 12a | Medir na 12a (app/core/regua_cct.py:532-540). |
+| Hora noturna simples fora do 12x36 (f7g, f7h, backlog) | Cadastro ainda não representa a convenção PR000573 | Não medido | Publicar dúvida prevista no corte | 12a/Ronald | Medir na 12a antes de reativar o sindicato (D/CORTES.md:4997, C/ajustes_semanais.py:61-62). |
+| Tolerância sindical inferior à legal (backlog) | Cadastro antigo pode fornecer valor positivo inferior ao piso | Não medido | Aplicar a régua válida pela lei | 12a/DP | Medir na 12a (C/pontualidade.py:181-185). |
+| Célula com vínculo encerrado (backlog) | Novo avisa sem vínculo quando outro cobre o dia | Não medido | Identificar a divergência de cadastro corretamente | 12a/DP | Medir na 12a (C/cadastro.py:51-57, BL:3616). |
+| Selo da porta única (f7g, f7h, backlog) | Atribuição indireta, `getattr`, `partial`, pasta excluída e carga da régua podem escapar do selo | Não medido | Uma autoridade para cada decisão | 12a | Medir na 12a se há leitor divergente e provar os caminhos indiretos (T/test_s5b_porta_unica.py:38-83, BL:3597). |
+| Consultas da escala certa (f7h, backlog) | Consulta por dia e pessoa | Não medido | Usar a escala certa do dia da jornada | 12a | Medir na 12a o custo e a eventual divergência (C/dia_e_pares.py:108-119). |
+| Recusa vencida do sistema (backlog) | Falta prova com carregador lendo do banco | Não medido | Recusa vigente conforme decisão existente | 12a | Medir na 12a e executar caso realista (C/dia_e_pares.py:96-103). |
+| Crédito parcial no dia anterior (f7g, f7h, backlog) | Comparador antigo pode atribuir crédito ao dia vizinho | Não medido | Abater no próprio dia | 12a | Medir na 12a pela porta independente (T/test_v3_lavratura_dia.py:177-205). |
+| Casos de pausa faltantes (backlog) | Pausa batida em marcada, SDF, 12x36 por duração, fronteira de 241 min | Não medido | Aplicar o cadastro e piso de cada jornada | 12a | Medir na 12a e acrescentar casos se pertinentes (BL:3616). |
+| Casos de marcas e abonos faltantes (mapa, backlog) | Ausência em folga, marca solta, dois turnos com um relâmpago, abono atravessando marco | Não medido | Dúvida ou número conforme cada fato julgado | 12a | Medir na 12a e completar cobertura (BL:3616, C/dia_e_pares.py:45-72). |
+| Base autorizada de 240 min (backlog) | Prova específica da base | Não medido | Reconhecer o excedente autorizado na janela | 12a | Medir na 12a e provar o gabarito (BL:3616). |
+| Banco de horas (mapa) | Novo publica saldo sem resposta | Não medido | Saldo informativo aguarda tratamento próprio | 12a/Ronald | Medir na 12a e manter o saldo fora da conta autorizada (C/fechamento.py:115-117, D/CORTES.md:5005). |
+| Média mensal 12x36 e reflexo de ciclos (mapa, hoje) | Média e determinadas parcelas continuam sem resposta | Não medido | Encaminhar a questão ao jurídico; respeitar exclusões da conta semanal | 12a/Ronald | Medir na 12a e obter decisão (C/fechamento.py:79-117, D/CORTES.md:4999-5002). |
+| Lastro I19 e saldo da matriz (mapa) | Regras antigas e cobertura específica por conferir | Não medido | Cada caso deve ter resposta de lei existente | 12a | Medir na 12a e completar o catálogo conforme a porta (D/RELATO-ARQUIVO.md:392,762-765). |
+| Nove pinos do motor velho (mapa, hoje) | F2b velho, F10h intervalo e cauda, F7g, F7c, A6, C6c, FN2 e FD6 | Não medido | Retirar os pinos na troca, preservando os gabaritos vigentes | 13 | Reapontar ou retirar os nove testes no ato da troca (B:1420,1748,1762,1997,2169,2373,3422,6432,6461). | [nao verificado]
+| Convergência e testes antigos I25 (mapa, backlog) | Autoridade do fechamento, leitores antigos, horizonte de escala e vão de seis horas; 51 testes mapeados | Não medido | Todos passam a ler a autoridade nova | 13 | Transferência única após autorização e reapontamento das guardas vivas (D/RELATO-ARQUIVO.md:1234-1238, BL:3616). |
+| Separadores por classe (backlog) | Repetem critérios de 8h/0/3h do caminho antigo | Não medido | Separação pela jornada julgada | 12a | Medir na 12a (C/dia_e_pares.py:36). |
+| Juízo duplicado do relâmpago (f7g, f7h) | Pontualidade e intra ainda reconhecem o mesmo defeito separadamente | Não medido | Uma resposta de dúvida pela autoridade existente | 12a | Medir na 12a; conferir consistência dos leitores (C/pontualidade.py:138-139, C/intrajornada.py:74-76). |
+
+**Obras com linha própria:** O287 — ver BACKLOG (1796), O300 (1809), O304 (1813), O316 (1825), O-DIA-PAGO S5 (1305).
+- V3-RETOMA — ver BACKLOG (1133), V3-RETOMA-PERIODOS-DA-CELULA (1134), V3-RETOMA-FILA (1146), V3-HE-NOTURNA-POR-PECA (1136), V3-AUTORIDADE2-DIVERGE (2118), V3-ALIMENTACAO-VAZIA (2119).
+- V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO — ver BACKLOG (1787), DEGRAU-HE-100-CADASTRO (1056), O270 (1775), DIA-DA-BATIDA-JUIZ-UNICO (1951), VAO-DA-JORNADA-JUIZ (2446), FOLGA-COLADA-NO-PLANTAO (1975).
+
+## DEPOIS DA TROCA — 2
+
+| Pendência e origem | O que falta | Quem aparece | Resposta da regra | Dono | O que fecha |
+|---|---|---|---|---|---|
+| Retirada do motor antigo (mapa, hoje) | Código permanece enquanto valer a volta | Não medido | Preservar o retorno no mesmo dia | Ronald | Encerrar expressamente o período de retorno (x_1_aval.txt:15). |
+| Textos antigos (backlog) | Redação desatualizada da régua e frase invertida no teste de recusa | Não medido | Texto coerente com a regra vigente | Fatia posterior | Corrigir os dois textos (app/core/regua_cct.py:264-270, T/test_o273_recusa_do_sistema_envelhece.py:511). |
+
+- O284 — ver BACKLOG (1793), GESTAO-HE-FATIA-2-LOTE-E-LIMITE (1468), HE-OCORRENCIA-COMO-LINHA (1470), LOTE-ATRASO-ADMITIDO (1483), APOSENTA-ORACULO-1112-1645 (2981).
+
+Ideias novas entram nesta parte até a troca (x_1_aval.txt:18).
+
+## FECHADO DESDE 29/12
+
+Fechos identificados por leitura do código, testes existentes ou registro de hoje. [nao verificado]
+
+- Fatias 1 a 10 entregaram o caminho independente de dia, pares, pausa, janela, cadastro, régua e conta diária/semanal, com as exceções abertas acima (C/dia_e_pares.py:20-69, C/cadastro.py:27-89, C/fechamento.py:120-141).
+- Extra declarada autorizada com atraso compensando, entrada antecipada, recusa em folga/feriado, limite de 120, HE100, cota incompatível, empate de cotas e falta artificial do mapa de intra têm tratamento e testes (T/test_v3_he_diaria_dos_julgados.py:12-110,143-155).
+- Descanso entre blocos da mesma jornada, intervalo partido e HE de 30 min têm prova escrita (T/test_v3_he_diaria_dos_julgados.py:121-127).
+- Prorrogação por jornada e caso F10i estão tratados, incluindo noite inteira na pausa (T/test_v3_noturno_dos_julgados.py:118-120,161-165).
+- Crédito parcial do próprio dia e lavratura de dia coberto foram implementados. A justificativa aberta é o saldo já listado (BL:1044, T/test_v3_lavratura_dia.py:43-71,177-205).
+- Tolerância cadastrada e resto inferior a um segundo na soma diária têm tratamento (C/pontualidade.py:73,181-185).
+- Reflexo com as duas unidades: base 60+17,14=77,14, reflexo 12,86, confirmado pela leitura dos casos de hoje (C/ajustes_semanais.py:118-152).
+- Contrato escrito da volta e nova contagem das 32 sobras foram concluídos (x_7_medidas.txt:2,5).
+
+**Limite desta leitura:** conferidos os 13 decoradores de falha esperada em B:1420-6461. A cópia tem código mais recente que suas linhas do BACKLOG, mas não contém metadados Git. Histórico Git, execução dos testes, suíte e ensaio [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
 ## 02/01 12:24 · sessao 14769e1ea9bd · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -629,35 +741,4 @@ Proposta para a fatia pequena: aproveitar a dispensa já julgada na ata (`app/es
 
 A soma mensal já consome o abono do dia. `app/ponto/calculador/fechamento.py:27,58,114`. O DSR não recebe falta descoberta no aberto aprovado, mas pode permanecer indeterminado pelo trabalho semanal desconhecido. `app/ponto/calculador/lavratura_dia.py:111`; `app/ponto/calculador/ajustes_semanais.py:138-149`.
 
-## 02/01 12:07 · sessao 98c117851d34 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 4 | proximo: corrigir os caminhos de fecho e repetir o ensaio | onde: x_3_troca.txt:42-496
-
-**Os quatro pontos da 5ª rodada**
-
-- D1. Parcial. A espera agora recalcula os trechos com a vigia ligada, mas uma queda durante `encerra_vigia()` pode deixar rotinas sem esperar. x_3_troca.txt:174-194,434-447,490-493.
-- D2. Fechou. Segundos e rotinas usam `trechos()`. x_3_troca.txt:188,422-447.
-- D3. Parcial. Religa a vigia e espera as rotinas, mas permanece um caminho de erro incompleto. x_3_troca.txt:42-57.
-- D4. Fechou imediatamente após religar a rede. Permanece uma brecha nas conferências posteriores. x_3_troca.txt:457-460,473-474.
-
-**O que segura hoje**
-
-1. **(e)** D1: uma queda na última pergunta pode provocar a volta e atingir novas rotinas depois da espera de 900 segundos. A lista final não espera essas rotinas terminarem. x_3_troca.txt:490-496.
-2. **(d/e)** D3: `caiu()` pode conservar os 512 MB sem conferir serviços, batida ou executar o vigia das pautas. Se o erro original estiver em `quedas()`, o próprio tratamento repete a função defeituosa. x_3_troca.txt:48-57.
-3. **(d)** Ao vencerem os 120 segundos, `volta()` ainda espera `foto()`, cujo teto é de 60 segundos, antes de restaurar o arquivo. x_3_troca.txt:33-39,77-80,287-289,381-386.
-4. **(c)** D4: diferença de configuração detectada nas conferências posteriores somente produz erro no resultado. Pode deixar o banco novo diferente do autorizado. x_3_troca.txt:439-447,473-474,491-496.
-
-**Demais conferências**
-
-- (a) Reserva, trava e releitura dos impedimentos contempladas. x_6_lancador.txt:10-20; x_3_troca.txt:327-350.
-- (b) Duas cópias integrais, conferência, hora e tamanho contemplados. x_3_troca.txt:138-155.
-- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. Janela e marca exclusiva contempladas. x_3_troca.txt:168-171,345-350.
-- (d/e) Batida verdadeira e vigia pela porta dos crons contemplados no caminho normal. x_3_troca.txt:481-489; bin/cron_run.sh:11-25.
-
-**Observações**
-
-- Ensaio a 256 MB com vigia completo, reserva efetiva e publicação do AVISO [nao verificado].
-- Os anexos `x_*` estão ausentes da cópia. Conferência feita pelo dado raspado.
-- A revisão vermelha impede a largada. x_6_lancador.txt:8-9.
-
-_3614 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3615 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
