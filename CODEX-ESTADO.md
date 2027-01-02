@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:27** · publicado em **02/01/2027 00:27** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:29** · publicado em **02/01/2027 00:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:29 · sessao f577bda244f3 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED, mutantes e navegador | onde: app/ponto/services/geofence.py:105
+
+Peça 2 construída na cópia, com o diff dentro dos dois tetos. A certificação permanece [nao verificado].
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| V-1 | Leitura única em lote. `app/ponto/services/geofence.py:105` |
+| V-2 | Universo de batidas, substituições e exclusão por histórico. `app/ponto/services/geofence.py:109` |
+| V-3 | Medianas arredondadas, mínimos e concentração. `app/ponto/services/geofence.py:127` |
+| V-4 | Quatro casos de apresentação. `app/ponto/services/geofence.py:137` |
+| V-5 | Quadro, mapa, contagens e destaque de pessoa única. `app/templates/core/gestao_campo.html:23` |
+| V-6 | Marca na lista, com leitura em lote. `app/core/views_gestao_campo.py:146` |
+| V-7 | POST com CSRF, trava, confirmação e limite de 50 m. `app/core/views_gestao_campo.py:172` |
+| V-8 | Porta única de cadastro e trilha estrita na transação. `app/core/views_gestao_campo.py:178` |
+| V-9 | Releitura sob trava, impedindo a repetição do ato com o mesmo lugar. `app/core/views_gestao_campo.py:179` |
+| V-10 | Recorte conferido antes e depois da trava. `app/core/views_gestao_campo.py:174` |
+| V-11 | Endereço novo independente. Tetos dos testes elevados para 15 e 16 consultas. `app/core/urls.py:26`, `app/core/tests/test_gestao_campo.py:248` |
+| V-12 | Comprovante assinado, vinculado ao posto. Gravação da mediana recalculada no servidor. `app/core/views_gestao_campo.py:164`, `app/core/views_gestao_campo.py:181` |
+
+## Teto medido
+
+Incluídos os arquivos novos na contagem.
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/ponto/services/geofence.py:105` | 52 |
+| `app/core/views_gestao_campo.py:133` | 45 |
+| `app/core/urls.py:26` | 1 |
+| `app/templates/core/gestao_campo.html:23` | 33 |
+| `app/static/js/gestao-campo-lugar.js:1` | 26 |
+| **Produto** | **157/190** |
+| `app/core/tests/test_gestao_campo.py:293` | 65 |
+| `app/ponto/tests/test_lugar_da_equipe.py:1` | 92 |
+| `app/core/tests/test_smoke_validar_posto.py:1` | 53 |
+| **Testes** | **210/210** | [nao verificado]
+
+## Dez defeitos a plantar
+
+| Mutante | RED que deve detectá-lo |
+|---|---|
+| 1. Retirar a conferência do dono | `app/core/tests/test_gestao_campo.py:301` |
+| 2. Retirar a segunda conferência do dono | `app/core/tests/test_gestao_campo.py:313` |
+| 3. Calcular o lugar usando o pino anterior à trava | `app/core/tests/test_gestao_campo.py:324` |
+| 4. Permitir validar novamente um pino já correto | `app/core/tests/test_gestao_campo.py:343` |
+| 5. Retirar a exclusão pelo histórico de vínculo | `app/ponto/tests/test_lugar_da_equipe.py:68` |
+| 6. Atribuir substituição ao posto da ficha | `app/ponto/tests/test_lugar_da_equipe.py:78` |
+| 7. Incluir batida retirada | `app/ponto/tests/test_lugar_da_equipe.py:84` |
+| 8. Ignorar o limite de 50 m | `app/core/tests/test_gestao_campo.py:336` |
+| 9. Gravar também o raio recebido no POST | `app/core/tests/test_gestao_campo.py:343` |
+| 10. Aceitar concentração de 6 em 10 | `app/ponto/tests/test_lugar_da_equipe.py:46` |
+
+Variantes complementares do RED-CERTO incluem eliminar os casos a e b, reduzir os mínimos para nove batidas e dois dias, e excluir a igualdade de 70%. `app/ponto/tests/test_lugar_da_equipe.py:34`, `:40`, `:60`.
+
+## Certificação pendente
+
+- Caso de origem escrito para as duas cascas a 375 px. `app/core/tests/test_smoke_validar_posto.py:25`, `:27`. Execução [nao verificado].
+- Sintaxe dos seis arquivos Python conferida por AST. Verificação JavaScript pendente por ausência de Node no ambiente. `app/static/js/gestao-campo-lugar.js:1`.
+- A reavaliação seca atual recarrega o posto das ocorrências ligadas à batida. A medição com pinos propostos em memória merece conferência própria antes do pouso. `app/ponto/services/geofence.py:486`.
+- RED na BASE, mutantes, suíte, concorrência em conexões distintas, tempo de abertura e números de produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/geofence.py:105, testemunha=batidas com posição e cadastro do posto, RED=app/ponto/tests/test_lugar_da_equipe.py:34 e app/core/tests/test_smoke_validar_posto.py:25, quem-mais-le=app/core/views_gestao_campo.py:133 e :152, app/ponto/signals.py:332, juizes novos=0, padrao=Single Writer Principle.
 
 ## 02/01 00:27 · sessao b0e2e575e611 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
 
@@ -1502,8 +1568,4 @@ RED inicial, exigir lista não vazia em `test_guarda_da_lei`, hoje vermelho pela
 
 Nenhum arquivo foi alterado. Testes e aparência no navegador [nao verificado]. [nao verificado]
 
-## 02/01 00:00 · sessao d54fed063d40 · - · - · origem=Ronald (tmux)
-
-Dossiê de testes enviado ao agente principal, incluindo os contratos de navegação, as provas das duas cascas, o censo dos testes relacionados, dez mutantes propostos e o caso RED da barra de lote sem alvos. Nenhum arquivo alterado. Execução da suíte e comportamento visual [nao verificado]. [nao verificado]
-
-_3285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3286 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
