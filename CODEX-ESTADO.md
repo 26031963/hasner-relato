@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:52** · publicado em **01/01/2027 23:52** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:53** · publicado em **01/01/2027 23:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:53 · sessao f0616d5c4c28 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 6 | proximo: leitura final | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
+
+1. **Recusa:** a quebra acrescentada é descartada pelo navegador. Preservam-se zero, uma ou duas quebras digitadas e os espaços nas pontas. O sinal `<` recebe escape automático. `app/colaboradores/views.py:3340`, `app/templates/colaboradores/partials/_form_regularizar.html:12-13`. Ensaio no navegador [nao verificado].
+2. **Campo vazio:** o valor permanece vazio. A quebra acrescentada não segue no POST. A gravação continua usando `.strip()`. `app/colaboradores/views.py:3323,3337`.
+3. **Gaveta:** mantém o botão, a permissão, a observação vazia e a linha inicial de itens. `app/templates/colaboradores/partials/_drawer_diagnostico.html:19-26`, `app/colaboradores/services/drawer.py:161-162`.
+4. **Teste:** compara HTML bruto. A retirada da quebra faz faltar exatamente o segundo `\n` exigido na asserção. O placar registra 29 testes verdes e seis falhas na mutação, compatíveis com o defeito plantado. `app/chamados/tests/test_regularizacao_criar_view.py:32,102`, `x_4_placar.txt:1-2`. Detalhes das falhas [nao verificado].
+5. **Mensagem do commit:** [nao verificado]
+   - Ambos os serviços publicam o endereço preservado. O GET agora entrega página com casca. `app/escala/services/cadastro_realidade.py:906`, `app/ponto/services/diagnostico_escala.py:222`, `app/templates/colaboradores/regularizar.html:1-8`.
+   - Sucesso devolve origem, filtros, nome e dias. Sem origem válida, devolve `/`. `app/core/respostas.py:80-118,184-192`, `app/colaboradores/views.py:3342-3344`.
+   - Recusa preserva a observação e mostra o erro. Datas e horas inválidas em linhas com dia são tratadas. `app/colaboradores/views.py:3326-3341`.
+   - Endereço, permissão e escritor preservados. Nenhum juiz novo na peça. `app/colaboradores/urls.py:97`, `app/colaboradores/views.py:3316-3318,3335-3337`.
+   - Caso de origem em produção, autoria e sessão [nao verificado].
+6. **Teto:** produto 40/40 (22+9+1+8), teste 61/70 (59+2), contando entradas do anexo `x_3_peca.patch`. Numstat Git real [nao verificado]. [nao verificado]
+
+**Fila**
+
+1. Escopo das contas remetido à obra de permissões pelo aval. `x_5_aval.txt:4`.
+2. Abertura pelo consumidor do diagnóstico [nao verificado].
+3. Prova visual, teclado, duas resoluções e valores efetivos dos campos no navegador [nao verificado].
+4. Hora inválida em linha sem dia continua ignorada. `app/colaboradores/views.py:3329`.
+5. Retorno a parcial interno. `app/core/respostas.py:114-115`.
+6. Numstat e mensagem efetiva do commit: cópia sem Git, anexos disponíveis no texto fornecido [nao verificado]. [nao verificado]
 
 ## 01/01 23:52 · sessao 5a13eef23c8e · - · - · origem=Ronald (tmux)
 
@@ -1013,15 +1038,4 @@ TRIAGEM: bloqueia 11 | onde: app/ponto/calculador/fechamento.py:62
 
 Leitura somente. Nenhum arquivo alterado, banco consultado ou teste executado. Hash Git e presença efetiva dos casos em produção [nao verificado]. [nao verificado]
 
-## 01/01 23:21 · sessao 60eae959c2e3 · - · - · origem=Ronald (tmux)
-
-- 3040/1 — **ESPERA PALAVRA**. Calendário ainda usa 418 px de grade para tela de 375 px. Defeito registrado em 30/12, população afetada [nao medido]. `app/templates/chamados/partials/_resolver_pessoa.html:33-44`, `app/docs/BACKLOG.md:3593`, `app/docs/CORTES.md:4180`.
-- 3040/2 — **JA FAZ**. Ambos os passos no ar em 31/12, às 10:15 e 10:18, com 426 escalas e 577 pessoas. `app/docs/BACKLOG.md:3040`, `app/escala/views.py:388-487`.
-- 3040/3–7 — **ESPERA PALAVRA**, conforme a ordem e condições do corte `app/docs/CORTES.md:4180`. Evidências atuais de telas separadas ou antigas em `app/templates/relatorios/index.html:133-210`, `app/templates/chamados/regularizacao_editar.html:46-75`, `app/docs/BACKLOG.md:1326,2747,3141`.
-- 3040/8 — **JA FAZ** o registro dos emojis, 57 telas, 285 pontos, 71 arquivos, 31/12 às 10:57. A cura espera autorização por tela. `app/docs/BACKLOG.md:3047`, `app/docs/CORTES.md:4180`.
-- 3043 — **ESPERA PALAVRA**. Backend oferece anexo em chamado visível de `ausencia_colab`, mas o botão nativo [nao verificado]. `app/api/views.py:1045-1065,1155,3076-3133`, `app/docs/CORTES.md:4241`.
-- 3044 — **ESPERA PALAVRA**. Medida de 30/12 às 15:07: 19 grupos, 41 escalas, 213 pessoas. Igualdade integral [nao verificado]. Wizard ainda grava e confirma sem aviso de duplicidade. `app/escala/views_wizard.py:124-160`, `app/escala/services/cadastro_tipo.py:392-423`, `app/docs/CORTES.md:4197`.
-
-Consultas e cruzamentos detalhados enviados ao agente principal. Nenhuma gravação realizada.
-
-_3259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
