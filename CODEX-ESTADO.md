@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:20** · publicado em **01/01/2027 23:20** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:21** · publicado em **01/01/2027 23:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:21 · sessao 9c11c16107c7 · - · - · origem=Ronald (tmux)
+
+3025, 3028 e 3029 **JA FAZ**. Os três pousos de 13/12 estão registrados em `app/docs/BACKLOG.md:3024-3028` e confirmados pelos caminhos de código enviados.
+
+3034, itens 1–3, **FECHAR como obras independentes**, preservando os complementos previstos em `app/docs/BACKLOG.md:3033`. Impacto próprio dos saldos [nao medido]. O item 3 compartilha `app/ponto/views.py` com o livro dos toques.
+
+As quatro sondas de leitura, referências dos modelos, cortes e endereços atualizados foram transmitidos ao agente principal. Nenhuma consulta a produção ou teste executado. [nao verificado]
+
+## 01/01 23:21 · sessao 77e79b589fb8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/chamados/views_cobrar.py:467
+
+Diff entregue na cópia, sem commit. Conferência estática concluída. Certificação dos testes [nao verificado]. [nao verificado]
+
+### Decisões e mutantes
+
+| Decisão | Cura e RED | Defeito a plantar |
+|---|---|---|
+| S-1 | Prévia e envio usam o supervisor da aba, inclusive Todos e valor torto. `views_cobrar.py:467`, `:504`, `test_supervisor_grudado.py:154`. | Trocar a chamada recortada por `f = fila_validar_classificada()`. No envio, retirar `pessoas=corte[1] if corte else None`. |
+| S-2 | A Resolver relê o supervisor do envelope e recusa envelopes antigos. `views_resolver.py:404`, `test_resolver_validacao_lote.py:94`, `:101`. | Retirar o bloco que filtra `selecionados` por `permitidos`. Separadamente, trocar a leitura obrigatória por `consulta.get('supervisor_id', [''])[0]`, retirando a recusa 403. |
+| S-3 | O escritor aplica o recorte na releitura sob trava. `services/validacao.py:1351`, `test_resolver_validacao_lote.py:217`. | Retirar `if pessoas is not None:` e `qs = qs.filter(disputa__colaborador_id__in=pessoas)`. O RED deve acusar a validação da pessoa transferida. |
+| S-4 | Posto atual divergente da lavra aciona a leitura viva. `services/resolver_lavrado.py:142`, `test_supervisor_grudado.py:168`. | Retirar o bloco iniciado por `if entradas.get('supervisor_id') and universo is None:`. |
+| S-5 | `colab` abre a pessoa de B mantendo A na sessão. `views.py:859`, `:866`, `test_supervisor_grudado.py:43`. | Retirar `'colab'` da tupla de links externos. Separadamente, restaurar `f_colab=request.GET.get('colab_id', '')`. |
+| S-6 | Arquivados aplica o recorte da Central. `views_arquivar.py:184`, `test_f9_busca_historico.py:53`. | Trocar `montar_qs_filtrado(f_supervisor=request.GET.get('supervisor_id', ''), leve=True)` por `montar_qs_filtrado(leve=True)`. |
+
+**Mutantes adicionais de S-1**
+
+- Retirar `+ supervisorDaCentral()` do botão, em `templates/chamados/painel_gestao.html:17`.
+- Apagar o campo oculto `supervisor_id`, em `templates/chamados/partials/_lote_preview.html:22`.
+- Retirar `&& !e.detail.elt.closest('[data-lote-previa]')`, em `templates/chamados/painel_gestao.html:309`.
+
+Morte esperada pelos testes em `test_supervisor_grudado.py:154` e `test_fila_validar_lote.py:425` [nao verificado]. [nao verificado]
+
+### Teto
+
+Contagem medida por `git diff --numstat`, primeira coluna, excluindo `app/docs`.
+
+| Base | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `ccaf98ae1a` | 43 | 80 |
+| `fd1b01ccfc` | **150/150** | **260/260** |
+
+A contagem acumulada cabe integralmente no teto devido às reescritas das linhas da peça anterior.
+
+**LEI-AKITA**: origem=app/chamados/views_cobrar.py:467, testemunha=app/colaboradores/services/estrutura.py:260, RED=app/chamados/tests/test_supervisor_grudado.py:154, quem-mais-le=app/core/views_ia.py:200, juizes novos=0, padrao=Single Source of Truth.
+
+**O que não coube:** nenhum dos cinco pontos. Uniformes e fio aberto seguem fora pelo escopo do brief.
+
+**Perguntas de lei:** 0.
+
+RED executado na BASE, morte dos mutantes, suíte e navegador aguardam certificação pela sessão [nao verificado]. [nao verificado]
 
 ## 01/01 23:20 · sessao 00b672abc794 · - · - · origem=Ronald (tmux)
 
@@ -683,98 +735,4 @@ O retorno já aciona a leitura viva. Teste previsto, +10 linhas. Lavrar, transfe
 
 Ocorrências e impacto em produção [nao verificado]. Os três anexos de leitura e aval estavam disponíveis no texto fornecido, mas ausentes como arquivos locais.
 
-## 01/01 22:56 · sessao 5bb9188d287b · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-TRIAGEM: bloqueia 1 | onde: app/colaboradores/views.py:3340
-
-**1. Quem pode regularizar quem**
-
-- A porta antiga já aceitava qualquer ficha, mediante a permissão `regularizar_batida` e as guardas do escritor. `app/colaboradores/views.py:3316-3318`, `app/chamados/services/regularizacao_ext.py:240-255`.
-- O formulário antigo avulso não mostrava o nome. A gaveta já mostrava. A peça acrescenta nome no título visível e mensagem de sucesso com nome, datas e estado da confirmação. `app/templates/colaboradores/partials/_form_regularizar.html:1-25` (lado antigo do patch), `app/templates/colaboradores/partials/_drawer_diagnostico.html:5`, `app/templates/colaboradores/regularizar.html:5`, `app/colaboradores/views.py:3344`.
-- Sonda fornecida: 21 contas enxergam as 1.030 fichas. Cinco da supervisão enxergam 1.028 cada. Das 53 regularizações, uma está fora da visibilidade atual do autor. Visibilidade na data da gravação [nao verificado].
-
-**2. As três entradas**
-
-- Gaveta: respeita o recorte individual. `app/colaboradores/views.py:3300`.
-- Cadastro x realidade: usa empresas ativas, sem recorte por conta, e publica o link de regularização. `app/escala/views.py:949`, `app/colaboradores/queries.py:83-92`, `app/escala/services/cadastro_realidade.py:905-906`.
-- Diagnóstico: busca por token, sem recorte individual, devolvendo nome e link. `app/api/views_mensageria.py:2003-2027`, `app/core/busca.py:116-151`, `app/ponto/services/diagnostico_escala.py:221-228`.
-- Estreitar a porta retiraria de cada uma das cinco contas o acesso a duas fichas. Qual entrada originou a regularização encontrada pela sonda [nao verificado].
-
-**3. Permissão — FILA**
-
-A porta é o lugar correto para eventual restrição. Porém, mudar quem pode regularizar exige decisão de Ronald. O aval proíbe expressamente mudar permissão. `CLAUDE.md:193-196`, `x_2_aval.txt:13,22` (anexo).
-
-**4. Observação — SEGURA**
-
-O aval exige conservar o digitado na recusa. O `.strip()` elimina os espaços antes de devolver o formulário. `x_2_aval.txt:13`, `app/colaboradores/views.py:3323,3340`.
-
-**5. Troca exata**
-
-`app/colaboradores/views.py:3340`, na linha já acrescentada pela peça:
-
-- Antes: `motivo=motivo`
-- Depois: `motivo=request.POST.get('motivo') or ''`
-
-Teste em `app/chamados/tests/test_regularizacao_criar_view.py`:
-
-- L32: `'motivo': 'selfie travou no posto',` → `'motivo': '  selfie travou no posto  ',`
-- L101: `'selfie travou no posto</textarea>'` → `'  selfie travou no posto  </textarea>'`
-- Após L45, acrescentar `self.assertEqual(reg.motivo, 'selfie travou no posto')`.
-
-Pega dois defeitos: aparar a observação na recusa e gravar os espaços que antes eram aparados. Teste proposto, execução [nao verificado]. [nao verificado]
-
-**Teto após a troca:** produto 39/40, testes 61/70, uma volta. `x_3_peca.patch` (anexo), `x_2_aval.txt:21`. [nao verificado]
-
-## 01/01 22:55 · sessao cd266277daa1 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: A — reduzir, escrever o caso e curar na 11a antes da 13 | onde: app/ponto/calculador/ajustes_semanais.py:158
-
-**1. O fato existe? Sim, pela leitura do código.**
-
-- Segunda: 540 minutos de relógio, dos quais 60 noturnos. Extra diária autorizada de 60 minutos, com unidade `relogio`. `he_diaria.py:120-152`.
-- Trabalho semanal legal = 4 × 480 + 540 + 60 × 8/7 − 60 = 2.468,571429. `noturno.py:76-77`, `ajustes_semanais.py:86`.
-- Limite = 2.520. Já pago em minutos legais = 68,571429. Excedente semanal = zero. `ajustes_semanais.py:27-40,94-105`.
-- Base = 60, espera = zero. Descanso publicado = (2.468,571429 − 60)/6 = **401,428571**. `ajustes_semanais.py:118,141-158`. [nao verificado]
-- A regra exige minutos legais também na subtração: (2.468,571429 − 68,571429)/6 = **400**. D-9, Portaria art. 11 §4 e CLT art. 73 §1, conforme `app/docs/CORTES.md:4989,4997-4999`. Execução independente [nao verificado].
-
-**2. Mesma classe? Não.** x_2: “publicar dúvida onde a perda já determina zero”. x_1: “mistura minutos legais [...] com minutos de relógio”. São erros de publicação e de unidade, respectivamente. `ajustes_semanais.py:148,158`.
-
-**3. Sonda fornecida:** 11 pessoas horistas, 13 vínculos de 1.695, 11 tipos de 426. Todos intermitentes nos dois atributos. Horistas com ciclo semanal: **zero pessoas, zero vínculos**. Conferência independente da sonda e incidência histórica por competência [nao verificado].
-
-**4. DECIDIDO PELA LEI 7b: A, reduzir | contestável.**
-
-- A classe cadastral medida está abaixo de dez pessoas. Cabe caso escrito e aviso, com cura antes da troca de pagamento. `CLAUDE.md:166-183,250-272,277-281`; `app/docs/CORTES.md:4985-4987`.
-- D-9 conserva os gabaritos diurnos de 400 e 420, perda zero, dúvida no vínculo misto e na regra antiga, além do zero sem horas normais. `test_v3_ajustes_semanais.py:228-232`. A exceção fecha o escopo reduzido, mas sua prova numérica fica pendente até a cura.
-- Troca proposta sobre x_6: preservar separadamente os trechos pendentes, pois `tolerados` reúne também recusados. Em `noturno.py:12-13`, acrescentar o campo `pendentes` com default `()`. Em `noturno.py:116`, acrescentar ao construtor `_unir(t for h in hes if h.pendente_min for t in h.retidos)`.
-- Em `ajustes_semanais.py:123`, acrescentar a função abaixo e, na linha 158, substituir `base+espera` por `sum(_extras_legais(diarios[d]) for d in dias if d in diarios)+(s.autorizada or 0)+(s.pendente or 0)`.
-```python
-def _extras_legais(n):
-    fator = n.noturno_legais_min/n.noturno_relogio_min if n.noturno_relogio_min else 1
-    ts = [t for q in n.cotas if q.origem not in ('folga','feriado') for t in q.trechos]
-    if not n.nao_decide.keys() & set(RUBRICAS[4:]):
-        ts.extend(n.pendentes)
-    return _minutos(_unir(ts),n.semana.janela,fator)
-```
-- Estimativa de 13 linhas de produto adicionais, reutilizando a conversão de `ajustes_semanais.py:27-28`. Cabe isoladamente junto de x_6 no teto 205/200 informado em x_7. Contagem completa da 11a e testes da cura [nao verificado]. [nao verificado]
-
-**5. Caso para x_8**
-
-- **HORISTA-EXTRA-NOTURNA-5X2:** semana de 04–10/01/2027, CLT, base intermitente, ciclo 5x2, carga 42h, dois repousos. Batidas de segunda a sexta: 13h, 17h, 18h, 22h. Segunda sai às 23h, autorizada. Sem falta. Resposta da regra: descanso de 400 minutos. Motor novo: 401,428571 minutos. `regras.py:386-387`, `ajustes_semanais.py:86,158`.
-
-**6. Censo aritmético de `ajustes_semanais.py`** (R = relógio, L = legal):
-
-| Linha | Operação e unidades |
-|---|---|
-| 28, 86 | R + acréscimo legal noturno = L. Conversão correta. |
-| 57, 67 | Soma das cargas legais e soma do noturno R, respectivamente. |
-| 88–89, 94–95, 103–105 | Acumulações e diferenças L com L. |
-| 102 | Data/hora menos duração R, obtida dividindo L pelo fator. |
-| 118, 139 | Cotas diárias R ou L somadas diretamente. Mistura possível. |
-| 120 | Espera R ou L + noturno L − noturno R. Pode converter duas vezes ou acrescentar noite alheia à extra. |
-| 141–144 | Semanal L, diária e espera R ou L. Mistura possível. x_6 elimina parte dela, mas a base ainda agrega unidades diferentes. |
-| 156, 158 | Soma de repousos é contagem. Na 158, base + espera mistura R/L e é subtraída do trabalho L. |
-| 54, 130, 136 | Soma de data com duração e concatenação textual. |
-
-A unidade da base do reflexo também precisa de prova, especialmente com cotas de unidades diferentes, combinação já representada em `test_v3_ajustes_semanais.py:145-151`. Incidência desse segundo problema em produção [nao verificado].
-
-_3237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
