@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 02/01/2027 13:28:31.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (25.0 MB). Acoes na janela: **626**.
+**Medido em 02/01/2027 13:33:38.** Transcript: `39271181-fafa-4a87-9fd6-a128be43c153.jsonl` (25.0 MB). Acoes na janela: **627**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:28:53 | Bash | Espera o próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; ps -eo  ...` |
 | 13:23:45 | Bash | Anota a conferência e espera o próximo resultado | `cd /home/ronald/saas-hasner; echo "- 13:24 conferida: nada mudou; espera o c82" >> logs/ESMERIL-V2/conferidas.txt; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" ...` |
 | 13:23:40 | Bash | Vê o que faz a obra contar como parada | `cd /home/ronald/saas-hasner; grep -n "OCIOSA" bin/rc_sem_colher.py \| head -12 \| cut -c1-260; grep -n "travada por" bin/rc_sem_colher.py bin/*.py \| head -8 \| cut -c1-260; head -4 logs/ESMERIL-V2/PROXIMO.md \| cut -c1-400; head -2 logs/CRON-NAO-CABE-SOMBRA-155-MIN/PROXIMO.md \| cut -c1-500; date +%H:%M:%S` |
 | 13:23:32 | Bash | Espera o próximo resultado e vê onde está a bateria | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; ls -t / ...` |
