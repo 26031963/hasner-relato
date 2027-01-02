@@ -34024,3 +34024,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:33 lote 4 do CADA-JUIZ (sai a porta antiga do dia e o comparador) com o pedido pronto em logs/PIRAMIDE-DOS-JUIZES/construtor_juiz4, teto 10 e 60; larga quando o lote 5 entregar a base, porque os dois mexem na mesma lista
 - 03:33 filas das leituras finais do recibo, da convenção, do calendário e do registro de recusas passadas para logs/PIRAMIDE-DOS-JUIZES/LISTA-PENDENCIAS.md; nenhuma segura subida
 - 03:33 marco de documentos sai logo depois do pouso do c78, antes da bateria do c79: o pouso não compara app/docs
+- 03:35 PUXADA AEJ-GERADOR, a contagem do livro no vigia da manhã -> fila do construtor (construtor_vigia1): o código já foi provado em 01/01; muda só o dia em que a conta começa, que sai do primeiro toque gravado, e não da criação da tabela
+- 03:35 DESPACHO AEJ-GERADOR: construtor da contagem -> Codex | commit, prova -> sessão | leitura -> Codex e opus
+- 03:36 colhido PIRAMIDE-DOS-JUIZES r_lote6b/r.rc (03:35 rc=0): o lote 6 passou na árvore junta; com ele, todas as peças da pirâmide que vão no c81 têm prova verde, menos a leitura das datas da ausência
+- 03:36 DESPACHO ENTRADA-LOTE73-0201: onze lugares com regra própria de feriado, competência, prazo ou dia útil (a grade FERI) -> Codex leitura
+- 03:36 DESPACHO ENTRADA-LOTE74-0201: dezesseis linhas de telas do DP, ausência, vínculo e cobrança -> Codex leitura
+- 03:36 DESPACHO ENTRADA-LOTE75-0201: dezessete linhas de folha, TXT, ponto e chamados -> Codex leitura
+- 03:36 DESPACHO ENTRADA-LOTE76-0201: dezesseis linhas de folga, célula, feriado previsto, telas e datas -> Codex leitura
