@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:58** · publicado em **02/01/2027 09:58** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:04** · publicado em **02/01/2027 10:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:04 · sessao 4aa092127c72 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 7 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_6_lancador.txt:6
+
+**a) Conferência do aval**
+
+- Banco: intervenção expressamente autorizada. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2: correção sobre o schema public compatível com `scripts/backup_all.sh:7,22` e `scripts/backup_tenant.sh:10`.
+- Pirâmide: a emenda autoriza este conserto específico. `app/docs/CORTES.md:4702,4715`. O corte PIRAMIDE-CADA-JUIZ-SE-JUSTIFICA-0201-0040 está [nao verificado].
+
+**b) Divergências restantes no banco**
+
+1. **Reserva:** a espera pela conferência pode ultrapassar 20:30. A tomada da reserva admite corrida entre verificar e escrever. O impedimento de comboio também ignora alterações fora de `app` e `mensageria`. `x_6_lancador.txt:6-12`, `x_3_troca.txt:74-76`.
+2. **Configuração:** houve segunda conferência, mas o comando efetivo, o entrypoint e outros parâmetros capturados em `foto()` somente são comparados depois da troca. `x_3_troca.txt:50-55,168-176,246-249`.
+3. **Janela:** o dia fixo foi corrigido. Falta conferir a hora após `confere_config` e o checkpoint, imediatamente antes da recriação. `x_3_troca.txt:153-155,207-230`.
+4. **Dois minutos:** os 110 segundos limitam somente o compose. A conexão à rede pode consumir outros 60 segundos e a última tentativa de conexão também pode ultrapassar o prazo. `x_3_troca.txt:127-141,228-240`.
+5. **Serviços:** as consultas sequenciais podem ultrapassar 60 segundos. O vermelho somente sai depois da espera pela batida e pelo vigia; um timeout pode impedir até a gravação do RC. `x_3_troca.txt:144-150,251-277`.
+6. **Contagem:** a conferência posterior conta objetos de `pg_class` somente no banco do sistema. Pode passar com número de tabelas diferente na mensageria. `x_3_troca.txt:192-194,250`.
+7. **Rotinas caídas:** a sobreposição foi corrigida, mas os horários do placar têm precisão de segundos e a indisponibilidade é medida em frações. Ainda pode atribuir uma queda fora do intervalo. `bin/cron_run.sh:7,13`, `x_3_troca.txt:242-243,271-275`.
+
+**c) Demais condições**
+
+- Cópia integral dos dois bancos conferida por `pg_restore -l`, com horário, tamanho e tabelas. `x_3_troca.txt:98-113`.
+- Nenhum comando explícito apaga volume, baixa imagem ou para outro serviço. A repetição é barrada pelo marcador exclusivo. `x_3_troca.txt:127-132,211-214`.
+- A próxima batida agora usa o maior ID lido após o retorno do banco. O vigia usa a porta correta dos crons. `x_3_troca.txt:263-269`, `bin/cron_run.sh:19-25`.
+- O resultado verde do ensaio com 256 MB, o respeito à reserva pelos demais lançadores e a emissão dos AVISOS pela sessão estão [nao verificado]. [nao verificado]
+
+**d) Robô — verde** [nao verificado]
+
+- Pedido cobre predicado, vínculo do dia, carga em lote, teto, passivo, controles do Pronto e Proibido. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`, `app/escala/alimentacao.py:158,354-379`.
+- O passivo correspondente está em `app/core/juizes.py:501` nesta cópia. Sua posição no c81 está [nao verificado].
+- O rito informado é compatível com `CLAUDE.md:150-177`. A contagem para o AVISO fica a cargo da sessão [nao verificado].
+
+Os anexos foram conferidos pelo texto raspado. Os arquivos correspondentes e o topo efetivo do c81 estão [nao verificado].
 
 ## 02/01 09:58 · sessao 3522f79d1da3 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -571,22 +606,4 @@ RESUMO: achado | bloqueia 0 | fila 3 | proximo: colher a prova na pista | onde: 
 
 Hash e execução dos testes [nao verificado]. [nao verificado]
 
-## 02/01 08:40 · sessao 416b16cbac24 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO na pista | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:132
-
-Diff entregue na cópia, com 9 linhas de produto e 15 de teste adicionadas, dentro do teto. `git diff --check` limpo. [nao verificado]
-
-**RED e mutantes**
-
-| Afirmação nova | Linha da BASE que causa o RED | Mutante |
-|---|---|---|
-| Vincular mostra «Instalado» para Bia | `painel_vinculo.html:109-112` | Restaurar a condição `if push_sub`. | [nao verificado]
-| Ficha mostra conta bloqueada em vermelho | `painel_colaborador.html:130-132` | Restaurar o bloco original do login. |
-| Vincular mostra conta bloqueada em vermelho | `painel_vinculo.html:93-94` | Restaurar o bloco original do login. |
-
-O juiz existente é reutilizado com a inscrição já consultada (`app/colaboradores/views.py:405`).
-
-Suíte, RED e morte dos mutantes [não verificado]. Nenhum teste executado, acesso ao banco ou commit realizado. [nao verificado]
-
-_3551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

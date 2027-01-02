@@ -20342,6 +20342,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**02/01 10:01:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8deec96b5a (548 car., na trilha privada)
+
 **02/01 09:46:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5e41e8690d (374 car., na trilha privada)
 
 **02/01 09:43:46 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d68afb2412 (6910 car., na trilha privada)
@@ -34270,3 +34272,23 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:55 colhido TRES-LETRAS-0201-0945 volta1/r.rc (09:43: 2 divergências no pedido, curadas)
 - 09:55 colhido ENSAIO-COM-MEMORIA-0201-0940 volta2/r.rc (09:44: 2 divergências no roteiro), volta3 e volta4: o roteiro ganhou uma porta do kernel que segura a sonda de leitura durante a troca; 5ª conferência largada 09:54
 - 09:55 colhido PIRAMIDE-DOS-JUIZES dinheiro_c81/r.rc (09:42: BASE_DIFERENTE nas quatro comps, só na impressão do banco de entrada, porque a lavra da manhã entrou na sombra entre os dois lados). Folha campo a campo, pelo mesmo comparador: 4 comps, 16 pares, 0 diferenças, perto de 48 a 128 mil campos por par
+- 10:01 aval ENSAIO-SEM-PORTA-0201-0957 recebido às 09:56, conferência verde às 09:58; o roteiro com a porta foi parado antes de mexer em nada; o sombra_db está com 256 MB desde 09:58:31, login ok, volume guardado; o vigia das pautas roda sozinho nele
+- 10:01 colhido O280 construtor_f11d/r.rc (09:53: a saída recusada retida pelo tamanho dela, 6 de 8 e 15 de 15); refs/rescaldo/f11d; prova com 26 defeitos largada 09:59
+- 10:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup4/r.rc (09:57: o pedido da lista leva o supervisor do campo; peça inteira 158 de 160 e 284 de 285); refs/rescaldo/supervisor7; prova com 8 defeitos largada 10:00
+- 10:01 colhido ESMERIL-V2 suite_img8/r.rc (09:53: parte 2 com a imagem nova, 4258 testes, 0 vermelhos; as quatro partes estão verdes)
+- 10:01 colhido ENSAIO-COM-MEMORIA-0201-0940 (superado pelo ENSAIO-SEM-PORTA-0201-0957)
+- 10:01 BANCO-E-ROBO-0201-1000, 1ª conferência 09:59: robô verde; 7 pontos no meu roteiro da troca da produção, consertados e ensaiados de novo (0,3 s fora, volta em 1 s); 2ª conferência largada
+- 10:03 colhido TRES-LETRAS-0201-0945 volta1/r.rc (09:43 rc=1): 2 divergências no pedido do supervisor, curadas
+- 10:03 colhido TRES-LETRAS-0201-0945 r.rc (09:46 rc=0): verde
+- 10:03 colhido ENSAIO-COM-MEMORIA-0201-0940 volta2/r.rc (09:44 rc=1): roteiro consertado
+- 10:03 colhido ENSAIO-COM-MEMORIA-0201-0940 volta3/r.rc (09:48 rc=1): roteiro consertado
+- 10:03 colhido ENSAIO-COM-MEMORIA-0201-0940 volta4/r.rc (09:52 rc=1): roteiro consertado
+- 10:03 superado ENSAIO-COM-MEMORIA-0201-0940 r.rc (09:56 rc=1): a emenda ENSAIO-SEM-PORTA-0201-0957 tirou a porta do roteiro
+- 10:03 colhido ENSAIO-SEM-PORTA-0201-0957 r.rc (09:58 rc=0): verde, roteiro curto em curso
+- 10:03 colhido BANCO-E-ROBO-0201-1000 volta1/r.rc (09:58 rc=1): robô verde, 7 pontos do roteiro do banco consertados
+- 10:03 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:01 rc=0): ensaio da troca num banco de mentira
+- 10:03 superado SOMBRA-MEMORIA-COMPARTILHADA recriar6/r.rc (09:56 rc=2): parado antes de mexer em nada
+- 10:03 colhido ESMERIL-V2 suite_img8/r.rc (09:53 rc=0): quatro partes verdes com a imagem nova
+- 10:03 colhido PIRAMIDE-DOS-JUIZES dinheiro_c81/r.rc (09:42 rc=1): folha igual nas 4 comps, 0 diferenças; só a impressão do banco de entrada mudou entre os lados
+- 10:03 colhido O280 construtor_f11d/r.rc (09:53 rc=0): prova largada
+- 10:03 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup4/r.rc (09:56 rc=0): prova largada
