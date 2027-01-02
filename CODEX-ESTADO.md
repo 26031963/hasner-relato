@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 01:48** · publicado em **02/01/2027 01:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 01:49** · publicado em **02/01/2027 01:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 01:49 · sessao 985ea41c896e · - · - · origem=Ronald (tmux)
+
+As cinco funções podem sair do registro mantendo seus leitores e resultados. A guarda exige limpar cinco camadas, dez composições e o limite de `tarefa_do_dia` para `abono_oferecido_no_dia`. `app/core/juizes.py:1556-1557,1575,1643,1645,1701-1704,2089-2112,2690-2702`.
+
+- A lista histórica perde apenas `resumo_atestados`. `bin/tests/juizes_antes_da_trava.txt:43`.
+- Os dois prazos preservam seus cadastros e o selo que verifica delegação dos crons. `app/config/crons.py:2182-2183,2308-2311`; `bin/tests/test_papel_prazo_nao_deriva.sh:260-266,335-341`.
+- O teste de composição e os espelhos fixos precisam acompanhar a retirada. `app/core/tests/test_piramide_dos_juizes.py:52-61,127-135`; `app/escala/tests/test_contract_juiz_escala.py:164-169`.
+- A declaração de `dia_do_fato` também exige adaptar o teste de três limites de `cobranca_orfa` e o teste de divisão intermediária. `app/core/tests/test_piramide_dos_juizes.py:65-91`.
+- Os selos de mapa e arquitetura exigem regeneração documental. `app/core/tests/test_selo_diagrama_do_codigo.py:44-47`; `bin/tests/test_mapa_juizes.sh:53`.
+- Medida estrutural atual feita em memória: 108 perguntas, 95 autoridades, 106 classificações, 220 composições, 33 limites e 237 pendentes. A retirada de cinco funções e declaração de duas produz 105 perguntas e 92 autoridades. `app/core/juizes.py:191,1538,1658,2139`.
+
+Nenhum arquivo foi alterado. Os testes de execução não foram rodados, pois Django não está disponível na cópia. [nao verificado]
+
+## 02/01 01:48 · sessao f2726aeca714 · - · - · origem=Ronald (tmux)
+
+**Datas do chamado**
+
+- A data declarada é lida por `data_do_chamado`, em `app/chamados/catalogo/modulos.py:241-246`. Retorna o valor bruto da chave declarada no catálogo.
+- O dia do fato é decidido por `dia_do_fato`, em `app/chamados/juizes.py:92-144`. A prioridade é célula, chave declarada, `data_turno`, batida, disputa e carimbo fraco.
+- As duas perguntas são legítimas. Uma célula pode identificar o dia mesmo sem data declarada. Se ambas respondem datas diferentes, prevalece a célula para a pergunta sobre o fato. `app/chamados/juizes.py:104-144`.
+- O registro contém apenas a primeira, com pergunta ambígua. `app/core/juizes.py:111,301`.
+- A inclusão de `dia_do_fato` requer corte registrado. A frase exigida não foi encontrada na cópia. `app/docs/LEIS.md:69`, `bin/tests/test_juiz_novo_tem_corte.sh:40-76`.
+
+**Residência das funções**
+
+Preservar a definição do catálogo mantém os leitores atuais. Se for indispensável disponibilizar também o nome em `chamados/juizes.py`, pode-se exportá-lo dali por import do catálogo. O registro deve identificar a definição efetiva, pois a guarda não considera import uma definição. `app/core/management/commands/gerar_diagrama.py:1238-1250`.
+
+Mover a definição e importá-la de volta pelo catálogo cria dependência antecipada de Django e risco de circularidade entre `juizes.py` e `models.py`. `app/chamados/juizes.py:13-16`, `app/chamados/models.py:5618-5620`. Também quebra o dublê que extrai a definição por AST do catálogo. `app/chamados/tests/e3_v8_apoio.py:124-126`, `app/chamados/tests/e4_apoio.py:14-20`.
+
+**Medida**
+
+Consultar `ChamadoColaborador.objects.filter(status_local__in=VIVOS)` e chamar as duas funções reais. Normalizar a data declarada com `date.fromisoformat(str(raw)[:10])`. Contar iguais, diferentes, somente declarada, somente fato e ambas ausentes. Abrir a causa por célula, data de contexto, batida, disputa, carimbo fraco ou declaração inválida. Reportar apenas contagens e quantidade distinta de colaboradores, sem identificadores. `app/chamados/catalogo/motor.py:24`, `app/chamados/models.py:50-67`, `app/chamados/juizes.py:104-144`, `app/docs/LEIS.md:61`.
+
+Números de produção [nao verificado].
+
+**Obra concorrente**
+
+O documento registra uma cópia da CENTRAL-DE-ACAO-LISTA com `juizes.py` e `resolver_caso.py` alterados em `app/docs/RELATO.md:27357`. Ocupação atual [nao verificado].
+
+**Limitação da leitura**
+
+Uma janela inicial de 180 linhas de `app/chamados/juizes.py` excedeu a dieta solicitada. Não reli essa janela. Nenhum arquivo foi alterado.
+
+## 02/01 01:48 · sessao 612ac9a2ff52 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED, mutantes e suíte | onde: app/templates/colaboradores/calendario_partial.html:42
+
+Cura entregue na cópia, sem commit. [nao verificado]
+
+**Decisões**
+
+- **V-1 e V-2:** seis botões `type="button"`, sem `href`, com os atributos HTMX, classes e textos preservados. `app/templates/colaboradores/calendario_partial.html:42`
+- **V-3:** Mês com 30 dias, Competência com 31, uma batida em 08/09 e resumo completo com valores esperados explícitos. `app/colaboradores/tests/test_cal_competencia_nucleo.py:110`
+- **V-4:** textos das duas setas conferidos em Quinzena, Semana, Mês e Competência. `app/colaboradores/tests/test_smoke_calendario_periodo.py:67`
+- **V-5:** seletores adaptados. `app/colaboradores/tests/test_calendario_na_gaveta.py:98`, `app/colaboradores/tests/test_ui_cal_competencia.py:79`, `app/folha/tests/test_smoke_gestao_folha.py:761`
+- **V-6:** espera pela borda direita da gaveta incorporada. `app/colaboradores/tests/test_smoke_calendario_periodo.py:38`
+
+Nenhuma alteração fora da lista foi necessária. A ordem dos atributos de Competência preserva inclusive o trecho literal do mutante existente. `app/chamados/tests/e3_r3_c14_mutantes.py:31`, `app/templates/colaboradores/calendario_partial.html:63`
+
+**Tetos** — `git diff --numstat 19fbde40368a19c085a501707eda646cf5a7c11f`
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 71 | 120 |
+| Testes | 180 | 180 | [nao verificado]
+
+**Cinco defeitos a plantar**
+
+| Trecho literal e troca | Teste que deve matar | [nao verificado]
+|---|---|
+| Restaurar `<a href="…">Quinzena</a>` no controle da Quinzena. `calendario_partial.html:56` | `test_botao_do_meio_nao_abre_fragmento` |
+| Trocar `<button type="button" class="hx-btn"` por `<button class="hx-btn"` na seta anterior. `calendario_partial.html:42` | `test_caso_de_origem_por_mouse_e_teclado_nas_duas_cascas` |
+| Trocar `data_ini, data_fim = _comp_ini, _comp_fim` pela janela do mês civil. `calendario.py:437` | `test_mes_e_competencia_conservam_dias_e_numeros_da_janela` |
+| Trocar `'abertos': sum(1 for d in dias if d['status'] == 'aberto'),` por `'abertos': 0,`. `calendario.py:1121` | Mesmo teste de núcleo | [nao verificado]
+| Trocar `rotulo=f'{destino:%d/%m/%Y}'` por `rotulo=f'{destino:%m/%d/%Y}'`. `calendario.py:1064` | Teste de navegador, conferência dos textos das setas | [nao verificado]
+
+Inspeção estática e sintaxe Python conferidas. Execução da suíte, RED, mutantes e valores na base anterior pela sessão **[nao verificado]**. [nao verificado]
 
 ## 02/01 01:48 · sessao a52ea0d8782b · - · - · origem=Ronald (tmux)
 
@@ -1495,93 +1573,4 @@ C = `app/ponto/calculador/`; T = `app/ponto/tests/`.
 
 Veredito por leitura e contas manuais. Execução da pista, hash independente e ocorrência em produção [nao verificado].
 
-## 02/01 01:22 · sessao f7d37d6a5e3f · - · - · origem=Ronald (tmux)
-
-**NE2 continua aberto.** `app/escala/services/fase_na_tela.py:25` repete a conta de `app/escala/models.py:1236`.
-
-- Extrair `EscalaColaborador.teto_da_ancora(hoje, data_inicio=None)` junto de `recusa_ancora_futura` e fazer ambos os caminhos consultarem esse método. São 6–7 linhas de produto estimadas, com alteração necessária em `models.py`, sem alteração de campos ou motor. `app/escala/models.py:1208-1243`, `app/escala/services/fase_na_tela.py:23-38`.
-- Preservar a leitura de relógio em `recusa_ancora_futura`, coberta pela catraca em `app/ponto/tests/test_cadastro_futuro_c5e.py:344,363`.
-- A porta do vínculo e o comando retroativo já consultam esse juiz. `app/colaboradores/services/vinculo.py:178`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:185`.
-- O chat também consulta a porta. `app/colaboradores/services/troca_pelo_chat.py:58,72`.
-- Teste vermelho novo, estimado em 8–10 linhas, substitui o teto por uma data sentinela dois dias após hoje e verifica separadamente que `ancora_da_marcacao` a devolve e `recusa_ancora_futura` a aceita. As duas cópias atuais falham nesse experimento, por inspeção. `app/escala/services/fase_na_tela.py:23-38`, `app/escala/models.py:1232-1243`.
-- Defeitos plantados voltando à fórmula independente em cada leitor devem ser detectados pelo teste novo. Teto sempre hoje e teto exclusivo são cobertos pelos casos existentes. `app/escala/tests/test_ancora_no_futuro.py:29-64`.
-- Medida fornecida indica equivalência lógica, universo absoluto [nao verificado]. A consulta agregada e o censo detalhado foram enviados ao agente principal.
-- Nenhuma pergunta de lei pendente. `app/docs/LEIS-UI.md:23-29`, `app/docs/LEIS.md:162`, `app/escala/models.py:1221-1230`.
-
-## 02/01 01:21 · sessao 0aca378e1314 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: RED-CERTO pelo Code e segunda volta para T6 | onde: app/templates/colaboradores/partials/_gaveta_posto_script.html:43
-
-Diff entregue na cópia, com HEAD em `4c8034c50d54daa982c3244e82ba6e58350415f7`.
-
-### Decisões
-
-| Decisão | Entrega |
-|---|---|
-| G1 | Moldura da ficha aplicada ao Posto, título, foco e rolagem. `app/templates/core/_drawer_generico.html:16,40,108` e `app/static/css/hasner-ponto.css:440,488`. |
-| G2 | Editar no alto e Desativar/Reativar em Dados. `app/templates/colaboradores/partials/painel_posto.html:14,32,137`. |
-| G3 | Equipe e Semana com `hx-table-modelo`. Dados com `colab-dados` e mapa. `painel_posto.html:57,108,125` e `_posto_semana.html:20`. |
-| G4 | Atributos `data-*` conferidos contra a BASE. Escritores preservados em `app/colaboradores/views.py:799,857,1066,1094`. |
-| G5 | T1 a T5 construídos. T6 fica na segunda volta. |
-| G6 | Separação dos trechos para os dois commits indicada abaixo. | [nao verificado]
-
-### Tetos
-
-Contagem de linhas adicionadas por `git diff --numstat HEAD`.
-
-| Grupo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Peça visual | 59/90 | 110/110 |
-| T1 a T5 | 20/20 | 30/30 |
-| **Total** | **79/110** | **140/140** |
-
-### Trechos do commit dos defeitos [nao verificado]
-
-| Defeito | Produto | RED |
-|---|---|---|
-| T1 | `painel_posto.html:99` | `test_gaveta_do_posto.py:234` |
-| T2 | `gaveta_posto.py:63`, `_posto_semana.html:13,15` | `test_gaveta_do_posto.py:527` |
-| T3 | `_postos_tabela.html:24,25` | `test_gaveta_do_posto.py:197` |
-| T4 | `painel_posto.html:2,32`, `views.py:927,935,940,1034,1061,1071,1072,1083`, `posto_form.html:8,17,134` | `test_gaveta_do_posto.py:201` |
-| T5 | `_gaveta_posto_script.html:186` | `test_smoke_gaveta_do_posto.py:383` |
-
-Em T4, usei `next_para` e o envelope da casa para Editar. O toggle resolve a origem pelo `destino_volta` com `da_pagina_pai=True` (`app/colaboradores/views.py:1083`).
-
-### Dez mutantes para plantar
-
-| Mutante | Teste que deve morrer | [nao verificado]
-|---|---|
-| 1. Retirar a rota do Posto da opção de moldura. | `test_smoke_gaveta_do_posto.py:112` |
-| 2. Retirar o Posto da regra móvel. | `test_smoke_gaveta_do_posto.py:121` |
-| 3. Devolver Editar à aba Dados. | `test_smoke_gaveta_do_posto.py:117` |
-| 4. Retirar a condição de permissão de Editar. | `test_smoke_gaveta_do_posto.py:123` |
-| 5. Remover `hx-table-modelo` da Equipe. | `test_smoke_gaveta_do_posto.py:119` |
-| 6. Restaurar a promessa falsa sobre a escala. | `test_gaveta_do_posto.py:233` |
-| 7. Restaurar as setas incondicionais. | `test_gaveta_do_posto.py:523` |
-| 8. Aceitar GPS com latitude isolada. | `test_gaveta_do_posto.py:183,197` |
-| 9. Restaurar o destino fixo de Editar e toggle. | `test_gaveta_do_posto.py:201` |
-| 10. Apagar o `dizer` anterior à releitura. | `test_smoke_gaveta_do_posto.py:374,383` |
-
-### AVISO — saldo da primeira volta
-
-- **T6** ficou fora pelo teto adicional esgotado. `_gaveta_posto_script.html:43`.
-- **T4** preserva os filtros presentes no endereço. A seleção exclusiva em memória da Gestão de campo ainda precisa de tratamento. `_supervisores_script.html:475`.
-- A cena de 20/01/2027 cobre a aparência nas duas portas e cascas. As provas funcionais existentes de Pôr, Tirar e supervisor continuam disponíveis, mas a sequência inteira nessa nova data permanece [nao verificado].
-
-A conferência estática de Python, dos atributos e dos blocos de template passou. JavaScript, navegador, suíte, RED e mutantes [nao verificado]. A certificação fica com o Code e o verificador. [nao verificado]
-
-**LEI-AKITA:** origem=app/templates/colaboradores/partials/painel_posto.html:14, testemunha=app/templates/core/_drawer_generico.html:16 e app/core/respostas.py:80, RED=app/core/tests/test_smoke_gaveta_do_posto.py:79, quem-mais-le=Postos e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
-
-## 02/01 01:21 · sessao 2b41d42813cc · - · - · origem=Ronald (tmux)
-
-PA10 continua aberto. `app/pautas/views.py:58` repete a condição sobre pauta feita; o escritor decide autoria e estado em `app/pautas/services.py:329-334`.
-
-Extrair a recusa para função comum no próprio service preserva as mensagens e o cancelamento idempotente. A view consulta essa função e o botão continua consumindo seu resultado em `app/templates/core/_copiloto.html:433-440`. Estimativa de 10 linhas de produto e 12 de teste [nao verificado].
-
-Os testes existentes de autoria, estado, renderização e clique permanecem válidos. O RED novo deve forçar uma recusa pelo juiz compartilhado e provar que tanto a oferta quanto o POST a respeitam. `app/pautas/tests/test_selo_p2b_vivas.py:147-163`, `app/pautas/tests/test_selo_p2b_render.py:47-62`, `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:147-167`.
-
-A diferença lógica no universo oferecido é zero, pois a listagem já restringe às pautas próprias e não canceladas. Quantidade de pautas e pessoas em produção [nao verificado]. `app/pautas/services.py:368-372`.
-
-A L2 e a L4 respondem à questão de lei, em `app/docs/LEIS-UI.md:23-29,39-49`. Nenhuma pergunta pendente para PA10.
-
-_3337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3340 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
