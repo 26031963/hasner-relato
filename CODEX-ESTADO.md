@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:48** · publicado em **02/01/2027 12:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:59** · publicado em **02/01/2027 13:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:59 · sessao 5a5ec817547e · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/pausa_janela.py:122
+
+O diff da O280 está na cópia, nos nove arquivos autorizados, sem commit. A conferência de sintaxe e o `git diff --check` passaram. [nao verificado]
+
+Execução dos REDs, controles na BASE, suíte e mutantes [nao verificado]. [nao verificado]
+
+## R-1 a R-9
+
+| Regra | Construção | Arquivo |
+|---|---|---|
+| R-1 | Entrada excluída publicada pelo juiz da pausa, com desconto por duração aplicado uma vez | `pausa_janela.py:122`, `noturno.py:59` | [nao verificado]
+| R-2 | Destino `indeterminado`, com HE zero e dúvida preservada | `he_diaria.py:116`, `:150` |
+| R-3 | Decisão lida por jornada, inclusive consulta indisponível | `he_diaria.py:121`, `noturno.py:102`, `:121` |
+| R-4 | Mês soma espera conhecida, aplicando o filtro ao total diário | `fechamento.py:64` |
+| R-5 | Excedente do partido exige autorização | `he_diaria.py:211` |
+| R-6 | Classe semanal 50 nos dois regimes | `ajustes_semanais.py:98`, `fechamento.py:91` |
+| R-7 | Dois controles acrescentados sem alteração das regras | `test_v3_noturno_dos_julgados.py:268`, `test_v3_ajustes_semanais.py:320` |
+| R-8 | Conservação física, valor, decisão, destinação e leitura dos trechos | `test_v3_noturno_dos_julgados.py:70` |
+| R-9 | Alterações restritas aos sítios autorizados. Preservação das demais respostas [nao verificado]. | `he_diaria.py:211`, `ajustes_semanais.py:98` |
+
+## Compatibilidade de `PausaJanela`
+
+- O construtor de produção publica o campo novo ao final. `pausa_janela.py:131`.
+- O construtor posicional dos testes continua válido porque os defaults são `((0, 0), ())`. `test_v3_intrajornada_julgada.py:29`, `pausa_janela.py:19`. [nao verificado]
+- A comparação integral existente confronta duas publicações do mesmo construtor. `test_o280_bateria_da_lei.py:6642`.
+
+## Sete REDs
+
+| Caso | Resposta exigida | Teste | [nao verificado]
+|---|---|---|
+| 1 | 480 trabalhados, 60 excluídos à espera. Variante por duração com 420 trabalhados e 70 à espera. | `test_v3_noturno_dos_julgados.py:231` |
+| 2 | 720 trabalhados, 60 excluídos indeterminados | `test_v3_noturno_dos_julgados.py:253` |
+| 3 | 720 e 420 minutos com as decisões das respectivas jornadas, inclusive consulta indisponível | `test_v3_he_diaria_dos_julgados.py:169` |
+| 4 | FT mensal `(None,0,240,'decisao')` | `test_o280_fechamento.py:249` |
+| 5 | B09 espera ou paga 120 + 17,142857 conforme decisão. Recusa zera. | `test_v3_he_diaria_dos_julgados.py:64` |
+| 6 | 2.700 − 2.520 = 180 a 50%, pagos ou à espera | `test_o280_fechamento.py:276` |
+| 7 | Conservação nas quatro decisões, com comparação exata da extensão da união física | `test_v3_noturno_dos_julgados.py:70`, `:275` |
+
+**Controles R-7:** folga trabalhada de 240 minutos, reflexo zero ou 20 com HE adicional de 120 minutos. Pausa de fábrica de 60 minutos, com ou sem indenização conforme cadastro. `test_v3_ajustes_semanais.py:320`, `test_v3_noturno_dos_julgados.py:268`. Execução na BASE [nao verificado].
+
+## Sete defeitos a plantar
+
+| Regra | Local | Trecho literal → troca |
+|---|---|---|
+| R-1 | `noturno.py:59` | `entrada = tuple((a,z) for a,z,_ in r.trechos_entrada_excluida)` → `entrada = _fora(tuple((a,z) for a,z,_ in r.trechos_entrada_excluida),r.abaixo_piso)` |
+| R-2 | `he_diaria.py:116` | Remover `('indeterminado',excluidos),` |
+| R-3 | `noturno.py:121` | `decisao=d` → `decisao=decisoes[0]` |
+| R-3, consulta | `he_diaria.py:122` | `return 'decisão indisponível' if any('decisão indisponível' in r.pendencias for r in rs) else rs[0].decisao` → `return rs[0].decisao` |
+| R-4 | `fechamento.py:68` | `elif sobra(total):` → `elif sobra(n.pendente_min or 0):` |
+| R-5 | `he_diaria.py:211` | `and autorizada else conhecido` → `and (autorizada or legais and not negada) else conhecido` |
+| R-6 | `ajustes_semanais.py:98` | `classe = 50` → `classe = 50 if regime == 'clt' else None` |
+
+Morte dos sete mutantes [nao verificado].
+
+## Teto
+
+Contagem por `git diff --numstat 5577f99d274f5f4fa40f3016b117cd41ce840514`.
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | **32** | 100 |
+| Testes | **209** | 210 | [nao verificado]
+
+- `except` novos no diff = **0**.
+- `fallback` novos no diff = **0**.
+- Perguntas de lei = **0**.
+
+A certificação da cura permanece com o Code e o opus verificador.
 
 ## 02/01 12:48 · sessao d6d650c069fe · O280 · leitura · origem=Code
 
@@ -825,86 +896,4 @@ Estimativa **18–30 linhas de produto e 35–55 de teste** [nao verificado]. Co
 
 Col221 é o caso indicado no anexo x_1(3)e. Horários, dias atingidos e minutos individuais [nao verificado].
 
-## 02/01 12:10 · sessao 59957ae588c3 · O280 · leitura · origem=Code
-
-RESUMO: contrato pronto | perguntas 1 | proximo: topo do RELATO | onde: app/docs/RELATO.md:1
-
-# O280 — Contrato da volta no mesmo dia
-
-A fatia 13 permanece fechada. Até a troca, o v2 continua pagando. A volta exige ensaio próprio verde, conforme o aval x_1, item (3) h. `app/docs/CORTES.md:3926`
-
-## 1. O que a troca muda no banco
-
-- `DiaPago`: rubricas diárias, furos, procedência e ajustes mensais de DSR e banco de horas. Hoje convivem as versões `motor` e `oraculo`. `app/ponto/models.py:329-418`
-- `FechamentoMensal`: rubricas, previsto, realizado, abonos, inconsistências e motivos de retenção. `app/ponto/services/fechamento.py:1424-1458`
-- `RetratoFolha`: quem entra, quem fica retido, motivo, dono e dias da pendência. `app/folha/models.py:389-418`
-- `MetricaSnapshot`: pendências de HE, carimbo da porta de exportação e estado da medição. `app/ponto/services/he_pendente_lavrado.py:238-257`, `app/folha/porta_export.py:948-956`
-- Escopo inicial: 11 e 12/2026 e 01/2027, por empresa, conforme as competências efetivamente abertas e atingidas no dia da troca. Estado atual [nao verificado]. `app/docs/CORTES.md:1524-1525`
-- Competência entregue, trancada, guardada ou com holerite publicado fica fora da escrita da troca e da volta. A 09 está na guarda. `app/docs/CORTES.md:1529`, `app/ponto/services/fechamento.py:39-53`
-
-## 2. O que se fotografa antes
-
-- Todos os campos dos mensais e dos dias pagos, incluindo ambas as versões, ajustes, carimbos e colaboradores ainda sem linha. `bin/snapshot_o263_comp10.py:97-149`
-- Retratos de folha, pendências de HE, decisões vigentes e revogadas, carimbos da porta e registros de exportação. `app/folha/models.py:106-141`, `app/ponto/models.py:1378-1424`, `app/folha/models.py:448-474`
-- Identidade e trilha dos fatos existentes, incluindo batidas, células, ausências, perguntas, decisões e pautas. `app/chamados/services/foto_e4b.py:258-320`
-- Guardar em `logs/O280/volta/`, por tenant, empresa, competência, instante e commit, com arquivo exclusivo e SHA-256. Caminho proposto, baseado em `bin/snapshot_o263_comp10.py:70-73,143-154`.
-- **Tamanho:** usando 577 pessoas do anexo x_1 como hipótese para três competências completas de 30/31/31 dias, aproximadamente 109.630 linhas diárias e de ajuste nas duas versões, mais 1.731 mensais. Quantidade efetiva [nao verificado]. `app/ponto/services/dia_pago.py:359-382`
-- Conferir hash, leitura integral, campos, chaves únicas, universo inclusive sem mensal e contagens por empresa/competência. Ensaiar a restauração antes da troca. `bin/restore_o263_comp10.py:44-119`
-- Guardar também os hashes integrais das competências excluídas e dos TXT entregues. `app/docs/CORTES.md:1530`, `app/folha/models.py:182-188`
-
-## 3. Como se volta
-
-**Escolha: reverter a árvore e recalcular pelo v2 com os fatos vigentes.** A fotografia serve de prova e reserva de recuperação. Restaurá-la cegamente perderia efeitos de atos posteriores. `app/ponto/services/fechamento.py:2322-2336`, `bin/restore_o263_comp10.py:159-169`
-
-| Passo | Dono e execução | Tempo previsto |
-|---|---|---|
-| 1 | Code e DP suspendem emissão de TXT, rescisões e publicação de holerites no recorte. | 5 min [nao verificado] |
-| 2 | Code drena escritores financeiros antigos, confere escopo e fotografa o estado na hora da falha. | 10 min [nao verificado] |
-| 3 | Code executa `git revert` do commit da troca (`-m 1` se merge) e `bin/deploy.sh --sem-migrate`. | 10 min [nao verificado]. `CLAUDE.md:174`, `bin/deploy.sh:31` |
-| 4 | Code regrava cada empresa/competência aberta com o escritor restaurado. | Cerca de 21 min por competência, incluindo medida da porta. `app/docs/CORTES.md:1524` |
-| 5 | Code relavra pendências e retratos, confere fatos intervenientes e mede novamente a porta. | 15 min [nao verificado] |
-| 6 | Code publica a prova de frota e DP libera a emissão. | 10 min [nao verificado] |
-
-- Comando de recálculo: `manage.py tenant_command recalcular_fechamento --schema=<tenant> --mes M --ano A --empresa E --apply`, somente para o escopo conferido. `app/ponto/management/commands/recalcular_fechamento.py:111-115,194-218`
-- A guarda atual permite recálculo de certas exportadas. Conferir novamente a entrega antes de cada escrita é indispensável. `app/ponto/services/fechamento.py:763-800`
-- O deploy recarrega as três cascas por HUP gracioso e prova suas rotas. Os crons em curso sobrevivem ao HUP. `bin/deploy.sh:302-310,330-351,394-397`
-- Batidas de chão continuam entrando. Suspender apenas a publicação financeira durante a reconciliação. A contenção dos escritores e a recuperação das batidas concorrentes precisam ser demonstradas no ensaio [nao verificado]. `CLAUDE.md:124-125`
-- **Orçamento:** até duas horas para três competências, sujeito à cronometragem integral na sombra [nao verificado]. A troca precisa ocorrer com esse intervalo disponível no mesmo dia.
-- Relavrar `lavrar_he_pendente` e `lavrar_retrato_folha` com empresa, mês, ano e `--apply` explícitos. `app/ponto/management/commands/lavrar_he_pendente.py:21-42`, `app/folha/management/commands/lavrar_retrato_folha.py:147-190`
-- O restaurador O263 cobre mensal e diário, recusa alterações administrativas e pode excluir mensais nascidos depois da foto. Seu uso fica condicionado à ausência comprovada de fatos intervenientes. `bin/restore_o263_comp10.py:112-176`
-
-## 4. O que nasceu no meio
-
-- **Decisão humana de HE:** conservar autorização, recusa, autoria e minutos decididos. DP revisa eventual diferença no número apresentado. `app/ponto/models.py:1356-1395`
-- **Recusa automática de HE:** rejulgar pelo v2 e pelas portas de revogar/recusar, mantendo a trilha. `app/ponto/portas/he.py:326-348,387-421,470-497`
-- **Aprovação:** conservar status, autor, data e observação. DP recebe as rubricas alteradas para revisão. `app/ponto/services/fechamento.py:1406-1411,1647-1687`
-- **Ajuste ou batida:** conservar o fato, a justificativa aprovada e sua autoria. Recalcular suas consequências e o ajuste mensal. `app/ponto/models.py:27-78,185-197`, `app/ponto/services/dia_pago.py:367-377`
-- **Exportação feita durante a janela:** retirar a competência da volta automática, preservar TXT, participantes, conteúdo e hash. DP recebe os dois números e verifica o que chegou ao Domínio. `app/folha/models.py:106-141,182-208`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`
-- Eventual retificação segue autorização própria, autoria e motivo registrado. `app/folha/management/commands/regerar_txt_dominio.py:37-62,132-139`
-
-## 5. Ensaio obrigatório da volta
-
-1. Preparar `bin/sombra.sh --refazer` e conferir cobertura das janelas atingidas com `--cobre INI FIM`. `bin/sombra.sh:4-18`
-2. Sob uma única trava da sombra, fotografar e calcular a frota pelo v2, com instante fixo. `bin/sombra.sh:587-596`
-3. Aplicar a candidata da 13 no mesmo banco de ensaio. Gravar os números novos e simular os cinco tipos de ato interveniente acima. Roteiro dedicado [nao verificado].
-4. Executar a volta pelo código e recalcular. Comparar o resultado com uma execução independente do v2 sobre os mesmos fatos finais e instante. `app/docs/CORTES.md:3934`
-5. Conferir todas as rubricas, linhas ausentes e duplicadas, soma dia/mês, retratos, pendências, TXT, rescisão, espelho e hashes das excluídas. `CLAUDE.md:39-45`, `app/docs/CORTES.md:1530`
-6. Repetir a volta para provar idempotência e cronometrar cada passo. `CLAUDE.md:42-43`
-
-**Vermelho:** perda de fato humano, competência protegida alterada, número diferente do v2 sobre os mesmos fatos finais, falha de lavratura, divergência entre leitores, fotografia inválida ou prazo excedido. `CLAUDE.md:166-171`, `app/folha/porta_export.py:1247-1264`
-
-O ensaio dedicado ainda não está comprovado [nao verificado]. Sem seu verde, a 13 continua fechada, conforme x_1, item (3) h. [nao verificado]
-
-## 6. Até quando vale
-
-Por competência, o primeiro ato de entrega, tranca ou publicação de holerite encerra a possibilidade de regravação automática. `app/docs/CORTES.md:1529`
-
-O v2 e o commit de retorno permanecem disponíveis até o encerramento formal da janela global de volta, conforme x_1, item (3) h. [nao verificado]
-
-## 7. Palavra do Ronald
-
-**1.** A janela global termina com o aceite expresso da prova de frota pelo Ronald, antes de liberar a primeira emissão pelo motor novo? Recomendo esse marco. Prazo global escrito [nao verificado].
-
-**Registro:** somente leitura. Nenhum arquivo alterado, nenhum banco consultado, nenhum ensaio executado.
-
-_3620 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
