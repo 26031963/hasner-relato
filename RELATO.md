@@ -34320,3 +34320,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:22 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:22 rc=0): ensaio da troca refeito, 0,4 s fora
 - 10:25 colhido O280 verif_f11d/r.rc (10:24 rc=0): bloqueia 2, fila 4: a espera noturna passou a superar a espera do dia (criado nesta volta) e a ponta já paga pela pausa indenizada segura outros minutos (já existia); a peça fica guardada, como o aval manda; medida dos dois casos e decisão do laço antes do AVISO
 - 10:25 DESPACHO O280: decisão do laço e custo em linhas dos dois casos -> Codex leitura | medida dos dois casos na função real -> pista
+- 10:31 colhido BANCO-E-ROBO-0201-1000 volta6/r.rc (10:25 rc=1): robô verde; três pontos no banco, fechados com uma sequência só depois do ato, e três ensaios às 10:30; 7ª conferência largada
+- 10:31 colhido CENTRAL-DE-ACAO-LISTA-F5 r_supervisor8/r.rc (10:25 rc=0): 17 testes certos verdes e os cinco defeitos pegos
+- 10:31 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_sup4/r.rc (10:29 rc=0): bloqueia 1, fila 8: a prévia de Cobrar todos ou Validar em lote, aberta com a lista presa, guarda o recorte antigo e confirma com ele; medida do gesto na peça e no que está no ar antes do laço
+- 10:31 colhido O280 ensaio_f11e/r.rc (10:28 rc=0): caso 2 confirmado, 51,43 em vez de 68,57 minutos; no caso 1 o motor responde "não sei" para a parte noturna, e não 60 como a leitura disse; a cura candidata quebra um teste antigo
+- 10:32 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (10:30 rc=1): vermelho esperado, é o ensaio em que o banco de mentira some depois do ato; a falha fingida e a troca saíram como deviam
+- 10:32 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: o gesto da prévia aberta com a lista presa, hoje e na peça -> pista | decisão do laço -> Codex leitura
+- 10:32 colhido O280 laco_f11d/r.rc (10:32 rc=0): decisão B: a peça fica guardada com AVISO e os dois casos vão escritos para a lista que se fecha antes da troca do motor; a cura candidata não serve, quebra um caso certo
+- 10:33 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_previa/r.rc (10:32 rc=0): o gesto é real e igual hoje e na peça: escolhido A, lista com 1 linha, a caixa diz Cobrar 3 e envia com o recorte de Todos; a sonda só caiu por esperar erros de console que não houve
+- 10:35 colhido BANCO-E-ROBO-0201-1000 volta7/r.rc (10:33 rc=1): robô verde, um ponto no banco: o preparo de até 60 s ficava entre a rotina do contador e a troca; passou para dentro dela, seis casos da espera e três ensaios às 10:35; 8ª conferência largada
