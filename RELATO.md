@@ -34409,3 +34409,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:49 colhido O280 tabela_minutos/r.rc (11:48 rc=0): a tabela de cada minuto por cada decisão saiu, cinco pontos da mesma raiz; quatro deles são conta à mão e estão sendo medidos na pista antes do AVISO
 - 11:49 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_sup5/r.rc (11:42 rc=0): 165 e 305 linhas na peça inteira; o teste antigo que cobrava o defeito foi virado; prova largada 11:49 com seis defeitos novos
 - 11:50 colhido O280 ensaio_tabela/r.rc (11:50 rc=0): medido na pista: pausa indenizada com saída recusada dá 51,43 de extra da semana e a regra dá 68,57; turno 22 às 5 com saída às 6 sem decisão dá 60 noturnos à espera e a regra dá 0; entrada às 4 sem decisão dá "não sei" e a regra dá 60
+- 11:57 colhido SOMBRA-MEMORIA-COMPARTILHADA verif_troca/volta4/r.rc (11:50 rc=0): o laço decidiu redesenhar só a vigia do banco; refeita com uma pergunta só e um prazo só, nove ensaios certos, quinta revisão largada 11:58
+- 11:57 superado SOMBRA-MEMORIA-COMPARTILHADA verif_troca/r.rc (11:50 rc=0): arquivado em volta4
+- 11:57 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:57 rc=1): é o último caso do ensaio, que volta como era de propósito
+- 11:57 colhido O-PROJECOES estudo_e1/r.rc (11:53 rc=0): estudo das sete rotinas pronto
+- 11:59 DESPACHO V3-PORTA-DA-TROCA-0201-1150: conferência, contagem de horistas, leitura da tolerância, os 13 casos, o contrato da volta e o rascunho da lista -> Codex | a fatia pequena -> Codex construtor, depois da 11b | leitura final -> opus
+- 11:59 CENTRAL-DE-ACAO-LISTA-F5: o teste novo do supervisor caiu por um nome repetido dentro dele; acertado, produto igual, prova r_supervisor11 largada 11:58

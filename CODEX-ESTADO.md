@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:01** · publicado em **02/01/2027 12:01** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:02** · publicado em **02/01/2027 12:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:02 · sessao b8ee97cc653f · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: leitura e contagem do item (5) | onde: CLAUDE.md:39 [nao verificado]
+
+**Conferência do aval e ajustes na execução**
+
+1. **Lista:** faltou atribuir dono a cada pendência. O documento entra no mesmo commit do marco, conforme app/docs/LEIS.md:124 e :134.
+2. **Porta:** a emenda permite a bateria dos casos que seguram. Permanecem as propriedades fixas e os portões de pouso de cada fatia. (CLAUDE.md:39 e :166). [nao verificado]
+3. **(3)a:** explicitar que B5 e B8 seguram se aparecerem em batida real. As demais sobras, até 10 pessoas por mês, saem como dúvida para o DP. (x_1_aval.txt:8, anexo).
+4. **(3)b:** faltou inteiramente no roteiro a prova de que a extra recusada não retorna pelo reflexo no descanso. (x_1_aval.txt:9, anexo).
+5. **(3)c:** preservar a conta atual do noturno e da HE, inclusive a tolerância diária. Os dois leitores foram confirmados. (app/ponto/calculador/noturno.py:72 e he_diaria.py:132). Texto integral do art. 58 §1 [nao verificado].
+6. **(3)d/e/g:** rito correto. A segunda pausa segue a L-031, com a distinção pelo cadastro. Existem 13 marcas de falha esperada. (app/docs/LEIS.md:79; app/ponto/tests/test_o280_bateria_da_lei.py:1420). Classificação na árvore atual [nao verificado].
+7. **(3)f:** conservar os cinco casos na bateria da 12, inclusive os de outubro. Inclusão efetiva nos arquivos de casos [nao verificado].
+8. **(3)h:** explicitar fotografia anterior, prazo de retorno, ensaio e permanência do motor velho. A 13 exige ensaio de retorno verde. (x_1_aval.txt:15, anexo). [nao verificado]
+9. **(4):** ordem e tetos conferem. Faltou guardar com AVISO se estourar e exigir o caso col28 verde com as demais rubricas iguais. (x_1_aval.txt:4, :16 e :23, anexo). [nao verificado]
+10. **(5):** as duas saídas conferem. Faltou continuar a tabela de cada minuto por decisão, sem segurar a 11a. A contagem de horistas ainda é [nao verificado]. (x_1_aval.txt:17, anexo).
+11. **(6)/(7):** registrar novas pendências na parte posterior à troca e manter a linha diária com os nomes. (x_1_aval.txt:18–19, anexo).
+12. **Proibido:** explicitar troca de pagador, abertura da 13, escrita em competência entregue, lei nova, migration, juiz novo e retenção de comboio montado. (x_1_aval.txt:22, anexo).
+
+**Rito:** conferir dinheiro nas quatro competências antes e depois de cada pouso, com o mesmo banco e relógio. O restante do rito apresentado confere. (app/docs/CORTES.md:3934; .claude/skills/suite-e-pistas/SKILL.md:21; .claude/skills/codex-e-agentes/SKILL.md:30).
+
+**Referências:** MAPA-MOTOR-V3 já era entrega prevista (app/docs/CORTES.md:3944). TOLERANCIA-PELO-CADASTRO e INTRA-4H-A-6H-INDENIZA existem (app/docs/PROMPTS.md:3636 e :1221). Nenhuma renomeação demonstrada.
+
+Os três anexos foram lidos pelo texto fornecido. As referências de 02/01, os logs, a peça f11g e a regra de AVISO das fatias 11/12 na árvore mais recente ficam [nao verificado].
 
 ## 02/01 12:01 · sessao 76dfc2a2aade · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -881,36 +906,4 @@ RESUMO: vermelho | divergencias 1 | proximo: corrigir a saída por tempo da sond
 
 Anexos originais ausentes da cópia, conferidos pelo texto fornecido. Topo efetivo do c81, reserva nas portas de lançamento e emissão dos AVISOS [nao verificado].
 
-## 02/01 10:52 · sessao 323507782830 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da sonda e liberar o robô | onde: x_3_troca.txt:301-316
-
-**a) Regras vivas — verde nos três itens** [nao verificado]
-
-- Banco: autorização expressa suficiente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
-- ESMERIL-V2: somente registro da diferença encontrada na cópia noturna. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
-- Pirâmide: a emenda autoriza expressamente este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
-
-**b) Roteiro do banco**
-
-- (a) Reserva, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:258-293`.
-- (b) Duas cópias integrais, conferidas, com hora e tamanho. `x_3_troca.txt:112-127`.
-- (c) Configuração guardada, comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
-- (d) Reversão, serviços e batida contemplados. `x_3_troca.txt:291-353`.
-- (e) Os dois novos casos ensaiados fecham corretamente. `x_5_ensaio.txt:12-13`.
-- **Divergência restante:** a espera aceita qualquer última amostra positiva, inclusive anterior à queda. Se uma sondagem estiver pendente enquanto `responde()` confirma a recuperação por outra conexão, `para.set()` pode encerrar a medição sem registrar aquela queda. A espera precisa garantir uma amostra posterior à recuperação, encerrando a sonda antes de somar. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:239-242,301-316`.
-- A espera das 20:30 foi corrigida para meio segundo. `x_6_lancador.txt:8`.
-
-**c) Proibidos**
-
-- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. A marca exclusiva impede outra troca e o início fica limitado às 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
-
-**d) Robô — verde** [nao verificado]
-
-- FERI-01, predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
-- Rito compatível com `CLAUDE.md:29,150-177`.
-- Observação: o passivo está na linha 501 desta cópia. `app/core/juizes.py:501`.
-
-Originais dos anexos ausentes da cópia, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado]. Conferência dos anexos feita pelo texto fornecido.
-
-_3585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
