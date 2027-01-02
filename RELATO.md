@@ -34464,3 +34464,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:35 colhido O280 construtor_f11h/r.rc (12:28 rc=0): a lista única de trechos construída, 170 de programa e 121 de teste (teto 280 e 340); commit em refs/rescaldo/f11h, checagens verdes
 - 12:35 DESPACHO O280: revisão da lista única -> Codex; prova r_f11h com oito defeitos plantados -> pista; medida do antes e depois em 11 e 12/2026 -> sonda só leitura
 - 12:36 colhido GESTAO-DE-CAMPO-CELULAR r_campo_uni7/r.rc (12:36 rc=0): Uniformes no celular refeito sobre o supervisor final; 166 testes verdes e os 13 defeitos pegos
+- 12:38 CENTRAL-DE-ACAO-LISTA-F5: leitura final do supervisor no opus, APROVADO na árvore da5e65cb22, bloqueia 0, fila 10 (final/laudo_supervisor11.md); 165 de programa e 305 de teste, no teto; vai como primeira peça do c82
+- 12:39 colhido O280 medida_f11h/r.rc (12:38 rc=0): antes e depois da lista única, 609 pessoas em 11 e em 12/2026, só leitura: nenhum valor pago muda; a parte noturna da extra à espera ganha resposta em 316 dias que diziam não sei; só a col129 muda de número, e para o certo (a pausa paga saiu da ponta, 48 noturnos à espera no lugar de 108)
+- 12:40 colhido O280 medida_f11h/r2.rc (12:40 rc=0): a extra dentro da grade do turno partido não aparece em ninguém em 11 e 12/2026, em 16.563 dias com detalhe
+- 12:40 colhido O280 r_f11h/r.rc (12:40 rc=1): 443 testes verdes e sete dos oito defeitos pegos; o oitavo caía em outro arquivo de teste e roda em r_f11h2
+- 12:40 colhido O280 r_f11h2/r.rc (12:40 rc=0): o oitavo defeito também é pego, com 16 testes vermelhos; a lista única fica com os oito defeitos pegos

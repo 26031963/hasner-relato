@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 12:28** · publicado em **02/01/2027 12:28** (UTC-3)
+> Ultima resposta processada: **02/01/2027 12:42** · publicado em **02/01/2027 12:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 12:42 · sessao c1a81f6ef565 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 7 | proximo: corrigir D1, entrada excluída, dia misto e espera parcial | onde: app/ponto/calculador/he_diaria.py:208
+
+**Cinco bloqueadores**
+
+1. **Minuto sem dono.** A pausa abaixo do piso integra o trabalho em `pausa_janela.py:104`, mas `_entrada_excluida` reconstrói o trecho pelos pares crus. Com entrada às 07h, pausa 07:20–07:30 e marco às 08h, perde 10 dos 60 minutos excluídos. Python puro confirmou 60 minutos à espera distribuídos sobre 50 minutos físicos. `noturno.py:65`, `he_diaria.py:69,94,142`.
+
+2. **Entrada excluída vira normal.** O ramo de classificação indisponível chama `_classifica` sem retenções. Python puro confirmou `normal`, `trabalhado=False`, das 07h às 08h. `noturno.py:127-128`, `he_diaria.py:105-117`.
+
+3. **Decisão errada por jornada.** O caso misto atribui `rs[0].decisao` a todas as jornadas. O próprio teste fornece primeira jornada recusada e segunda sem decisão. Ambas recebem recusa. `noturno.py:128`, `test_v3_he_diaria_dos_julgados.py:148-154`. [nao verificado]
+
+4. **O mês perde espera conhecida.** Uma jornada com quantidade indeterminada torna `pendente_min=None` para o dia inteiro. O fechamento descarta também a espera conhecida da outra jornada. Python puro confirmou FT de 240 minutos na lista e zero publicado à espera. `noturno.py:31,140`, `fechamento.py:63-68`. [nao verificado]
+
+5. **D1 — extra que nasceu sozinha.** A L-097 determina “nenhuma HE nasce sozinha”. A autorização pela escala exige extra declarada. O B09 tem zero minutos declarados. A conta é `540 × 8/7 − 480 = 137,142857`. São 120 a 50% e 17,142857 a 100% que deveriam esperar decisão. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:1103`, `test_v3_noturno_dos_julgados.py:29`, `test_v3_he_diaria_dos_julgados.py:64-72`.
+   - Alterar a condição de autorização em `he_diaria.py:208` e a expectativa do B09 em `test_v3_he_diaria_dos_julgados.py:67`. O parecer estabelece a unidade legal e o teto de 480. `app/core/regua_cct.py:447-449`.
+
+**Conferência dos demais pontos**
+
+- **Partição:** com cotas disjuntas, a pausa pronta do feriado conserva todos os minutos. Python puro confirmou 300 à espera + 60 indenizados = 360 trabalhados. `he_diaria.py:105-118,173-177`.
+- **Proporção:** o denominador de `_partes` conserva a cota ponderada. Meio segundo diurno mais meio noturno dá `0,5/60 + 0,5/60 × 8/7 = 0,017857142857`. Conferido em Python puro. Valor noturno `None` permanece `None`. `he_diaria.py:86-99`.
+- **Semana:** as peças diurnas e noturnas ficam separadas. Duas cotas físicas noturnas de 60 minutos retiram `120 × 8/7 = 137,142857` da semana, independentemente da unidade de pagamento diário. `ajustes_semanais.py:26-40`.
+- **Descanso, E1:** com consulta indisponível e quantidade conhecida, antes a exclusão legal abrangia os 60 minutos retidos. Agora abrange os 20 à espera. `(2420−20)/6 = 400`, contra `(2420−60)/6 = 393,333333`. `ajustes_semanais.py:120-124,161`. Com quantidade indisponível, permanece zero conhecido à espera e a semana em dúvida, conforme `ajustes_semanais.py:81-94`.
+- **E2:** a pausa ocupa parte da ponta recusada. `330+270/7+2280−2520−60 = 68,571429`. `he_diaria.py:114-117,235-237`.
+- **E3:** espera de 60 das 05h às 06h, zero noturnos, indenização dentro da grade. `he_diaria.py:111-114,139-147`. O caso original de 45 minutos [nao verificado].
+- **E4:** os casos simples conservam 480 trabalhados e 60 excluídos noturnos à espera. A mudança do teste às 07h está correta: 60 à espera, zero noturnos. `noturno.py:60-67`, `test_o280_fechamento.py:209,240-244`. Ressalva do bloqueador 1. [nao verificado]
+- **E5:** `120+0,5/60 = 120,008333333`. O filtro mensal considera o total diário e mantém a fração. `fechamento.py:67-68`. Ressalva do bloqueador 4.
+- **Feriado:** a soma das rubricas principais usa HE50 + HE100 + FT. HE100-feriado é subtotal de HE100. O teste existente exige 480 em ambas. `he_diaria.py:74-81`, `test_o280_fechamento.py:196-197`. [nao verificado]
+
+**Leitores da lista**
+
+- Semana, descanso e mês deixaram de remontar intervalos. `ajustes_semanais.py:26,118`, `fechamento.py:63`.
+- `_dentro`, `_fora` e `_unir` continuam em `noturno.py:44-67,105-136` para fabricar e distribuir os trechos. `_unir` também serve à composição dos pares em `pausa_janela.py:104,108` e à pontualidade em `pontualidade.py:108,116`. Os testes usam a união em `test_v3_ajustes_semanais.py:133,140,198-200`. [nao verificado]
+
+**Fila 7**
+
+- D2, D3, D4 e D5, para decisão do Ronald, conforme x_5. `ajustes_semanais.py:110,120,161`.
+- Limiar `1e-7`: vale em segundos. Preserva meio segundo e até um microssegundo, mas aceita resíduo de 0,2 microssegundo, que `timedelta` arredonda a zero. `pontualidade.py:73`, `he_diaria.py:31-33,48-50`.
+- Reforçar a prova de propriedade. `_classifica` aceita cota paga e espera sobrepostas, duplicando os trechos em Python puro. Alcance pelos chamadores normais [nao verificado]. `he_diaria.py:107-112`.
+- Cota vazia com valor positivo perde o valor em `_partes`. Alcance pelo fluxo normal [nao verificado]. `he_diaria.py:86-99`.
+
+**Teto:** 170/280 de produto e 121/340 de teste, conforme x_3. Independência da contagem e origem Git do B09 [nao verificado], pois a cópia não contém `.git`. Zero `except` e `fallback` novos no patch fornecido. O retorno silencioso de `_retidos` ganhou um novo uso problemático, conforme bloqueador 1. `he_diaria.py:69,137`. [nao verificado]
+
+Suíte, mutantes e incidência em produção [nao verificado]. [nao verificado]
 
 ## 02/01 12:28 · sessao 6808d6fdc9ed · O280 · construtor · origem=Code
 
@@ -800,18 +845,4 @@ RESUMO: achado | bloqueia 0 | fila 2 | proximo: registrar ressalvas e liberar | 
 
 Quantidade efetiva de chamados que mudarão de causa em produção [nao verificado].
 
-## 02/01 12:09 · sessao 9ea8e63479e3 · - · - · origem=Ronald (tmux)
-
-- `app/escala/utils.py:2395-2425` lê apenas a primeira pausa, assim como as portas antigas da v3 em `app/ponto/calculador/periodo.py:515-522` e `alimentacao.py:643`. O cadastro da porta nova já contempla ambas, por `cadastro.py:73-83`, usando sua duração acumulada e bruto menos previsto.
-- A falha restante está em `pausa_janela.py:77-94,103-104`: encontrar uma pausa batida impede examinar as ausentes e atribui fonte `batida` ao conjunto. `intrajornada.py:48-60` passa a indenizar toda a supressão mesmo com a flag desligada. Registrado em `app/docs/BACKLOG.md:3597`.
-- Reutilizar as posições já julgadas da ata (`app/ponto/juiz_batida.py:225-274,321-392`), incluindo pausas abaixo do piso e descansos da mesma jornada (`app/ponto/turnos.py:499-565`, `pausa_janela.py:81-84`). Para duas declaradas e uma efetivamente ausente, flag False gera dúvida específica e retém a diferença de HE e indenização. Flag True mantém a conta de supressão. Preservar a distinção de pausa curta, L-031, `app/docs/LEIS.md:79-80`. A causa já chega à lavratura e retém a diferença pelo caminho `intrajornada.py:74-95`, `he_diaria.py:135-179`, `lavratura_dia.py:107-114`.
-- Estimativa de 18–30 linhas de produto e 35–55 de testes [nao verificado]. A função atual do v2 fica intacta. [nao verificado]
-- Testes com fixture existente 08–19, pausas 12–13 e 16–16:15 (`app/ponto/tests/test_o280_bateria_da_lei.py:1219-1225,6731`):
-  - Ambas batidas, qualquer flag: previsto 585, trabalho 585, indenização e HE zero.
-  - Só primeira, flag True: trabalho 600, devido 75, gozado 60, indenização/devolução 15, HE excedente zero.
-  - Só segunda, flag True: trabalho 645, gozado 15, indenização/devolução 60, HE excedente zero.
-  - Uma ausente, flag False: dúvida, ausência sem HE nem indenização afirmadas.
-  - Uma única pausa cadastrada de 60, batida 60/20/50: indenização respectivamente 0/40/0, qualquer flag. Guardas existentes em `app/ponto/tests/test_v3_intrajornada_julgada.py:90-119`.
-- O caso real col221 consta do anexo x_1, item (3)e. Batidas e resultado individual [nao verificado].
-
-_3617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
