@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 07:20** · publicado em **02/01/2027 07:20** (UTC-3)
+> Ultima resposta processada: **02/01/2027 07:22** · publicado em **02/01/2027 07:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 07:22 · sessao 28fd356bfb72 · - · - · origem=Ronald (tmux)
+
+- **3089 — JA FAZ.** Gaveta compartilhada, equipe, semana e lote atômico. A transferência passou a levar a escala a partir de amanhã. Extensões ainda registradas aguardam Ronald. `app/colaboradores/views.py:715-850`, `app/docs/CORTES.md:2093,4452-4467`.
+- **3112 — JA FAZ.** Quatro quadros substituídos pelos três atuais, com conta própria de campo. `app/templates/core/partials/_supervisores_quadros.html:31-59`, `app/docs/CORTES.md:3983-3999`.
+- **3115 — JA FAZ.** Página única. Com gente e Em turno agora foram retirados por corte posterior. Cobertura temporária de supervisor permanece **ESPERA PALAVRA**. `app/docs/CORTES.md:2376,3989-3999`.
+- **3116 — JA FAZ.** F3 absorveu a movimentação dos postos e a cura do dia a dia. Prova estática de duas mudanças, dois atos, em 23/12/2026 às 18h. `app/core/tests/test_smoke_supervisao_campo.py:690-728`.
+- **3118 — JA FAZ.** Férias lidas pelo agendamento, botão ocultado e cliques tardios protegidos. Testes de férias reais no modelo e de perda do destinatário escolhido. `app/core/views_supervisao_campo.py:74-85,210-225`, `app/core/tests/test_supervisao_campo.py:804-828`, `app/core/tests/test_smoke_supervisao_campo.py:540-593`. Fila residual fechada sem dano medido. `app/docs/BACKLOG.md:3615`.
+
+Sondas somente leitura e respectivas limitações entregues ao agente principal. Nenhum erro atual em produção foi demonstrado pelo material dado [nao verificado].
+
+## 02/01 07:21 · sessao ca75ca369ec9 · - · - · origem=Ronald (tmux)
+
+- **3094 — JA FAZ.** A pílula única, os recortes e os travessões estão em `app/templates/chamados/painel_gestao.html:126-137` e `app/templates/chamados/partials/_he_da_central.html:3-23`. A conta é única (`app/ponto/services/gestao_he.py:490-565`). Em 25/12, 17:59, 581 pessoas e zero minutos alterados na competência 12/2026 (`app/docs/CORTES.md:2103`). A retirada futura aguarda palavra do Ronald (`app/docs/CORTES.md:4055,4884`).
+- **3122 — JA FAZ.** Um processamento por inserção da gaveta (`app/templates/core/_drawer_generico.html:32-57`), com provas escritas de uma requisição por abertura e releitura (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:156-180,203-214`). Impacto em pessoas e dias [nao medido]. A corrida não é mensurável pelo modelo de auditoria (`app/core/models.py:349-375`). O símbolo de espera permanece registrado sem construir (`app/docs/CORTES.md:2721`). A moldura cruza PILULA-UMA-MEDIDA (`app/docs/CORTES.md:5069`) e CENTRAL-DE-ACAO-LISTA-F5 (`app/templates/chamados/partials/_js_resolver.html:318`).
+
+Sonda HE e detalhes dos cortes enviados ao agente principal. Nenhuma escrita ou execução de testes. Uma janela de leitura excedeu acidentalmente o limite em 29 linhas, fato comunicado ao principal. [nao verificado]
+
+## 02/01 07:21 · sessao ba55a7662121 · - · - · origem=Ronald (tmux)
+
+- **3097 — JA FAZ**, absorvida pela F4/F5. Fila, motivos, HE e pessoas pelas autoridades originais (`app/chamados/services/resolver.py:42-103,208-220,380-404`). Ampliação de acesso espera a palavra de Ronald (`app/docs/CORTES.md:3907-3914`).
+- **3098 — JA FAZ**, com dois pontos de HE ainda registrados. Minutos lidos antes da trava e recusa sem explicação específica (`app/chamados/services/resolver_he.py:101-168`). Aceitos expressamente, sem construção autorizada (`app/docs/CORTES.md:2585-2591`). **ESPERA PALAVRA** para reabrir.
+- **3101 — JA FAZ**, projeção, chave composta, escritor único, reconstrução e leitura F4 (`app/chamados/models.py:5652-5708`, `app/chamados/services/lista_resolver_lavrada.py:138-186,420-475`, `app/chamados/views_resolver.py:443-449`). Medida de 7.739 casos iguais em 27/12 (`app/docs/BACKLOG.md:3096`).
+- **3102 — FECHAR**, reconstrução a cada dez minutos e leitura viva após 25 minutos (`app/config/crons.py:434`, `app/chamados/services/resolver_lavrado.py:20-27,122-150`). Avisos externos só retornam com reclamação real ou demora medida, sem nova volta (`app/docs/CORTES.md:3675-3685`). Botões parcialmente protegidos pertencem à fila F5 e os dez dias identificados já foram encaminhados ao DP (`app/docs/CORTES.md:3712-3721`).
+
+Sondas exatas, referências dos modelos e limites de interpretação já remetidos ao agente principal. Nenhuma nova obra independente demonstrada pelas quatro linhas (`CLAUDE.md:255-283`).
 
 ## 02/01 07:20 · sessao 746e4b34b001 · - · - · origem=Ronald (tmux)
 
@@ -515,31 +541,4 @@ Jornada, pergunta ao Ronald: uma entrada fora da escala ou após a expiração d
 
 Consultas, caminhos e cortes detalhados já enviados ao agente principal. Nenhuma escrita, suíte ou acesso à produção. [nao verificado]
 
-## 02/01 07:11 · sessao c4bc34dd738c · - · - · origem=Ronald (tmux)
-
-- **3422** — duas funções têm chamadores em produção, `montar_semanas` e `resumo_escala`. FECHAR esses itens (`app/ponto/views.py:205-210`). `marco_da_competencia` permanece candidato a órfão, sem chamada localizada. FATIA DE PIRAMIDE-DOS-JUIZES, teto proposto de uma volta, certificação AST e lápide no próximo pouso do arquivo (`app/ponto/services/fechamento.py:1951-1953`, `app/docs/LEIS.md:139`, `CLAUDE.md:172`). Sem efeito individual comprovado ou consulta de banco aplicável.
-- **3470** — JA FAZ B7, pousada em 21805b1a9 (`app/docs/RELATO.md:16525`). O comando calcula devido em memória e compara com o gravado (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125-142`). Fixture 05/09 sem HE, pago 123h DSR, devido 0h, gravado intacto (`app/pautas/tests/test_pauta_pago_x_devido_exportada.py:110-135`). HE por jornada separadamente ESPERA PALAVRA conforme condição da medida e decisão de apurador isolado estabelecida em `app/docs/CORTES.md:1034`.
-- Sonda para cada `(m,a)` igual a `(12,2026)` e `(1,2027)`: `ids=sorted(set(FechamentoMensal.objects.filter(mes=m,ano=a).values_list('colaborador_id',flat=True))); p=Command()._medir(m,a,ids); len(p['baldes']['com_diferenca'])` (`app/ponto/models.py:424-436`, comando citado `:97-142`). A consulta `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor',colaborador_id__in=p['baldes']['com_diferenca']).values('colaborador_id','data').distinct().count()` conta cobertura dos colaboradores, não dias efetivamente afetados, pois há ajustes sem data (`app/ponto/models.py:321-350`). Dias efetivamente afetados [não verificado].
-- **3474** — FECHAR produto, parte 2 feita em 17/12 (`app/docs/RELATO.md:15679,15691`). Lápides em `app/ponto/turnos.py:2016,2205`, `app/chamados/services/validacao.py:215`, `app/chamados/juizes.py:3041`. Saldo do detector FATIA DE ESMERIL-DA-FABRICA, uma volta proposta, sem impacto pessoal demonstrado (`bin/esmeril_comum.py:49-72`, `bin/esmeril_chamado_censo.py:97-126`). Corte específico dos selos não localizado em CORTES.md [não verificado].
-- **3475** — JA FAZ isolamento do teste, pousado 17/12 (`app/docs/RELATO.md:15080`). Fuso alternativo usa módulo isolado (`app/core/tests/test_contract_fuso_uma_fonte.py:77-87`). Fixture 08/09 às 22h, saída retratada 09/09 às 02h, aparece na véspera inclusive PDF (`app/ponto/tests/test_retratada_um_jeito.py:29-31,218-249`). FECHAR saldo documental/importação sem falha atual comprovada (`app/core/tests/test_contract_fuso_uma_fonte.py:21-24`, `app/ponto/tests/test_juiz_unico_eventos.py:151-167`). Sem consulta de produção aplicável.
-
-Nenhum construtor independente desses quatro itens.
-
-## 02/01 07:11 · sessao df8773e0b2e4 · - · - · origem=Ronald (tmux)
-
-- **2964, JA FAZ.** O abono num clique, motivo obrigatório, fechamento do fio e Desfazer com recusa de competência trancada estão implementados. Teste de 23/12/2026, escala 08h–17h, exige zero minutos descontados. `app/ponto/tests/test_folga_no_resolver_dia.py:23-48,80-115,254-274`.
-- **2964, troca de dia, ESPERA PALAVRA.** O corte deixou apenas registro até novo pedido de Maurício, com 3 dias na competência 11 e 7 na 12. `app/docs/CORTES.md:3431-3433`.
-- **2984, ESPERA PALAVRA.** Continua a guarda que oculta Validar para resposta de folga classificada como inválida. O aceite de folga existente também antecede a guarda de entrega. `app/chamados/services/fio.py:538-544`, `app/chamados/services/materializacao.py:1031-1034`, `app/chamados/services/validacao.py:555-579,807-813`. O corte encerrou a última volta e exige novo aval. `app/docs/CORTES.md:1469-1478`.
-
-Consultas e complementos encaminhados ao agente principal. Medidas atuais em produção [nao verificado].
-
-## 02/01 07:11 · sessao d00b570da6b8 · - · - · origem=Ronald (tmux)
-
-- **3009 — JA FAZ.** Fechada em 26/12 com a Folha Gestão. Link na gaveta, filtros, atalhos e ritmo diário dispensado. Medida de 25/12 às 18:41 de 581 colaboradores, zero minuto afetado, competência 12/2026. Teto original uma volta. `app/docs/BACKLOG.md:3004`, `app/docs/CORTES.md:2137-2152`, `app/templates/folha/_gestao_lista.html:35-36`, `app/templates/folha/_retrato_o_que_fazer.html:67-85`.
-- **3049 — ESPERA PALAVRA.** Atalho já transferido. Integração do conteúdo segue registrada, preservando lista e PDF únicos pela L-040. Sem impacto específico medido, teto novo ausente. Autoriza integrar Cadastro x realidade ao Plano pela lista existente? `app/docs/BACKLOG.md:3044`, `app/docs/CORTES.md:4190-4199`, `app/escala/views.py:521-523`, `app/escala/views.py:937-958`, `app/docs/LEIS.md:90`.
-- **3050 — ESPERA PALAVRA.** Cartões já geram PDF por trabalho em segundo plano, ainda utilizam formulário próprio. Medida de impacto da UI [nao medido]. Autoriza adequar Cartões em lote ao padrão da casa? `app/docs/BACKLOG.md:3045`, `app/docs/CORTES.md:4180`, `app/templates/relatorios/espelho_lote.html:5-80`, `app/relatorios/lote_espelho.py:188-258`.
-- **3052 — FECHAR inventário.** Lista concluída em 31/12 às 10:57, 57 telas, 285 pontos, 71 arquivos. L10 ainda contrariada por emojis no fio. Cada cura fica na obra da própria tela, mediante palavra nova. Pessoas e dias [nao medido]. `app/docs/BACKLOG.md:3047`, `app/docs/CORTES.md:4180`, `app/docs/LEIS-UI.md:121`, `app/templates/chamados/fio_colaborador.html:119`.
-
-Sondas e restrições entregues ao agente principal. Nenhum exemplo de erro atual com dia, hora e pessoa foi provado para esses quatro itens. [nao verificado]
-
-_3520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
