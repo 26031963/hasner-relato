@@ -34154,3 +34154,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:13 colhido IMPORT-TARDIO-PREMISSA-DO-TOPO construtor1/r.rc (06:10 rc=0): modo novo pronto, e a peça 2 do comboio de 30/12 agora sai vermelha; falta separar os dois servidores, 149 módulos moram só num deles
 - 06:14 DESPACHO IMPORT-TARDIO-PREMISSA-DO-TOPO: um fecho por servidor -> Codex construtor, última volta, teto 90 e 45; selo com seis casos escrito pela sessão
 - 06:14 DESPACHO ENTRADA-LOTE83-0201 e ENTRADA-LOTE84-0201: 29 linhas da fila antiga -> Codex leitura
+- 06:17 DESPACHO O280: estudo da menor troca para o defeito que sobrou no mês fechado, sem construir -> Codex leitura; a construção espera a letra do AVISO das 02:06
+- 06:18 DESPACHO ENTRADA-LOTE85-0201: 22 linhas de instrumento -> Codex leitura
+- 06:18 três pedidos prontos, parados à espera de letra: supervisor (02:04), gaveta de feriado (05:20) e o estudo do mês fechado (02:06)

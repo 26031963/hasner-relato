@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 06:19** · publicado em **02/01/2027 06:19** (UTC-3)
+> Ultima resposta processada: **02/01/2027 06:19** · publicado em **02/01/2027 06:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 06:19 · sessao b7744b515ad7 · - · - · origem=Ronald (tmux)
+
+- **1122 — JA FAZ.** ISENTO-H10 absorveu o item. A impressão inclui a isenção desde a versão 4 da regra, preservando o horizonte anterior. L-124 e corte de 02/11 revogam os avais antigos. Medida histórica conforme BACKLOG:1122. Código `app/ponto/services/cartorio.py:571-582`, `app/docs/LEIS.md:147`, `app/docs/CORTES.md:869`.
+- **1146 (1) — JA FAZ.** DIFF lê HE100 feriado e partilha de folga pelo cálculo existente. `diff_calculador.py:325,339`; `fechamento.py:1241-1258`.
+- **1146 (2), (3) — FATIA DE O280.** A alimentação antiga mantém régua por início da janela, enquanto o cadastro novo resolve por dia. As filhas da V3 pertencem expressamente à O280. `alimentacao.py:488,501-504,662`; `cadastro.py:27-55`; `CORTES.md:3947`.
+- **1146 (4) — LISTA AO DP.** Geradora fora da vigência devolve vínculo ausente, conduzindo ao cadastro. `escala/alimentacao.py:289-306`.
+- **1151 (1) — JA FAZ.** Trava global ordenada e releitura antes dos atos. `chamados/models.py:789-809,3264-3365`; `fio.py:1530-1572`.
+- **1151 (2) — FECHAR.** Trecho citado substituído; ramo morto sem dano demonstrado. `ponto/portas/celula.py:640-670`.
+- **1151 (3) — FATIA DE PIRAMIDE-DOS-JUIZES.** SUPERAR ainda responde na matriz, mas a etiqueta histórica tem leitor legítimo. `chamados/catalogo/motor.py:97,118`; `ponto/services/cluster_espurio.py:140`; L-111 `LEIS.md:139`.
+- **1151 (4) — JA FAZ.** A recusa mantém o furo vivo e desfaz a reata; fechamento e reata são atômicos. `limbo_folgas.py:292-338`.
+- **1151 (5) — FATIA DE PIRAMIDE-DOS-JUIZES.** C2 mantém veto geral sem exceção explícita do marco aceso. `reconciliador.py:1112-1116`; `ponto/marcos.py:169-210`. Dano atual [nao verificado].
+- **1151 (6) — FECHAR.** Comentário sobre fechamento administrativo corresponde à guarda vigente. `chamados/models.py:1441-1455`.
+- **1151 (7) — FECHAR.** Instrumento posterior prova árvore; artefato antigo [nao verificado]. `bin/selos_pouso.py:44,79,102-113`.
+- **1151 (8) — FATIA DE E4C-F5-SILENCIO-ADMIN.** Corte entrega estoque pago ao DP e aberto ao admin; ficha própria exige medida prévia. `CORTES.md:955`; `BACKLOG.md:2264`; `chamados/models.py:1574-1658,4907`.
+- **1183 — JA FAZ.** `analisar()` relê sob trava antes de decidir. Matriz admite análise somente a partir de aberto ou registrado. `chamados/models.py:789-809,894-903`; `chamados/catalogo/motor.py:113-118`. Ocorrência histórica exata [nao verificado].
+
+Todas as sondas detalhadas foram comunicadas ao agente principal. Nenhum arquivo criado, alterado ou apagado, nenhum teste ou consulta de produção executado. [nao verificado]
+
+## 02/01 06:19 · sessao 4f9596a1b508 · - · - · origem=Ronald (tmux)
+
+**1237** — LISTA AO DP. O emissor ainda veta `feriado`, não `folga` avulsa quando a célula permite cobrança. Medida de 17/12, 05:02, 8 faltas/4 pessoas. [BACKLOG:1237] [detect_ausencias.py:618-642] [precedencia.py:254-272]. Sonda de chamados vivos `modulo_origem='batida_ausente'`, `fatos_do_dia(c,d)['faixa']=='folga'`, `fatos['folga_lancada']`, competência pelo corte empresarial. Teto zero.
+
+**1250(3)** — FATIA PIRÂMIDE. Gate ainda retém quando premissa regularizada e `_plano_pergunta_viva('resolvido')` devolve vivas sem reata. 99 chamados em 27/11, caso col824 #36444/#39230, disputa 5271, hora [nao verificado]. [BACKLOG:1250] [chamados/models.py:427-479,1358-1410]. Sonda `ch.premissa_regularizada() and bool(v) and r is None`, com `v,r=ch._plano_pergunta_viva('resolvido')`, por pessoa/dia/competência.
+
+**1250(5)** — FATIA PIRÂMIDE, sem vez. Lei SIM já respondida, PROMPTS.md:3165-3166, RELATO-ARQUIVO.md:56803, corte nominal [nao verificado] em CORTES. C6 mata concordante mas O168 ainda retém resposta sem veredito/materialização. Reconciliador carimba `celula_absolveu`, via nominal `confirmada pela batida` [nao verificado]. [chamados/juizes.py:1537-1599,1648-1658] [chamados/models.py:2120-2151] [chamados/reconciliador.py:753,799-857]. Sonda `DisputaSupervisao.sem_veredito_entre(PerguntaDisputa.objects.filter(conversa=False,data_evento__isnull=False),ignorar_tranca=True)` e concordância `_resposta_concorda_com_a_luz(p,DecisaoPergunta.composta(p).resposta_colab) is True`.
+
+**1310** — ESPERA PALAVRA. 27308, 30/09, 11:20 para 01/09 col900; 17/12, 12/6234, 10 pessoas. [BACKLOG:1310]. Portas de nascimento vetam desligado e não exportada [chamados/models.py:1002-1020,1158-1195]. L-113 permite edição; L-092 protege gravado. [LEIS:127,160] [CORTES:726,1225-1234]. CORTES:3578-3589 guardava nova cobrança da virada, revogada em CORTES:3694-3704, lista DP e DIA congelada até nova palavra. Autoriza guarda só para nascimento automático em competência entregue/paga, preservando ato humano?
+
+Sonda histórica: dia pelo `dia_do_fato(ch,estruturado=True)` [juizes.py:92-143], `(m,a)=competencia_de(d,ch.colaborador.empresa)` [passivo_s84.py:38-48]. `e=ExportacaoDominio.objects.filter(empresa_id=ch.colaborador.empresa_id,mes=m,ano=a,gerado_em__lte=ch.criado_em).order_by('-gerado_em','-pk').first()` e `e and (e.invalidada_em is None or e.invalidada_em>ch.criado_em)`. [folha/models.py:106-125,150-171] [folha/export.py:731-769]. Contar pessoas/pares distintos e módulo. Mudança histórica posterior de empresa/dia [nao verificado].
+
+**1317** — origem JA FAZ: guarda unificada recusa sem resposta, L-130. [materializacao.py:1518-1546,1592-1594]. Rótulo de origem pousado 13/12 [BACKLOG:1894] [ponto/models.py:24]. Passivo ESPERA ! para 09 guardada ou fora do escopo autorizado, PROMPTS.md:278, fechamento.py:39-49. Em 17/12, 819 batidas vivas/191 pessoas/566 dias, 7 folga/258 sem célula [BACKLOG:1317]. `passivo_s84.classificar()` é leitura de turno, célula e batida, por competência e classe [passivo_s84.py:50-105]. Filtrar `i['competencia'] in ('12/2026','01/2027')`, contar `colaborador_id`, pares `(colaborador_id,dia)`. Sem turno à parte. `trabalha=None` cai indevidamente como FOLGA nessa função [passivo_s84.py:88, escala/models.py:1987-1990]. Comando existente escreve até em dry e não chama REGEN na execução lida [passivo_disputa_retro.py:105-114,119-175]. Marca no espelho “lançada sem resposta” [nao verificado], ESPERA PALAVRA. Cruza PIRÂMIDE `ponto/turnos.py` e AEJ `ponto/models.py`; livro aguarda autorização [BACKLOG:2940]. Teto zero.
 
 ## 02/01 06:19 · sessao b86bc70dc429 · - · - · origem=Ronald (tmux)
 
@@ -546,66 +578,4 @@ Consultas e referências complementares enviadas ao agente principal. Nenhuma ob
 
 Itens de instrumento/documentação não têm entidade pessoa/dia correspondente. Impacto humano em dezembro e janeiro [nao medido]. Nenhuma obra independente abre.
 
-## 02/01 05:53 · sessao 2041600713d0 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar o RED | onde: app/chamados/tests/test_e3_r3_c5_sem_banco.py:54
-
-- **V-1.** O teste usa `fio='sistema'` na porta real e exige `nao_sei`. A nova linha 61 exige `nada` quando `nao_sei=False`. (`app/chamados/tests/test_e3_r3_c5_sem_banco.py:54–62`).
-- **V-2.** Unificadas as antigas linhas 129–130 de `app/chamados/tests/test_e3_pendentes_app.py:129` (143 colunas) e 180–181 de `app/chamados/tests/test_o261e_f5b_juiz_porta.py:180` (160 colunas). Todos os asserts preservados.
-- **V-3.** Diff desta volta restrito aos três arquivos de teste acima. [nao verificado]
-
-**RED previsto:** em `app/folha/fora_da_folha.py:96`, substituir o retorno por `return porta['fio'] if porta.get('nao_sei') else FIO_SEM_PORTA`. O assert da linha 62 deverá receber `sistema` onde exige `nao_sei`. Execução pendente [nao verificado].
-
-**Teto**, medido por `git diff HEAD^ --numstat`:
-
-- Produto: **9/10**.
-- Testes: **60/60** (60 + 2 − 1 − 1). [nao verificado]
-
-`git diff --check` passou. Diff entregue sem commit. Nenhuma suíte executada, conforme solicitado. [nao verificado]
-
-## 02/01 05:52 · sessao 2f59db1abf8f · FILA-POR-CAUSA-EM-LOTE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code verificar RED, mutante e suíte | onde: app/chamados/services/fila_por_causa.py:224
-
-### Decisões
-
-- **M-1.** Uma chamada ao juiz por disputa aberta eleita, antes de distribuir os chamados. Ordem das gavetas preservada. `app/chamados/services/fila_por_causa.py:224`
-- **M-2.** Os conjuntos de respostas são locais à chamada de `particionar`. `app/chamados/services/fila_por_causa.py:225`
-- **M-3.** O teste cobra exatamente uma leitura por disputa, com lotes de 4 e 16 chamados. `app/chamados/tests/test_fila_por_causa.py:307`
-
-### Teto contra o pai da BASE
-
-| Arquivo | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Produto | 30 | 36 | 45 |
-| Teste | 90 | 89 | 90 | [nao verificado]
-
-Os 15 métodos de teste foram preservados. A maior linha da classe tem 146 colunas. `app/chamados/tests/test_fila_por_causa.py:248`
-
-### RED-CERTO
-
-Na BASE, espera-se que o primeiro lote produza quatro chamadas ao juiz para três disputas. A cobrança está em `app/chamados/tests/test_fila_por_causa.py:322`. Execução [nao verificado].
-
-**Defeito a plantar** em `app/chamados/services/fila_por_causa.py:226`.
-
-Trecho literal:
-
-```python
-com_resposta = {pk for pk in abertas
-                if disputas_por_id[pk].respostas_sem_veredito(perguntas=por_disputa[pk])}
-```
-
-Troca:
-
-```python
-com_resposta = {pk for pk in disputa_id_por_chamado.values() if pk in abertas
-                if disputas_por_id[pk].respostas_sem_veredito(perguntas=por_disputa[pk])}
-```
-
-Teste que deve matar o mutante: `ParticaoEmLoteTest.test_consultas_independem_do_tamanho`, na asserção da linha 322. [nao verificado] [nao verificado]
-
-Sintaxe e `git diff --check` conferidos. Diff restrito aos dois arquivos autorizados. Sem commit, execução de suíte ou acesso ao banco. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/fila_por_causa.py:142, testemunha=app/chamados/models.py:2099, RED=app/chamados/tests/test_fila_por_causa.py:322, quem-mais-le=placar, robô, pré-fechamento e comando, juizes novos=0, padrao=Single Source of Truth.
-
-_3449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3451 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
