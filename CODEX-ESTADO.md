@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:11** · publicado em **02/01/2027 10:13** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:15** · publicado em **02/01/2027 10:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:15 · sessao 98df94d826ac · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: corrigir o roteiro do banco e liberar o robô | onde: x_3_troca.txt:257
+
+**a) Aval contra as regras vivas**
+
+- Banco — autorizado expressamente pelo Ronald. `.claude/skills/infra-operacional/SKILL.md:14`.
+- ESMERIL-V2 — registro do public corrigido conforme o dado fornecido e `scripts/backup_all.sh:7,22`, `scripts/backup_tenant.sh:10`.
+- Pirâmide — a emenda permite este conserto específico. `app/docs/CORTES.md:4702,4715`. O corte de 02/01 está [nao verificado].
+
+**b) Os seis pontos da quarta conferência**
+
+1. Verde — espera limitada às 20:30, com rc=3. `x_6_lancador.txt:4-7`. [nao verificado]
+2. Verde — ulimits e privilégio comparados com o compose. `x_3_troca.txt:177-178`. [nao verificado]
+3. Verde — cópia, checkpoint e sonda antecedem a conferência final das 21:35. `x_3_troca.txt:231-243`, `x_4_alvo.txt:27`. [nao verificado]
+4. Verde — orçamento recalculado por consulta e resposta tardia rejeitada. `x_3_troca.txt:144-149`. [nao verificado]
+6. Vermelho — filtro `relkind in ('r','p')` corrigido nos dois bancos. Entretanto, duas consultas malsucedidas retornam `None` e podem passar como contagens iguais. `x_3_troca.txt:56-58,203-204,263`.
+7. Verde — queda no mesmo segundo entra na comparação. `x_3_troca.txt:287-291`, `bin/cron_run.sh:7,13`.
+
+**Demais condições**
+
+- Vermelho — na reversão, o roteiro encerra antes de apurar as rotinas que caíram, informação exigida pelo aval. Também afirma que voltou como era sem conferir a configuração restaurada. `x_3_troca.txt:248-258`, `x_1_aval.txt:6-7`.
+- Cópias integrais, tamanho, horário e conferência presentes. `x_3_troca.txt:109-124`.
+- Serviços, batida e vigia previstos no caminho de sucesso. `x_3_troca.txt:264-293`.
+- Ensaio de reversão e troca bem-sucedido no dado fornecido. `x_5_ensaio.txt:1-14`.
+
+**c) Proibidos**
+
+- Nenhum comando explícito apaga volume, baixa versão ou para outro serviço. Marcador exclusivo impede repetir a troca. Janela de início corrigida. `x_3_troca.txt:138-141,236-243`.
+
+**d) Robô — verde** [nao verificado]
+
+- Predicado, vínculo do dia, carregamento em lote, teto, passivo, Pronto e Proibido cobertos. `x_7_pedido_do_robo.md:9,33-43`, `app/escala/models.py:1668-1694`.
+- Passivo na linha 501 desta cópia. Linha 483 no c81 [nao verificado].
+- Contagem para o AVISO atribuída à sessão, conforme `x_1_aval.txt:13`. Execução [nao verificado].
+
+Anexos conferidos pelo texto raspado. Originais ausentes da cópia, cumprimento da reserva pelos lançadores e envio dos AVISOS [nao verificado].
 
 ## 02/01 10:11 · sessao d7e1844626c8 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -577,12 +615,4 @@ A confirmação da causa da falha exige o SQL capturado ou o relógio da execuç
 
 Sugestão local: estabilizar o prazo da cache durante o R14, mantendo seu `assertEqual` integral. `app/folha/tests/test_gestao_folha.py:1025,1061`.
 
-## 02/01 09:24 · sessao 0efa32059ca0 · - · - · origem=Ronald (tmux)
-
-- Cache de selo de pautas de 30 segundos, por usuário e processo. Em falta do cache, +2 SQL no superusuário sem grupos do teste, uma leitura de `ContadorPauta` e uma de `Setor`. `remetentes_de` retorna imediatamente para superusuário. `app/pautas/context_processors.py:13-35`, `app/pautas/services.py:42-48`, `418-422`, `499-505`, `app/folha/tests/test_gestao_folha.py:45-76`.
-- IA tem cache de 60 segundos, vencimento provoca HTTP GET, sem SQL diretamente. `app/core/context_processors_ia.py:13-29`, `app/core/views_ia.py:39-63`.
-- Badge de chamados consulta `PlacarNavbar` uma vez por request, com lavra a cada cinco minutos, sem cache TTL. `app/core/context_processors.py:104-120`, `app/core/models.py:509-520`.
-- R14 congela somente `timezone.now`, permitindo vencer TTL real. `app/folha/tests/test_gestao_folha.py:629-633`. Runner pode também congelar tudo por `CONGELAR_EM`, desconhecido na queda. `app/core/runner_quarentena.py:137-144`.
-- Cura mínima sugerida: `@freeze_time('2026-12-30 12:00:00')` antes de `app/folha/tests/test_gestao_folha.py:1025`, mantendo a igualdade exata. O SQL específico da queda permanece [nao verificado].
-
-_3554 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3555 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
