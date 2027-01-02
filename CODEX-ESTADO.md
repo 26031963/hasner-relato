@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 21:12** · publicado em **01/01/2027 21:12** (UTC-3)
+> Ultima resposta processada: **01/01/2027 21:13** · publicado em **01/01/2027 21:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 21:13 · sessao a464893ca0f2 · - · - · origem=Ronald (tmux)
+
+O10-B-FILA, anexo 2846, corresponde a `app/docs/BACKLOG.md:2845`.
+
+| Item | Saída | Prova |
+|---|---|---|
+| Guarda antes do atomic | FECHAR | Legado vulnerável; ato humano já confere sob trava. `app/ponto/portas/celula.py:744-781` |
+| Predicado exportada repetido | FECHAR | Autoridade única existente; divergência não demonstrada. `app/folha/export.py:772-803` |
+| Empresa da instância | FECHAR | Recálculo serializado relê empresa; agrupamento anterior conserva risco. `app/ponto/portas/celula.py:1629-1640` |
+| Carta com data_fim | FECHAR | Usa data inicial; regra de intervalo [nao verificado]. `app/ponto/portas/celula.py:956-966` |
+| L-052/L-113 | FECHAR | Referência documental incompleta, sem dano demonstrado. `app/docs/LEIS.md:95,160` |
+| Concorrência e rollback | JA FAZ | Atomic, marca e rabo adiado; teste específico da marca [nao verificado]. `app/ponto/portas/celula.py:826-864,927-977` |
+| Reversão sem marcar órfãs | FECHAR | Juiz e fila enxergam reescrita; dano [nao verificado]. `app/escala/services/regeneracao.py:177-195` |
+| Renovar contexto sem lock | FECHAR | Risco permanece; perda em produção [nao verificado]. `app/chamados/models.py:2627-2641` |
+| Seletor de ações | JA FAZ | Usa valores efetivamente gravados. `app/core/views.py:754-759` |
+| Folga trabalhada | LISTA AO DP | 18 dias, 13 pessoas, encerrada em 24/12 após uma volta. `app/docs/BACKLOG.md:1170` |
+
+Sondas encaminhadas ao agente principal. Nenhuma obra independente demonstrada. A O121 disciplina atos humanos, com teto de três voltas e autorização individual delimitada, `app/docs/CORTES.md:1225-1236`. Para permuta, a recusa em competência lavrada permanece expressa, `app/docs/CORTES.md:1925,1932`.
 
 ## 01/01 21:12 · sessao 78f30c55468e · - · - · origem=Ronald (tmux)
 
@@ -845,14 +864,4 @@ A composição das extras recusadas e pendentes continua destinada à 11a, confo
 
 PERGUNTAS DE LEI: 0.
 
-## 01/01 20:50 · sessao 362513eed509 · - · - · origem=Ronald (tmux)
-
-- **2767 GLPI** — ESPERA PALAVRA. Seletor ainda ignora 4 destinos. `app/templates/chamados/detalhe.html:139–144`, `app/chamados/views.py:343–361`.
-- **2768 Reabrir** — ESPERA PALAVRA. Opção oferecida indiscriminadamente, seguida de nota e recusa. `app/templates/chamados/detalhe_local.html:370–375`, `app/chamados/services/acoes_chamado.py:435–477`, `app/docs/BACKLOG.md:2890`.
-- **2769 Vocabulário** — JA FAZ. Pouso confirmado no registro, conferência produtiva pendente. `app/docs/RELATO.md:6621`, `app/docs/CORTES.md:1103`, `app/chamados/services/verbos.py:115–176`.
-- **2773 Forma** — FECHAR achados de instrumento, ESPERA PALAVRA nos dois seletores. `app/docs/CORTES.md:874–878`.
-- **2778 Admin** — LISTA AO DP se reincidir. Fechamento generalizado ainda grava trilha sem motivo próprio; disputa exige motivo. Medida posterior de 19/12 registra 11 fechos, nenhum sem texto. `app/chamados/models.py:328–334`, `app/chamados/models.py:2427–2437`, `app/docs/RELATO.md:6999`.
-
-Sondas e referências encaminhadas ao agente principal. Nenhuma obra independente abre entre os itens examinados. `CLAUDE.md:255–283`.
-
-_3179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3180 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
