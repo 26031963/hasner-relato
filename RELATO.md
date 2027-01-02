@@ -34198,3 +34198,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:07 colhido ENTRADA-LOTE91-0201 r.rc (07:06 rc=0): dez linhas de tela, nenhuma obra; catorze itens esperam palavra, nenhum urgente
 - 07:07 colhido ENTRADA-LOTE92-0201 r.rc (07:07 rc=0): dez linhas, nenhuma obra; quatro esperam palavra, nenhuma urgente
 - 07:07 DESPACHO ENTRADA-LOTE93-0201 a ENTRADA-LOTE96-0201: quarenta e duas linhas antigas de produto -> Codex leitura
+- 07:13 colhido ENTRADA-LOTE95-0201 r.rc (07:13 rc=0): dez linhas, nenhuma obra; três esperam palavra, nenhuma urgente
