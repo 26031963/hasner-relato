@@ -34376,3 +34376,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:17 superado SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:16 rc=1): é o ensaio do contêiner que some; o rc=1 é o esperado
 - 11:20 colhido BANCO-E-ROBO-0201-1000 r.rc (11:19 rc=0): conferência do aval verde, zero divergência. Feriado no robô largado em cima do topo do c81; troca do banco armada para hoje, e só larga com a revisão do roteiro também verde
 - 11:20 o Ronald soltou as cinco travas às 11:19; conferi de novo os elos do c78, c80 e c81 com o merge aberto na cópia à parte
+- 11:27 colhido SOMBRA-MEMORIA-COMPARTILHADA verif_troca/r.rc (11:21 rc=0): revisão do roteiro da troca, vermelha em cinco pontos; os cinco fechados e ensaiados, segunda revisão largada 11:24
+- 11:27 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/r.rc (11:21 rc=3): o lançador saiu porque a revisão veio vermelha; nada mudou na produção; larga de novo com a revisão verde, antes das 20:30
+- 11:27 colhido SOMBRA-MEMORIA-COMPARTILHADA producao/trocaensaio/r.rc (11:24 rc=1): ensaio do banco que some depois de responder; voltou como era em 7,4 s, como devia
+- 11:27 colhido PIRAMIDE-DOS-JUIZES construtor_feriado_robo/r.rc (11:25 rc=0): feriado no robô construído em 5 minutos; checagens e prova em seguida
+- 11:27 DUAS-LETRAS-0201-1131 recebido 11:24: letra (a) no supervisor escolhido e no motor novo; conferência largada 11:26, os dois construtores armados atrás dela
