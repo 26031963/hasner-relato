@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 23:02** · publicado em **01/01/2027 23:02** (UTC-3)
+> Ultima resposta processada: **01/01/2027 23:04** · publicado em **01/01/2027 23:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 23:04 · sessao ab30d62ef604 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: preservar a quebra de linha inicial | onde: app/templates/colaboradores/partials/_form_regularizar.html:12
+
+**(a) Observação**
+
+- As seis recusas devolvem o texto original do POST, inclusive vazio ou composto apenas de espaços. `app/colaboradores/views.py:3331-3341`.
+- **Bloqueio:** se a observação começar com uma quebra de linha, o navegador descarta essa primeira quebra ao interpretar o `<textarea>`. O teste atual confere o HTML, sem conferir o valor efetivo do campo. `app/templates/colaboradores/partials/_form_regularizar.html:12`, `app/chamados/tests/test_regularizacao_criar_view.py:102`. Reprodução no navegador [nao verificado].
+- Sinais de menor, aspas e fechamento de tags recebem o escape automático do Django. `app/config/settings/base.py:72-87`, `app/templates/colaboradores/partials/_form_regularizar.html:12`.
+
+**(b) Gravado:** permanece igual. O escritor recebe o motivo aparado, a mesma categoria e os mesmos itens, na mesma ordem. `app/colaboradores/views.py:3322-3337`, `app/chamados/services/regularizacao_ext.py:234-260`.
+
+**(c) Conferências antigas:** nenhuma retirada ou afrouxada. Permissão, criação, chamado, quantidade de itens e selo preservados. `app/colaboradores/views.py:3316-3318`, `app/chamados/tests/test_regularizacao_criar_view.py:38-55`, `app/core/tests/test_selo_volta_ao_contexto.py:639-663`.
+
+**Prova:** 415 testes, um pulado. Os quatro defeitos do placar atual foram detectados. Os quinze anteriores permanecem cobertos. `x_5_placar.txt:1-6`, `x_3_leitura_anterior.md:23`. [nao verificado]
+**Teto:** produto 39/40, testes 61/70, conforme anexos. `x_7_construtor.md:20-27`. [nao verificado]
+
+**Fila**
+
+1. Quem pode regularizar quem depende de decisão do dono. `app/colaboradores/views.py:3316-3318`.
+2. Abertura pelo consumidor do diagnóstico [nao verificado].
+3. Prova visual das entradas, teclado e duas resoluções [nao verificado].
+4. Hora inválida sem dia continua ignorada, preservando a regra antiga. `app/colaboradores/views.py:3327-3329`.
+5. Retorno a parcial interno merece conferência. `app/core/respostas.py:80-118`.
+6. Numstat Git real e mensagem do commit [nao verificado]. [nao verificado]
+
+## 01/01 23:03 · sessao 4c3d9665c59a · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: curar somente a unidade do descanso do horista | onde: app/ponto/calculador/ajustes_semanais.py:158
+
+**1. DECIDIDO PELA LEI V3-TERCEIRO-BLOCO | contestável.**
+
+- Extra diária noturna em jornada comum: “60 min de hora extra, os 60 noturnos”. É minuto de relógio, conforme o caso escrito em `CORTES.md:4638`.
+- O dia publica `legais` quando a régua é legal e o turno é partido. Nos demais casos, publica `relogio`. `he_diaria.py:120-129`.
+- Extra semanal: “opcao B, minutos legais, com o mesmo fator que o motor novo ja usa para o noturno daquele dia”. `CORTES.md:4997`.
+- Portaria, conforme o aval: “a extra habitual reflete no descanso em um sexto do total da semana”. `CORTES.md:4989`, `LEIS.md:912`. Texto integral da Portaria [nao verificado].
+- D-5 determina “extra do dia decidida, mais a extra da semana autorizada”. `x_3_contrato.md:42` (anexo).
+
+**Resposta: o reflexo soma cada extra na unidade em que é paga**, pela leitura conjunta dessas regras.
+
+**2. Motor de hoje:** paga 60 minutos de HE diária e calcula reflexo de 60 ÷ 5 × 2 = **24 minutos**. `motor_calculo_v2.py:3894-3908,3974-3988`.
+
+**3. A 9b está certa no caso do mensalista.** Trabalho legal = 2.580 + 180/7 = 2.605,71. Extra semanal = 2.605,71 − 2.520 − 68,57 = 17,14. Reflexo = (60 + 17,14)/6 = **12,86**. Converter ambas daria 14,29. `ajustes_semanais.py:86-105,118-156`.
+
+**4. A dedução semanal está certa.** `_parcelas` mede os trechos pagos convertendo-os em minutos legais, independentemente da unidade publicada. Deduz 68,57, exatamente uma vez. `ajustes_semanais.py:27-40,94-105`. [nao verificado]
+
+**5. Cura sobre x_5.** Preservar a base `decidida+(s.autorizada or 0)` da 11a. Para o horista, D-9 determina “horas normais da semana divididas por seis”. `x_3_contrato.md:46`, `CORTES.md:4989`.
+- Em `noturno.py:12-13`, acrescentar `pendentes` ao namedtuple, com default `()`. Na linha 116, acrescentar ao construtor `_unir(t for h in hes if h.pendente_min for t in h.retidos)`, mediante variável local. Quatro linhas adicionadas.
+- Inserir antes de `descanso_e_reflexo`, em `ajustes_semanais.py:124`, oito linhas contando os separadores:
+
+```python
+def _extras_legais(n):
+    fator = n.noturno_legais_min/n.noturno_relogio_min if n.noturno_relogio_min else 1
+    ts = [t for q in n.cotas if q.origem not in ('folga','feriado') for t in q.trechos]
+    if not n.nao_decide.keys() & set(RUBRICAS[4:]):
+        ts.extend(n.pendentes)
+    return _minutos(_unir(ts),n.semana.janela,fator)
+```
+
+- Na linha 158, substituir `base+espera` por `sum(_extras_legais(diarios[d]) for d in dias if d in diarios)+(s.autorizada or 0)+(s.pendente or 0)`. Uma linha adicionada.
+- **RED horista:** 5×480 normais, segunda com 60 extras noturnos. Descanso = (2.468,57 − 68,57)/6 = **400**, hoje 401,43. `ajustes_semanais.py:158`.
+- **Teste mensalista:** caso da triagem, exigir base 77,142857 e reflexo 12,857143. `ajustes_semanais.py:142,156`. [nao verificado]
+- Produto proposto: 184 + 13 = **197/205**. Testes estimados: 181 + 18 = **199/200**, reutilizando `test_v3_ajustes_semanais.py:22-40,195-198`. Contagem em diff e execução [nao verificado]. [nao verificado]
+
+**6. Perguntas ao dono: zero.** A leitura conjunta resolve a unidade. Incidência histórica [nao verificado]. Nenhum arquivo alterado.
 
 ## 01/01 23:02 · sessao a93877d72d89 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -657,67 +723,4 @@ RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a condição da cor | onde: app/
 3. Ampliar a prova de apóstrofo para razão social, título e texto efetivamente mostrado no diálogo. Os mutantes fornecidos já caíram. `app/colaboradores/tests/test_gaveta_da_ficha.py:96-107`.
 4. Linha longa do onboarding, com 247 colunas. Cabe no teto de adições solicitado. `app/templates/colaboradores/editar.html:263`.
 
-## 01/01 22:47 · sessao 9668478c76e5 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED e mutantes | onde: app/colaboradores/views.py:3329
-
-Troca aplicada integralmente. Os seis hashes dos arquivos resultantes coincidem com os do `x_1_troca.patch`. [nao verificado]
-
-**Ressalva:** o `if d` preserva o comportamento anterior de ignorar linhas sem data. Se houver uma hora impossível nessa linha e outro dia válido, o dia válido poderá ser registrado. A R-5 merece conferência nesse caso. Mantive a troca literal. (`app/colaboradores/views.py:3327-3335`)
-
-### Decisões
-
-- **R-1:** formulário compartilhado, página com `base_tpl` e rota preservada. `app/templates/colaboradores/regularizar.html:1-8`, `app/colaboradores/urls.py:97`.
-- **R-2:** envelope herdado e volta pelo juiz existente. `app/templates/colaboradores/partials/_form_regularizar.html:4`, `app/colaboradores/views.py:3320`.
-- **R-3:** sucesso informa nome, dias e confirmação pendente. `app/colaboradores/views.py:3342-3344`.
-- **R-4:** recusa renderiza os valores e o motivo. `app/colaboradores/views.py:3340-3341`.
-- **R-5:** conversão inválida em linha com data impede a gravação. `app/colaboradores/views.py:3327-3337`.
-- **R-6:** permissão e resposta 403 preservadas. `app/colaboradores/views.py:3316-3317`.
-
-### Teto medido
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| `views.py` | 22 |
-| `services/drawer.py` | 1 |
-| `_form_regularizar.html` | 8 |
-| `regularizar.html` | 8 |
-| `test_regularizacao_criar_view.py` | 57 |
-| `test_selo_volta_ao_contexto.py` | 2 |
-
-**Produto 39/40. Teste 59/70.** Página nova incluída na contagem. [nao verificado]
-
-### RED e mutantes
-
-- Primeiro RED (`app/chamados/tests/test_regularizacao_criar_view.py:62`): servir o parcial isolado, retirar o envelope ou restaurar o redirecionamento fixo ao Painel.
-- Segundo RED (`app/chamados/tests/test_regularizacao_criar_view.py:81`): descartar os valores na recusa, perder o envelope ou retirar o tratamento de `ValueError`.
-
-Na BASE, ambos encontram primeiro a ausência do envelope, cuja extração em `app/chamados/tests/test_regularizacao_criar_view.py:60` gera erro. A certificação do motivo do RED e dos mutantes cabe à sessão.
-
-Suite, mutantes e conferência visual nas duas cascas: [nao verificado]. [nao verificado]
-
-## 01/01 22:44 · sessao e9b3def3920e · ENTRADA-LOTE69-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada [nao verificado] | onde: BACKLOG.md:2936-3002 (raspado fornecido)
-
-A conferência do código e da lei viva ficou pendente. Os registros fornecidos permitem identificar os casos históricos, mas o comportamento em 01/01/2027 e as consultas ORM exatas permanecem [nao verificado].
-
-| Linha | Item | Saída indicada no registro | Motivo |
-|---|---|---|---|
-| 2936 | Mapa de vigentes | FECHAR | Arquivada em 18/12, conforme BACKLOG.md:2936 |
-| 2939 | Idade do retrato | [nao verificado] | Saída simples registrada, BACKLOG.md:2939 |
-| 2947 | Raia intervalo | [nao verificado] | Fila condicionada aos censos, BACKLOG.md:2947 |
-| 2948 | Intervalo sem previsto | [nao verificado] | Dependência da regeneração, BACKLOG.md:2948 |
-| 2969 | Aviso de abono, itens 1–10 | [nao verificado] | BACKLOG.md:2969 |
-| 2970 | Verificador G2, itens 1–4 | [nao verificado] | BACKLOG.md:2970 |
-| 2971 | O50 fora da janela | [nao verificado] | Falta medir pessoas e dias, BACKLOG.md:2971 |
-| 2974 | Intervalo após meia-noite | ESPERA ! | Autorização nova exigida, BACKLOG.md:2974 |
-| 2975 | Intervalo comp 10 | [nao verificado] | Medição pendente, BACKLOG.md:2975 |
-| 2976 | HJ-066, itens 1–3 | [nao verificado] | BACKLOG.md:2976 |
-| 2977 | Vínculo, itens 1–3 | [nao verificado] | BACKLOG.md:2977 |
-| 3001 | Falha de trilha | [nao verificado] | Falhas ainda sem medida, BACKLOG.md:3001 |
-| 3002 | Reversão por minuto | [nao verificado] | Ocorrência em produção não comprovada, BACKLOG.md:3002 |
-
-Nenhuma abertura de obra foi confirmada pela leitura do código. [nao verificado]
-
-_3223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3225 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
