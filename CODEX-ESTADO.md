@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 22:55** · publicado em **01/01/2027 22:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 22:56** · publicado em **01/01/2027 22:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 22:56 · sessao 5bb9188d287b · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+TRIAGEM: bloqueia 1 | onde: app/colaboradores/views.py:3340
+
+**1. Quem pode regularizar quem**
+
+- A porta antiga já aceitava qualquer ficha, mediante a permissão `regularizar_batida` e as guardas do escritor. `app/colaboradores/views.py:3316-3318`, `app/chamados/services/regularizacao_ext.py:240-255`.
+- O formulário antigo avulso não mostrava o nome. A gaveta já mostrava. A peça acrescenta nome no título visível e mensagem de sucesso com nome, datas e estado da confirmação. `app/templates/colaboradores/partials/_form_regularizar.html:1-25` (lado antigo do patch), `app/templates/colaboradores/partials/_drawer_diagnostico.html:5`, `app/templates/colaboradores/regularizar.html:5`, `app/colaboradores/views.py:3344`.
+- Sonda fornecida: 21 contas enxergam as 1.030 fichas. Cinco da supervisão enxergam 1.028 cada. Das 53 regularizações, uma está fora da visibilidade atual do autor. Visibilidade na data da gravação [nao verificado].
+
+**2. As três entradas**
+
+- Gaveta: respeita o recorte individual. `app/colaboradores/views.py:3300`.
+- Cadastro x realidade: usa empresas ativas, sem recorte por conta, e publica o link de regularização. `app/escala/views.py:949`, `app/colaboradores/queries.py:83-92`, `app/escala/services/cadastro_realidade.py:905-906`.
+- Diagnóstico: busca por token, sem recorte individual, devolvendo nome e link. `app/api/views_mensageria.py:2003-2027`, `app/core/busca.py:116-151`, `app/ponto/services/diagnostico_escala.py:221-228`.
+- Estreitar a porta retiraria de cada uma das cinco contas o acesso a duas fichas. Qual entrada originou a regularização encontrada pela sonda [nao verificado].
+
+**3. Permissão — FILA**
+
+A porta é o lugar correto para eventual restrição. Porém, mudar quem pode regularizar exige decisão de Ronald. O aval proíbe expressamente mudar permissão. `CLAUDE.md:193-196`, `x_2_aval.txt:13,22` (anexo).
+
+**4. Observação — SEGURA**
+
+O aval exige conservar o digitado na recusa. O `.strip()` elimina os espaços antes de devolver o formulário. `x_2_aval.txt:13`, `app/colaboradores/views.py:3323,3340`.
+
+**5. Troca exata**
+
+`app/colaboradores/views.py:3340`, na linha já acrescentada pela peça:
+
+- Antes: `motivo=motivo`
+- Depois: `motivo=request.POST.get('motivo') or ''`
+
+Teste em `app/chamados/tests/test_regularizacao_criar_view.py`:
+
+- L32: `'motivo': 'selfie travou no posto',` → `'motivo': '  selfie travou no posto  ',`
+- L101: `'selfie travou no posto</textarea>'` → `'  selfie travou no posto  </textarea>'`
+- Após L45, acrescentar `self.assertEqual(reg.motivo, 'selfie travou no posto')`.
+
+Pega dois defeitos: aparar a observação na recusa e gravar os espaços que antes eram aparados. Teste proposto, execução [nao verificado]. [nao verificado]
+
+**Teto após a troca:** produto 39/40, testes 61/70, uma volta. `x_3_peca.patch` (anexo), `x_2_aval.txt:21`. [nao verificado]
 
 ## 01/01 22:55 · sessao cd266277daa1 · O280 · leitura · origem=Code
 
@@ -742,44 +784,4 @@ Leitura concluída. Linhas do anexo 2890, 2891 e 2905 correspondem a `app/docs/B
 
 As sondas somente leitura e suas referências foram encaminhadas ao agente principal. Nenhuma construção independente demonstrada.
 
-## 01/01 21:36 · sessao 0f47dbdc0750 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir RED, mutantes e ressalvas | onde: app/chamados/tests/test_regularizacao_criar_view.py:65
-
-Apliquei integralmente o `x_1_troca.patch`. Os seis hashes resultantes coincidem com os do anexo. Sintaxe Python conferida. Diff entregue na cópia, sem commit. [nao verificado]
-
-### Decisões
-
-| Decisão | Conferência |
-|---|---|
-| R-1 | Formulário único dentro da casa. `app/templates/colaboradores/regularizar.html:1-7` |
-| R-2 | Envelope e juiz existente. `app/colaboradores/views.py:3320` |
-| R-3 | Confirmação com nome e dias registrados. `app/colaboradores/views.py:3342-3344` |
-| R-4 | Recusa com motivo e campos preenchidos. `app/colaboradores/views.py:3340-3341` |
-| R-5 | Captura de data ou hora inválida nas linhas com dia. `app/colaboradores/views.py:3327-3335` |
-| R-6 | Permissão e resposta 403 preservadas. `app/colaboradores/views.py:3316-3317` |
-
-### Discordâncias pontuais
-
-- O teste simula como origem o endereço do Painel parcial, que serve uma página sem menu. A gaveta real é aberta por `fetch` a partir da página que a contém. `app/chamados/tests/test_regularizacao_criar_view.py:65`, `app/colaboradores/views.py:3057`, `app/templates/core/_drawer_generico.html:30`.
-- A conferência da preservação do envelope usa `assertIn`, que também aceita uma string vazia. A igualdade seria a prova adequada. `app/chamados/tests/test_regularizacao_criar_view.py:106`.
-
-Preservei ambas as linhas conforme a ordem de aplicar a troca literal.
-
-### Teto
-
-| Categoria | Entram | Teto |
-|---|---:|---:|
-| Produto | **39** | 40 |
-| Testes | **58** | 70 | [nao verificado]
-
-Contagem conferida, incluindo as oito linhas do template novo.
-
-### RED e mutantes
-
-- `test_RED_abre_e_volta_sempre_dentro_da_casa` — voltar a servir o parcial isolado ou restaurar o redirecionamento fixo ao Painel. `app/chamados/tests/test_regularizacao_criar_view.py:62`.
-- `test_RED_recusa_fica_na_pagina_com_o_que_foi_digitado` — descartar os campos na recusa ou retirar o tratamento de `ValueError`. `app/chamados/tests/test_regularizacao_criar_view.py:80`.
-
-Execução dos RED, dos 14 mutantes, da suíte e da conferência visual: [nao verificado]. A certificação permanece com a sessão. [nao verificado]
-
-_3218 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
