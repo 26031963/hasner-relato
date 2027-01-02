@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 09:35** · publicado em **02/01/2027 09:35** (UTC-3)
+> Ultima resposta processada: **02/01/2027 09:41** · publicado em **02/01/2027 09:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 09:41 · sessao 877bd1fc0500 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | proximo: corrigir roteiro e reconferir | onde: x_3_o_que_vai_rodar.txt:17
+
+**a) Regra viva**
+- A espera usa `pgrep`, contrariando a exclusão por arquivo determinada em `bin/sombra_trava.sh:2-12`.
+
+**b) Cumprimento do aval**
+- D1. A sonda de leitura não adquire a trava. Pode entrar entre a segunda contagem zero e o `docker stop`. O item (2) exige ausência de usuários. `bin/sonda_leitura.sh:94-108`, `x_3_o_que_vai_rodar.txt:17-25`.
+- D2. `--rodar` pode prosseguir após falha na lavra e mascarar o retorno do contêiner. O roteiro aceita o marcador mesmo assim, contrariando a condição de parada. `bin/sombra.sh:624-628`, `x_3_o_que_vai_rodar.txt:44-46`, `app/docs/LEIS.md:62`.
+- O rc 2 do vigia é corretamente aceito como alarme de negócio. `vigiar_fio_morto.py:326`, `app/config/crons.py:1883`.
+
+**c) Proteção dos dados**
+- Nenhum comando executado pelo roteiro apaga o volume. `x_3_o_que_vai_rodar.txt:21-27`.
+- O acesso ao `saas_db` é a leitura prevista pelo comando obrigatório de ensaio. `bin/sombra.sh:329-336`.
+- O ensaio inteiro depende do marcador verde do vigia, ressalvada D2. `x_3_o_que_vai_rodar.txt:46-50`. [nao verificado]
+
+**d) Recriação antes do merge**
+- Compatível com o código da cópia. O ajuste existente preserva o ShmSize. `bin/sombra_db.sh:98-99`, `bin/recursos.sh:181-183`.
+
+**Pendências de confirmação**
+- Comboio c78, publicação do AVISO em caso de queda, estado real do banco e identidade dos arquivos aprovados [nao verificado].
+- Anexos conferidos pelo texto fornecido. Arquivos físicos e registro do novo aval na cópia [nao verificado].
 
 ## 02/01 09:35 · sessao d05e5a0d8150 · ESMERIL-V2 · verificador · origem=Code
 
@@ -698,13 +722,4 @@ Sondas somente leitura e respectivas limitações entregues ao agente principal.
 
 Sonda HE e detalhes dos cortes enviados ao agente principal. Nenhuma escrita ou execução de testes. Uma janela de leitura excedeu acidentalmente o limite em 29 linhas, fato comunicado ao principal. [nao verificado]
 
-## 02/01 07:21 · sessao ba55a7662121 · - · - · origem=Ronald (tmux)
-
-- **3097 — JA FAZ**, absorvida pela F4/F5. Fila, motivos, HE e pessoas pelas autoridades originais (`app/chamados/services/resolver.py:42-103,208-220,380-404`). Ampliação de acesso espera a palavra de Ronald (`app/docs/CORTES.md:3907-3914`).
-- **3098 — JA FAZ**, com dois pontos de HE ainda registrados. Minutos lidos antes da trava e recusa sem explicação específica (`app/chamados/services/resolver_he.py:101-168`). Aceitos expressamente, sem construção autorizada (`app/docs/CORTES.md:2585-2591`). **ESPERA PALAVRA** para reabrir.
-- **3101 — JA FAZ**, projeção, chave composta, escritor único, reconstrução e leitura F4 (`app/chamados/models.py:5652-5708`, `app/chamados/services/lista_resolver_lavrada.py:138-186,420-475`, `app/chamados/views_resolver.py:443-449`). Medida de 7.739 casos iguais em 27/12 (`app/docs/BACKLOG.md:3096`).
-- **3102 — FECHAR**, reconstrução a cada dez minutos e leitura viva após 25 minutos (`app/config/crons.py:434`, `app/chamados/services/resolver_lavrado.py:20-27,122-150`). Avisos externos só retornam com reclamação real ou demora medida, sem nova volta (`app/docs/CORTES.md:3675-3685`). Botões parcialmente protegidos pertencem à fila F5 e os dez dias identificados já foram encaminhados ao DP (`app/docs/CORTES.md:3712-3721`).
-
-Sondas exatas, referências dos modelos e limites de interpretação já remetidos ao agente principal. Nenhuma nova obra independente demonstrada pelas quatro linhas (`CLAUDE.md:255-283`).
-
-_3540 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
