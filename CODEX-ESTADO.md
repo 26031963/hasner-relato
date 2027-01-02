@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 00:53** · publicado em **02/01/2027 00:53** (UTC-3)
+> Ultima resposta processada: **02/01/2027 00:56** · publicado em **02/01/2027 00:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 00:56 · sessao fd557a3eb967 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+TRIAGEM: segue | os dois achados são de recorte, sem agravamento demonstrado | onde: CLAUDE.md:166
+
+**Impacto.** O aval declara 0 colaboradores, 0 minutos e nenhuma competência afetada. Medição real dos dois achados [nao verificado]. (x_3_aval.txt:3)
+
+### Ponto 1 — Confirmação da Central
+
+- **Mesma classe? Sim.** x_2: “o envio valida as referências recebidas sem conferir supervisor”. x_1: “alterações nesses campos podem permitir validações fora da prévia exibida”. (x_2_leitura_anterior.md:5; x_1_leitura_da_volta.md:5)
+- **Verdadeiro.** A pessoa logada precisa ter `gerir_chamados` e poder agir pela supervisão. O servidor aceita supervisor e referências do formulário sem vinculá-los à prévia. (app/chamados/views_cobrar.py:449-505)
+- Essa mesma pessoa pode escolher B ou Todos pela tela e validar as perguntas elegíveis de B. O supervisor é um filtro, conforme o aval anterior. (app/core/views_supervisao_campo.py:93-95; app/docs/CORTES.md:4804-4806)
+- Cada referência é reclassificada, inclusive sob a trava. A validação registra o autor real e pode materializar a batida. (app/chamados/services/validacao.py:1322-1327,1373-1384,169-184,858-890)
+- A prévia oferece até 200 perguntas vivas. O escritor aceita referências além da relação exibida. Esse risco também consta do desenho descrito em x_2. (app/chamados/services/validacao.py:1583-1606,1291-1305; x_2_leitura_anterior.md:5)
+- **Regressão:** pelo x_2, o caminho anterior era pior, pois sequer aplicava o recorte no envio. Comparação direta com `f600735826` [nao verificado], pois a cópia não contém `.git`.
+- O teste pela porta HTTP confirma o recorte de A, a recusa de valor torto e o alcance global de Todos. Reprodução específica da adulteração [nao verificado]. (app/chamados/tests/test_supervisor_grudado.py:154-166)
+
+### Ponto 2 — Mudança simultânea de dono
+
+- **Mesma classe? Sim.** x_2: “se o posto mudar de dono após a oferta”. x_1: “utiliza os identificadores de postos obtidos antes da trava”. (x_2_leitura_anterior.md:6; x_1_leitura_da_volta.md:6)
+- **Verdadeiro.** O administrador confirma o lote de A. Outro usuário autorizado pode transferir o posto para B enquanto o lote ainda usa a relação anterior de postos. (app/chamados/views_resolver.py:387-418; app/core/views_supervisao_campo.py:199-212)
+- A janela começa na leitura dos donos e alcança a conferência de cada pergunta. Pode abranger a execução dos itens anteriores do lote. Duração em segundos [nao verificado]. (app/colaboradores/services/estrutura.py:267-270; app/chamados/services/validacao.py:1310-1357)
+- Grava-se uma validação atribuída ao administrador sobre uma pessoa cujo posto agora pertence a B. O resultado informa a quantidade validada, sem avisar dessa troca. A autoria fica na auditoria. (app/chamados/services/validacao.py:169-184,1409-1422; app/chamados/views_cobrar.py:481-485)
+- O aval x_3 exige expressamente uma leitura dos donos por envio de **Cobrar todos**. O código cumpre essa letra e também lê uma vez nas validações com supervisor escolhido. (x_3_aval.txt:10; app/chamados/views_cobrar.py:182-184,504; app/chamados/views_resolver.py:407)
+- Garantir o dono vigente até a gravação exigiria sincronizar a validação com a alteração do posto, por trava compartilhada ou mecanismo equivalente. A trava atual protege a pessoa. (app/colaboradores/services/estrutura.py:317-328; app/chamados/models.py:3326-3331)
+- **Regressão:** pelo x_2, a confirmação anterior ignorava totalmente o recorte. A atual respeita as mudanças anteriores à leitura dos donos. (x_2_leitura_anterior.md:6; app/chamados/views_resolver.py:407-418)
+- O ensaio existente cobre transferência da pessoa entre postos durante a trava. Reprodução concorrente da troca do dono do próprio posto [nao verificado]. (app/chamados/tests/test_resolver_validacao_lote.py:217-237)
+
+### Decisão
+
+- Nenhum dos dois achados demonstra dinheiro errado, corrupção ou mistura de dados. A guarda da competência entregue continua na validação. Irreversibilidade do dano alegado [nao verificado]. (app/chamados/services/validacao.py:821-823,892-911)
+- O aval exige recorte na prévia e no envio, preservando as permissões. A exigência de vínculo assinado na Central ou de trava dos donos durante todo o lote não consta dele. (x_3_aval.txt:10,22)
+- O teto está consumido conforme o dado fornecido. A lei manda julgar cada bloqueio pelo achado e destinar os saldos à lista. (x_4_aval_do_teto.txt:2; CLAUDE.md:166-174,277-281)
+
+**DECIDIDO PELA LEI PRINCIPIO e PARADA 3(c): SEGUE, ambos à lista | contestável.** (CLAUDE.md:166-174,222-235)
+
+## 02/01 00:55 · sessao 3ba4fbfe8a93 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/ponto/services/geofence.py:124
+
+**Decisões**
+
+- R-1. Contagem por períodos de 24 horas, com teste atravessando a meia-noite. `app/ponto/services/geofence.py:124`, `app/ponto/tests/test_lugar_da_equipe.py:26`
+- R-2. Preservados o 404 do ato e a conferência do pino. A transferência efetiva precede a conferência do 404 da tela. `app/core/tests/test_gestao_campo.py:319`
+- R-3. Comprovantes adulterado e sem assinatura testados, exigindo aviso, cadastro intacto e ausência de trilha de gravação. `app/core/tests/test_gestao_campo.py:311`
+- R-4. Alterações restritas aos três arquivos autorizados, com conferências anteriores preservadas.
+
+**Teto da peça inteira**, medido por `git diff --numstat HEAD~1`
+
+| Categoria | Linhas | Teto |
+|---|---:|---:|
+| Produto | 158 | 190 |
+| Testes | 210 | 210 | [nao verificado]
+
+**Três defeitos a plantar**
+
+| Mutante | Teste que deve derrubá-lo | [nao verificado]
+|---|---|
+| Restaurar `timezone.localdate(em)` | `test_limites_batidas_dias_e_concentracao`, `app/ponto/tests/test_lugar_da_equipe.py:56` |
+| Retirar a conferência do dono após a trava | `test_validar_dono_muda_ao_travar`, `app/core/tests/test_gestao_campo.py:319` |
+| Retirar a conferência da assinatura | `test_validar_comprovante_falso`, `app/core/tests/test_gestao_campo.py:311` |
+
+Diff entregue na cópia, sem commit. Sintaxe conferida e `git diff --check` limpo. [nao verificado]
+
+RED, mutantes, suíte e caso de origem no navegador [nao verificado]. [nao verificado]
 
 ## 02/01 00:53 · sessao 339f9daa9de5 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -909,116 +974,4 @@ Os testes concorrentes devem usar `TransactionTestCase`, conexões independentes
 
 [truncado em 20000 de 21328 caracteres]
 
-## 02/01 00:29 · sessao f577bda244f3 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED, mutantes e navegador | onde: app/ponto/services/geofence.py:105
-
-Peça 2 construída na cópia, com o diff dentro dos dois tetos. A certificação permanece [nao verificado].
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| V-1 | Leitura única em lote. `app/ponto/services/geofence.py:105` |
-| V-2 | Universo de batidas, substituições e exclusão por histórico. `app/ponto/services/geofence.py:109` |
-| V-3 | Medianas arredondadas, mínimos e concentração. `app/ponto/services/geofence.py:127` |
-| V-4 | Quatro casos de apresentação. `app/ponto/services/geofence.py:137` |
-| V-5 | Quadro, mapa, contagens e destaque de pessoa única. `app/templates/core/gestao_campo.html:23` |
-| V-6 | Marca na lista, com leitura em lote. `app/core/views_gestao_campo.py:146` |
-| V-7 | POST com CSRF, trava, confirmação e limite de 50 m. `app/core/views_gestao_campo.py:172` |
-| V-8 | Porta única de cadastro e trilha estrita na transação. `app/core/views_gestao_campo.py:178` |
-| V-9 | Releitura sob trava, impedindo a repetição do ato com o mesmo lugar. `app/core/views_gestao_campo.py:179` |
-| V-10 | Recorte conferido antes e depois da trava. `app/core/views_gestao_campo.py:174` |
-| V-11 | Endereço novo independente. Tetos dos testes elevados para 15 e 16 consultas. `app/core/urls.py:26`, `app/core/tests/test_gestao_campo.py:248` |
-| V-12 | Comprovante assinado, vinculado ao posto. Gravação da mediana recalculada no servidor. `app/core/views_gestao_campo.py:164`, `app/core/views_gestao_campo.py:181` |
-
-## Teto medido
-
-Incluídos os arquivos novos na contagem.
-
-| Arquivo | Linhas adicionadas |
-|---|---:|
-| `app/ponto/services/geofence.py:105` | 52 |
-| `app/core/views_gestao_campo.py:133` | 45 |
-| `app/core/urls.py:26` | 1 |
-| `app/templates/core/gestao_campo.html:23` | 33 |
-| `app/static/js/gestao-campo-lugar.js:1` | 26 |
-| **Produto** | **157/190** |
-| `app/core/tests/test_gestao_campo.py:293` | 65 |
-| `app/ponto/tests/test_lugar_da_equipe.py:1` | 92 |
-| `app/core/tests/test_smoke_validar_posto.py:1` | 53 |
-| **Testes** | **210/210** | [nao verificado]
-
-## Dez defeitos a plantar
-
-| Mutante | RED que deve detectá-lo |
-|---|---|
-| 1. Retirar a conferência do dono | `app/core/tests/test_gestao_campo.py:301` |
-| 2. Retirar a segunda conferência do dono | `app/core/tests/test_gestao_campo.py:313` |
-| 3. Calcular o lugar usando o pino anterior à trava | `app/core/tests/test_gestao_campo.py:324` |
-| 4. Permitir validar novamente um pino já correto | `app/core/tests/test_gestao_campo.py:343` |
-| 5. Retirar a exclusão pelo histórico de vínculo | `app/ponto/tests/test_lugar_da_equipe.py:68` |
-| 6. Atribuir substituição ao posto da ficha | `app/ponto/tests/test_lugar_da_equipe.py:78` |
-| 7. Incluir batida retirada | `app/ponto/tests/test_lugar_da_equipe.py:84` |
-| 8. Ignorar o limite de 50 m | `app/core/tests/test_gestao_campo.py:336` |
-| 9. Gravar também o raio recebido no POST | `app/core/tests/test_gestao_campo.py:343` |
-| 10. Aceitar concentração de 6 em 10 | `app/ponto/tests/test_lugar_da_equipe.py:46` |
-
-Variantes complementares do RED-CERTO incluem eliminar os casos a e b, reduzir os mínimos para nove batidas e dois dias, e excluir a igualdade de 70%. `app/ponto/tests/test_lugar_da_equipe.py:34`, `:40`, `:60`.
-
-## Certificação pendente
-
-- Caso de origem escrito para as duas cascas a 375 px. `app/core/tests/test_smoke_validar_posto.py:25`, `:27`. Execução [nao verificado].
-- Sintaxe dos seis arquivos Python conferida por AST. Verificação JavaScript pendente por ausência de Node no ambiente. `app/static/js/gestao-campo-lugar.js:1`.
-- A reavaliação seca atual recarrega o posto das ocorrências ligadas à batida. A medição com pinos propostos em memória merece conferência própria antes do pouso. `app/ponto/services/geofence.py:486`.
-- RED na BASE, mutantes, suíte, concorrência em conexões distintas, tempo de abertura e números de produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/geofence.py:105, testemunha=batidas com posição e cadastro do posto, RED=app/ponto/tests/test_lugar_da_equipe.py:34 e app/core/tests/test_smoke_validar_posto.py:25, quem-mais-le=app/core/views_gestao_campo.py:133 e :152, app/ponto/signals.py:332, juizes novos=0, padrao=Single Writer Principle.
-
-## 02/01 00:27 · sessao b0e2e575e611 · TEXTO-CRU-EM-COMANDO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: conferir texto literal na prova | onde: app/core/tests/test_smoke_texto_cru.py:21
-
-**Bloqueio**
-
-- A sonda conta ocorrências de `data-cru`. Um texto escapado duas vezes também satisfaz essa contagem. É preciso conferir o texto literal completo. app/core/tests/test_smoke_texto_cru.py:16-37.
-
-**1. Conferência das onze telas**
-
-- Cobrança, hora protegida. app/templates/chamados/partials/_js_cobranca.html:55.
-- Gaveta genérica, mensagem de erro protegida. app/templates/core/_drawer_generico.html:62.
-- Usuários AD, senha, codename e atributos protegidos. app/templates/core/config/usuarios_ad.html:319,368,371.
-- Dashboard, foto, coordenadas, justificativas, distância, histórico, cadastro, origem, terminal, escala, posto e erro protegidos. app/templates/core/dashboard2.html:249-317.
-- Painel operacional, quatro campos protegidos. app/templates/core/painel_operacional.html:369-371.
-- TV, nome, inicial, tempo, empresa e contagens protegidos. app/templates/core/painel_tv.html:216-237.
-- Calendário, tamanho convertido em número. app/templates/escala/folga_calendario_editar.html:114.
-- Justificativas e Turnos abertos, filtro e nome protegidos. app/templates/ponto/fila_justificativas.html:68, app/templates/ponto/turnos_abertos.html:130.
-- Espelho e Histórico, nomes, empresas e matrícula protegidos. app/templates/relatorios/espelho_lote.html:101-102, app/templates/relatorios/historico_chamados.html:170-173.
-- A correspondência individual dos 42 lugares [nao verificado]. O dossiê fornecido não os enumera.
-- Foto usa `this.src`, com armazenamento de arquivos, e mapa usa coordenadas numéricas. app/templates/core/dashboard2.html:249,254,328, app/core/views.py:1023,1042-1043, app/config/settings/saas.py:109.
-- Os atributos `data-*` continuam disponíveis pelo `dataset`. app/templates/core/painel_operacional.html:376, app/templates/core/config/usuarios_ad.html:391, app/templates/relatorios/historico_chamados.html:179-180.
-
-**2–4. Escape, carregamento e valores**
-
-- Nenhum escape duplo encontrado nos caminhos JSON conferidos. app/core/views.py:1025-1056, app/relatorios/views.py:853-863, app/ponto/views.py:3358-3368.
-- O `escapejs` da TV e dos Turnos protege a passagem inicial para JavaScript. app/templates/core/painel_tv.html:146-159, app/templates/ponto/turnos_abertos.html:78.
-- As duas bases carregam `hxEsc` com `defer`. Seus consumidores examinados chamam a função em eventos ou respostas assíncronas. app/templates/base.html:83, app/templates/base_app.html:77, app/templates/core/dashboard2.html:229-244, app/templates/core/config/usuarios_ad.html:300-319, app/templates/relatorios/historico_chamados.html:161.
-- A TV independente carrega a peça antes da montagem inicial. app/templates/core/painel_tv.html:7,339.
-- O calendário monta durante a carga e dispensa `hxEsc`. app/templates/escala/folga_calendario_editar.html:114,140.
-- `hxEsc(null)` retorna `''`; `hxEsc(0)` retorna `'0'`. app/static/js/hasner-ui.js:81-87. Datas e coordenadas continuam formatadas como antes. app/templates/core/dashboard2.html:217-226,253.
-
-**5. Guarda e fila**
-
-- Fila 1 — a guarda ainda perde variáveis locais, campos indiretos, ternários e expressões repartidas entre linhas. Exemplos atuais de valores controlados aparecem em app/templates/core/dashboard2.html:226, app/templates/core/painel_tv.html:194-197, app/templates/core/painel_operacional.html:369. Falso positivo atual [nao verificado]. A guarda pode acusar expressões seguras por desconhecer o destino do valor. app/core/tests/test_contract_template_bem_formado.py:124-142.
-- Fila 2 — Inteligência, fora das onze telas, ainda precisa proteger valores textuais da tabela. app/templates/inteligencia/index.html:313-320, app/inteligencia/views.py:240.
-- Fila 3 — matrícula nula no Histórico passa de `null` visível para vazio. O modelo admite nulo, embora a gravação normal atribua matrícula. app/templates/relatorios/historico_chamados.html:170-173, app/colaboradores/models.py:304,430-440. Ocorrência em produção [nao verificado].
-
-**6–8. Filtro, provas e teto**
-
-- `urlencode` preserva acentos e espaços na troca de empresa. O servidor recupera o parâmetro por `GET` e aplica os mesmos filtros reconhecidos. app/templates/ponto/fila_justificativas.html:68-72, app/ponto/views.py:1723-1737. Clique efetivo [nao verificado].
-- Por leitura, os vermelhos detectam a ausência da cura pelos motivos esperados. As conferências antigas continuam presentes. app/core/tests/test_smoke_texto_cru.py:39-53, app/core/tests/test_contract_template_bem_formado.py:181-211.
-- O teste antigo do calendário confere a edição e a gravação dos dias. app/escala/tests/test_smoke_clique_folga_calendario.py:423-430.
-- Resultado dos nove defeitos plantados [nao verificado].
-- Contagem manual do patch fornecido, 36/45 linhas de produto e 80/90 de teste. `git diff --numstat HEAD` [nao verificado], pois a cópia não contém metadados Git. [nao verificado]
-
-_3304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
