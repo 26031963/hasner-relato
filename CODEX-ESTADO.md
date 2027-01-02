@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **02/01/2027 10:48** · publicado em **02/01/2027 10:48** (UTC-3)
+> Ultima resposta processada: **02/01/2027 10:52** · publicado em **02/01/2027 10:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 02/01 10:52 · sessao 323507782830 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir o encerramento da sonda e liberar o robô | onde: x_3_troca.txt:301-316
+
+**a) Regras vivas — verde nos três itens** [nao verificado]
+
+- Banco: autorização expressa suficiente. `.claude/skills/infra-operacional/SKILL.md:14`, `x_1_aval.txt:2`.
+- ESMERIL-V2: somente registro da diferença encontrada na cópia noturna. `scripts/backup_all.sh:7-22`, `x_1_aval.txt:8`.
+- Pirâmide: a emenda autoriza expressamente este conserto. `app/docs/CORTES.md:4702,4715`, `x_1_aval.txt:10`.
+
+**b) Roteiro do banco**
+
+- (a) Reserva, impedimentos e espera pelo contador contemplados. `x_6_lancador.txt:8-17`, `x_3_troca.txt:258-293`.
+- (b) Duas cópias integrais, conferidas, com hora e tamanho. `x_3_troca.txt:112-127`.
+- (c) Configuração guardada, comparada e recriação isolada. `x_3_troca.txt:141-144,190-214`.
+- (d) Reversão, serviços e batida contemplados. `x_3_troca.txt:291-353`.
+- (e) Os dois novos casos ensaiados fecham corretamente. `x_5_ensaio.txt:12-13`.
+- **Divergência restante:** a espera aceita qualquer última amostra positiva, inclusive anterior à queda. Se uma sondagem estiver pendente enquanto `responde()` confirma a recuperação por outra conexão, `para.set()` pode encerrar a medição sem registrar aquela queda. A espera precisa garantir uma amostra posterior à recuperação, encerrando a sonda antes de somar. Contraria `x_1_aval.txt:7`. `x_3_troca.txt:239-242,301-316`.
+- A espera das 20:30 foi corrigida para meio segundo. `x_6_lancador.txt:8`.
+
+**c) Proibidos**
+
+- Nenhum comando explícito apaga volume, baixa versão ou recria outro serviço. A marca exclusiva impede outra troca e o início fica limitado às 21:35. `x_3_troca.txt:141-144,285-293`, `x_4_alvo.txt:25-27`.
+
+**d) Robô — verde** [nao verificado]
+
+- FERI-01, predicado, carregamento em lote, teto, passivo, Pronto e Proibido contemplados. `app/docs/BACKLOG.md:3403`, `x_7_pedido_do_robo.md:9-44`, `app/escala/models.py:1662-1694`, `app/escala/alimentacao.py:158,354`.
+- Rito compatível com `CLAUDE.md:29,150-177`.
+- Observação: o passivo está na linha 501 desta cópia. `app/core/juizes.py:501`.
+
+Originais dos anexos ausentes da cópia, topo efetivo do c81, cortes ausentes de 02/01 e emissão dos AVISOS [nao verificado]. Conferência dos anexos feita pelo texto fornecido.
 
 ## 02/01 10:48 · sessao a84e6031af7b · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
 
@@ -734,26 +766,4 @@ O feriado misto possui ainda um retorno próprio anterior a `he_diaria`, sujeito
 
 **LEI-AKITA:** origem=app/ponto/calculador/he_diaria.py:102,172, testemunha=os trechos do trabalho fora da grade já julgados no dia, RED=test_v3_ajustes_semanais.py:143, quem-mais-le=a semana, o mês fechado e diff_calculador, juizes novos=0, padrao=Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
 
-## 02/01 09:52 · sessao c5e128aea4d4 · SOMBRA-MEMORIA-COMPARTILHADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: fechar D1 | onde: x_3_o_que_vai_rodar.txt:50-67
-
-**a) Regra viva.** A recriação está autorizada. Resta uma divergência com o cumprimento literal do aval (CLAUDE.md:31-32, app/docs/LEIS.md:62).
-
-**b) Cumprimento do aval**
-
-- D1 continua aberta. A porta pode vencer após 45 segundos, mas o roteiro permite até 20 minutos para a parada e só confere a validade da porta depois da recriação. Uma sonda pode entrar durante a troca (x_3:50-67, x_8:24-30).
-- A remoção dos marcadores antigos da própria porta também ficou sem conferência (x_3:34-36).
-- D2 fechada. O marcador antigo do vigia precisa desaparecer antes da execução (x_3:72-77).
-
-**c) Proteções**
-
-- Volume preservado, inclusive se o login falhar (x_3:52-53, x_5:82-88).
-- Produção recebe somente as leituras previstas pelo ensaio (bin/sombra.sh:335-336).
-- O ensaio inteiro depende do vigia verde (x_3:77-81). [nao verificado]
-
-**d) Recriação antes do merge.** Compatível com o código atual, que preserva o tamanho da memória compartilhada nos ajustes (bin/sombra_db.sh:98-99, bin/recursos.sh:181-183).
-
-[nao verificado] Anexos físicos, estado dos contêineres, prazo real da porta no kernel, lançador do c78, composição do c81 e publicação do AVISO.
-
-_3565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3566 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
